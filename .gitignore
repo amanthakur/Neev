@@ -1,0 +1,13 @@
+node_modules/
+coverage/
+*.tsbuildinfo
+.DS_Store
+*.log
+.env*
+
+# docs site build output
+docs-site/.next/
+docs-site/out/
+docs-site/next-env.d.ts
+
+# dist/ is committed on purpose: people install Neev straight from GitHub.

@@ -1,0 +1,97 @@
+.nv-tabs {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1rem;
+}
+.nv-tabs__list {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nv-tabs__list[data-variant="pill"] {
+  padding: 3px;
+  border-radius: var(--nv-radius-pill);
+  background: var(--nv-surface-2);
+}
+.nv-tabs__list[data-variant="line"] {
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--nv-line);
+}
+.nv-tabs__indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  pointer-events: none;
+  transition:
+    translate 300ms var(--nv-ease-travel),
+    width 300ms var(--nv-ease-travel);
+}
+.nv-tabs__list[data-variant="pill"] .nv-tabs__indicator {
+  border-radius: var(--nv-radius-pill);
+  background: var(--nv-seg-on);
+  box-shadow: var(--nv-e2);
+}
+.nv-tabs__list[data-variant="line"] .nv-tabs__indicator {
+  height: 2px;
+  border-radius: 2px;
+  background: var(--nv-accent);
+}
+.nv-tabs__tab {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.4rem;
+  height: var(--nv-control-h-sm);
+  padding: 0 1rem;
+  border: 0;
+  border-radius: var(--nv-radius-pill);
+  background: none;
+  color: var(--nv-ink-2);
+  font: 400 0.875rem/1 var(--nv-font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--nv-dur-fast) var(--nv-ease),
+    transform 160ms var(--nv-ease-arrive);
+}
+.nv-tabs__list[data-variant="line"] .nv-tabs__tab {
+  height: 2.75rem;
+  padding: 0 0.75rem;
+  border-radius: var(--nv-radius-sm) var(--nv-radius-sm) 0 0;
+}
+.nv-tabs__tab:hover {
+  color: var(--nv-ink);
+}
+.nv-tabs__tab:active {
+  transform: scale(0.97);
+}
+.nv-tabs__tab[aria-selected="true"] {
+  color: var(--nv-ink);
+  font-weight: 600;
+}
+.nv-tabs__tab:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.nv-tabs__tab .nv-icon {
+  width: 1rem;
+  height: 1rem;
+}
+.nv-tabs__panel {
+  min-width: 0;
+  border-radius: var(--nv-radius-sm);
+  animation: nv-rise var(--nv-dur) var(--nv-ease-arrive);
+}
+@keyframes nv-rise {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}

@@ -1,0 +1,102 @@
+"use client";
+
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
+
+export const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+/** State that a parent can control with `value` + `onChange`, or leave to the component with `defaultValue`. */
+export function useControllable<T>(value: T | undefined, defaultValue: T, onChange?: (value: T) => void) {
+  const [inner, setInner] = useState(defaultValue);
+  const controlled = value !== undefined;
+  const current = controlled ? value : inner;
+  const set = useCallback(
+    (next: T) => {
+      if (!controlled) setInner(next);
+      onChange?.(next);
+    },
+    [controlled, onChange],
+  );
+  return [current, set] as const;
+}
+
+/** True when the person asked for less motion. */
+export function useReducedMotion() {
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduced(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return reduced;
+}
+
+export type Side = "top" | "bottom";
+export type Align = "start" | "center" | "end";
+
+/** Places a floating element (menu, tooltip) next to its anchor with fixed positioning, flipping
+ *  to the other side when there is no room, and keeping it inside the window. */
+export function usePosition(
+  open: boolean,
+  anchor: RefObject<HTMLElement | null>,
+  floating: RefObject<HTMLElement | null>,
+  { side = "bottom", align = "start", offset = 6 }: { side?: Side; align?: Align; offset?: number } = {},
+) {
+  const [placed, setPlaced] = useState<{ top: number; left: number; side: Side } | null>(null);
+  const frame = useRef(0);
+
+  useIsoLayoutEffect(() => {
+    if (!open) {
+      setPlaced(null);
+      return;
+    }
+    const place = () => {
+      const a = anchor.current?.getBoundingClientRect();
+      const f = floating.current;
+      if (!a || !f) return;
+      const w = f.offsetWidth;
+      const h = f.offsetHeight;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      let s = side;
+      if (s === "bottom" && a.bottom + offset + h > vh && a.top - offset - h > 0) s = "top";
+      if (s === "top" && a.top - offset - h < 0 && a.bottom + offset + h < vh) s = "bottom";
+      const top = s === "bottom" ? a.bottom + offset : a.top - offset - h;
+      let left = align === "start" ? a.left : align === "end" ? a.right - w : a.left + a.width / 2 - w / 2;
+      left = Math.max(8, Math.min(left, vw - w - 8));
+      setPlaced({ top: Math.round(top), left: Math.round(left), side: s });
+    };
+    place();
+    const schedule = () => {
+      cancelAnimationFrame(frame.current);
+      frame.current = requestAnimationFrame(place);
+    };
+    window.addEventListener("resize", schedule);
+    window.addEventListener("scroll", schedule, true);
+    return () => {
+      cancelAnimationFrame(frame.current);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("scroll", schedule, true);
+    };
+  }, [open, side, align, offset]);
+
+  return placed;
+}
+
+/** Calls `onOutside` for a pointer press outside every given element. */
+export function useOutsidePress(open: boolean, refs: RefObject<HTMLElement | null>[], onOutside: () => void) {
+  const handler = useRef(onOutside);
+  useIsoLayoutEffect(() => {
+    handler.current = onOutside;
+  });
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      if (refs.every((r) => !r.current?.contains(e.target as Node))) handler.current();
+    };
+    document.addEventListener("pointerdown", onDown, true);
+    return () => document.removeEventListener("pointerdown", onDown, true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+}

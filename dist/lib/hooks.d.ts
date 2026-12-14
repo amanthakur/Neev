@@ -1,0 +1,21 @@
+import { useEffect, type RefObject } from "react";
+export declare const useIsoLayoutEffect: typeof useEffect;
+/** State that a parent can control with `value` + `onChange`, or leave to the component with `defaultValue`. */
+export declare function useControllable<T>(value: T | undefined, defaultValue: T, onChange?: (value: T) => void): readonly [T, (next: T) => void];
+/** True when the person asked for less motion. */
+export declare function useReducedMotion(): boolean;
+export type Side = "top" | "bottom";
+export type Align = "start" | "center" | "end";
+/** Places a floating element (menu, tooltip) next to its anchor with fixed positioning, flipping
+ *  to the other side when there is no room, and keeping it inside the window. */
+export declare function usePosition(open: boolean, anchor: RefObject<HTMLElement | null>, floating: RefObject<HTMLElement | null>, { side, align, offset }?: {
+    side?: Side;
+    align?: Align;
+    offset?: number;
+}): {
+    top: number;
+    left: number;
+    side: Side;
+} | null;
+/** Calls `onOutside` for a pointer press outside every given element. */
+export declare function useOutsidePress(open: boolean, refs: RefObject<HTMLElement | null>[], onOutside: () => void): void;

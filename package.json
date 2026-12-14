@@ -1,0 +1,77 @@
+{
+  "name": "neev",
+  "version": "1.0.0",
+  "description": "Neev: a free, hand-built React design system for dashboards and apps. Plain CSS tokens, light and dark, accessible by default.",
+  "license": "MIT",
+  "author": "Aman Thakur (https://www.amanux.online)",
+  "homepage": "https://amanthakur.github.io/Neev/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amanthakur/Neev.git"
+  },
+  "bugs": "https://github.com/amanthakur/Neev/issues",
+  "keywords": [
+    "react",
+    "design-system",
+    "components",
+    "dashboard",
+    "accessibility",
+    "css-variables"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:check": "node scripts/build.mjs --check",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "docs:dev": "pnpm build && pnpm --filter neev-docs dev",
+    "docs:build": "pnpm build && pnpm --filter neev-docs build",
+    "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm build:check && pnpm docs:build"
+  },
+  "packageManager": "pnpm@10.28.0",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "axe-core": "^4.14.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "jsdom": "^31.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}

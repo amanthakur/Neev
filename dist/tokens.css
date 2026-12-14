@@ -1,0 +1,162 @@
+/* Neev tokens. Generated from scripts/tokens.mjs. Do not edit by hand. */
+@layer neev {
+  :root,
+  .light,
+  [data-theme="light"] {
+    color-scheme: light;
+    --nv-font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --nv-font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --nv-font-note: "Newsreader", Georgia, "Times New Roman", serif;
+    --nv-radius-xs: 6px;
+    --nv-radius-sm: 10px;
+    --nv-radius-md: 14px;
+    --nv-radius-lg: 22px;
+    --nv-radius-xl: 28px;
+    --nv-radius-pill: 999px;
+    --nv-space-xs: 8px;
+    --nv-space-s: 12px;
+    --nv-space-m: 16px;
+    --nv-space-l: 24px;
+    --nv-space-xl: 32px;
+    --nv-space-2xl: 48px;
+    --nv-control-h: 2.5rem;
+    --nv-control-h-sm: 2.25rem;
+    --nv-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --nv-ease-arrive: cubic-bezier(0.23, 1, 0.32, 1);
+    --nv-ease-travel: cubic-bezier(0.77, 0, 0.175, 1);
+    --nv-dur-fast: 150ms;
+    --nv-dur: 250ms;
+    --nv-dur-slow: 400ms;
+    --nv-bg: #fafafa;
+    --nv-surface: #ffffff;
+    --nv-surface-2: #f3f3f3;
+    --nv-ink: #2e2e2e;
+    --nv-ink-2: #6a6a69;
+    --nv-line: #e6e6e6;
+    --nv-control-line: #8a8a8a;
+    --nv-accent: #7a3fb8;
+    --nv-accent-ink: #ffffff;
+    --nv-accent-soft: #f5f3fc;
+    --nv-fill: #2e2e2e;
+    --nv-fill-ink: #ffffff;
+    --nv-fill-hover: #000000;
+    --nv-hover: rgb(0 0 0 / 0.05);
+    --nv-selected: rgb(0 0 0 / 0.08);
+    --nv-danger: #b3261e;
+    --nv-danger-ink: #ffffff;
+    --nv-danger-soft: #fdecea;
+    --nv-success: #1a7f4b;
+    --nv-success-soft: #eaf6ef;
+    --nv-warning: #9a5b00;
+    --nv-warning-soft: #fdf3dc;
+    --nv-side-bg: #f3f3f3;
+    --nv-seg-on: #ffffff;
+    --nv-glass: rgb(250 250 250 / 0.84);
+    --nv-scrim: rgb(8 9 16 / 0.5);
+    --nv-chart-1: #7a3fb8;
+    --nv-chart-2: #d9609e;
+    --nv-chart-3: #4752b6;
+    --nv-chart-4: #2f8f6f;
+    --nv-chart-5: #a8700c;
+    --nv-e1: 0 0 0 1px rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.04), 0 2px 8px -2px rgb(0 0 0 / 0.05);
+    --nv-e2: 0 0 0 1px rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 24px -10px rgb(0 0 0 / 0.14);
+    --nv-e3: 0 0 0 1px rgb(0 0 0 / 0.05), 0 4px 10px -4px rgb(0 0 0 / 0.08), 0 24px 48px -18px rgb(0 0 0 / 0.22);
+    --nv-e4: 0 0 0 1px rgb(0 0 0 / 0.06), 0 12px 24px -8px rgb(0 0 0 / 0.14), 0 40px 80px -24px rgb(0 0 0 / 0.3);
+  }
+  .dark,
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --nv-bg: #141414;
+    --nv-surface: #1e1e1e;
+    --nv-surface-2: #2a2a2a;
+    --nv-ink: #fafafa;
+    --nv-ink-2: #a3a3a3;
+    --nv-line: #2e2e2e;
+    --nv-control-line: #7a7a7a;
+    --nv-accent: #b6a2fa;
+    --nv-accent-ink: #141414;
+    --nv-accent-soft: #2a2236;
+    --nv-fill: #fafafa;
+    --nv-fill-ink: #141414;
+    --nv-fill-hover: #ffffff;
+    --nv-hover: rgb(255 255 255 / 0.06);
+    --nv-selected: rgb(255 255 255 / 0.1);
+    --nv-danger: #ffb4ab;
+    --nv-danger-ink: #141414;
+    --nv-danger-soft: #3a1f1d;
+    --nv-success: #7fd8a6;
+    --nv-success-soft: #1d2b23;
+    --nv-warning: #f2c26b;
+    --nv-warning-soft: #332a14;
+    --nv-side-bg: #1a1a1a;
+    --nv-seg-on: #333333;
+    --nv-glass: rgb(20 20 20 / 0.82);
+    --nv-scrim: rgb(0 0 0 / 0.6);
+    --nv-chart-1: #b6a2fa;
+    --nv-chart-2: #f3a6cc;
+    --nv-chart-3: #9fb6f6;
+    --nv-chart-4: #76c9a7;
+    --nv-chart-5: #e7b25a;
+    --nv-e1: 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.03), 0 2px 6px rgb(0 0 0 / 0.35);
+    --nv-e2: 0 0 0 1px rgb(255 255 255 / 0.07), inset 0 1px 0 rgb(255 255 255 / 0.05), 0 2px 4px rgb(0 0 0 / 0.4), 0 10px 28px -10px rgb(0 0 0 / 0.6);
+    --nv-e3: 0 0 0 1px rgb(255 255 255 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.06), 0 6px 14px -4px rgb(0 0 0 / 0.5), 0 28px 56px -18px rgb(0 0 0 / 0.75);
+    --nv-e4: 0 0 0 1px rgb(255 255 255 / 0.09), inset 0 1px 0 rgb(255 255 255 / 0.07), 0 16px 32px -8px rgb(0 0 0 / 0.6), 0 48px 96px -24px rgb(0 0 0 / 0.85);
+  }
+  /* Follow the device until someone picks a theme. */
+  @media (prefers-color-scheme: dark) {
+    :root:not(.light):not([data-theme="light"]) {
+      color-scheme: dark;
+      --nv-bg: #141414;
+      --nv-surface: #1e1e1e;
+      --nv-surface-2: #2a2a2a;
+      --nv-ink: #fafafa;
+      --nv-ink-2: #a3a3a3;
+      --nv-line: #2e2e2e;
+      --nv-control-line: #7a7a7a;
+      --nv-accent: #b6a2fa;
+      --nv-accent-ink: #141414;
+      --nv-accent-soft: #2a2236;
+      --nv-fill: #fafafa;
+      --nv-fill-ink: #141414;
+      --nv-fill-hover: #ffffff;
+      --nv-hover: rgb(255 255 255 / 0.06);
+      --nv-selected: rgb(255 255 255 / 0.1);
+      --nv-danger: #ffb4ab;
+      --nv-danger-ink: #141414;
+      --nv-danger-soft: #3a1f1d;
+      --nv-success: #7fd8a6;
+      --nv-success-soft: #1d2b23;
+      --nv-warning: #f2c26b;
+      --nv-warning-soft: #332a14;
+      --nv-side-bg: #1a1a1a;
+      --nv-seg-on: #333333;
+      --nv-glass: rgb(20 20 20 / 0.82);
+      --nv-scrim: rgb(0 0 0 / 0.6);
+      --nv-chart-1: #b6a2fa;
+      --nv-chart-2: #f3a6cc;
+      --nv-chart-3: #9fb6f6;
+      --nv-chart-4: #76c9a7;
+      --nv-chart-5: #e7b25a;
+      --nv-e1: 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.03), 0 2px 6px rgb(0 0 0 / 0.35);
+      --nv-e2: 0 0 0 1px rgb(255 255 255 / 0.07), inset 0 1px 0 rgb(255 255 255 / 0.05), 0 2px 4px rgb(0 0 0 / 0.4), 0 10px 28px -10px rgb(0 0 0 / 0.6);
+      --nv-e3: 0 0 0 1px rgb(255 255 255 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.06), 0 6px 14px -4px rgb(0 0 0 / 0.5), 0 28px 56px -18px rgb(0 0 0 / 0.75);
+      --nv-e4: 0 0 0 1px rgb(255 255 255 / 0.09), inset 0 1px 0 rgb(255 255 255 / 0.07), 0 16px 32px -8px rgb(0 0 0 / 0.6), 0 48px 96px -24px rgb(0 0 0 / 0.85);
+    }
+  }
+  @media (pointer: coarse) {
+    :root {
+      --nv-control-h: 2.75rem;
+      --nv-control-h-sm: 2.75rem;
+    }
+  }
+  /* More contrast on request: secondary text becomes full ink, hairlines become control lines. */
+  @media (prefers-contrast: more) {
+    :root,
+    .light,
+    .dark,
+    [data-theme] {
+      --nv-ink-2: var(--nv-ink);
+      --nv-line: var(--nv-control-line);
+    }
+  }
+}

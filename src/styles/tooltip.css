@@ -1,0 +1,28 @@
+.nv-tooltip-anchor {
+  display: inline-flex;
+}
+.nv-tooltip {
+  position: fixed;
+  inset: auto;
+  z-index: 60;
+  max-width: 16rem;
+  margin: 0;
+  padding: 0.4rem 0.65rem;
+  border: 0;
+  border-radius: var(--nv-radius-sm);
+  background: var(--nv-fill);
+  color: var(--nv-fill-ink);
+  font: 500 0.75rem/1.4 var(--nv-font-sans);
+  text-wrap: balance;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity var(--nv-dur-fast) var(--nv-ease);
+}
+.nv-tooltip[hidden] {
+  display: none;
+}
+@starting-style {
+  .nv-tooltip:popover-open {
+    opacity: 0;
+  }
+}

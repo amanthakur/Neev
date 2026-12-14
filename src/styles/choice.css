@@ -1,0 +1,177 @@
+.nv-choice {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: var(--nv-ink);
+  font: 400 0.9375rem/1.4 var(--nv-font-sans);
+  cursor: pointer;
+}
+.nv-choice:has(:disabled) {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.nv-choice--switch {
+  align-items: center;
+  justify-content: space-between;
+  cursor: default;
+}
+.nv-choice--switch > label {
+  cursor: pointer;
+}
+.nv-choice__text {
+  display: grid;
+  gap: 0.15rem;
+}
+.nv-choice__text > label {
+  cursor: pointer;
+}
+.nv-choice__description {
+  color: var(--nv-ink-2);
+  font-size: 0.8125rem;
+}
+
+/* Checkbox: a native input drawn as a 20px box, with the hit area grown for fingers. */
+.nv-checkbox,
+.nv-radio {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.05rem;
+  place-items: center;
+}
+.nv-checkbox > input,
+.nv-radio > input {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border: 1px solid var(--nv-control-line);
+  border-radius: var(--nv-radius-xs);
+  background: var(--nv-surface);
+  cursor: inherit;
+  transition:
+    background-color var(--nv-dur-fast) var(--nv-ease),
+    border-color var(--nv-dur-fast) var(--nv-ease);
+}
+.nv-checkbox > input::before,
+.nv-radio > input::before {
+  content: "";
+  position: absolute;
+  inset: -0.6rem;
+}
+.nv-checkbox > input:hover:not(:disabled),
+.nv-radio > input:hover:not(:disabled) {
+  border-color: var(--nv-ink-2);
+}
+.nv-checkbox > input:checked,
+.nv-checkbox > input:indeterminate {
+  border-color: var(--nv-accent);
+  background: var(--nv-accent);
+}
+.nv-checkbox > input[aria-invalid="true"],
+.nv-radio > input[aria-invalid="true"] {
+  border-color: var(--nv-danger);
+}
+.nv-checkbox > .nv-icon {
+  position: relative;
+  width: 0.875rem;
+  height: 0.875rem;
+  color: var(--nv-accent-ink);
+  stroke-width: 3;
+  pointer-events: none;
+  opacity: 0;
+}
+.nv-checkbox__dash {
+  position: absolute !important;
+}
+.nv-checkbox > input:checked:not(:indeterminate) ~ .nv-checkbox__check,
+.nv-checkbox > input:indeterminate ~ .nv-checkbox__dash {
+  opacity: 1;
+}
+.nv-checkbox > input:focus-visible,
+.nv-radio > input:focus-visible {
+  outline: 2px solid var(--nv-accent);
+  outline-offset: 2px;
+}
+
+.nv-radio > input {
+  border-radius: 50%;
+}
+.nv-radio > input:checked {
+  border-color: var(--nv-accent);
+  background: radial-gradient(circle, var(--nv-accent) 0 0.3rem, var(--nv-surface) 0.32rem);
+}
+
+.nv-radio-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.nv-radio-group__legend {
+  margin-bottom: 0.75rem;
+  padding: 0;
+  color: var(--nv-ink);
+  font: 600 0.875rem/1.35 var(--nv-font-sans);
+}
+.nv-radio-group__options {
+  display: grid;
+  gap: 0.75rem;
+}
+.nv-radio-group[data-orientation="horizontal"] .nv-radio-group__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+}
+
+/* Switch: a 44 x 24 track. */
+.nv-switch {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  width: 2.75rem;
+  height: 1.5rem;
+  padding: 2px;
+  border: 0;
+  border-radius: var(--nv-radius-pill);
+  background: color-mix(in srgb, var(--nv-control-line) 70%, transparent);
+  cursor: pointer;
+  transition: background-color var(--nv-dur) var(--nv-ease);
+}
+.nv-switch::before {
+  content: "";
+  position: absolute;
+  inset: -0.5rem;
+}
+.nv-switch[aria-checked="true"] {
+  background: var(--nv-accent);
+}
+.nv-switch:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.nv-switch__thumb {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: var(--nv-surface);
+  box-shadow: var(--nv-e1);
+  transition: translate var(--nv-dur) var(--nv-ease-travel);
+}
+.nv-switch[aria-checked="true"] .nv-switch__thumb {
+  translate: 1.25rem 0;
+}
+.nv-switch[data-size="sm"] {
+  width: 2.25rem;
+  height: 1.25rem;
+}
+.nv-switch[data-size="sm"] .nv-switch__thumb {
+  width: 1rem;
+  height: 1rem;
+}
+.nv-switch[data-size="sm"][aria-checked="true"] .nv-switch__thumb {
+  translate: 1rem 0;
+}

@@ -1,0 +1,15 @@
+import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
+import { cx } from "../lib/cx.js";
+import { Icon } from "../lib/icons.js";
+/** A button, or a link styled as one when you pass `href`. Icon-only buttons need an aria-label. */
+export function Button(props) {
+    const { variant = "secondary", size = "md", icon, iconEnd, loading = false, className, children, ...rest } = props;
+    const inner = (_jsxs(_Fragment, { children: [loading ? _jsx(Icon, { name: "loader", className: "nv-spin" }) : icon && _jsx(Icon, { name: icon }), children, iconEnd && _jsx(Icon, { name: iconEnd })] }));
+    const classes = cx("nv-button", className);
+    if (rest.href !== undefined) {
+        const anchor = rest;
+        return (_jsx("a", { ...anchor, className: classes, "data-variant": variant, "data-size": size, children: inner }));
+    }
+    const { disabled, type = "button", ...button } = rest;
+    return (_jsx("button", { ...button, type: type, className: classes, "data-variant": variant, "data-size": size, disabled: disabled || loading, "aria-busy": loading || undefined, children: inner }));
+}

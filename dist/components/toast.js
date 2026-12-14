@@ -1,0 +1,67 @@
+"use client";
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { cx } from "../lib/cx.js";
+import { Icon } from "../lib/icons.js";
+let items = [];
+let nextId = 1;
+const listeners = new Set();
+const emit = () => listeners.forEach((l) => l());
+function push(title, options = {}) {
+    const id = nextId++;
+    items = [...items, { id, title, ...options }].slice(-5);
+    emit();
+    return id;
+}
+/** Shows a brief message in the corner. Name it after what just happened: "Order created".
+ *  Put one <Toaster /> in your layout. */
+export const toast = Object.assign(push, {
+    success: (title, o = {}) => push(title, { ...o, tone: "success" }),
+    error: (title, o = {}) => push(title, { ...o, tone: "error" }),
+    warning: (title, o = {}) => push(title, { ...o, tone: "warning" }),
+    info: (title, o = {}) => push(title, { ...o, tone: "info" }),
+    dismiss: (id) => {
+        items = id === undefined ? [] : items.filter((t) => t.id !== id);
+        emit();
+    },
+});
+const subscribe = (l) => {
+    listeners.add(l);
+    return () => listeners.delete(l);
+};
+const snapshot = () => items;
+const empty = [];
+const ICON = {
+    neutral: null,
+    success: "check-circle",
+    error: "alert-circle",
+    warning: "alert",
+    info: "info",
+};
+function ToastCard({ item, paused }) {
+    const tone = item.tone ?? "neutral";
+    const duration = item.duration ?? (tone === "error" ? 10000 : 5000);
+    const left = useRef(duration);
+    useEffect(() => {
+        if (paused || !Number.isFinite(duration))
+            return;
+        const start = Date.now();
+        const t = setTimeout(() => toast.dismiss(item.id), left.current);
+        return () => {
+            clearTimeout(t);
+            left.current -= Date.now() - start;
+        };
+    }, [paused, duration, item.id]);
+    const icon = ICON[tone];
+    return (_jsxs("li", { className: "nv-toast", "data-tone": tone, children: [icon && _jsx(Icon, { name: icon, className: "nv-toast__icon" }), _jsxs("div", { className: "nv-toast__text", children: [_jsx("p", { className: "nv-toast__title", children: item.title }), item.description && _jsx("p", { className: "nv-toast__description", children: item.description })] }), item.action && (_jsx("button", { type: "button", className: "nv-toast__action", onClick: () => {
+                    item.action?.onClick();
+                    toast.dismiss(item.id);
+                }, children: item.action.label })), _jsx("button", { type: "button", className: "nv-toast__close", "aria-label": "Dismiss", onClick: () => toast.dismiss(item.id), children: _jsx(Icon, { name: "close" }) })] }));
+}
+/** Where toasts appear. Messages are read out by screen readers politely, without interrupting.
+ *  Timers pause while the pointer or keyboard focus is on a toast. */
+export function Toaster({ position = "bottom-right", className }) {
+    const list = useSyncExternalStore(subscribe, snapshot, () => empty);
+    const [paused, setPaused] = useState(false);
+    return (_jsx("section", { "aria-label": "Notifications", className: cx("nv-toaster", className), "data-position": position, children: _jsx("ol", { "aria-live": "polite", "aria-relevant": "additions text", onPointerEnter: () => setPaused(true), onPointerLeave: () => setPaused(false), onFocus: () => setPaused(true), onBlur: () => setPaused(false), children: list.map((item) => (_jsx(ToastCard, { item: item, paused: paused }, item.id))) }) }));
+}
