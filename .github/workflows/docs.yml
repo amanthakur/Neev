@@ -1,23 +1,21 @@
 name: Docs
 
-# Publishes the docs site to GitHub Pages at https://amanthakur.github.io/Neev/
-# One-time setup: Settings > Pages > Build and deployment > Source: GitHub Actions.
+# Builds the docs site and publishes it to the gh-pages branch, which GitHub Pages serves at
+# https://amanthakur.github.io/Neev/. Runs on every push to main.
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -30,16 +28,12 @@ jobs:
       - run: pnpm --filter neev-docs build
         env:
           BASE_PATH: /Neev
-      - uses: actions/upload-pages-artifact@v3
+      # Without this file GitHub Pages runs Jekyll, which drops the _next folder.
+      - run: touch docs-site/out/.nojekyll
+      - uses: peaceiris/actions-gh-pages@v4
         with:
-          path: docs-site/out
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: docs-site/out
+          publish_branch: gh-pages
+          force_orphan: true
+          commit_message: "Publish docs"
