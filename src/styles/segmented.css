@@ -1,0 +1,41 @@
+.nv-segmented {
+  display: inline-flex;
+  width: fit-content;
+  padding: 3px;
+  border-radius: var(--nv-radius-pill);
+  background: var(--nv-surface-2);
+}
+.nv-segmented > button {
+  display: inline-flex;
+  height: 2rem;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0 0.55rem;
+  border: 0;
+  border-radius: var(--nv-radius-pill);
+  background: none;
+  color: var(--nv-ink-2);
+  font: 400 0.8125rem/1 var(--nv-font-sans);
+  cursor: pointer;
+  transition:
+    background-color var(--nv-dur-fast) var(--nv-ease),
+    color var(--nv-dur-fast) var(--nv-ease);
+}
+@media (pointer: coarse) {
+  .nv-segmented > button {
+    height: 2.5rem;
+  }
+}
+.nv-segmented > button:hover {
+  color: var(--nv-ink);
+}
+.nv-segmented > button[aria-pressed="true"] {
+  background: var(--nv-seg-on);
+  color: var(--nv-ink);
+  font-weight: 600;
+  box-shadow: var(--nv-e2);
+}
+.nv-segmented .nv-icon {
+  width: 1rem;
+  height: 1rem;
+}

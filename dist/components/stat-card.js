@@ -1,0 +1,20 @@
+import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
+import { cx } from "../lib/cx.js";
+import { Icon } from "../lib/icons.js";
+import { Skeleton } from "./feedback.js";
+function Sparkline({ points }) {
+    if (points.length < 2)
+        return null;
+    const min = Math.min(...points);
+    const span = Math.max(...points) - min || 1;
+    const d = points.map((p, i) => `${i ? "L" : "M"}${((i / (points.length - 1)) * 100).toFixed(2)} ${(28 - ((p - min) / span) * 24).toFixed(2)}`).join(" ");
+    return (_jsx("svg", { className: "nv-stat__spark", viewBox: "0 0 100 30", preserveAspectRatio: "none", "aria-hidden": "true", children: _jsx("path", { d: d, vectorEffect: "non-scaling-stroke" }) }));
+}
+/** One number that matters, how it changed, and whether that change is good. The direction is also
+ *  said in words, so it never depends on colour or the arrow alone. */
+export function StatCard({ label, value, change, changeLabel = "vs last period", goodWhen = "up", icon, trend, loading = false, className, ...props }) {
+    const dir = change === undefined || change === 0 ? "flat" : change > 0 ? "up" : "down";
+    const tone = dir === "flat" ? "neutral" : dir === goodWhen ? "good" : "bad";
+    const amount = change === undefined ? "" : `${Math.abs(change).toLocaleString("en", { maximumFractionDigits: 1 })}%`;
+    return (_jsxs("div", { className: cx("nv-stat", className), "aria-busy": loading || undefined, ...props, children: [_jsxs("div", { className: "nv-stat__top", children: [_jsx("p", { className: "nv-stat__label", children: label }), icon && _jsx(Icon, { name: icon })] }), loading ? (_jsxs(_Fragment, { children: [_jsx(Skeleton, { style: { height: "2rem", width: "8rem" } }), _jsx(Skeleton, { style: { height: "1rem", width: "10rem" } })] })) : (_jsxs(_Fragment, { children: [_jsx("p", { className: "nv-stat__value", children: value }), change !== undefined && (_jsxs("p", { className: "nv-stat__change", children: [_jsxs("span", { className: "nv-stat__delta", "data-tone": tone, children: [_jsx(Icon, { name: dir === "up" ? "arrow-up-right" : dir === "down" ? "arrow-down-right" : "arrow-right" }), _jsx("span", { className: "nv-sr-only", children: dir === "flat" ? "No change" : dir === "up" ? "Up" : "Down" }), dir !== "flat" && amount] }), _jsx("span", { children: changeLabel })] })), trend && _jsx(Sparkline, { points: trend })] }))] }));
+}

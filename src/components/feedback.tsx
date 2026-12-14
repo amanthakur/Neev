@@ -1,0 +1,36 @@
+import type { ComponentProps, ReactNode } from "react";
+import { cx } from "../lib/cx.ts";
+import { Icon, type IconName } from "../lib/icons.tsx";
+
+/** A grey shape for content that is still loading. Hidden from screen readers: put aria-busy on the
+ *  region that is loading. The pulse stops for people who ask for less motion. */
+export function Skeleton({ className, ...props }: ComponentProps<"div">) {
+  return <div aria-hidden="true" className={cx("nv-skeleton", className)} {...props} />;
+}
+
+export type EmptyStateProps = Omit<ComponentProps<"div">, "title"> & {
+  title: ReactNode;
+  /** Why it is empty and what to do next. */
+  description?: ReactNode;
+  icon?: IconName;
+  /** Usually one primary Button. */
+  action?: ReactNode;
+  headingLevel?: 2 | 3 | 4;
+};
+
+/** What to show when there is nothing yet, or a search finds nothing. Lead with what people can do. */
+export function EmptyState({ title, description, icon, action, headingLevel = 3, className, ...props }: EmptyStateProps) {
+  const Heading = `h${headingLevel}` as "h3";
+  return (
+    <div className={cx("nv-empty", className)} {...props}>
+      {icon && (
+        <span className="nv-empty__icon" aria-hidden="true">
+          <Icon name={icon} />
+        </span>
+      )}
+      <Heading className="nv-empty__title">{title}</Heading>
+      {description && <p className="nv-empty__description">{description}</p>}
+      {action && <div className="nv-empty__action">{action}</div>}
+    </div>
+  );
+}

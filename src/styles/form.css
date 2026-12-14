@@ -1,0 +1,78 @@
+.nv-form {
+  display: grid;
+  gap: 2rem;
+  color: var(--nv-ink);
+  font-family: var(--nv-font-sans);
+}
+.nv-form__section {
+  display: grid;
+  min-width: 0;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+@media (min-width: 768px) {
+  .nv-form__section {
+    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+.nv-form__intro {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+}
+.nv-form__title {
+  margin: 0;
+  font: 700 1rem/1.3 var(--nv-font-mono);
+  letter-spacing: -0.02em;
+}
+.nv-form__description,
+.nv-form__help {
+  margin: 0;
+  color: var(--nv-ink-2);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.nv-form__fields {
+  display: grid;
+  min-width: 0;
+  gap: 1.25rem;
+}
+@media (min-width: 640px) {
+  .nv-form__fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nv-form__field[data-wide] {
+    grid-column: 1 / -1;
+  }
+}
+.nv-form__field {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.5rem;
+}
+.nv-form__field > :is(.nv-field, .nv-select, .nv-field-wrap) {
+  justify-self: stretch;
+}
+.nv-form__error {
+  margin: 0;
+  color: var(--nv-danger);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.nv-form__actions {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--nv-line);
+}
+@media (min-width: 640px) {
+  .nv-form__actions {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+}

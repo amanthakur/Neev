@@ -1,0 +1,40 @@
+export type Series = {
+    key: string;
+    label: string;
+    /** Any CSS colour. Defaults to the chart tokens in order: var(--nv-chart-1), var(--nv-chart-2)… */
+    color?: string;
+    /** Draw a dashed line, for targets and forecasts. Line charts only. */
+    dashed?: boolean;
+};
+type Datum = Record<string, unknown>;
+type Common<T extends Datum> = {
+    data: T[];
+    /** The field that labels each point or bar, for example "month". */
+    x: keyof T & string;
+    series: Series[];
+    /** Names the chart. */
+    title: string;
+    /** The takeaway in one sentence. Screen reader users hear it instead of seeing the picture. */
+    description?: string;
+    /** Hide the title and description visually when a card header already shows them. */
+    hideCaption?: boolean;
+    /** Formats values on the axis, in the tooltip and in the data table. */
+    format?: (value: number) => string;
+    /** Shorter format for axis labels. Defaults to `format`. */
+    formatAxis?: (value: number) => string;
+    height?: number;
+    className?: string;
+};
+export type LineChartProps<T extends Datum> = Common<T> & {
+    /** Fill the area under the first series. */
+    area?: boolean;
+};
+/** Values over time. Hover, tap or use the arrow keys to read each point. */
+export declare function LineChart<T extends Datum>(props: LineChartProps<T>): import("react").JSX.Element;
+export type BarChartProps<T extends Datum> = Common<T> & {
+    /** vertical: bars rise from the bottom. horizontal: bars grow to the right, good for long names. */
+    layout?: "vertical" | "horizontal";
+};
+/** Compare amounts across categories. Hover, tap or use the arrow keys to read each bar. */
+export declare function BarChart<T extends Datum>(props: BarChartProps<T>): import("react").JSX.Element;
+export {};

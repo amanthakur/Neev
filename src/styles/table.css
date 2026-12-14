@@ -1,0 +1,142 @@
+.nv-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: var(--nv-radius-md);
+}
+.nv-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--nv-ink);
+  font: 400 0.875rem/1.4 var(--nv-font-sans);
+}
+.nv-table caption {
+  margin-top: 0.75rem;
+  caption-side: bottom;
+  color: var(--nv-ink-2);
+}
+.nv-table th {
+  height: 2.75rem;
+  padding: 0 0.75rem;
+  color: var(--nv-ink-2);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: start;
+  white-space: nowrap;
+}
+.nv-table td {
+  height: 3.25rem;
+  padding: 0 0.75rem;
+  white-space: nowrap;
+}
+.nv-table :is(th, td):first-child {
+  padding-left: 1rem;
+}
+.nv-table :is(th, td):last-child {
+  padding-right: 1rem;
+}
+.nv-table :is(th, td)[data-align="end"] {
+  text-align: end;
+}
+.nv-table tr {
+  border-bottom: 1px solid var(--nv-line);
+}
+.nv-table tbody tr:last-child {
+  border-bottom: 0;
+}
+.nv-table tbody tr:hover {
+  background: color-mix(in srgb, var(--nv-hover) 60%, transparent);
+}
+.nv-table tfoot {
+  border-top: 1px solid var(--nv-line);
+  font-weight: 600;
+}
+
+.nv-data-table {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+.nv-data-table__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.nv-data-table__search {
+  min-width: 0;
+  flex: 1 1 14rem;
+  max-width: 22rem;
+}
+.nv-data-table__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+.nv-data-table__frame {
+  min-width: 0;
+  border-radius: var(--nv-radius-lg);
+  background: var(--nv-surface);
+  box-shadow: var(--nv-e1);
+}
+.nv-data-table__sort {
+  display: inline-flex;
+  height: 2rem;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0 -0.5rem;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: var(--nv-radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.nv-data-table__sort:hover {
+  background: var(--nv-hover);
+  color: var(--nv-ink);
+}
+.nv-data-table__sort .nv-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+  opacity: 0.6;
+}
+.nv-data-table__sort .nv-icon[data-active] {
+  color: var(--nv-ink);
+  opacity: 1;
+}
+.nv-data-table__empty-row td {
+  height: auto;
+  white-space: normal;
+}
+.nv-data-table__empty-row:hover {
+  background: none !important;
+}
+.nv-data-table__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--nv-ink-2);
+  font-size: 0.875rem;
+}
+.nv-data-table__count {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.nv-data-table__pager {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.nv-data-table__pager .nv-select {
+  width: auto;
+}
+.nv-data-table__page {
+  min-width: 5.5rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
