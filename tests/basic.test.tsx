@@ -255,3 +255,13 @@ describe("Toast", () => {
     expect(screen.queryByText("Draft saved")).not.toBeInTheDocument();
   });
 });
+
+describe("Stylesheet", () => {
+  it("keeps link-buttons safe from an app's global link rule", async () => {
+    const { readFileSync } = await import("node:fs");
+    const css = readFileSync(`${process.cwd()}/dist/styles.css`, "utf8");
+    const after = css.slice(css.lastIndexOf("}\n\n/* Outside the layer"));
+    expect(after).toContain("a.nv-button");
+    expect(after).toContain("color: var(--nv-link-ink)");
+  });
+});

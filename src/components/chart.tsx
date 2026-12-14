@@ -37,13 +37,6 @@ type Common<T extends Datum> = {
 const colorOf = (s: Series, i: number) => s.color ?? `var(--nv-chart-${(i % 5) + 1})`;
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : 0);
 
-function niceMax(max: number) {
-  if (max <= 0) return 1;
-  const pow = 10 ** Math.floor(Math.log10(max));
-  const n = max / pow;
-  return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * pow;
-}
-
 function useWidth() {
   const ref = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
@@ -172,9 +165,14 @@ function ChartFrame<T extends Datum>({
 
 const PAD = { top: 12, right: 12, bottom: 28 };
 
-function yAxis(max: number, ticks: number, fmt: (v: number) => string) {
-  const top = niceMax(max);
-  const values = Array.from({ length: ticks + 1 }, (_, i) => (top / ticks) * i);
+/** Round steps (1, 2, 2.5 or 5 times a power of ten), as few as fit the data. */
+function yAxis(max: number, target: number, fmt: (v: number) => string) {
+  const raw = Math.max(max, 1) / target;
+  const pow = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].map((m) => m * pow).find((s) => s >= raw) ?? 10 * pow;
+  const count = Math.max(1, Math.ceil(max / step));
+  const values = Array.from({ length: count + 1 }, (_, i) => step * i);
+  const top = step * count;
   const left = Math.max(28, Math.max(...values.map((v) => fmt(v).length)) * 7 + 12);
   return { top, values, left };
 }
@@ -196,7 +194,7 @@ export function LineChart<T extends Datum>(props: LineChartProps<T>) {
   return (
     <ChartFrame {...props} format={format} height={height} active={active} setActive={setActive}>
       {(width) => {
-        const w = width - left - PAD.right;
+        const w = Math.max(1, width - left - PAD.right);
         const h = height - PAD.top - PAD.bottom;
         const X = (i: number) => left + (data.length < 2 ? w / 2 : (i / (data.length - 1)) * w);
         const Y = (v: number) => PAD.top + h - (v / top) * h;
@@ -269,10 +267,10 @@ export function BarChart<T extends Datum>(props: BarChartProps<T>) {
       {(width) => {
         if (layout === "horizontal") {
           const left = Math.min(width * 0.4, Math.max(...data.map((d) => String(d[props.x]).length)) * 7 + 16);
-          const w = width - left - PAD.right - 8;
+          const w = Math.max(1, width - left - PAD.right - 8);
           const h = height - PAD.top - PAD.bottom;
           const band = h / n;
-          const bar = Math.min(28, (band * 0.6) / series.length);
+          const bar = Math.max(3, Math.min(28, (band * 0.6) / series.length));
           const V = (v: number) => (v / top) * w;
           const svg = (
             <svg
@@ -302,7 +300,7 @@ export function BarChart<T extends Datum>(props: BarChartProps<T>) {
                       {String(d[props.x])}
                     </text>
                     {series.map((s, si) => (
-                      <rect key={s.key} className="nv-chart__bar" x={left} y={y0 + si * bar} width={Math.max(0, V(num(d[s.key])))} height={bar - 2} rx={Math.min(6, bar / 2)} fill={colorOf(s, si)} />
+                      <rect key={s.key} className="nv-chart__bar" x={left} y={y0 + si * bar} width={Math.max(0, V(num(d[s.key])))} height={Math.max(1, bar - 2)} rx={Math.max(0, Math.min(6, bar / 2))} fill={colorOf(s, si)} />
                     ))}
                   </g>
                 );
@@ -313,10 +311,10 @@ export function BarChart<T extends Datum>(props: BarChartProps<T>) {
         }
 
         const left = yLeft;
-        const w = width - left - PAD.right;
+        const w = Math.max(1, width - left - PAD.right);
         const h = height - PAD.top - PAD.bottom;
         const band = w / n;
-        const bar = Math.min(36, (band * 0.7) / series.length);
+        const bar = Math.max(3, Math.min(36, (band * 0.7) / series.length));
         const Y = (v: number) => PAD.top + h - (v / top) * h;
         const every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(w / 56))));
         const svg = (
@@ -345,7 +343,7 @@ export function BarChart<T extends Datum>(props: BarChartProps<T>) {
                   <rect className="nv-chart__hover" x={left + i * band} y={PAD.top} width={band} height={h} />
                   {series.map((s, si) => {
                     const v = num(d[s.key]);
-                    return <rect key={s.key} className="nv-chart__bar" x={x0 + si * bar + 1} y={Y(v)} width={bar - 2} height={Math.max(0, Y(0) - Y(v))} rx={Math.min(6, bar / 3)} fill={colorOf(s, si)} />;
+                    return <rect key={s.key} className="nv-chart__bar" x={x0 + si * bar + 1} y={Y(v)} width={Math.max(1, bar - 2)} height={Math.max(0, Y(0) - Y(v))} rx={Math.max(0, Math.min(6, bar / 3))} fill={colorOf(s, si)} />;
                   })}
                   {(i % every === 0 || i === n - 1) && (
                     <text className="nv-chart__x" x={left + i * band + band / 2} y={height - 8} textAnchor="middle">

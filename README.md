@@ -1,0 +1,134 @@
+# Neev
+
+A free, open-source design system for dashboards and apps, written from scratch in React. Install it from GitHub,
+import the components you need, and change anything with CSS.
+
+Neev is Hindi for foundation. It grew out of the design system behind
+[Aman’s portfolio](https://www.amanux.online/design-system/): neutral greys carry the interface, and one purple marks
+what you can act on.
+
+**Docs and live examples: https://amanthakur.github.io/Neev/**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/dashboard-dark.jpg" />
+  <img alt="The Neev example dashboard: a sidebar, four stat cards, a revenue chart, an orders-by-channel chart and an orders table." src=".github/assets/dashboard-light.jpg" />
+</picture>
+
+## Quick start
+
+```bash
+npm install github:amanthakur/Neev
+```
+
+Other package managers: `pnpm add github:amanthakur/Neev`, `yarn add neev@github:amanthakur/Neev`,
+`bun add github:amanthakur/Neev`. Pin a version with a tag: `github:amanthakur/Neev#v1.0.0`.
+
+Import the styles once, then use any component:
+
+```tsx
+import "neev/styles.css";
+import { Button, StatCard } from "neev";
+
+export default function Page() {
+  return (
+    <>
+      <StatCard label="Revenue" value="₹4,82,300" change={8.4} changeLabel="vs November" />
+      <Button variant="primary" icon="plus">New report</Button>
+    </>
+  );
+}
+```
+
+In Next.js, put the import and the theme in your root layout:
+
+```tsx
+import { ThemeProvider, ThemeScript } from "neev";
+import "neev/styles.css";
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <ThemeScript />
+      </head>
+      <body>
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
+    </html>
+  );
+}
+```
+
+## What is in it
+
+| Group | Components |
+| --- | --- |
+| Basic | Button, Input, Textarea, Select, Label, Checkbox, RadioGroup and Radio, Switch, Badge, Card, Dialog, DropdownMenu, Tabs, Tooltip, Toast |
+| Dashboard | SidebarLayout, TopBar, StatCard, DataTable, LineChart, BarChart, EmptyState, Skeleton, FormLayout and Field, Table, ThemeToggle |
+| Also | Icon (48 icons), ThemeProvider, ThemeScript, useTheme, tokens as CSS (`neev/tokens.css`) and JSON (`neev/tokens.json`) |
+
+The [example dashboard](https://amanthakur.github.io/Neev/examples/dashboard/) uses all of them. Its source is in
+[`docs-site/app/examples/dashboard`](docs-site/app/examples/dashboard): copy the folder into your app to start from it.
+
+## How it is made
+
+- **No dependencies.** React 19 is the only requirement. Menus, tabs, tooltips, toasts, the data table and the charts
+  are written by hand. Dialogs and drawers use the browser’s `<dialog>`; selects, checkboxes and radios are native
+  controls, styled.
+- **Plain CSS on tokens.** Every colour, radius, shadow and curve is a CSS variable such as `--nv-accent`. It works
+  with Tailwind, CSS modules or no CSS tooling at all.
+- **Your CSS wins.** Neev’s styles live in the `neev` cascade layer, so your own rules override them without
+  `!important`. Change a token and every component follows.
+- **Light and dark.** Dark values are chosen, not inverted. Neev follows the device until someone picks a theme, and
+  `class="dark"` or `class="light"` forces a theme on any element.
+- **Accessible.** Keyboard and screen reader support on every component, following the WAI-ARIA patterns. Text meets
+  WCAG AA contrast in both themes; a test checks every token pair. Charts carry a hidden data table and can be read
+  point by point with the arrow keys.
+- **Touch and motion.** Controls are 40px tall with a mouse and 44px on touch screens. Animation stops for people who
+  ask for reduced motion.
+- **Server components.** Interactive components are marked `"use client"`, so you can import them anywhere in the
+  Next.js App Router.
+
+## Customise
+
+```css
+/* Anywhere in your own CSS */
+:root {
+  --nv-accent: #0f766e;
+  --nv-radius-lg: 16px;
+}
+.dark {
+  --nv-accent: #5eead4;
+}
+```
+
+Every component also takes `className`. To change a component more deeply, copy its file from
+[`src/components`](src/components) into your project: each one is a single file plus one stylesheet in
+[`src/styles`](src/styles).
+
+## Working on Neev
+
+You need Node.js 22 and pnpm 10.
+
+```bash
+pnpm install
+pnpm docs:dev     # docs site at http://localhost:3000
+pnpm check        # type check, lint, tests, dist check and docs build: what CI runs
+```
+
+```
+src/components/   the components
+src/styles/       one stylesheet per component, bundled into dist/styles.css
+src/lib/          icons, theme, hooks
+scripts/tokens.mjs   the design tokens
+scripts/build.mjs    builds dist/ (committed, because people install straight from GitHub)
+tests/            Vitest, Testing Library and axe
+docs-site/        the docs site and the example dashboard, published to GitHub Pages
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+
+## Licence
+
+[MIT](LICENSE). Use Neev in commercial work, change it and ship it without asking. The bundled Geist and Geist Mono
+fonts are © Vercel under the [SIL Open Font License](src/fonts/OFL.txt).

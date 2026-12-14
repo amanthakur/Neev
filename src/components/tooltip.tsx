@@ -24,7 +24,6 @@ export function Tooltip({ content, children, side = "top", align = "center", del
   const anchor = useRef<HTMLSpanElement>(null);
   const tip = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const pos = usePosition(open, anchor, tip, { side, align, offset: 8 });
 
   const show = (wait: number) => {
     clearTimeout(timer.current);
@@ -48,6 +47,7 @@ export function Tooltip({ content, children, side = "top", align = "center", del
     if (open && !el.matches(":popover-open")) el.showPopover?.();
     if (!open && el.matches?.(":popover-open")) el.hidePopover?.();
   }, [open]);
+  const pos = usePosition(open, anchor, tip, { side, align, offset: 8 });
 
   const described = [children.props["aria-describedby"], id].filter(Boolean).join(" ");
   return (

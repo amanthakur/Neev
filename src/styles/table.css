@@ -1,4 +1,6 @@
 .nv-table-wrap {
+  /* Positioned, so visually hidden labels inside stay inside the scroll area. */
+  position: relative;
   max-width: 100%;
   overflow-x: auto;
   border-radius: var(--nv-radius-md);

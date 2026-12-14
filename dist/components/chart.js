@@ -5,13 +5,6 @@ import { cx } from "../lib/cx.js";
 import { useIsoLayoutEffect } from "../lib/hooks.js";
 const colorOf = (s, i) => s.color ?? `var(--nv-chart-${(i % 5) + 1})`;
 const num = (v) => (typeof v === "number" && Number.isFinite(v) ? v : 0);
-function niceMax(max) {
-    if (max <= 0)
-        return 1;
-    const pow = 10 ** Math.floor(Math.log10(max));
-    const n = max / pow;
-    return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * pow;
-}
 function useWidth() {
     const ref = useRef(null);
     const [width, setWidth] = useState(0);
@@ -47,9 +40,14 @@ function ChartFrame({ data, x, series, title, description, hideCaption, format =
     return (_jsxs("figure", { className: cx("nv-chart", className), "aria-labelledby": `${id}-t`, "aria-describedby": description ? `${id}-d` : undefined, children: [_jsxs("figcaption", { className: hideCaption ? "nv-sr-only" : "nv-chart__caption", children: [_jsx("span", { id: `${id}-t`, className: "nv-chart__title", children: title }), description && (_jsx("span", { id: `${id}-d`, className: "nv-chart__description", children: description }))] }), _jsxs("div", { ref: ref, className: "nv-chart__plot", style: { height }, tabIndex: 0, role: "group", "aria-label": `${title}. Use the arrow keys to read each point.`, onKeyDown: onKeyDown, onBlur: () => setActive(null), children: [drawn?.svg, point && drawn && (_jsxs("div", { className: "nv-chart__tip", "aria-hidden": "true", style: { left: drawn.tipX, top: drawn.tipY }, "data-flip": drawn.tipX > width * 0.6 || undefined, children: [_jsx("p", { className: "nv-chart__tip-title", children: String(point[x]) }), series.map((s, i) => (_jsxs("p", { className: "nv-chart__tip-row", children: [_jsx("i", { style: { background: colorOf(s, i) } }), _jsx("span", { children: s.label }), _jsx("b", { children: format(num(point[s.key])) })] }, s.key)))] })), _jsx("p", { className: "nv-sr-only", "aria-live": "polite", children: reading })] }), series.length > 1 && (_jsx("ul", { className: "nv-chart__legend", "aria-hidden": "true", children: series.map((s, i) => (_jsxs("li", { children: [_jsx("i", { style: { background: colorOf(s, i) }, "data-dashed": s.dashed || undefined }), s.label] }, s.key))) })), _jsxs("table", { className: "nv-sr-only", children: [_jsx("caption", { children: title }), _jsx("thead", { children: _jsxs("tr", { children: [_jsx("th", { scope: "col", children: x }), series.map((s) => (_jsx("th", { scope: "col", children: s.label }, s.key)))] }) }), _jsx("tbody", { children: data.map((d, i) => (_jsxs("tr", { children: [_jsx("th", { scope: "row", children: String(d[x]) }), series.map((s) => (_jsx("td", { children: format(num(d[s.key])) }, s.key)))] }, i))) })] })] }));
 }
 const PAD = { top: 12, right: 12, bottom: 28 };
-function yAxis(max, ticks, fmt) {
-    const top = niceMax(max);
-    const values = Array.from({ length: ticks + 1 }, (_, i) => (top / ticks) * i);
+/** Round steps (1, 2, 2.5 or 5 times a power of ten), as few as fit the data. */
+function yAxis(max, target, fmt) {
+    const raw = Math.max(max, 1) / target;
+    const pow = 10 ** Math.floor(Math.log10(raw));
+    const step = [1, 2, 2.5, 5, 10].map((m) => m * pow).find((s) => s >= raw) ?? 10 * pow;
+    const count = Math.max(1, Math.ceil(max / step));
+    const values = Array.from({ length: count + 1 }, (_, i) => step * i);
+    const top = step * count;
     const left = Math.max(28, Math.max(...values.map((v) => fmt(v).length)) * 7 + 12);
     return { top, values, left };
 }
@@ -62,7 +60,7 @@ export function LineChart(props) {
     const max = Math.max(0, ...data.flatMap((d) => series.map((s) => num(d[s.key]))));
     const { top, values, left } = yAxis(max, 4, axisFmt);
     return (_jsx(ChartFrame, { ...props, format: format, height: height, active: active, setActive: setActive, children: (width) => {
-            const w = width - left - PAD.right;
+            const w = Math.max(1, width - left - PAD.right);
             const h = height - PAD.top - PAD.bottom;
             const X = (i) => left + (data.length < 2 ? w / 2 : (i / (data.length - 1)) * w);
             const Y = (v) => PAD.top + h - (v / top) * h;
@@ -90,25 +88,25 @@ export function BarChart(props) {
     return (_jsx(ChartFrame, { ...props, format: format, height: height, active: active, setActive: setActive, children: (width) => {
             if (layout === "horizontal") {
                 const left = Math.min(width * 0.4, Math.max(...data.map((d) => String(d[props.x]).length)) * 7 + 16);
-                const w = width - left - PAD.right - 8;
+                const w = Math.max(1, width - left - PAD.right - 8);
                 const h = height - PAD.top - PAD.bottom;
                 const band = h / n;
-                const bar = Math.min(28, (band * 0.6) / series.length);
+                const bar = Math.max(3, Math.min(28, (band * 0.6) / series.length));
                 const V = (v) => (v / top) * w;
                 const svg = (_jsxs("svg", { width: width, height: height, "aria-hidden": "true", onPointerMove: (e) => {
                         const r = e.currentTarget.getBoundingClientRect();
                         setActive(Math.max(0, Math.min(n - 1, Math.floor((e.clientY - r.top - PAD.top) / band))));
                     }, onPointerLeave: () => setActive(null), children: [values.map((v) => (_jsxs("g", { className: "nv-chart__grid", children: [_jsx("line", { x1: left + V(v), x2: left + V(v), y1: PAD.top, y2: PAD.top + h }), _jsx("text", { x: left + V(v), y: height - 8, textAnchor: "middle", children: axisFmt(v) })] }, v))), data.map((d, i) => {
                             const y0 = PAD.top + i * band + (band - bar * series.length) / 2;
-                            return (_jsxs("g", { "data-active": active === i || undefined, className: "nv-chart__band", children: [_jsx("rect", { className: "nv-chart__hover", x: left - 4, y: PAD.top + i * band, width: w + 8, height: band }), _jsx("text", { className: "nv-chart__x", x: left - 8, y: PAD.top + i * band + band / 2, dy: "0.32em", textAnchor: "end", children: String(d[props.x]) }), series.map((s, si) => (_jsx("rect", { className: "nv-chart__bar", x: left, y: y0 + si * bar, width: Math.max(0, V(num(d[s.key]))), height: bar - 2, rx: Math.min(6, bar / 2), fill: colorOf(s, si) }, s.key)))] }, i));
+                            return (_jsxs("g", { "data-active": active === i || undefined, className: "nv-chart__band", children: [_jsx("rect", { className: "nv-chart__hover", x: left - 4, y: PAD.top + i * band, width: w + 8, height: band }), _jsx("text", { className: "nv-chart__x", x: left - 8, y: PAD.top + i * band + band / 2, dy: "0.32em", textAnchor: "end", children: String(d[props.x]) }), series.map((s, si) => (_jsx("rect", { className: "nv-chart__bar", x: left, y: y0 + si * bar, width: Math.max(0, V(num(d[s.key]))), height: Math.max(1, bar - 2), rx: Math.max(0, Math.min(6, bar / 2)), fill: colorOf(s, si) }, s.key)))] }, i));
                         })] }));
                 return { svg, tipX: active !== null ? left + V(num(data[active][series[0].key])) + 8 : 0, tipY: active !== null ? PAD.top + active * band : 0 };
             }
             const left = yLeft;
-            const w = width - left - PAD.right;
+            const w = Math.max(1, width - left - PAD.right);
             const h = height - PAD.top - PAD.bottom;
             const band = w / n;
-            const bar = Math.min(36, (band * 0.7) / series.length);
+            const bar = Math.max(3, Math.min(36, (band * 0.7) / series.length));
             const Y = (v) => PAD.top + h - (v / top) * h;
             const every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(w / 56))));
             const svg = (_jsxs("svg", { width: width, height: height, "aria-hidden": "true", onPointerMove: (e) => {
@@ -118,7 +116,7 @@ export function BarChart(props) {
                         const x0 = left + i * band + (band - bar * series.length) / 2;
                         return (_jsxs("g", { "data-active": active === i || undefined, className: "nv-chart__band", children: [_jsx("rect", { className: "nv-chart__hover", x: left + i * band, y: PAD.top, width: band, height: h }), series.map((s, si) => {
                                     const v = num(d[s.key]);
-                                    return _jsx("rect", { className: "nv-chart__bar", x: x0 + si * bar + 1, y: Y(v), width: bar - 2, height: Math.max(0, Y(0) - Y(v)), rx: Math.min(6, bar / 3), fill: colorOf(s, si) }, s.key);
+                                    return _jsx("rect", { className: "nv-chart__bar", x: x0 + si * bar + 1, y: Y(v), width: Math.max(1, bar - 2), height: Math.max(0, Y(0) - Y(v)), rx: Math.max(0, Math.min(6, bar / 3)), fill: colorOf(s, si) }, s.key);
                                 }), (i % every === 0 || i === n - 1) && (_jsx("text", { className: "nv-chart__x", x: left + i * band + band / 2, y: height - 8, textAnchor: "middle", children: String(d[props.x]) }))] }, i));
                     })] }));
             return { svg, tipX: active !== null ? left + active * band + band / 2 : 0, tipY: PAD.top };

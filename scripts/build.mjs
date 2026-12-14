@@ -1,6 +1,7 @@
 // Builds the package into dist/:
 //   dist/*.js and *.d.ts   from src/ with tsc (one file per module, so "use client" is kept)
 //   dist/tokens.css        the tokens alone, from scripts/tokens.mjs
+//   dist/tokens.json       the same values, for JavaScript (charts from other libraries, emails…)
 //   dist/styles.css        fonts, tokens and every component's styles, inside @layer neev
 //   dist/fonts/            Geist and Geist Mono (SIL Open Font License)
 // With --check it builds into a temporary folder and fails if dist/ is out of date. dist/ is committed
@@ -84,9 +85,18 @@ ${tokens}
 @layer neev {
 ${components}
 }
+
+/* Outside the layer on purpose: an app's global a { color } or a { text-decoration } rule must not
+   repaint links that Neev draws as buttons or menu items. Each state sets the two variables. */
+a.nv-button,
+a.nv-sidebar__item {
+  color: var(--nv-link-ink);
+  text-decoration: var(--nv-link-deco, none);
+}
 `;
 
 writeFileSync(path.join(out, "tokens.css"), tokens);
+writeFileSync(path.join(out, "tokens.json"), JSON.stringify({ light, dark, shared }, null, 2) + "\n");
 writeFileSync(path.join(out, "styles.css"), styles);
 cpSync("src/fonts", path.join(out, "fonts"), { recursive: true });
 

@@ -11,11 +11,13 @@
   border-radius: var(--nv-radius-pill);
   background: var(--nv-surface);
   color: var(--nv-ink);
+  --nv-link-ink: var(--nv-ink);
   font: 600 0.9375rem/1 var(--nv-font-sans);
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
   user-select: none;
+  -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
   transition:
     background-color var(--nv-dur) var(--nv-ease),
@@ -43,11 +45,13 @@
 .nv-button[data-variant="secondary"]:hover:not(:disabled) {
   border-color: var(--nv-accent);
   color: var(--nv-accent);
+  --nv-link-ink: var(--nv-accent);
 }
 .nv-button[data-variant="primary"] {
   border-color: var(--nv-fill);
   background: var(--nv-fill);
   color: var(--nv-fill-ink);
+  --nv-link-ink: var(--nv-fill-ink);
 }
 .nv-button[data-variant="primary"]:hover:not(:disabled) {
   border-color: var(--nv-fill-hover);
@@ -64,6 +68,7 @@
   border-color: var(--nv-danger);
   background: var(--nv-danger);
   color: var(--nv-danger-ink);
+  --nv-link-ink: var(--nv-danger-ink);
 }
 .nv-button[data-variant="danger"]:hover:not(:disabled) {
   filter: brightness(0.92);
@@ -74,10 +79,12 @@
   border-color: transparent;
   background: none;
   color: var(--nv-accent);
+  --nv-link-ink: var(--nv-accent);
   text-underline-offset: 4px;
 }
 .nv-button[data-variant="link"]:hover {
   text-decoration: underline;
+  --nv-link-deco: underline;
 }
 
 .nv-button[data-size="sm"] {

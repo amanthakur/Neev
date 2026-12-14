@@ -89,9 +89,9 @@ export type DropdownMenuContentProps = ComponentProps<"div"> & { align?: Align; 
 /** The menu itself. It opens in the browser's top layer, so table and card edges never clip it. */
 export function DropdownMenuContent({ align = "start", side = "bottom", label, className, style, children, ...props }: DropdownMenuContentProps) {
   const { open, hide, trigger, menu, focusOnOpen, menuId } = useMenu();
-  const pos = usePosition(open, trigger, menu, { align, side });
   const typed = useRef({ text: "", at: 0 });
 
+  // Show the popover before measuring it, so the position uses its real size.
   useIsoLayoutEffect(() => {
     const el = menu.current;
     if (!el) return;
@@ -103,6 +103,7 @@ export function DropdownMenuContent({ align = "start", side = "bottom", label, c
       el.hidePopover?.();
     }
   }, [open]);
+  const pos = usePosition(open, trigger, menu, { align, side });
 
   useOutsidePress(open, [menu, trigger], () => hide(false));
 

@@ -274,11 +274,13 @@ body {
   border-radius: var(--nv-radius-pill);
   background: var(--nv-surface);
   color: var(--nv-ink);
+  --nv-link-ink: var(--nv-ink);
   font: 600 0.9375rem/1 var(--nv-font-sans);
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
   user-select: none;
+  -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
   transition:
     background-color var(--nv-dur) var(--nv-ease),
@@ -306,11 +308,13 @@ body {
 .nv-button[data-variant="secondary"]:hover:not(:disabled) {
   border-color: var(--nv-accent);
   color: var(--nv-accent);
+  --nv-link-ink: var(--nv-accent);
 }
 .nv-button[data-variant="primary"] {
   border-color: var(--nv-fill);
   background: var(--nv-fill);
   color: var(--nv-fill-ink);
+  --nv-link-ink: var(--nv-fill-ink);
 }
 .nv-button[data-variant="primary"]:hover:not(:disabled) {
   border-color: var(--nv-fill-hover);
@@ -327,6 +331,7 @@ body {
   border-color: var(--nv-danger);
   background: var(--nv-danger);
   color: var(--nv-danger-ink);
+  --nv-link-ink: var(--nv-danger-ink);
 }
 .nv-button[data-variant="danger"]:hover:not(:disabled) {
   filter: brightness(0.92);
@@ -337,10 +342,12 @@ body {
   border-color: transparent;
   background: none;
   color: var(--nv-accent);
+  --nv-link-ink: var(--nv-accent);
   text-underline-offset: 4px;
 }
 .nv-button[data-variant="link"]:hover {
   text-decoration: underline;
+  --nv-link-deco: underline;
 }
 
 .nv-button[data-size="sm"] {
@@ -433,6 +440,7 @@ body {
 
 /* chart.css */
 .nv-chart {
+  position: relative;
   display: flex;
   min-width: 0;
   flex-direction: column;
@@ -1179,6 +1187,7 @@ body {
   padding: 0 0.75rem;
   border-radius: var(--nv-radius-sm);
   color: var(--nv-ink);
+  --nv-link-ink: var(--nv-ink);
   font: 400 0.9375rem/1.2 var(--nv-font-sans);
   text-decoration: none;
   white-space: nowrap;
@@ -1593,6 +1602,8 @@ body {
 
 /* table.css */
 .nv-table-wrap {
+  /* Positioned, so visually hidden labels inside stay inside the scroll area. */
+  position: relative;
   max-width: 100%;
   overflow-x: auto;
   border-radius: var(--nv-radius-md);
@@ -1966,4 +1977,12 @@ body {
   }
 }
 
+}
+
+/* Outside the layer on purpose: an app's global a { color } or a { text-decoration } rule must not
+   repaint links that Neev draws as buttons or menu items. Each state sets the two variables. */
+a.nv-button,
+a.nv-sidebar__item {
+  color: var(--nv-link-ink);
+  text-decoration: var(--nv-link-deco, none);
 }
