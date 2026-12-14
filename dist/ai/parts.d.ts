@@ -1,0 +1,87 @@
+import { type ComponentProps, type ReactNode } from "react";
+import { type IconName } from "../lib/icons.tsx";
+import type { AgentStep } from "./types.ts";
+/** The AI mark: a spark on the AI gradient. Use it as the assistant's avatar and on AI features. */
+export declare function AiMark({ size, className, label }: {
+    size?: "sm" | "md" | "lg";
+    className?: string;
+    label?: string;
+}): import("react").JSX.Element;
+/** Says that something was made with AI, and that it can be wrong. Put it next to AI output. */
+export declare function AiLabel({ children, note, className, }: {
+    children?: ReactNode;
+    /** The longer explanation, shown on hover and focus. */
+    note?: string;
+    className?: string;
+}): import("react").JSX.Element;
+/** What the AI is doing right now. Say what is actually happening: "Reading 3 contracts", not
+ *  "Processing". Screen readers hear it as a polite status. */
+export declare function AiStatus({ children, className }: {
+    children?: ReactNode;
+    className?: string;
+}): import("react").JSX.Element;
+/** The model's reasoning, folded away. Open while it streams, then it folds and says how long it took. */
+export declare function Reasoning({ children, durationMs, streaming, className }: {
+    children: string;
+    durationMs?: number;
+    streaming?: boolean;
+    className?: string;
+}): import("react").JSX.Element;
+/** What an agent did, step by step: searching, reading, calling tools. Failed steps say why. */
+export declare function AgentSteps({ steps, label, className }: {
+    steps: AgentStep[];
+    label?: string;
+    className?: string;
+}): import("react").JSX.Element | null;
+export type ConfidenceLevel = "high" | "medium" | "low";
+/** How sure the AI is, in words and in a three-step meter. Low confidence comes with a reason and a
+ *  manual path, so weak answers never pass as strong ones. */
+export declare function Confidence({ level, reason, action, className, }: {
+    level: ConfidenceLevel;
+    /** Why, in a sentence: "Clause 14.1 can be read two ways." */
+    reason?: ReactNode;
+    /** A way to check or do it by hand, such as a button. */
+    action?: ReactNode;
+    className?: string;
+}): import("react").JSX.Element;
+export type ApprovalState = "pending" | "approved" | "rejected";
+export type ApprovalCardProps = Omit<ComponentProps<"section">, "title"> & {
+    /** What the AI wants to do, as a verb: "Send 3 renewal reminders". */
+    title: ReactNode;
+    description?: ReactNode;
+    /** The details to check: recipients, a draft, a list of changes. */
+    children?: ReactNode;
+    /** "irreversible" adds a warning that it cannot be undone. */
+    risk?: "reversible" | "irreversible";
+    state?: ApprovalState;
+    onApprove?: () => void;
+    onReject?: () => void;
+    /** Lets people change the details before approving. */
+    onEdit?: () => void;
+    approveLabel?: string;
+    rejectLabel?: string;
+    /** Said after approval, like "Sent. You can undo for 30 days." */
+    approvedMessage?: ReactNode;
+    rejectedMessage?: ReactNode;
+};
+/** AI suggests, people decide. Anything that matters waits here for a person to approve, change or
+ *  turn it down, and the card says clearly what happened next. */
+export declare function ApprovalCard({ title, description, children, risk, state, onApprove, onReject, onEdit, approveLabel, rejectLabel, approvedMessage, rejectedMessage, className, ...props }: ApprovalCardProps): import("react").JSX.Element;
+export type PromptSuggestion = {
+    /** The text sent when picked. */
+    prompt: string;
+    /** Shorter text to show, if different. */
+    label?: string;
+    icon?: IconName;
+};
+/** Suggested prompts, so nobody has to guess what to type, and the limits stated plainly. */
+export declare function PromptSuggestions({ suggestions, onPick, limits, layout, label, className, }: {
+    suggestions: PromptSuggestion[];
+    onPick: (prompt: string) => void;
+    /** Things the assistant will not do, shown after the suggestions: "Can’t give legal advice". */
+    limits?: string[];
+    /** list: full-width rows. chips: small pills in a row. grid: cards. */
+    layout?: "list" | "chips" | "grid";
+    label?: string;
+    className?: string;
+}): import("react").JSX.Element;

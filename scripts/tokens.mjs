@@ -34,6 +34,18 @@ export const light = {
   "chart-3": "#4752b6",
   "chart-4": "#2f8f6f",
   "chart-5": "#a8700c",
+  // AI: the spark gradient marks content an AI made. Used on marks and edges, never on text.
+  "ai-from": "#7a3fb8",
+  "ai-to": "#d9609e",
+  // The four AI rules panels. Each carries white text (at least 4.5:1, see tests/tokens.test.ts).
+  "ai-panel-source": "#7a3fb8",
+  "ai-panel-confidence": "#6440ad",
+  "ai-panel-approve": "#4752b6",
+  "ai-panel-prompts": "#2f62a3",
+  "ai-panel-ink": "#ffffff",
+  // The user's own messages in a chat.
+  "bubble": "#2e2e2e",
+  "bubble-ink": "#ffffff",
   // Elevation: a 1px ring for the edge, then a tight contact shadow and a soft ambient one.
   e1: "0 0 0 1px rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.04), 0 2px 8px -2px rgb(0 0 0 / 0.05)",
   e2: "0 0 0 1px rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 24px -10px rgb(0 0 0 / 0.14)",
@@ -73,6 +85,15 @@ export const dark = {
   "chart-3": "#9fb6f6",
   "chart-4": "#76c9a7",
   "chart-5": "#e7b25a",
+  "ai-from": "#b6a2fa",
+  "ai-to": "#f3a6cc",
+  "ai-panel-source": "#5a2a8a",
+  "ai-panel-confidence": "#4b3088",
+  "ai-panel-approve": "#323c8f",
+  "ai-panel-prompts": "#22497c",
+  "ai-panel-ink": "#ffffff",
+  "bubble": "#2f2f2f",
+  "bubble-ink": "#fafafa",
   // A shadow barely shows on a dark page, so each step also gets a faint light ring and top edge.
   e1: "0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.03), 0 2px 6px rgb(0 0 0 / 0.35)",
   e2: "0 0 0 1px rgb(255 255 255 / 0.07), inset 0 1px 0 rgb(255 255 255 / 0.05), 0 2px 4px rgb(0 0 0 / 0.4), 0 10px 28px -10px rgb(0 0 0 / 0.6)",

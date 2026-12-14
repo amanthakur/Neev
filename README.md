@@ -65,10 +65,35 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 | --- | --- |
 | Basic | Button, Input, Textarea, Select, Label, Checkbox, RadioGroup and Radio, Switch, Badge, Card, Dialog, DropdownMenu, Tabs, Tooltip, Toast |
 | Dashboard | SidebarLayout, TopBar, StatCard, DataTable, LineChart, BarChart, EmptyState, Skeleton, FormLayout and Field, Table, ThemeToggle |
-| Also | Icon (48 icons), ThemeProvider, ThemeScript, useTheme, tokens as CSS (`neev/tokens.css`) and JSON (`neev/tokens.json`) |
+| AI | Chatbot, AssistantChat, ChatThread, Message, ChatComposer, useChat, Markdown, SourceList, Citation, ApprovalCard, Confidence, PromptSuggestions, AiMark, AiLabel, AiStatus, Reasoning, AgentSteps, AiRules and AiRulePanel |
+| Also | Icon (55 icons), ThemeProvider, ThemeScript, useTheme, tokens as CSS (`neev/tokens.css`) and JSON (`neev/tokens.json`) |
 
-The [example dashboard](https://amanthakur.github.io/Neev/examples/dashboard/) uses all of them. Its source is in
+The [example dashboard](https://amanthakur.github.io/Neev/examples/dashboard/) uses the basic and dashboard
+components, with a chatbot in the corner. The [example AI assistant](https://amanthakur.github.io/Neev/examples/assistant/)
+is a full chat app built with `AssistantChat`; its source is in
+[`docs-site/app/examples/assistant`](docs-site/app/examples/assistant).
+
+The dashboard's source is in
 [`docs-site/app/examples/dashboard`](docs-site/app/examples/dashboard): copy the folder into your app to start from it.
+
+## AI chat in five lines
+
+Every chat component takes a `respond` function: it gets the conversation and returns the answer, or streams it.
+Call your model from your own server so the API key never reaches the browser.
+
+```tsx
+"use client";
+import { AssistantChat, textStreamResponder } from "neev";
+
+const respond = textStreamResponder({ url: "/api/chat" }); // your route streams plain text
+
+export default function Assistant() {
+  return <AssistantChat respond={respond} storageKey="my-app-chats" />;
+}
+```
+
+To try it without a model, use `createMockResponder({ text: "Hello" })`. The
+[Designing for AI](https://amanthakur.github.io/Neev/docs/ai/) page explains the rules the AI components follow.
 
 ## How it is made
 

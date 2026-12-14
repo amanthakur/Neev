@@ -22,7 +22,7 @@ export function Tooltip({ content, children, side = "top", align = "center", del
   const id = useId();
   const [open, setOpen] = useState(false);
   const anchor = useRef<HTMLSpanElement>(null);
-  const tip = useRef<HTMLDivElement>(null);
+  const tip = useRef<HTMLSpanElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const show = (wait: number) => {
@@ -62,7 +62,7 @@ export function Tooltip({ content, children, side = "top", align = "center", del
       >
         {cloneElement(children, { "aria-describedby": described })}
       </span>
-      <div
+      <span
         ref={tip}
         id={id}
         role="tooltip"
@@ -72,7 +72,7 @@ export function Tooltip({ content, children, side = "top", align = "center", del
         style={{ top: pos?.top ?? -9999, left: pos?.left ?? -9999 }}
       >
         {content}
-      </div>
+      </span>
     </>
   );
 }

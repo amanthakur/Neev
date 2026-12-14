@@ -1,4 +1,16 @@
 import type { ComponentType } from "react";
+import aiRules from "./ai-rules";
+import chatbot from "./chatbot";
+import assistantChat from "./assistant-chat";
+import chatThread from "./chat-thread";
+import chatComposer from "./chat-composer";
+import useChatDemo from "./use-chat";
+import markdown from "./markdown";
+import sources from "./sources";
+import approvalCard from "./approval-card";
+import confidence from "./confidence";
+import promptSuggestions from "./prompt-suggestions";
+import aiIndicators from "./ai-indicators";
 import badge from "./badge";
 import button from "./button";
 import card from "./card";
@@ -29,4 +41,5 @@ export const demos: Record<string, ComponentType> = {
   "empty-state": emptyState, "form-layout": formLayout, input, "radio-group": radioGroup, select,
   "sidebar-layout": sidebarLayout, skeleton, "stat-card": statCard, switch: switchDemo, table, tabs,
   textarea, theme, toast, tooltip, "top-bar": topBar,
+  "ai-rules": aiRules, "chatbot": chatbot, "assistant-chat": assistantChat, "chat-thread": chatThread, "chat-composer": chatComposer, "use-chat": useChatDemo, "markdown": markdown, "sources": sources, "approval-card": approvalCard, "confidence": confidence, "prompt-suggestions": promptSuggestions, "ai-indicators": aiIndicators,
 };

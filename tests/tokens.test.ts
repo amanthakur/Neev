@@ -45,6 +45,12 @@ const PAIRS: [string, string, number][] = [
   ["chart-3", "surface", 3],
   ["chart-4", "surface", 3],
   ["chart-5", "surface", 3],
+  ["ai-panel-ink", "ai-panel-source", 4.5],
+  ["ai-panel-ink", "ai-panel-confidence", 4.5],
+  ["ai-panel-ink", "ai-panel-approve", 4.5],
+  ["ai-panel-ink", "ai-panel-prompts", 4.5],
+  ["bubble-ink", "bubble", 4.5],
+  ["ai-from", "surface", 3],
 ];
 
 describe("tokens", () => {

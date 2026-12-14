@@ -38,5 +38,5 @@ export function Tooltip({ content, children, side = "top", align = "center", del
     }, [open]);
     const pos = usePosition(open, anchor, tip, { side, align, offset: 8 });
     const described = [children.props["aria-describedby"], id].filter(Boolean).join(" ");
-    return (_jsxs(_Fragment, { children: [_jsx("span", { ref: anchor, className: "nv-tooltip-anchor", onPointerEnter: (e) => e.pointerType === "mouse" && show(delay), onPointerLeave: hide, onFocus: () => show(0), onBlur: hide, children: cloneElement(children, { "aria-describedby": described }) }), _jsx("div", { ref: tip, id: id, role: "tooltip", popover: "manual", hidden: !open, className: cx("nv-tooltip", className), style: { top: pos?.top ?? -9999, left: pos?.left ?? -9999 }, children: content })] }));
+    return (_jsxs(_Fragment, { children: [_jsx("span", { ref: anchor, className: "nv-tooltip-anchor", onPointerEnter: (e) => e.pointerType === "mouse" && show(delay), onPointerLeave: hide, onFocus: () => show(0), onBlur: hide, children: cloneElement(children, { "aria-describedby": described }) }), _jsx("span", { ref: tip, id: id, role: "tooltip", popover: "manual", hidden: !open, className: cx("nv-tooltip", className), style: { top: pos?.top ?? -9999, left: pos?.left ?? -9999 }, children: content })] }));
 }

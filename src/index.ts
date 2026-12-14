@@ -46,3 +46,28 @@ export { Table, DataTable, type Column, type DataTableProps, type SortState } fr
 export { LineChart, BarChart, type Series, type LineChartProps, type BarChartProps } from "./components/chart.tsx";
 export { FormLayout, FormSection, Field, FormActions, type FieldProps } from "./components/form-layout.tsx";
 export { ThemeToggle } from "./components/theme-toggle.tsx";
+
+// AI
+export type { ChatMessage, ChatChunk, Responder, Source, AgentStep, Attachment } from "./ai/types.ts";
+export { useChat, type UseChat, type UseChatOptions, type ChatStatus } from "./ai/use-chat.ts";
+export { createMockResponder, textStreamResponder, type MockReply, type TextStreamOptions } from "./ai/responders.ts";
+export { Markdown, CodeBlock, type MarkdownProps } from "./ai/markdown.tsx";
+export { Citation, SourceList } from "./ai/sources.tsx";
+export {
+  AiMark,
+  AiLabel,
+  AiStatus,
+  Reasoning,
+  AgentSteps,
+  Confidence,
+  ApprovalCard,
+  PromptSuggestions,
+  type ConfidenceLevel,
+  type ApprovalCardProps,
+  type ApprovalState,
+  type PromptSuggestion,
+} from "./ai/parts.tsx";
+export { ChatThread, ChatComposer, Message, MessageActions, type ChatThreadProps, type ChatComposerProps, type MessageProps } from "./ai/chat.tsx";
+export { Chatbot, type ChatbotProps } from "./ai/chatbot.tsx";
+export { AssistantChat, type AssistantChatProps, type Conversation, type ModelOption } from "./ai/assistant.tsx";
+export { AiRulePanel, AiRules, type AiRulePanelProps, type AiRuleTone } from "./ai/rules.tsx";

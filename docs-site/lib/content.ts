@@ -5,7 +5,7 @@ export type Prop = { name: string; type: string; default?: string; description: 
 export type DocPage = {
   slug: string;
   title: string;
-  group: "Basic" | "Dashboard";
+  group: "Basic" | "Dashboard" | "AI";
   description: string;
   /** What to import from "neev". */
   imports: string[];
@@ -338,6 +338,304 @@ export const pages: DocPage[] = [
       { component: "useTheme()", rows: [{ name: "returns", type: "{ theme, resolved, setTheme }", description: "resolved is light or dark after following the device." }] },
     ],
     notes: ["Put <ThemeScript /> in <head> so the saved theme applies before the first paint. Without any of this, Neev follows the device; add class=\"dark\" or class=\"light\" to any element to force a theme inside it."],
+  },
+
+  // ---------- AI ----------
+  {
+    slug: "ai-rules",
+    title: "AI rules panels",
+    group: "AI",
+    description: "Four panels that state how your AI behaves, each with a small live example. Put them on an onboarding screen, a settings page or your own guidelines.",
+    imports: ["AiRules", "AiRulePanel"],
+    props: [
+      { component: "AiRules", extends: "<div>", rows: [{ name: "headingLevel", type: "2 | 3 | 4", default: "3", description: "The heading level of each panel title, so the panels fit your page outline." }, className] },
+      {
+        component: "AiRulePanel",
+        extends: "<article>",
+        rows: [
+          { name: "tone", type: '"source" | "confidence" | "approve" | "prompts"', description: "The panel colour. Each tone is a deep shade that keeps white text above 4.5:1 in both themes." },
+          { name: "title / description", type: "ReactNode", description: "The rule, and one or two sentences on what it means for people." },
+          { name: "icon", type: "IconName", description: "A small icon above the title." },
+          { name: "children", type: "ReactNode", description: "A live example of the rule, built from Neev components." },
+          { name: "headingLevel", type: "2 | 3 | 4", default: "3", description: "The heading level of the title." },
+        ],
+      },
+    ],
+    notes: ["AiRules is the preset set of four: Show the source, Design for being wrong, Keep people in charge, Teach by example. Build your own set from AiRulePanel."],
+    accessibility: ["Each panel is an article named by its heading, so screen reader users can jump between rules.", "The examples inside are real controls, not pictures, so they work with a keyboard."],
+  },
+  {
+    slug: "chatbot",
+    title: "Chatbot",
+    group: "AI",
+    description: "A small assistant that opens from a button in the corner of any page. People can keep using the page while it is open.",
+    imports: ["Chatbot", "createMockResponder"],
+    props: [
+      {
+        component: "Chatbot",
+        rows: [
+          { name: "respond", type: "Responder", description: "Your AI. See Chat engine for how to connect a model." },
+          { name: "title / subtitle", type: "string", default: '"Assistant"', description: "The name in the header, and a line under it. Say it is AI." },
+          { name: "greeting", type: "ReactNode", description: "The first thing people read." },
+          { name: "suggestions", type: "PromptSuggestion[]", description: "Questions it answers well, as buttons." },
+          { name: "limits", type: "string[]", description: "What it will not do, said before anyone asks." },
+          { name: "launcherLabel", type: "string", default: '"Ask AI"', description: "The text on the corner button." },
+          { name: "attachments", type: "boolean | string", default: "false", description: "Lets people attach files. A string sets the accepted types." },
+          { name: "open / defaultOpen / onOpenChange", type: "boolean", description: "Control it yourself, or let it manage its own state." },
+          { name: "hideLauncher", type: "boolean", default: "false", description: "Hide the corner button and open it from your own control." },
+          className,
+        ],
+      },
+    ],
+    accessibility: [
+      "The panel is a non-modal dialog named by its title. Opening it moves focus to the message box; Escape closes it and returns focus to the launcher.",
+      "Replies are announced once they finish, not word by word.",
+    ],
+  },
+  {
+    slug: "assistant-chat",
+    title: "Assistant chat",
+    group: "AI",
+    description: "A full-page AI chat with a list of conversations, a model picker, streaming answers, reasoning, sources, editing and retry.",
+    imports: ["AssistantChat", "createMockResponder"],
+    props: [
+      {
+        component: "AssistantChat",
+        rows: [
+          { name: "respond", type: "Responder", description: "Your AI. It receives the chosen model as options.model." },
+          { name: "assistantName", type: "string", default: '"Assistant"', description: "Read before each reply and used in the message box placeholder." },
+          { name: "greeting", type: "ReactNode", default: '"What can I help with?"', description: "The headline on a new chat." },
+          { name: "suggestions / limits", type: "PromptSuggestion[] / string[]", description: "Shown on a new chat." },
+          { name: "models / defaultModel", type: "ModelOption[] / string", description: "Models people can pick between. Leave out to hide the picker." },
+          { name: "attachments", type: "boolean | string", default: "false", description: "Lets people attach files." },
+          { name: "storageKey", type: "string", description: "Keeps conversations in this browser under this key, so they survive a reload. Leave out to keep nothing." },
+          { name: "initialConversations", type: "Conversation[]", description: "Conversations to start with, from your own storage." },
+          { name: "disclaimer", type: "ReactNode", description: "The line under the message box. Defaults to a note that AI can make mistakes." },
+          { name: "headingLevel", type: "1 | 2", default: "1", description: "The level of the chat title. Use 2 inside a page that has its own h1." },
+          className,
+        ],
+      },
+    ],
+    notes: ["It fills the height of the screen. On screens under 900px the conversation list moves into a drawer opened from the top bar.", "See the full example for a working page."],
+    accessibility: ["The conversation list is a navigation landmark; the current chat is marked with aria-current.", "The drawer is a native modal dialog, so focus stays inside it until it closes."],
+  },
+  {
+    slug: "chat-thread",
+    title: "Chat thread",
+    group: "AI",
+    description: "The messages in a conversation, and each message's actions. Use it to build your own chat layout.",
+    imports: ["ChatThread", "Message", "MessageActions", "type ChatMessage"],
+    props: [
+      {
+        component: "ChatThread",
+        extends: "<div>",
+        rows: [
+          { name: "messages", type: "ChatMessage[]", description: "The conversation. useChat gives you this." },
+          { name: "activity", type: "string", description: "What the AI is doing while it streams, like “Reading 3 files”." },
+          { name: "assistantName / avatar", type: "string / ReactNode", description: "The assistant's name and picture. The avatar defaults to the AI mark." },
+          { name: "onRetry / onEdit / onFeedback", type: "function", description: "Turn on retry for the last reply, editing your own messages, and thumbs up or down." },
+          { name: "empty", type: "ReactNode", description: "Shown before the first message: a greeting and suggestions." },
+          { name: "label", type: "string", description: "Names the conversation for screen readers." },
+        ],
+      },
+      {
+        component: "ChatMessage",
+        rows: [
+          { name: "role", type: '"user" | "assistant"', description: "Who wrote it." },
+          { name: "content", type: "string", description: "Markdown text." },
+          { name: "status", type: '"streaming" | "done" | "stopped" | "error"', description: "Where the reply is." },
+          { name: "reasoning / reasoningMs", type: "string / number", description: "Visible reasoning, folded under “Thought for 4s”." },
+          { name: "steps", type: "AgentStep[]", description: "What an agent did: searched, read a file, called a tool." },
+          { name: "sources", type: "Source[]", description: "Where the answer came from. [1] in the text links to source 1." },
+          { name: "error / feedback / attachments", type: "string / \"up\" | \"down\" / Attachment[]", description: "The error to show, the person's rating, and attached files." },
+        ],
+      },
+    ],
+    accessibility: [
+      "The thread is a log. It announces a reply once, when it finishes, instead of every word as it streams.",
+      "It follows new text only while you are at the bottom. Scroll up to read and it stays put; a Latest button takes you back.",
+      "Each message is an article named “You said” or “Assistant said”.",
+    ],
+  },
+  {
+    slug: "chat-composer",
+    title: "Chat composer",
+    group: "AI",
+    description: "Where people write to the AI. Enter sends, Shift+Enter adds a line, and the send button becomes Stop while an answer streams.",
+    imports: ["ChatComposer"],
+    props: [
+      {
+        component: "ChatComposer",
+        rows: [
+          { name: "onSend", type: "(text, attachments) => void", description: "Called with the text and any attached files." },
+          { name: "busy / onStop", type: "boolean / () => void", description: "While busy, the send button stops the answer. Escape stops it too." },
+          { name: "placeholder / label", type: "string", default: '"Ask anything" / "Message"', description: "The hint inside the box, and its accessible name." },
+          { name: "attachments", type: "boolean | string", default: "false", description: "Shows an attach button. A string like \"image/*,.pdf\" limits the types." },
+          { name: "tools", type: "ReactNode", description: "Controls beside the send button, like a model picker." },
+          { name: "disclaimer", type: "ReactNode", description: "A short line under the box. Say that AI can be wrong." },
+          { name: "draft / draftKey", type: "string / string | number", description: "Start with this text. Change draftKey to set it again." },
+          { name: "disabled / autoFocus", type: "boolean", description: "Standard behaviour." },
+          className,
+        ],
+      },
+    ],
+    accessibility: ["The send and stop buttons have names, not just icons.", "The box grows with the text, up to 12rem, then scrolls."],
+  },
+  {
+    slug: "use-chat",
+    title: "Chat engine",
+    group: "AI",
+    description: "useChat keeps a conversation and streams replies from your AI. Connect any model by writing one function, a responder.",
+    imports: ["useChat", "createMockResponder", "textStreamResponder", "type Responder"],
+    props: [
+      {
+        component: "useChat(options)",
+        rows: [
+          { name: "respond", type: "Responder", description: "(messages, { signal, model }) => Promise<string> | AsyncIterable<ChatChunk>. Return the answer, or stream it in pieces." },
+          { name: "initialMessages", type: "ChatMessage[]", description: "A conversation to continue." },
+          { name: "onError / onFinish", type: "function", description: "Hear about errors, and save the conversation when a reply finishes." },
+        ],
+      },
+      {
+        component: "What it returns",
+        rows: [
+          { name: "messages / status / activity", type: "ChatMessage[] / \"idle\" | \"streaming\" / string", description: "The conversation and what is happening now." },
+          { name: "send(text, attachments?)", type: "function", description: "Adds your message and asks for a reply." },
+          { name: "stop()", type: "function", description: "Aborts the reply. What arrived so far stays, marked as stopped." },
+          { name: "retry() / edit(id, text)", type: "function", description: "Ask again, or change a message and ask again from there." },
+          { name: "setFeedback(id, value) / clear() / setMessages()", type: "function", description: "Rate a reply, start over, or replace the conversation." },
+        ],
+      },
+      {
+        component: "ChatChunk",
+        rows: [
+          { name: "string", type: "string", description: "A piece of the answer." },
+          { name: '{ type: "status", text }', type: "object", description: "What the AI is doing, shown with a moving mark: “Searching orders”." },
+          { name: '{ type: "reasoning", text }', type: "object", description: "Visible reasoning." },
+          { name: '{ type: "step", step }', type: "object", description: "Adds an agent step, or updates one with the same id." },
+          { name: '{ type: "sources", sources }', type: "object", description: "Where the answer came from." },
+          { name: '{ type: "error", message }', type: "object", description: "Ends the reply with an error and a Try again button." },
+        ],
+      },
+    ],
+    notes: [
+      "createMockResponder(reply, { speed }) streams a written reply, for prototypes and tests.",
+      "textStreamResponder({ url }) posts { messages } to your own API route and streams the plain-text response. Keep API keys on your server; never put them in the browser.",
+    ],
+  },
+  {
+    slug: "markdown",
+    title: "Markdown",
+    group: "AI",
+    description: "Shows a model's markdown answer safely: headings, lists, tables, code, links and citations. Raw HTML is shown as text, never run.",
+    imports: ["Markdown", "CodeBlock"],
+    props: [
+      {
+        component: "Markdown",
+        rows: [
+          { name: "children", type: "string", description: "The markdown. It renders while it streams, including an unfinished code block." },
+          { name: "sources", type: "Source[]", description: "Turns [1], [2]… in the text into citations that point at these sources." },
+          className,
+        ],
+      },
+      { component: "CodeBlock", rows: [{ name: "code / language", type: "string", description: "The code, and its language shown in the bar. Has a copy button." }] },
+    ],
+    notes: ["Supports headings, bold, italic, inline code, code blocks, lists, quotes, tables, rules and links. Links work only for http, https, mailto and relative addresses."],
+    accessibility: ["It builds React elements, not HTML strings, so a model cannot inject a script or a fake button."],
+  },
+  {
+    slug: "sources",
+    title: "Sources",
+    group: "AI",
+    description: "Shows where an answer came from, with the quote that supports it highlighted, so people can check it.",
+    imports: ["SourceList", "Citation", "type Source"],
+    props: [
+      { component: "SourceList", extends: "<section>", rows: [{ name: "sources", type: "Source[]", description: "The sources, in citation order." }, { name: "label", type: "string", default: '"Sources"', description: "The heading." }, className] },
+      {
+        component: "Source",
+        rows: [
+          { name: "id / title", type: "string", description: "A key, and the name people see." },
+          { name: "url", type: "string", description: "Opens the source. Leave out for private files." },
+          { name: "meta", type: "string", description: "Where in the source: “Clause 9.2, page 14”." },
+          { name: "excerpt / highlight", type: "string", description: "A short quote, and the words in it that support the answer." },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "approval-card",
+    title: "Approval card",
+    group: "AI",
+    description: "Asks people before the AI does something that matters: sending, paying, deleting, publishing.",
+    imports: ["ApprovalCard"],
+    props: [
+      {
+        component: "ApprovalCard",
+        extends: "<section>",
+        rows: [
+          { name: "title", type: "ReactNode", description: "What the AI wants to do, as a verb: “Send 3 restock emails”." },
+          { name: "description / children", type: "ReactNode", description: "Why, and the details to check: who, what, how much." },
+          { name: "risk", type: '"reversible" | "irreversible"', default: '"reversible"', description: "Irreversible adds a warning that it cannot be undone." },
+          { name: "state", type: '"pending" | "approved" | "rejected"', default: '"pending"', description: "Once decided, the buttons give way to what happened." },
+          { name: "onApprove / onReject / onEdit", type: "() => void", description: "Edit lets people change the details before approving." },
+          { name: "approveLabel / rejectLabel", type: "string", default: '"Approve" / "Not now"', description: "Name the action: “Send emails”." },
+          { name: "approvedMessage / rejectedMessage", type: "ReactNode", description: "Said afterwards, like “Sent. Undo within 30 seconds.”" },
+        ],
+      },
+    ],
+    accessibility: ["The card is a region named by its title. The result after a decision is a status message, so it is announced."],
+  },
+  {
+    slug: "confidence",
+    title: "Confidence",
+    group: "AI",
+    description: "Says how sure the AI is, in words and a three-step meter, and what to do when it is not sure.",
+    imports: ["Confidence"],
+    props: [
+      {
+        component: "Confidence",
+        rows: [
+          { name: "level", type: '"high" | "medium" | "low"', description: "Shown as words, a meter and a colour. Never colour alone." },
+          { name: "reason", type: "ReactNode", description: "Why: “Two sources agree.”" },
+          { name: "action", type: "ReactNode", description: "What to do about it, like a button to check the source." },
+          className,
+        ],
+      },
+    ],
+  },
+  {
+    slug: "prompt-suggestions",
+    title: "Prompt suggestions",
+    group: "AI",
+    description: "Shows people what the AI does well, as questions they can send with one press, and what it cannot do.",
+    imports: ["PromptSuggestions"],
+    props: [
+      {
+        component: "PromptSuggestions",
+        rows: [
+          { name: "suggestions", type: "{ prompt, label?, icon? }[]", description: "The prompt is sent; the label is shown if it differs." },
+          { name: "onPick", type: "(prompt: string) => void", description: "Called with the prompt." },
+          { name: "layout", type: '"list" | "chips" | "grid"', default: '"list"', description: "A list in narrow panels, chips under an answer, a grid on an empty page." },
+          { name: "limits", type: "string[]", description: "What it cannot do, listed under the suggestions." },
+          className,
+        ],
+      },
+    ],
+  },
+  {
+    slug: "ai-indicators",
+    title: "AI indicators",
+    group: "AI",
+    description: "Small parts that say AI is involved and what it is doing: the mark, the label, the status line, reasoning and agent steps.",
+    imports: ["AiMark", "AiLabel", "AiStatus", "Reasoning", "AgentSteps"],
+    props: [
+      { component: "AiMark", rows: [{ name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "The assistant's mark. Decorative unless you give it a label." }, { name: "label", type: "string", description: "An accessible name, when the mark stands alone." }] },
+      { component: "AiLabel", rows: [{ name: "children", type: "ReactNode", default: '"AI"', description: "Put it next to anything AI wrote or changed." }, { name: "note", type: "string", default: '"Made with AI. It can make mistakes…"', description: "Explains it, in a tooltip and to screen readers." }] },
+      { component: "AiStatus", rows: [{ name: "children", type: "ReactNode", default: '"Thinking"', description: "Say exactly what is happening: “Reading 3 invoices”, not “Loading”." }] },
+      { component: "Reasoning", rows: [{ name: "children", type: "string", description: "The model's reasoning, folded by default." }, { name: "durationMs / streaming", type: "number / boolean", description: "Shows “Thought for 4s”, or “Thinking” while it streams." }] },
+      { component: "AgentSteps", rows: [{ name: "steps", type: "AgentStep[]", description: "Each step's label, status (running, done, error) and an optional detail line." }] },
+    ],
+    accessibility: ["The status line is a polite live region.", "Step status is shown by an icon and said in text to screen readers."],
   },
 ];
 

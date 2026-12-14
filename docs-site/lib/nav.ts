@@ -14,5 +14,15 @@ export const nav = [
   },
   { label: "Basic", links: pages.filter((p) => p.group === "Basic").map((p) => ({ href: `/docs/${p.slug}/`, label: p.title })) },
   { label: "Dashboard", links: pages.filter((p) => p.group === "Dashboard").map((p) => ({ href: `/docs/${p.slug}/`, label: p.title })) },
-  { label: "Examples", links: [{ href: "/examples/dashboard/", label: "Dashboard" }] },
+  {
+    label: "AI",
+    links: [{ href: "/docs/ai/", label: "Designing for AI" }, ...pages.filter((p) => p.group === "AI").map((p) => ({ href: `/docs/${p.slug}/`, label: p.title }))],
+  },
+  {
+    label: "Examples",
+    links: [
+      { href: "/examples/dashboard/", label: "Dashboard" },
+      { href: "/examples/assistant/", label: "AI assistant" },
+    ],
+  },
 ];

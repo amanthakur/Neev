@@ -47,6 +47,13 @@ declare const PATHS: {
     readonly inbox: "<path d=\"M3.5 13.5l2.5-8h12l2.5 8v5a1.5 1.5 0 01-1.5 1.5h-14a1.5 1.5 0 01-1.5-1.5z\"/><path d=\"M3.5 13.5H8l1.5 2.5h5l1.5-2.5h4.5\"/>";
     readonly link: "<path d=\"M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1\"/>";
     readonly spark: "<path d=\"M12 3.5c.7 4.6 3.9 7.8 8.5 8.5-4.6.7-7.8 3.9-8.5 8.5-.7-4.6-3.9-7.8-8.5-8.5 4.6-.7 7.8-3.9 8.5-8.5z\"/>";
+    readonly "thumb-up": "<path d=\"M7.5 10.5v9h-3v-9zM7.5 10.5l3.5-6.5a2 2 0 012.5 1.9V9h4.8a2 2 0 012 2.3l-1.2 6.5a2 2 0 01-2 1.7H7.5\"/>";
+    readonly "thumb-down": "<path d=\"M7.5 13.5v-9h-3v9zM7.5 13.5L11 20a2 2 0 002.5-1.9V15h4.8a2 2 0 002-2.3l-1.2-6.5a2 2 0 00-2-1.7H7.5\"/>";
+    readonly stop: "<rect x=\"6.5\" y=\"6.5\" width=\"11\" height=\"11\" rx=\"2.5\" fill=\"currentColor\" stroke=\"none\"/>";
+    readonly paperclip: "<path d=\"M20 11.5l-8.2 8.2a5 5 0 01-7.1-7.1l8.6-8.6a3.4 3.4 0 014.8 4.8l-8.6 8.6a1.7 1.7 0 01-2.4-2.4l7.9-7.9\"/>";
+    readonly chat: "<path d=\"M4 6.5A2.5 2.5 0 016.5 4h11A2.5 2.5 0 0120 6.5v8a2.5 2.5 0 01-2.5 2.5H10l-5 3.5V17a2.5 2.5 0 01-1-2z\"/><path d=\"M8.5 9h7M8.5 12.5h4\"/>";
+    readonly "new-chat": "<path d=\"M12 4H6.5A2.5 2.5 0 004 6.5v13l4-3h9.5a2.5 2.5 0 002.5-2.5V12\"/><path d=\"M18 3v6M15 6h6\"/>";
+    readonly lock: "<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"3\"/><path d=\"M8 10.5V8a4 4 0 018 0v2.5M12 14.5v2\"/>";
     readonly printer: "<path d=\"M7 9V3.5h10V9M7 17H4.5V10a1 1 0 011-1h13a1 1 0 011 1v7H17\"/><rect x=\"7\" y=\"14\" width=\"10\" height=\"6.5\" rx=\"1\"/>";
 };
 export type IconName = keyof typeof PATHS;

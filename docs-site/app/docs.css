@@ -92,9 +92,8 @@ code {
   padding: clamp(2rem, 5vw, 3.5rem) clamp(1rem, 4vw, 2rem) 5rem;
 }
 
-h1,
-h2,
-h3 {
+/* Page headings only. Neev components style their own titles. */
+:is(h1, h2, h3):not([class^="nv-"]) {
   font-family: var(--nv-font-mono);
   letter-spacing: -0.035em;
   text-wrap: balance;
@@ -516,4 +515,76 @@ h3 {
   border-radius: var(--nv-radius-md);
   background: var(--nv-surface);
   font-size: 0.8125rem;
+}
+
+/* AI demos and the Designing for AI page. */
+.demo-chat {
+  display: flex;
+  width: 100%;
+  height: 30rem;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--nv-line);
+  border-radius: var(--nv-radius-lg);
+  background: var(--nv-bg);
+}
+.demo-chat .nv-composer {
+  padding: 0 0.75rem 0.75rem;
+}
+.demo-assistant {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--nv-line);
+  border-radius: var(--nv-radius-lg);
+}
+.demo-assistant .nv-assistant {
+  height: 36rem;
+}
+.demo-model {
+  width: auto;
+}
+.preview:has(.nv-ai-rules) {
+  padding: 1rem;
+}
+.ai-rules-wide {
+  margin-top: 1.25rem;
+}
+.ai-moments {
+  display: grid;
+  gap: 0.75rem;
+  padding-left: 1.25rem;
+  line-height: 1.6;
+}
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--nv-line);
+  border-radius: var(--nv-radius-md);
+}
+.ai-writing {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.ai-writing :is(th, td) {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--nv-line);
+  text-align: left;
+  vertical-align: top;
+}
+.ai-writing thead th {
+  border-top: 0;
+  background: var(--nv-surface-2);
+  color: var(--nv-ink-2);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.ai-writing td:last-child {
+  color: var(--nv-ink-2);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--nv-danger) 60%, transparent);
+}
+
+/* The full-page assistant example. */
+.example-assistant .nv-assistant {
+  height: 100dvh;
 }

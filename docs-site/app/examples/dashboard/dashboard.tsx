@@ -4,6 +4,8 @@
 import { useState, type FormEvent } from "react";
 import {
   Badge,
+  Chatbot,
+  createMockResponder,
   BarChart,
   Button,
   Card,
@@ -152,6 +154,27 @@ function NewOrder() {
   );
 }
 
+// Scripted answers for the example. A real app connects its own model with a responder.
+const askLoom = createMockResponder(
+  (messages) => {
+    const q = messages[messages.length - 1].content.toLowerCase();
+    if (q.includes("late"))
+      return {
+        status: ["Checking order dates"],
+        steps: [{ id: "orders", label: "Read 46 open orders" }],
+        text: "Two orders are past their ship date:\n\n- **#1038** for Meera Joshi, waiting on the dye house\n- **#1041** for Kabir Rao, waiting on payment\n\nThe rest are on time.",
+      };
+    if (q.includes("revenue") || q.includes("up"))
+      return {
+        status: ["Comparing this month with last"],
+        text: "Revenue is up mostly because of **wholesale**: two new boutique buyers in Mumbai ordered table linen in bulk [1]. Website sales grew too, but less.",
+        sources: [{ id: "1", title: "Orders by channel", meta: "This dashboard, Channels tab" }],
+      };
+    return { text: "I can explain the numbers on this dashboard, or find late and pending orders." };
+  },
+  { speed: 22 },
+);
+
 export function Dashboard() {
   const [loading, setLoading] = useState(false);
   const pending = orders.filter((o) => o.status === "Pending");
@@ -284,6 +307,17 @@ export function Dashboard() {
         </main>
       </SidebarInset>
       <Toaster />
+      <Chatbot
+        respond={askLoom}
+        title="Ask Loom"
+        subtitle="AI assistant. Answers can be wrong."
+        greeting="I can explain these numbers or find an order."
+        suggestions={[
+          { prompt: "Why is revenue up this month?", icon: "chart" },
+          { prompt: "Which orders are late?", icon: "clock" },
+        ]}
+        limits={["Can’t refund or change orders"]}
+      />
     </SidebarLayout>
   );
 }
