@@ -1,10 +1,6 @@
 import type { Source } from "./types.ts";
-/** A code block with its language and a copy button. */
-export declare function CodeBlock({ code, language, className }: {
-    code: string;
-    language?: string;
-    className?: string;
-}): import("react").JSX.Element;
+import { CodeBlock } from "../components/code.tsx";
+export { CodeBlock };
 export type MarkdownProps = {
     /** Markdown from the model. Raw HTML is shown as text and never run. */
     children: string;

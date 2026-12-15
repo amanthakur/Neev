@@ -489,6 +489,10 @@ export const pages: DocPage[] = [
           { name: "initialSort", type: "{ key, direction }", description: 'For example { key: "date", direction: "desc" }.' },
           { name: "empty", type: "ReactNode", description: "Shown when there is no data at all." },
           { name: "toolbar", type: "ReactNode", description: "Extra controls beside the search box." },
+          { name: "selectable", type: "boolean", default: "false", description: "A checkbox on each row, and one in the header for every row that matches the search." },
+          { name: "selected / defaultSelected / onSelectionChange", type: "string[]", description: "The selected row keys." },
+          { name: "bulkActions", type: "(keys, clear) => ReactNode", description: "Buttons shown while rows are selected, in place of the toolbar." },
+          { name: "rowLabel", type: "(row) => string", description: "Names each row's checkbox: “Select order #1042”." },
           className,
         ],
       },
@@ -1135,6 +1139,170 @@ export const pages: DocPage[] = [
     ],
     notes: ["Keep tours to two to five steps, show them once after a real change, and always let people skip. Most features should explain themselves without one."],
     accessibility: ["It is a modal dialog named by the step's title. Focus starts on Next; Escape skips."],
+  },
+
+  // ---------- Phase 5: navigation, layout, data ----------
+  {
+    slug: "breadcrumbs",
+    title: "Breadcrumbs",
+    group: "Navigation",
+    description: "Where the current page sits, with a link to each level above it.",
+    imports: ["Breadcrumbs", "type Crumb"],
+    props: [
+      {
+        component: "Breadcrumbs",
+        rows: [
+          { name: "items", type: "{ label, href?, onClick? }[]", description: "From the top down. The last is the current page." },
+          { name: "maxItems", type: "number", default: "5", description: "Longer trails fold their middle into “…”, which expands when pressed." },
+          { name: "label", type: "string", default: '"Breadcrumbs"', description: "Names the navigation." },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "pagination",
+    title: "Pagination",
+    group: "Navigation",
+    description: "Moves between pages of a long list, showing the first, last and nearby pages.",
+    imports: ["Pagination"],
+    props: [
+      {
+        component: "Pagination",
+        rows: [
+          { name: "page / total", type: "number", description: "The current page from 1, and how many pages." },
+          { name: "onChange", type: "(page) => void", description: "Called with the new page." },
+          { name: "getHref", type: "(page) => string", description: "Makes pages real links, so people can share them or open them in a new tab." },
+          { name: "label", type: "string", default: '"Pagination"', description: "Names the navigation." },
+        ],
+      },
+    ],
+    notes: ["DataTable has paging built in. Use Pagination for lists, search results and galleries."],
+  },
+  {
+    slug: "menu",
+    title: "Menu",
+    group: "Navigation",
+    description: "A list of actions or links shown in place, like a settings sidebar or the inside of a popup.",
+    imports: ["MenuGroup", "MenuSection", "MenuItem"],
+    props: [
+      { component: "MenuGroup", extends: "<div>", rows: [{ name: "maxHeight", type: "string", description: "Scrolls past this height." }] },
+      { component: "MenuSection", rows: [{ name: "title", type: "string", description: "A small heading; also names the section." }, { name: "separator", type: "boolean", description: "A line above the section." }] },
+      {
+        component: "MenuItem",
+        rows: [
+          { name: "children / description", type: "ReactNode", description: "The label and a second line." },
+          { name: "icon / after", type: "IconName / ReactNode", description: "An icon at the start, and a count or shortcut at the end." },
+          { name: "href / onClick", type: "string / () => void", description: "A link or a button." },
+          { name: "selected / disabled", type: "boolean", description: "The current item, and items that can't be used yet." },
+        ],
+      },
+    ],
+    notes: ["This is a list, not a pop-up menu. For actions that open from a button, use DropdownMenu, which follows the menu keyboard pattern."],
+  },
+  {
+    slug: "page-header",
+    title: "Page and page header",
+    group: "Layout and structure",
+    description: "The frame of a page's content, and its top: where you are, what the page is, and what you can do.",
+    imports: ["Page", "PageHeader"],
+    props: [
+      {
+        component: "Page",
+        rows: [
+          { name: "width", type: '"fluid" | "wide" | "narrow"', default: '"fluid"', description: "Fluid for tables, wide (1200px) for settings, narrow (720px) for reading and forms." },
+          { name: "banner", type: "ReactNode", description: "A Banner above everything." },
+          { name: "aside", type: "ReactNode", description: "A Panel beside the content." },
+        ],
+      },
+      {
+        component: "PageHeader",
+        rows: [
+          { name: "title", type: "ReactNode", description: "The page's h1." },
+          { name: "breadcrumbs / description", type: "ReactNode", description: "Above and below the title." },
+          { name: "actions", type: "ReactNode", description: "Buttons on the right, main action last." },
+          { name: "bottomBar", type: "ReactNode", description: "Search and filters under the title." },
+          { name: "headingLevel / truncate", type: "1 | 2 / boolean", description: "The heading level, and cutting long titles to one line." },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "panel",
+    title: "Panel",
+    group: "Layout and structure",
+    description: "A side panel beside the page for details of the selected thing. Unlike a Drawer it doesn't cover the page.",
+    imports: ["Panel"],
+    props: [
+      {
+        component: "Panel",
+        rows: [
+          { name: "title / children / footer", type: "ReactNode", description: "Its heading, content, and buttons pinned to the bottom." },
+          { name: "onClose", type: "() => void", description: "A close button in the header." },
+          { name: "resizable", type: "boolean", description: "Drag the left edge, or focus it and use the arrow keys (Shift for bigger steps)." },
+          { name: "defaultWidth / minWidth / maxWidth", type: "number", default: "360 / 280 / 640", description: "In pixels." },
+          { name: "onWidthChange", type: "(width) => void", description: "Save the width people chose." },
+        ],
+      },
+    ],
+    notes: ["From 900px it sits beside the content and stays in view as the page scrolls. On smaller screens it goes under the content."],
+  },
+  {
+    slug: "code",
+    title: "Code",
+    group: "Text and data",
+    description: "Code in a sentence, and blocks of code with copy, line numbers and highlighted lines.",
+    imports: ["Code", "CodeBlock"],
+    props: [
+      { component: "Code", extends: "<code>", rows: [{ name: "children", type: "ReactNode", description: "A command, a file name, a value." }] },
+      {
+        component: "CodeBlock",
+        rows: [
+          { name: "code", type: "string", description: "The code. It is shown as text, never run." },
+          { name: "language / title", type: "string", description: "Shown in the bar: a language or a file name." },
+          { name: "showLineNumbers", type: "boolean", description: "Numbers each line. They aren't copied." },
+          { name: "highlight", type: 'string | number[]', description: "Lines to mark, like \"2-4,7\"." },
+          { name: "wrap / hideCopy", type: "boolean", description: "Wrap long lines; hide the copy button." },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "table-tree",
+    title: "Table tree",
+    group: "Text and data",
+    description: "A table whose rows hold rows: categories and products, folders and files, an order and its items.",
+    imports: ["TableTree", "type TreeColumn"],
+    props: [
+      {
+        component: "TableTree<T>",
+        rows: [
+          { name: "items / getKey / getChildren", type: "T[] / (item) => string / (item) => T[] | undefined", description: "The top rows, a key for each, and each row's children." },
+          { name: "columns", type: "{ key, header, cell, width?, align? }[]", description: "The first column holds the expand buttons." },
+          { name: "label", type: "string", description: "Names the tree." },
+          { name: "expanded / defaultExpanded / onExpandedChange", type: "string[]", description: "Which rows are open." },
+        ],
+      },
+    ],
+    accessibility: ["It is a WAI-ARIA treegrid: one tab stop; arrows move between rows; Right opens a row or moves into it; Left closes it or moves to its parent."],
+  },
+  {
+    slug: "sortable-list",
+    title: "Sortable list",
+    group: "Text and data",
+    description: "A list people put in order by dragging, or with the keyboard: delivery stops, menu items, priorities.",
+    imports: ["SortableList"],
+    props: [
+      {
+        component: "SortableList<T>",
+        rows: [
+          { name: "items / getKey / renderItem", type: "T[] / (item) => string / (item) => ReactNode", description: "The items and how each looks." },
+          { name: "getLabel", type: "(item) => string", description: "A short name for announcements: “Moved Pune to position 2 of 4”." },
+          { name: "onReorder", type: "(items) => void", description: "The items in their new order." },
+          { name: "label", type: "string", description: "Names the list." },
+        ],
+      },
+    ],
+    accessibility: ["Every drag can be done with the keyboard: Space picks up, arrows move, Space drops, Escape puts it back. Each step is announced."],
   },
   // ---------- AI ----------
   {

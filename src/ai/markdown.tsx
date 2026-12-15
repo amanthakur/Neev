@@ -1,37 +1,13 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
-import { Icon } from "../lib/icons.tsx";
 import type { Source } from "./types.ts";
 import { Citation } from "./sources.tsx";
 
-/** A code block with its language and a copy button. */
-export function CodeBlock({ code, language, className }: { code: string; language?: string; className?: string }) {
-  const [copied, setCopied] = useState(false);
-  return (
-    <div className={cx("nv-code", className)}>
-      <div className="nv-code__bar">
-        <span>{language || "code"}</span>
-        <button
-          type="button"
-          className="nv-code__copy"
-          onClick={async () => {
-            await navigator.clipboard?.writeText(code);
-            setCopied(true);
-            setTimeout(() => setCopied(false), 1500);
-          }}
-        >
-          <Icon name={copied ? "check" : "copy"} />
-          <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
-        </button>
-      </div>
-      <pre tabIndex={0}>
-        <code>{code}</code>
-      </pre>
-    </div>
-  );
-}
+import { CodeBlock } from "../components/code.tsx";
+
+export { CodeBlock };
 
 const SAFE_URL = /^(https?:|mailto:|\/|#)/i;
 

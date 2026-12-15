@@ -17,7 +17,7 @@
   color: var(--nv-ink-2);
 }
 .nv-table th {
-  height: 2.75rem;
+  height: 2.25rem;
   padding: 0 0.75rem;
   color: var(--nv-ink-2);
   font-size: var(--nv-text-sm);
@@ -26,7 +26,7 @@
   white-space: nowrap;
 }
 .nv-table td {
-  height: 3.25rem;
+  height: 2.5rem;
   padding: 0 0.75rem;
   white-space: nowrap;
 }
@@ -141,4 +141,31 @@
   min-width: 5.5rem;
   text-align: center;
   font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Row selection ---------- */
+.nv-data-table__check {
+  width: 2.5rem;
+  padding-right: 0 !important;
+}
+.nv-data-table__check .nv-choice {
+  display: flex;
+}
+.nv-data-table tr[data-selected] > td {
+  background: var(--nv-accent-soft);
+}
+.nv-data-table__bulk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nv-space-s);
+  margin-left: auto;
+  padding: var(--nv-space-2xs) var(--nv-space-2xs) var(--nv-space-2xs) var(--nv-space-m);
+  border-radius: var(--nv-radius-pill);
+  background: var(--nv-accent-soft);
+}
+.nv-data-table__bulk-count {
+  color: var(--nv-accent);
+  font: var(--nv-font-body);
+  font-weight: var(--nv-weight-semibold);
 }

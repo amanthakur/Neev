@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, DataTable, type Column } from "neev";
+import { Badge, Button, DataTable, type Column } from "neev";
 
 type Product = { sku: string; name: string; stock: number; price: number; status: "Active" | "Low" | "Sold out" };
 
@@ -24,5 +24,5 @@ const columns: Column<Product>[] = [
 ];
 
 export default function DataTableDemo() {
-  return <DataTable className="demo-wide" label="Products" columns={columns} data={products} rowKey={(p) => p.sku} pageSize={5} pageSizes={[5, 10]} searchPlaceholder="Search products" />;
+  return <DataTable className="demo-wide" label="Products" columns={columns} data={products} rowKey={(p) => p.sku} pageSize={5} pageSizes={[5, 10]} searchPlaceholder="Search products" selectable rowLabel={(p) => p.name} bulkActions={(keys, clear) => <Button size="sm" onClick={clear}>Hide {keys.length} from shop</Button>} />;
 }

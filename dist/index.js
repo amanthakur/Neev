@@ -46,3 +46,9 @@ export { Comment } from "./components/comment.js";
 // Messages and overlays.
 export { Banner, SectionMessage, InlineMessage } from "./components/messages.js";
 export { Popup, InlineDialog, Drawer, Spotlight } from "./components/overlays.js";
+// Navigation, layout, code and data.
+export { Breadcrumbs, Pagination, pageItems, MenuGroup, MenuSection, MenuItem } from "./components/navigation.js";
+export { Page, PageHeader, Panel } from "./components/page.js";
+export { Code } from "./components/code.js";
+export { TableTree } from "./components/table-tree.js";
+export { SortableList } from "./components/sortable.js";

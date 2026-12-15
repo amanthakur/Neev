@@ -2,8 +2,10 @@
 
 import { useId, useMemo, useState, type ComponentProps, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { useControllable } from "../lib/hooks.ts";
 import { Icon } from "../lib/icons.tsx";
 import { Button } from "./button.tsx";
+import { Checkbox } from "./choice.tsx";
 import { EmptyState } from "./feedback.tsx";
 import { Input, Select } from "./field.tsx";
 
@@ -53,6 +55,15 @@ export type DataTableProps<T> = {
   empty?: ReactNode;
   /** Extra controls beside the search box. */
   toolbar?: ReactNode;
+  /** Adds a checkbox to each row and one in the header for all rows that match the search. */
+  selectable?: boolean;
+  selected?: string[];
+  defaultSelected?: string[];
+  onSelectionChange?: (keys: string[]) => void;
+  /** Buttons shown while rows are selected, like "Mark as shipped". `clear` empties the selection. */
+  bulkActions?: (keys: string[], clear: () => void) => ReactNode;
+  /** Names a row for its checkbox: "Select order #1042". Defaults to the row key. */
+  rowLabel?: (row: T) => string;
   className?: string;
 };
 
@@ -72,9 +83,16 @@ export function DataTable<T>({
   initialSort,
   empty,
   toolbar,
+  selectable,
+  selected,
+  defaultSelected = [],
+  onSelectionChange,
+  bulkActions,
+  rowLabel,
   className,
 }: DataTableProps<T>) {
   const id = useId();
+  const [picked, setPicked] = useControllable<string[]>(selected, defaultSelected, onSelectionChange);
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<SortState | undefined>(initialSort);
   const [page, setPage] = useState(0);
@@ -114,6 +132,16 @@ export function DataTable<T>({
   const from = sorted.length ? current * pageSize + 1 : 0;
   const to = Math.min(sorted.length, (current + 1) * pageSize);
 
+  const pickedSet = new Set(picked);
+  const matchingKeys = sorted.map(rowKey);
+  const pickedMatching = matchingKeys.filter((k) => pickedSet.has(k)).length;
+  const allState = pickedMatching === 0 ? false : pickedMatching === matchingKeys.length ? true : "mixed";
+  const togglePick = (key: string) => setPicked(pickedSet.has(key) ? picked.filter((k) => k !== key) : [...picked, key]);
+  const toggleAll = () =>
+    setPicked(allState === true ? picked.filter((k) => !matchingKeys.includes(k)) : Array.from(new Set([...picked, ...matchingKeys])));
+  const clearPicked = () => setPicked([]);
+  const colCount = columns.length + (selectable ? 1 : 0);
+
   const toggle = (key: string) => {
     setSort((s) => (s?.key !== key ? { key, direction: "asc" } : s.direction === "asc" ? { key, direction: "desc" } : undefined));
     setPage(0);
@@ -121,7 +149,7 @@ export function DataTable<T>({
 
   return (
     <div className={cx("nv-data-table", className)}>
-      {(searchable || toolbar) && (
+      {(searchable || toolbar || selectable) && (
         <div className="nv-data-table__toolbar">
           {searchable && (
             <div className="nv-data-table__search">
@@ -141,7 +169,17 @@ export function DataTable<T>({
               />
             </div>
           )}
-          {toolbar && <div className="nv-data-table__tools">{toolbar}</div>}
+          {selectable && picked.length > 0 ? (
+            <div className="nv-data-table__bulk" role="group" aria-label="Selected rows">
+              <span className="nv-data-table__bulk-count">{picked.length} selected</span>
+              {bulkActions?.(picked, clearPicked)}
+              <Button size="sm" variant="ghost" onClick={clearPicked}>
+                Clear
+              </Button>
+            </div>
+          ) : (
+            toolbar && <div className="nv-data-table__tools">{toolbar}</div>
+          )}
         </div>
       )}
 
@@ -149,6 +187,17 @@ export function DataTable<T>({
         <Table label={label}>
           <thead>
             <tr>
+              {selectable && (
+                <th scope="col" className="nv-data-table__check">
+                  <Checkbox
+                    aria-label={`Select all ${matchingKeys.length} ${label.toLowerCase()}`}
+                    checked={allState === true}
+                    indeterminate={allState === "mixed"}
+                    disabled={matchingKeys.length === 0}
+                    onChange={toggleAll}
+                  />
+                </th>
+              )}
               {columns.map((c) => {
                 const active = sort?.key === c.key ? sort.direction : undefined;
                 return (
@@ -173,18 +222,27 @@ export function DataTable<T>({
           </thead>
           <tbody>
             {rows.length ? (
-              rows.map((row) => (
-                <tr key={rowKey(row)}>
+              rows.map((row) => {
+                const key = rowKey(row);
+                const isPicked = pickedSet.has(key);
+                return (
+                <tr key={key} data-selected={isPicked ? "" : undefined}>
+                  {selectable && (
+                    <td className="nv-data-table__check">
+                      <Checkbox aria-label={`Select ${rowLabel ? rowLabel(row) : key}`} checked={isPicked} onChange={() => togglePick(key)} />
+                    </td>
+                  )}
                   {columns.map((c) => (
                     <td key={c.key} data-align={c.align}>
                       {c.cell ? c.cell(row) : String(valueOf(row, c.key) ?? "")}
                     </td>
                   ))}
                 </tr>
-              ))
+                );
+              })
             ) : (
               <tr className="nv-data-table__empty-row">
-                <td colSpan={columns.length}>
+                <td colSpan={colCount}>
                   {query ? (
                     <EmptyState
                       icon="search"

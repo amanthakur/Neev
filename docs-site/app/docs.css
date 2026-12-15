@@ -759,3 +759,29 @@ code {
 .demo-stack > .nv-button {
   justify-self: start;
 }
+.demo-panel {
+  display: flex;
+  min-height: 20rem;
+  overflow: hidden;
+  border: 1px solid var(--nv-line);
+  border-radius: var(--nv-radius-lg);
+  background: var(--nv-bg);
+}
+.demo-panel__main {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  justify-items: start;
+  gap: var(--nv-space-s);
+  padding: var(--nv-space-l);
+}
+.demo-panel .nv-panel {
+  position: relative;
+  width: var(--nv-panel-w);
+  height: auto;
+  border-top: 0;
+  border-left: 1px solid var(--nv-line);
+}
+.demo-panel .nv-panel__resize {
+  display: block;
+}

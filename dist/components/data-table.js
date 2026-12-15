@@ -2,8 +2,10 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useId, useMemo, useState } from "react";
 import { cx } from "../lib/cx.js";
+import { useControllable } from "../lib/hooks.js";
 import { Icon } from "../lib/icons.js";
 import { Button } from "./button.js";
+import { Checkbox } from "./choice.js";
 import { EmptyState } from "./feedback.js";
 import { Input, Select } from "./field.js";
 /* ---------- Plain table parts ---------- */
@@ -15,8 +17,9 @@ export function Table({ label, className, ...props }) {
 const valueOf = (row, key) => row[key];
 /** A table people can search, sort and page through. Sortable headers are buttons and report
  *  aria-sort; the row count is announced as it changes. */
-export function DataTable({ columns, data, rowKey, label, searchable = true, searchPlaceholder = "Search", pageSize: initialPageSize = 10, pageSizes = [10, 20, 50], initialSort, empty, toolbar, className, }) {
+export function DataTable({ columns, data, rowKey, label, searchable = true, searchPlaceholder = "Search", pageSize: initialPageSize = 10, pageSizes = [10, 20, 50], initialSort, empty, toolbar, selectable, selected, defaultSelected = [], onSelectionChange, bulkActions, rowLabel, className, }) {
     const id = useId();
+    const [picked, setPicked] = useControllable(selected, defaultSelected, onSelectionChange);
     const [query, setQuery] = useState("");
     const [sort, setSort] = useState(initialSort);
     const [page, setPage] = useState(0);
@@ -54,17 +57,29 @@ export function DataTable({ columns, data, rowKey, label, searchable = true, sea
     const rows = sorted.slice(current * pageSize, current * pageSize + pageSize);
     const from = sorted.length ? current * pageSize + 1 : 0;
     const to = Math.min(sorted.length, (current + 1) * pageSize);
+    const pickedSet = new Set(picked);
+    const matchingKeys = sorted.map(rowKey);
+    const pickedMatching = matchingKeys.filter((k) => pickedSet.has(k)).length;
+    const allState = pickedMatching === 0 ? false : pickedMatching === matchingKeys.length ? true : "mixed";
+    const togglePick = (key) => setPicked(pickedSet.has(key) ? picked.filter((k) => k !== key) : [...picked, key]);
+    const toggleAll = () => setPicked(allState === true ? picked.filter((k) => !matchingKeys.includes(k)) : Array.from(new Set([...picked, ...matchingKeys])));
+    const clearPicked = () => setPicked([]);
+    const colCount = columns.length + (selectable ? 1 : 0);
     const toggle = (key) => {
         setSort((s) => (s?.key !== key ? { key, direction: "asc" } : s.direction === "asc" ? { key, direction: "desc" } : undefined));
         setPage(0);
     };
-    return (_jsxs("div", { className: cx("nv-data-table", className), children: [(searchable || toolbar) && (_jsxs("div", { className: "nv-data-table__toolbar", children: [searchable && (_jsxs("div", { className: "nv-data-table__search", children: [_jsxs("label", { htmlFor: `${id}-search`, className: "nv-sr-only", children: ["Search ", label.toLowerCase()] }), _jsx(Input, { id: `${id}-search`, type: "search", icon: "search", placeholder: searchPlaceholder, value: query, onChange: (e) => {
+    return (_jsxs("div", { className: cx("nv-data-table", className), children: [(searchable || toolbar || selectable) && (_jsxs("div", { className: "nv-data-table__toolbar", children: [searchable && (_jsxs("div", { className: "nv-data-table__search", children: [_jsxs("label", { htmlFor: `${id}-search`, className: "nv-sr-only", children: ["Search ", label.toLowerCase()] }), _jsx(Input, { id: `${id}-search`, type: "search", icon: "search", placeholder: searchPlaceholder, value: query, onChange: (e) => {
                                     setQuery(e.target.value);
                                     setPage(0);
-                                } })] })), toolbar && _jsx("div", { className: "nv-data-table__tools", children: toolbar })] })), _jsx("div", { className: "nv-data-table__frame", children: _jsxs(Table, { label: label, children: [_jsx("thead", { children: _jsx("tr", { children: columns.map((c) => {
-                                    const active = sort?.key === c.key ? sort.direction : undefined;
-                                    return (_jsx("th", { scope: "col", "data-align": c.align, "aria-sort": active === "asc" ? "ascending" : active === "desc" ? "descending" : c.sortable ? "none" : undefined, children: c.sortable ? (_jsxs("button", { type: "button", className: "nv-data-table__sort", onClick: () => toggle(c.key), children: [c.header, _jsx(Icon, { name: active === "asc" ? "arrow-up" : active === "desc" ? "arrow-down" : "chevrons-up-down", "data-active": active ? "" : undefined })] })) : (c.header) }, c.key));
-                                }) }) }), _jsx("tbody", { children: rows.length ? (rows.map((row) => (_jsx("tr", { children: columns.map((c) => (_jsx("td", { "data-align": c.align, children: c.cell ? c.cell(row) : String(valueOf(row, c.key) ?? "") }, c.key))) }, rowKey(row))))) : (_jsx("tr", { className: "nv-data-table__empty-row", children: _jsx("td", { colSpan: columns.length, children: query ? (_jsx(EmptyState, { icon: "search", title: "No matches", description: `Nothing in ${label.toLowerCase()} matches “${query}”. Check the spelling, or search for something else.`, action: _jsx(Button, { size: "sm", onClick: () => setQuery(""), children: "Clear search" }) })) : ((empty ?? _jsx(EmptyState, { icon: "inbox", title: "Nothing here yet" }))) }) })) })] }) }), _jsxs("div", { className: "nv-data-table__footer", children: [_jsx("p", { "aria-live": "polite", className: "nv-data-table__count", children: sorted.length ? `${from}–${to} of ${sorted.length}` : "No rows" }), _jsxs("div", { className: "nv-data-table__pager", children: [_jsx(Select, { size: "sm", "aria-label": "Rows per page", value: String(pageSize), onChange: (e) => {
+                                } })] })), selectable && picked.length > 0 ? (_jsxs("div", { className: "nv-data-table__bulk", role: "group", "aria-label": "Selected rows", children: [_jsxs("span", { className: "nv-data-table__bulk-count", children: [picked.length, " selected"] }), bulkActions?.(picked, clearPicked), _jsx(Button, { size: "sm", variant: "ghost", onClick: clearPicked, children: "Clear" })] })) : (toolbar && _jsx("div", { className: "nv-data-table__tools", children: toolbar }))] })), _jsx("div", { className: "nv-data-table__frame", children: _jsxs(Table, { label: label, children: [_jsx("thead", { children: _jsxs("tr", { children: [selectable && (_jsx("th", { scope: "col", className: "nv-data-table__check", children: _jsx(Checkbox, { "aria-label": `Select all ${matchingKeys.length} ${label.toLowerCase()}`, checked: allState === true, indeterminate: allState === "mixed", disabled: matchingKeys.length === 0, onChange: toggleAll }) })), columns.map((c) => {
+                                        const active = sort?.key === c.key ? sort.direction : undefined;
+                                        return (_jsx("th", { scope: "col", "data-align": c.align, "aria-sort": active === "asc" ? "ascending" : active === "desc" ? "descending" : c.sortable ? "none" : undefined, children: c.sortable ? (_jsxs("button", { type: "button", className: "nv-data-table__sort", onClick: () => toggle(c.key), children: [c.header, _jsx(Icon, { name: active === "asc" ? "arrow-up" : active === "desc" ? "arrow-down" : "chevrons-up-down", "data-active": active ? "" : undefined })] })) : (c.header) }, c.key));
+                                    })] }) }), _jsx("tbody", { children: rows.length ? (rows.map((row) => {
+                                const key = rowKey(row);
+                                const isPicked = pickedSet.has(key);
+                                return (_jsxs("tr", { "data-selected": isPicked ? "" : undefined, children: [selectable && (_jsx("td", { className: "nv-data-table__check", children: _jsx(Checkbox, { "aria-label": `Select ${rowLabel ? rowLabel(row) : key}`, checked: isPicked, onChange: () => togglePick(key) }) })), columns.map((c) => (_jsx("td", { "data-align": c.align, children: c.cell ? c.cell(row) : String(valueOf(row, c.key) ?? "") }, c.key)))] }, key));
+                            })) : (_jsx("tr", { className: "nv-data-table__empty-row", children: _jsx("td", { colSpan: colCount, children: query ? (_jsx(EmptyState, { icon: "search", title: "No matches", description: `Nothing in ${label.toLowerCase()} matches “${query}”. Check the spelling, or search for something else.`, action: _jsx(Button, { size: "sm", onClick: () => setQuery(""), children: "Clear search" }) })) : ((empty ?? _jsx(EmptyState, { icon: "inbox", title: "Nothing here yet" }))) }) })) })] }) }), _jsxs("div", { className: "nv-data-table__footer", children: [_jsx("p", { "aria-live": "polite", className: "nv-data-table__count", children: sorted.length ? `${from}–${to} of ${sorted.length}` : "No rows" }), _jsxs("div", { className: "nv-data-table__pager", children: [_jsx(Select, { size: "sm", "aria-label": "Rows per page", value: String(pageSize), onChange: (e) => {
                                     setPageSize(Number(e.target.value));
                                     setPage(0);
                                 }, children: pageSizes.map((n) => (_jsxs("option", { value: n, children: [n, " per page"] }, n))) }), _jsx(Button, { size: "icon-sm", icon: "chevron-left", "aria-label": "Previous page", disabled: current === 0, onClick: () => setPage(current - 1) }), _jsxs("span", { className: "nv-data-table__page", children: ["Page ", current + 1, " of ", pages] }), _jsx(Button, { size: "icon-sm", icon: "chevron-right", "aria-label": "Next page", disabled: current >= pages - 1, onClick: () => setPage(current + 1) })] })] })] }));

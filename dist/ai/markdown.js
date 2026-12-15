@@ -1,18 +1,10 @@
 "use client";
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-import { useState } from "react";
+import {} from "react";
 import { cx } from "../lib/cx.js";
-import { Icon } from "../lib/icons.js";
 import { Citation } from "./sources.js";
-/** A code block with its language and a copy button. */
-export function CodeBlock({ code, language, className }) {
-    const [copied, setCopied] = useState(false);
-    return (_jsxs("div", { className: cx("nv-code", className), children: [_jsxs("div", { className: "nv-code__bar", children: [_jsx("span", { children: language || "code" }), _jsxs("button", { type: "button", className: "nv-code__copy", onClick: async () => {
-                            await navigator.clipboard?.writeText(code);
-                            setCopied(true);
-                            setTimeout(() => setCopied(false), 1500);
-                        }, children: [_jsx(Icon, { name: copied ? "check" : "copy" }), _jsx("span", { "aria-live": "polite", children: copied ? "Copied" : "Copy" })] })] }), _jsx("pre", { tabIndex: 0, children: _jsx("code", { children: code }) })] }));
-}
+import { CodeBlock } from "../components/code.js";
+export { CodeBlock };
 const SAFE_URL = /^(https?:|mailto:|\/|#)/i;
 /** Inline marks: `code`, **bold**, *italic*, [links](https://…) and citations like [1]. */
 function inline(text, sources, key) {

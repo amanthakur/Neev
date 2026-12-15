@@ -1,4 +1,12 @@
 import type { ComponentType } from "react";
+import breadcrumbs from "./breadcrumbs";
+import pagination from "./pagination";
+import menuDemo from "./menu";
+import pageHeader from "./page-header";
+import panelDemo from "./panel";
+import codeDemo from "./code";
+import tableTree from "./table-tree";
+import sortableList from "./sortable-list";
 import banner from "./banner";
 import sectionMessage from "./section-message";
 import inlineMessage from "./inline-message";
@@ -87,5 +95,6 @@ export const demos: Record<string, ComponentType> = {
   "calendar": calendarDemo, "date-picker": datePicker, "time-picker": timePicker, "date-time-picker": dateTimePicker, "combobox": combobox, "range": rangeDemo, "inline-edit": inlineEdit,
   "avatar": avatar, "avatar-group": avatarGroup, "image": imageDemo, "tile": tile, "object-icon": objectIcon, "lozenge": lozenge, "tag": tagDemo, "date-label": dateLabel, "spinner": spinner, "progress-bar": progressBar, "progress-dots": progressDots, "progress-tracker": progressTracker, "comment": commentDemo,
   "banner": banner, "section-message": sectionMessage, "inline-message": inlineMessage, "popup": popup, "inline-dialog": inlineDialog, "drawer": drawer, "spotlight": spotlight,
+  "breadcrumbs": breadcrumbs, "pagination": pagination, "menu": menuDemo, "page-header": pageHeader, "panel": panelDemo, "code": codeDemo, "table-tree": tableTree, "sortable-list": sortableList,
   "ai-rules": aiRules, "chatbot": chatbot, "assistant-chat": assistantChat, "chat-thread": chatThread, "chat-composer": chatComposer, "use-chat": useChatDemo, "markdown": markdown, "sources": sources, "approval-card": approvalCard, "confidence": confidence, "prompt-suggestions": promptSuggestions, "ai-indicators": aiIndicators,
 };

@@ -37,8 +37,17 @@ export type DataTableProps<T> = {
     empty?: ReactNode;
     /** Extra controls beside the search box. */
     toolbar?: ReactNode;
+    /** Adds a checkbox to each row and one in the header for all rows that match the search. */
+    selectable?: boolean;
+    selected?: string[];
+    defaultSelected?: string[];
+    onSelectionChange?: (keys: string[]) => void;
+    /** Buttons shown while rows are selected, like "Mark as shipped". `clear` empties the selection. */
+    bulkActions?: (keys: string[], clear: () => void) => ReactNode;
+    /** Names a row for its checkbox: "Select order #1042". Defaults to the row key. */
+    rowLabel?: (row: T) => string;
     className?: string;
 };
 /** A table people can search, sort and page through. Sortable headers are buttons and report
  *  aria-sort; the row count is announced as it changes. */
-export declare function DataTable<T>({ columns, data, rowKey, label, searchable, searchPlaceholder, pageSize: initialPageSize, pageSizes, initialSort, empty, toolbar, className, }: DataTableProps<T>): import("react").JSX.Element;
+export declare function DataTable<T>({ columns, data, rowKey, label, searchable, searchPlaceholder, pageSize: initialPageSize, pageSizes, initialSort, empty, toolbar, selectable, selected, defaultSelected, onSelectionChange, bulkActions, rowLabel, className, }: DataTableProps<T>): import("react").JSX.Element;

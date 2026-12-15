@@ -736,3 +736,44 @@
   font-size: var(--nv-text-sm);
   font-weight: 600;
 }
+
+/* ---------- Code block: lines, highlights, wrapping ---------- */
+.nv-code__lines {
+  display: grid;
+  min-width: max-content;
+}
+.nv-code[data-wrap] .nv-code__lines {
+  min-width: 0;
+}
+.nv-code[data-wrap] pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.nv-code__line {
+  display: flex;
+  margin: 0 -0.85rem;
+  padding: 0 0.85rem;
+}
+.nv-code__line[data-marked] {
+  background: color-mix(in srgb, var(--nv-accent) 12%, transparent);
+  box-shadow: inset 3px 0 0 var(--nv-accent);
+}
+.nv-code__num {
+  width: 2.5ch;
+  flex: none;
+  margin-right: 1.25ch;
+  color: var(--nv-ink-2);
+  text-align: right;
+  user-select: none;
+}
+.nv-code__text {
+  min-width: 0;
+}
+.nv-code-inline {
+  padding: 0.1em 0.35em;
+  border-radius: var(--nv-radius-xs);
+  background: var(--nv-surface-2);
+  color: var(--nv-ink);
+  font: 0.875em/1 var(--nv-font-mono);
+  overflow-wrap: anywhere;
+}

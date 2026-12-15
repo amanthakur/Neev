@@ -290,7 +290,27 @@ export function Dashboard() {
                 <DataTable label="All orders" columns={columns} data={orders} rowKey={(o) => o.id} searchPlaceholder="Search orders" initialSort={{ key: "date", direction: "desc" }} />
               </TabsPanel>
               <TabsPanel value="pending">
-                <DataTable label="Pending orders" columns={columns} data={pending} rowKey={(o) => o.id} searchPlaceholder="Search pending orders" />
+                <DataTable
+                  label="Pending orders"
+                  columns={columns}
+                  data={pending}
+                  rowKey={(o) => o.id}
+                  searchPlaceholder="Search pending orders"
+                  selectable
+                  rowLabel={(o) => `order ${o.id}`}
+                  bulkActions={(keys, clear) => (
+                    <Button
+                      size="sm"
+                      variant="primary"
+                      onClick={() => {
+                        toast.success(`${keys.length} ${keys.length === 1 ? "order" : "orders"} marked as shipped`);
+                        clear();
+                      }}
+                    >
+                      Mark as shipped
+                    </Button>
+                  )}
+                />
               </TabsPanel>
               <TabsPanel value="returns">
                 <div className="dashed">
