@@ -13,12 +13,14 @@ export type TooltipProps = {
   align?: Align;
   /** Milliseconds before it opens on hover. Keyboard focus opens it at once. */
   delay?: number;
+  /** Set false when the tooltip repeats the control's own name, so screen readers don't say it twice. */
+  describes?: boolean;
   className?: string;
 };
 
 /** A short hint on hover and keyboard focus. It describes the element it is attached to, so screen
  *  readers read it after the element's name. Escape hides it. */
-export function Tooltip({ content, children, side = "top", align = "center", delay = 300, className }: TooltipProps) {
+export function Tooltip({ content, children, side = "top", align = "center", delay = 300, describes = true, className }: TooltipProps) {
   const id = useId();
   const [open, setOpen] = useState(false);
   const anchor = useRef<HTMLSpanElement>(null);
@@ -49,7 +51,7 @@ export function Tooltip({ content, children, side = "top", align = "center", del
   }, [open]);
   const pos = usePosition(open, anchor, tip, { side, align, offset: 8 });
 
-  const described = [children.props["aria-describedby"], id].filter(Boolean).join(" ");
+  const described = [children.props["aria-describedby"], describes && id].filter(Boolean).join(" ") || undefined;
   return (
     <>
       <span
@@ -66,6 +68,7 @@ export function Tooltip({ content, children, side = "top", align = "center", del
         ref={tip}
         id={id}
         role="tooltip"
+        aria-hidden={describes ? undefined : true}
         popover="manual"
         hidden={!open}
         className={cx("nv-tooltip", className)}
