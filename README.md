@@ -66,15 +66,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 | --- | --- |
 | Foundations | Tokens for colour, type (7 headings, 3 body sizes, metrics, code), spacing (2–80px and negatives), radius, borders, elevation surfaces, shadows, layers, motion and breakpoints, with a guideline page for each |
 | Primitives | Box, Stack, Inline, Flex, Grid and GridItem, Bleed, Text, Heading, MetricText, Pressable, Link, FocusRing, VisuallyHidden, Portal, Show and Hide, useBreakpoint, useMediaQuery |
-| Forms and inputs | Button, Input, Textarea, Select, Combobox (search, groups, multi-select), Checkbox, RadioGroup, Switch, Range, Calendar, DatePicker, TimePicker, DateTimePicker, InlineEdit, FormLayout and Field, ThemeToggle |
-| Images and icons | Avatar, AvatarGroup, Image, Tile, ObjectIcon, Icon (85 icons) |
-| Labels | Badge, Lozenge, Tag and TagGroup, DateLabel |
-| Layout | SidebarLayout, TopBar, Page, PageHeader, Panel, Card |
-| Loading and status | Spinner, Skeleton, ProgressBar, ProgressDots, ProgressTracker |
-| Messages | Banner, SectionMessage, InlineMessage, Toast (also as flags), EmptyState |
-| Navigation | Breadcrumbs, Pagination, Tabs, Menu (MenuGroup, MenuSection, MenuItem) |
-| Overlays | Dialog (5 sizes, warning and danger), Drawer, Popup, InlineDialog, DropdownMenu, Tooltip, Spotlight tour |
-| Text and data | DataTable (search, sort, pages, row selection, bulk actions), Table, TableTree, SortableList, StatCard, LineChart, BarChart, Code, CodeBlock, Comment |
+| Forms and inputs | Button, ButtonGroup, Input, Textarea, Select, Combobox (search, groups, multi-select), Checkbox, RadioGroup, Switch, Range, Calendar, DatePicker, TimePicker, DateTimePicker, InlineEdit, CodeInput, Rating, FileUploader, FilterBar, FormLayout and Field, ThemeToggle |
+| Images and icons | Avatar, AvatarGroup, Image, Tile, ObjectIcon, FeaturedIcon, Icon (85 icons) |
+| Labels | Badge (dot, avatar, removable), BadgeGroup, Lozenge, Tag and TagGroup, DateLabel |
+| Layout | SidebarLayout, TopBar, Page, PageHeader, SectionHeader, Panel, Card, Divider |
+| Loading and status | Spinner, Skeleton, ProgressBar, ProgressCircle, Gauge, ProgressDots, ProgressTracker |
+| Messages | Banner, SectionMessage, InlineMessage, Toast (also as flags), NotificationList, EmptyState |
+| Navigation | Breadcrumbs, Pagination, Tabs, Menu (MenuGroup, MenuSection, MenuItem), TreeView |
+| Overlays | Dialog (5 sizes, warning and danger), Drawer, Popup, InlineDialog, DropdownMenu, ContextMenu, CommandMenu (⌘K), Tooltip, Spotlight tour |
+| Text and data | DataTable (search, sort, pages, row selection, bulk actions), Table, TableTree, SortableList, StatCard, LineChart, BarChart, DonutChart, ActivityFeed, Code, CodeBlock, Comment |
 | AI | Chatbot, AssistantChat, ChatThread, Message, ChatComposer, useChat, Markdown, SourceList, Citation, ApprovalCard, Confidence, PromptSuggestions, AiMark, AiLabel, AiStatus, Reasoning, AgentSteps, GeneratingBorder, AiButton, AiSkillTag, AiSuggestion, AiRules and AiRulePanel |
 | Also | ThemeProvider, ThemeScript, useTheme, tokens as CSS (`neev/tokens.css`) and JSON (`neev/tokens.json`) |
 

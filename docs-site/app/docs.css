@@ -806,3 +806,28 @@ code {
   margin: 0 0 var(--nv-space-s);
   padding-left: 1.1rem;
 }
+.demo-target {
+  display: grid;
+  min-height: 8rem;
+  place-items: center;
+  padding: 1rem;
+  border: 1px dashed var(--nv-line-strong);
+  border-radius: var(--nv-radius-lg);
+  color: var(--nv-ink-2);
+  text-align: center;
+}
+.demo-target:focus-visible {
+  outline: var(--nv-border-thick) solid var(--nv-accent);
+  outline-offset: 2px;
+}
+.f-levels {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1.25rem;
+  border: 1px solid var(--nv-line);
+  border-radius: var(--nv-radius-lg);
+  background: var(--nv-surface);
+}
+.f-levels p {
+  margin: 0;
+}

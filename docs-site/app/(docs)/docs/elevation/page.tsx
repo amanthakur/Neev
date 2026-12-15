@@ -78,6 +78,23 @@ export default function Elevation() {
         />
       </Section>
 
+      <Section title="Edges and small shadows" id="edges">
+        <p>
+          Cards in the page get a hairline and the faintest shadow, so they sit on the page rather than float. Things people press get a stronger edge and a
+          shadow that reads as a physical button.
+        </p>
+        <SpecTable
+          label="Edge and small shadow tokens"
+          head={["Token", "Use"]}
+          rows={[
+            [<code key="a">--nv-shadow-xs</code>, "Cards, fields and pickers at rest."],
+            [<code key="b">--nv-shadow-button</code>, "Secondary buttons, with --nv-line-strong as the edge."],
+            [<code key="c">--nv-shadow-button-fill</code>, "Primary and danger buttons: a soft drop and an inner highlight."],
+            [<code key="d">--nv-line-strong</code>, "The edge of anything pressable that has no fill."],
+          ]}
+        />
+      </Section>
+
       <Section title="Guidelines" id="guidelines">
         <DoDont
           doThis={<p>Raise only what people can pick up or open. Static content sits on the page with a hairline border.</p>}

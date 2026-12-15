@@ -7,6 +7,16 @@ follow [Semantic Versioning](https://semver.org/). Pin a release with `npm insta
 
 ### Changed
 
+- A cleaner look. Text has three levels: `--nv-ink`, `--nv-ink-2` and the new `--nv-ink-3`. **`--nv-ink-2` is now
+  darker** and is meant for descriptions and help; the old, lighter grey is `--nv-ink-3`, for times, captions and
+  placeholders. If you used `--nv-ink-2` for meta text, switch it to `--nv-ink-3`.
+- Cards have a hairline and `--nv-shadow-xs`. Secondary buttons have a stronger edge (`--nv-line-strong`) and
+  `--nv-shadow-button`; primary and danger buttons have `--nv-shadow-button-fill`. Fields and pickers have
+  `--nv-shadow-xs`.
+- Badge takes an info tone, a dot, an avatar, a rounded shape, three sizes and a remove button. StatCard takes a
+  featured icon, actions and a footer, and its change reads as a quieter bordered pill.
+- DonutChart's total shrinks to fit inside the ring.
+
 - Neev is now dense, like a work tool: body text is 14px and controls are 32px with a mouse (44px on touch). Every
   existing component moved to the new scale.
 - Spacing tokens are a new 14-step scale from `--nv-space-3xs` (2px) to `--nv-space-7xl` (80px). `--nv-space-l` is
@@ -15,6 +25,14 @@ follow [Semantic Versioning](https://semver.org/). Pin a release with `npm insta
   Labels, Layout, Loading, Messages, Navigation, Overlays, Status, Text and data, and AI.
 
 ### Added
+
+- New tokens: `--nv-ink-3`, `--nv-line-strong`, `--nv-shadow-xs`, `--nv-shadow-button`, `--nv-shadow-button-fill` and
+  `--nv-rating`.
+- FeaturedIcon, CommandMenu (⌘K), FileUploader, ButtonGroup, Divider, SectionHeader, FilterBar, ActivityFeed,
+  NotificationList, ProgressCircle, Gauge, DonutChart, TreeView, CodeInput, Rating, ContextMenu and BadgeGroup, each
+  with a docs page.
+- Example pages: Settings, Sign in and Page not found. The example dashboard has ⌘K search, notifications,
+  featured stat cards, a donut chart and an activity feed.
 
 - Foundations: type, weight and composite font tokens; negative spacing; border widths and the focus ring;
   elevation surfaces with hover and pressed states; an overflow shadow; layer tokens; motion durations, curves and

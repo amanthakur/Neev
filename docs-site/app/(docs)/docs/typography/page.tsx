@@ -119,6 +119,18 @@ export default function Typography() {
         />
       </Section>
 
+      <Section title="Three text levels" id="levels">
+        <div className="f-levels">
+          <p style={{ color: "var(--nv-ink)", fontWeight: 600 }}>Kabir Mehta asked to change his address</p>
+          <p style={{ color: "var(--nv-ink-2)" }}>Order NV-4818 hasn’t shipped yet, so the address can still change.</p>
+          <p style={{ color: "var(--nv-ink-3)", fontSize: "var(--nv-text-sm)" }}>Marketplace order, 8 minutes ago</p>
+        </div>
+        <p>
+          Primary <code>--nv-ink</code>, secondary <code>--nv-ink-2</code>, tertiary <code>--nv-ink-3</code>. Use the weight and the level together: a semibold title in ink, a
+          regular description in ink-2, small meta in ink-3. Never go lighter than ink-3 for text that people need to read.
+        </p>
+      </Section>
+
       <Section title="Using the tokens" id="tokens">
         <CodeBlock
           lang="css"
@@ -136,7 +148,7 @@ export default function Typography() {
       <Section title="Guidelines" id="guidelines">
         <ul>
           <li>Keep lines of body text under about 75 characters. Wide screens get wider margins, not longer lines.</li>
-          <li>Build hierarchy with size and weight first, colour last. Secondary text uses <code>--nv-ink-2</code>, which still passes 4.5:1.</li>
+          <li>Build hierarchy with size and weight first, colour last. Text has three levels: <code>--nv-ink</code> for what people read first, <code>--nv-ink-2</code> for descriptions and help, and <code>--nv-ink-3</code> for times, captions and placeholders. All three pass 4.5:1.</li>
           <li>Write in sentence case everywhere: titles, buttons, tabs, menu items. It is easier to read and to translate.</li>
           <li>Sizes are in rem, so text grows when people raise their browser’s text size. Layouts must survive 200% zoom.</li>
         </ul>

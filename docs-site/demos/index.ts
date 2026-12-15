@@ -1,4 +1,21 @@
 import type { ComponentType } from "react";
+import featuredIconDemo from "./featured-icon";
+import commandMenuDemo from "./command-menu";
+import fileUploaderDemo from "./file-uploader";
+import buttonGroupDemo from "./button-group";
+import dividerDemo from "./divider";
+import sectionHeaderDemo from "./section-header";
+import filterBarDemo from "./filter-bar";
+import activityFeedDemo from "./activity-feed";
+import notificationListDemo from "./notification-list";
+import progressCircleDemo from "./progress-circle";
+import gaugeDemo from "./gauge";
+import donutChartDemo from "./donut-chart";
+import treeViewDemo from "./tree-view";
+import codeInputDemo from "./code-input";
+import ratingDemo from "./rating";
+import contextMenuDemo from "./context-menu";
+import badgeGroupDemo from "./badge-group";
 import generatingBorder from "./generating-border";
 import aiButton from "./ai-button";
 import aiSkillTag from "./ai-skill-tag";
@@ -102,4 +119,5 @@ export const demos: Record<string, ComponentType> = {
   "breadcrumbs": breadcrumbs, "pagination": pagination, "menu": menuDemo, "page-header": pageHeader, "panel": panelDemo, "code": codeDemo, "table-tree": tableTree, "sortable-list": sortableList,
   "generating-border": generatingBorder, "ai-button": aiButton, "ai-skill-tag": aiSkillTag, "ai-suggestion": aiSuggestion,
   "ai-rules": aiRules, "chatbot": chatbot, "assistant-chat": assistantChat, "chat-thread": chatThread, "chat-composer": chatComposer, "use-chat": useChatDemo, "markdown": markdown, "sources": sources, "approval-card": approvalCard, "confidence": confidence, "prompt-suggestions": promptSuggestions, "ai-indicators": aiIndicators,
+  "featured-icon": featuredIconDemo, "command-menu": commandMenuDemo, "file-uploader": fileUploaderDemo, "button-group": buttonGroupDemo, "divider": dividerDemo, "section-header": sectionHeaderDemo, "filter-bar": filterBarDemo, "activity-feed": activityFeedDemo, "notification-list": notificationListDemo, "progress-circle": progressCircleDemo, "gauge": gaugeDemo, "donut-chart": donutChartDemo, "tree-view": treeViewDemo, "code-input": codeInputDemo, "rating": ratingDemo, "context-menu": contextMenuDemo, "badge-group": badgeGroupDemo,
 };
