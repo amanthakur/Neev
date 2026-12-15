@@ -350,7 +350,7 @@
   place-items: center;
   padding: 0;
   border: 0;
-  border-radius: var(--nv-radius-pill);
+  border-radius: var(--nv-radius-md);
   background: none;
   color: var(--nv-ink-3);
   cursor: pointer;

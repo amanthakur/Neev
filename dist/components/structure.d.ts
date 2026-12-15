@@ -2,10 +2,12 @@ import { type ComponentProps, type ReactNode } from "react";
 export type ButtonGroupProps = ComponentProps<"div"> & {
     /** Names the group, like "Text alignment" or "Date range". */
     label: string;
+    /** Sets the size of every button inside. */
+    size?: "xs" | "sm" | "md" | "lg" | "xl";
 };
 /** Buttons joined into one control, for related actions or views: "Day / Week / Month", or
  *  "Bold / Italic / Underline". Put Button elements inside; mark the current one with aria-pressed. */
-export declare function ButtonGroup({ label, className, ...props }: ButtonGroupProps): import("react").JSX.Element;
+export declare function ButtonGroup({ label, size, className, ...props }: ButtonGroupProps): import("react").JSX.Element;
 export type DividerProps = {
     /** Text in the middle of the line, like "or" or "Older". */
     children?: ReactNode;

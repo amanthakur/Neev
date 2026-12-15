@@ -1,41 +1,62 @@
+/* Segmented control: a few options side by side, one chosen. ThemeToggle is one too. */
 .nv-segmented {
   display: inline-flex;
   width: fit-content;
-  padding: 3px;
-  border-radius: var(--nv-radius-pill);
+  max-width: 100%;
+  height: var(--nv-c-h);
+  box-sizing: border-box;
+  padding: 2px;
+  border: 1px solid var(--nv-line);
+  border-radius: var(--nv-radius-md);
   background: var(--nv-surface-2);
+}
+.nv-segmented[data-full] {
+  display: flex;
+  width: 100%;
 }
 .nv-segmented > button {
   display: inline-flex;
-  height: 2rem;
+  min-width: 0;
+  flex: 1 1 auto;
   align-items: center;
-  gap: 0.375rem;
-  padding: 0 0.55rem;
+  justify-content: center;
+  gap: var(--nv-c-gap);
+  padding: 0 calc(var(--nv-c-px) - 0.25rem);
   border: 0;
-  border-radius: var(--nv-radius-pill);
+  border-radius: var(--nv-radius-sm);
   background: none;
-  color: var(--nv-ink-3);
-  font: 400 var(--nv-text-sm)/1 var(--nv-font-sans);
+  color: var(--nv-ink-2);
+  font: 500 var(--nv-c-text)/1 var(--nv-font-sans);
+  white-space: nowrap;
   cursor: pointer;
   transition:
     background-color var(--nv-dur-fast) var(--nv-ease),
     color var(--nv-dur-fast) var(--nv-ease);
 }
-@media (pointer: coarse) {
-  .nv-segmented > button {
-    height: 2.5rem;
-  }
-}
-.nv-segmented > button:hover {
+.nv-segmented > button:hover:not(:disabled) {
   color: var(--nv-ink);
 }
-.nv-segmented > button[aria-pressed="true"] {
+.nv-segmented > button:focus-visible {
+  outline: var(--nv-border-thick) solid var(--nv-accent);
+  outline-offset: -2px;
+}
+.nv-segmented > button[aria-pressed="true"],
+.nv-segmented > button[aria-checked="true"] {
   background: var(--nv-seg-on);
   color: var(--nv-ink);
   font-weight: 600;
-  box-shadow: var(--nv-e2);
+  box-shadow: var(--nv-shadow-xs), inset 0 0 0 1px var(--nv-line);
+}
+.nv-segmented > button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
 }
 .nv-segmented .nv-icon {
-  width: 1rem;
-  height: 1rem;
+  width: var(--nv-c-icon);
+  height: var(--nv-c-icon);
+  flex: none;
+}
+.nv-segmented > button > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }

@@ -219,14 +219,15 @@ export const shared = {
   "space-neg-2xl": "-1.5rem",
   "space-neg-3xl": "-2rem",
 
-  // Radius grows with the size of the thing. Neev is rounder than most systems on purpose.
-  "radius-xs": "4px", // checkboxes, keyboard keys, small badges
-  "radius-sm": "6px", // lozenges, tags, menu items, tooltips
-  "radius-md": "10px", // fields and other controls
-  "radius-lg": "14px", // cards, menus, popups
-  "radius-xl": "20px", // dialogs, drawers, page sections
-  "radius-2xl": "28px", // large media
-  "radius-pill": "999px", // buttons, avatars, chips
+  // Radius grows with the size of the thing. Corners are tight, so a screen full of controls reads
+  // as a tool, not a toy: 6px on every control, 12px on what holds them.
+  "radius-xs": "3px", // checkboxes, keyboard keys, small badges
+  "radius-sm": "4px", // lozenges, tags, menu items, tooltips, segments
+  "radius-md": "6px", // buttons, fields and every other control
+  "radius-lg": "12px", // cards, menus, popups
+  "radius-xl": "16px", // dialogs, drawers, page sections
+  "radius-2xl": "24px", // large media
+  "radius-pill": "999px", // badges, avatars, chips, switches
   "radius-tile": "25%", // tiles and object icons: scales with their size
 
   // Borders.
@@ -234,10 +235,34 @@ export const shared = {
   "border-thick": "2px", // selected cards, focus rings, the current tab
   "focus-ring": "0 0 0 2px var(--nv-bg), 0 0 0 4px var(--nv-accent)",
 
-  // Controls are 32px with a mouse and 44px on touch screens (see the coarse pointer rule).
+  // One height scale for every control: 24, 28, 32, 40 and 48px. Each step has its own padding,
+  // gap, icon and text size, so a small button, a small field and a small select line up.
+  // On touch screens every step is at least 44px (see the coarse pointer rule).
+  "control-h-xs": "1.5rem",
+  "control-h-sm": "1.75rem",
   "control-h": "2rem",
-  "control-h-sm": "1.5rem",
   "control-h-lg": "2.5rem",
+  "control-h-xl": "3rem",
+  "control-px-xs": "0.5rem",
+  "control-px-sm": "0.625rem",
+  "control-px": "0.75rem",
+  "control-px-lg": "1rem",
+  "control-px-xl": "1.25rem",
+  "control-gap-xs": "0.25rem",
+  "control-gap-sm": "0.25rem",
+  "control-gap": "0.375rem",
+  "control-gap-lg": "0.5rem",
+  "control-gap-xl": "0.5rem",
+  "control-icon-xs": "0.75rem",
+  "control-icon-sm": "0.875rem",
+  "control-icon": "1rem",
+  "control-icon-lg": "1rem",
+  "control-icon-xl": "1.25rem",
+  "control-text-xs": "0.75rem",
+  "control-text-sm": "0.75rem",
+  "control-text": "0.875rem",
+  "control-text-lg": "0.875rem",
+  "control-text-xl": "1rem",
 
   // Elevation shadows by role. They always pair with the surface of the same name.
   "shadow-raised": "var(--nv-e1)",

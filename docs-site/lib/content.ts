@@ -277,7 +277,7 @@ export const pages: DocPage[] = [
         extends: "<button>, or <a> when href is set",
         rows: [
           { name: "variant", type: '"primary" | "secondary" | "ghost" | "danger" | "link"', default: '"secondary"', description: "Primary is a dark fill for the main action. Secondary turns purple on hover." },
-          { name: "size", type: '"sm" | "md" | "lg" | "icon" | "icon-sm"', default: '"md"', description: "Heights come from --nv-control-h, which grows to 44px on touch screens." },
+          { name: "size", type: '"xs" | "sm" | "md" | "lg" | "xl" | "icon-xs" | "icon-sm" | "icon" | "icon-lg" | "icon-xl"', default: '"md"', description: "24, 28, 32, 40 or 48px tall; the icon sizes are square. Every size is at least 44px on touch screens. Leave it out inside a sized ButtonGroup or ActionBar." },
           { name: "icon / iconEnd", type: "IconName", description: "An icon before or after the label." },
           { name: "loading", type: "boolean", default: "false", description: "Shows a spinner, disables the button and sets aria-busy." },
           { name: "href", type: "string", description: "Renders a link that looks like a button. Use it when the action goes to another page." },
@@ -293,7 +293,7 @@ export const pages: DocPage[] = [
     group: "Forms and inputs",
     description: "A single-line text field. Input, Textarea and Select share one look.",
     imports: ["Input", "Label"],
-    props: [{ component: "Input", extends: "<input>", rows: [{ name: "icon", type: "IconName", description: "An icon inside the field, at the start, like search." }, { name: "aria-invalid", type: "boolean", description: "Turns the border red. Pair it with a message that says how to fix the value." }, className] }],
+    props: [{ component: "Input", extends: "<input>", rows: [{ name: "icon", type: "IconName", description: "An icon inside the field, at the start, like search." }, { name: "size", type: '"xs" | "sm" | "md" | "lg" | "xl"', default: '"md"', description: "Matches Button heights, so a field and its button line up." }, { name: "aria-invalid", type: "boolean", description: "Turns the border red. Pair it with a message that says how to fix the value." }, className] }],
     accessibility: ["Every field needs a label: <Label htmlFor>, or Field from Form layout. Placeholder text is not a label."],
   },
   {
@@ -310,7 +310,7 @@ export const pages: DocPage[] = [
     group: "Forms and inputs",
     description: "The browser's own select, styled. It is the most accessible choice and the best one on phones.",
     imports: ["Select", "Label"],
-    props: [{ component: "Select", extends: "<select>", rows: [{ name: "size", type: '"sm" | "md"', default: '"md"', description: "sm is a pill, for toolbars and table footers." }, { name: "children", type: "<option> and <optgroup>", description: "Native options." }, className] }],
+    props: [{ component: "Select", extends: "<select>", rows: [{ name: "size", type: '"xs" | "sm" | "md" | "lg" | "xl"', default: '"md"', description: "Matches Button heights. Use sm in toolbars and table footers." }, { name: "children", type: "<option> and <optgroup>", description: "Native options." }, className] }],
     notes: ["className goes on the wrapper; every other prop goes on the <select>."],
   },
   {

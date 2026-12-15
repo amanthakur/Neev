@@ -3,7 +3,7 @@ import { cx } from "../lib/cx.js";
 import { Icon } from "../lib/icons.js";
 /** A button, or a link styled as one when you pass `href`. Icon-only buttons need an aria-label. */
 export function Button(props) {
-    const { variant = "secondary", size = "md", icon, iconEnd, loading = false, className, children, ...rest } = props;
+    const { variant = "secondary", size, icon, iconEnd, loading = false, className, children, ...rest } = props;
     const inner = (_jsxs(_Fragment, { children: [loading ? _jsx(Icon, { name: "loader", className: "nv-spin" }) : icon && _jsx(Icon, { name: icon }), children, iconEnd && _jsx(Icon, { name: iconEnd })] }));
     const classes = cx("nv-button", className);
     if (rest.href !== undefined) {

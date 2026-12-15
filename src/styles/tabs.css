@@ -16,7 +16,7 @@
 }
 .nv-tabs__list[data-variant="pill"] {
   padding: 3px;
-  border-radius: var(--nv-radius-pill);
+  border-radius: var(--nv-radius-md);
   background: var(--nv-surface-2);
 }
 .nv-tabs__list[data-variant="line"] {
@@ -34,7 +34,7 @@
     width 300ms var(--nv-ease-travel);
 }
 .nv-tabs__list[data-variant="pill"] .nv-tabs__indicator {
-  border-radius: var(--nv-radius-pill);
+  border-radius: var(--nv-radius-sm);
   background: var(--nv-seg-on);
   box-shadow: var(--nv-e2);
 }
@@ -51,7 +51,7 @@
   height: calc(var(--nv-control-h) - 0.25rem);
   padding: 0 1rem;
   border: 0;
-  border-radius: var(--nv-radius-pill);
+  border-radius: var(--nv-radius-sm);
   background: none;
   color: var(--nv-ink-2);
   font: 400 var(--nv-text-md)/1 var(--nv-font-sans);

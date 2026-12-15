@@ -161,7 +161,7 @@
   gap: var(--nv-space-s);
   margin-left: auto;
   padding: var(--nv-space-2xs) var(--nv-space-2xs) var(--nv-space-2xs) var(--nv-space-m);
-  border-radius: var(--nv-radius-pill);
+  border-radius: var(--nv-radius-lg);
   background: var(--nv-accent-soft);
 }
 .nv-data-table__bulk-count {

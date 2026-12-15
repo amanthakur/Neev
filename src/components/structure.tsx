@@ -9,12 +9,14 @@ import { Icon } from "../lib/icons.tsx";
 export type ButtonGroupProps = ComponentProps<"div"> & {
   /** Names the group, like "Text alignment" or "Date range". */
   label: string;
+  /** Sets the size of every button inside. */
+  size?: "xs" | "sm" | "md" | "lg" | "xl";
 };
 
 /** Buttons joined into one control, for related actions or views: "Day / Week / Month", or
  *  "Bold / Italic / Underline". Put Button elements inside; mark the current one with aria-pressed. */
-export function ButtonGroup({ label, className, ...props }: ButtonGroupProps) {
-  return <div role="group" aria-label={label} className={cx("nv-button-group", className)} {...props} />;
+export function ButtonGroup({ label, size, className, ...props }: ButtonGroupProps) {
+  return <div role="group" aria-label={label} className={cx("nv-button-group", className)} data-size={size} {...props} />;
 }
 
 /* ---------- Divider ---------- */

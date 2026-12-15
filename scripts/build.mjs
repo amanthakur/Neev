@@ -42,8 +42,9 @@ ${vars(dark, "      ")}
   }
   @media (pointer: coarse) {
     :root {
-      --nv-control-h: 2.75rem;
+      --nv-control-h-xs: 2.75rem;
       --nv-control-h-sm: 2.75rem;
+      --nv-control-h: 2.75rem;
       --nv-control-h-lg: 2.75rem;
     }
   }

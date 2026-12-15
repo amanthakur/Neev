@@ -1,10 +1,12 @@
 import type { ComponentProps, ReactNode } from "react";
 import { type IconName } from "../lib/icons.tsx";
 export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger" | "link";
-export type ButtonSize = "sm" | "md" | "lg" | "icon" | "icon-sm";
+/** Heights 24, 28, 32, 40 and 48px. The icon sizes are square, for icon-only buttons. */
+export type ButtonSize = "xs" | "sm" | "md" | "lg" | "xl" | "icon-xs" | "icon-sm" | "icon" | "icon-lg" | "icon-xl";
 type Common = {
     /** primary: the main action, a dark fill. secondary: everything else. ghost: quiet toolbar actions. danger: cannot be undone. */
     variant?: ButtonVariant;
+    /** Leave it out inside a ButtonGroup or ActionBar that has a size, so the button takes the group's. */
     size?: ButtonSize;
     /** An icon before the label. */
     icon?: IconName;

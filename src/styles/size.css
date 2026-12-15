@@ -1,0 +1,47 @@
+/* ---------- Control sizes ----------
+   Every control reads its height, padding, gap, icon and text size from --nv-c-*. A control
+   with data-size sets them; anything inside inherits them, so a ButtonGroup or ActionBar with a
+   size passes it to its buttons. Other components that use data-size for their own scale (Dialog,
+   Badge, FeaturedIcon) are not listed here, so a small dialog never shrinks its buttons. */
+:root {
+  --nv-c-h: var(--nv-control-h);
+  --nv-c-px: var(--nv-control-px);
+  --nv-c-gap: var(--nv-control-gap);
+  --nv-c-icon: var(--nv-control-icon);
+  --nv-c-text: var(--nv-control-text);
+}
+:is(.nv-button, .nv-select, .nv-field, .nv-field-wrap, .nv-button-group, .nv-segmented, .nv-action-bar, .nv-token-input, .nv-underline-nav)[data-size] {
+  --nv-c-h: var(--nv-control-h);
+  --nv-c-px: var(--nv-control-px);
+  --nv-c-gap: var(--nv-control-gap);
+  --nv-c-icon: var(--nv-control-icon);
+  --nv-c-text: var(--nv-control-text);
+}
+:is(.nv-button, .nv-select, .nv-field, .nv-field-wrap, .nv-button-group, .nv-segmented, .nv-action-bar, .nv-token-input, .nv-underline-nav):is([data-size="xs"], [data-size="icon-xs"]) {
+  --nv-c-h: var(--nv-control-h-xs);
+  --nv-c-px: var(--nv-control-px-xs);
+  --nv-c-gap: var(--nv-control-gap-xs);
+  --nv-c-icon: var(--nv-control-icon-xs);
+  --nv-c-text: var(--nv-control-text-xs);
+}
+:is(.nv-button, .nv-select, .nv-field, .nv-field-wrap, .nv-button-group, .nv-segmented, .nv-action-bar, .nv-token-input, .nv-underline-nav):is([data-size="sm"], [data-size="icon-sm"]) {
+  --nv-c-h: var(--nv-control-h-sm);
+  --nv-c-px: var(--nv-control-px-sm);
+  --nv-c-gap: var(--nv-control-gap-sm);
+  --nv-c-icon: var(--nv-control-icon-sm);
+  --nv-c-text: var(--nv-control-text-sm);
+}
+:is(.nv-button, .nv-select, .nv-field, .nv-field-wrap, .nv-button-group, .nv-segmented, .nv-action-bar, .nv-token-input, .nv-underline-nav):is([data-size="lg"], [data-size="icon-lg"]) {
+  --nv-c-h: var(--nv-control-h-lg);
+  --nv-c-px: var(--nv-control-px-lg);
+  --nv-c-gap: var(--nv-control-gap-lg);
+  --nv-c-icon: var(--nv-control-icon-lg);
+  --nv-c-text: var(--nv-control-text-lg);
+}
+:is(.nv-button, .nv-select, .nv-field, .nv-field-wrap, .nv-button-group, .nv-segmented, .nv-action-bar, .nv-token-input, .nv-underline-nav):is([data-size="xl"], [data-size="icon-xl"]) {
+  --nv-c-h: var(--nv-control-h-xl);
+  --nv-c-px: var(--nv-control-px-xl);
+  --nv-c-gap: var(--nv-control-gap-xl);
+  --nv-c-icon: var(--nv-control-icon-xl);
+  --nv-c-text: var(--nv-control-text-xl);
+}

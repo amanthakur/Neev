@@ -5,8 +5,8 @@ import { cx } from "../lib/cx.js";
 import { Icon } from "../lib/icons.js";
 /** Buttons joined into one control, for related actions or views: "Day / Week / Month", or
  *  "Bold / Italic / Underline". Put Button elements inside; mark the current one with aria-pressed. */
-export function ButtonGroup({ label, className, ...props }) {
-    return _jsx("div", { role: "group", "aria-label": label, className: cx("nv-button-group", className), ...props });
+export function ButtonGroup({ label, size, className, ...props }) {
+    return _jsx("div", { role: "group", "aria-label": label, className: cx("nv-button-group", className), "data-size": size, ...props });
 }
 /** A line between groups of content. With text, it names what follows. Prefer space to lines;
  *  use a divider when space alone doesn't show where one group ends. */

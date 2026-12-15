@@ -364,7 +364,7 @@
 .nv-button-group {
   display: inline-flex;
   width: fit-content;
-  border-radius: var(--nv-radius-pill);
+  border-radius: var(--nv-radius-md);
   box-shadow: var(--nv-shadow-xs);
 }
 .nv-button-group > .nv-button {
@@ -375,12 +375,10 @@
   margin-left: -1px;
 }
 .nv-button-group > .nv-button:first-child {
-  padding-left: var(--nv-space-l);
-  border-radius: var(--nv-radius-pill) 0 0 var(--nv-radius-pill);
+  border-radius: var(--nv-radius-md) 0 0 var(--nv-radius-md);
 }
 .nv-button-group > .nv-button:last-child {
-  padding-right: var(--nv-space-l);
-  border-radius: 0 var(--nv-radius-pill) var(--nv-radius-pill) 0;
+  border-radius: 0 var(--nv-radius-md) var(--nv-radius-md) 0;
 }
 .nv-button-group > .nv-button:active:not(:disabled) {
   transform: none;

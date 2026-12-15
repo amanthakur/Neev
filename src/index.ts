@@ -5,7 +5,7 @@ export { ThemeProvider, ThemeScript, useTheme, type Theme } from "./lib/theme.ts
 export { useReducedMotion } from "./lib/hooks.ts";
 
 export { Button, type ButtonProps, type ButtonLinkProps, type ButtonVariant, type ButtonSize } from "./components/button.tsx";
-export { Label, Input, Textarea, Select, type InputProps, type SelectProps } from "./components/field.tsx";
+export { Label, Input, Textarea, Select, type InputProps, type SelectProps, type ControlSize } from "./components/field.tsx";
 export { Checkbox, RadioGroup, Radio, Switch, type CheckboxProps, type RadioGroupProps, type RadioProps, type SwitchProps } from "./components/choice.tsx";
 export { Badge, type BadgeTone, type BadgeProps } from "./components/badge.tsx";
 export { Card, CardHeader, CardBody, CardFooter, type CardProps } from "./components/card.tsx";

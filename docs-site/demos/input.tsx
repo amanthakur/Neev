@@ -1,6 +1,6 @@
 "use client";
 
-import { Input, Label } from "neev";
+import { Button, Input, Label, Text } from "neev";
 
 export default function InputDemo() {
   return (
@@ -17,6 +17,15 @@ export default function InputDemo() {
         <Label htmlFor="email">Email</Label>
         <Input id="email" type="email" defaultValue="hello@" aria-invalid aria-describedby="email-error" />
         <p id="email-error" className="demo-error">Enter the whole email address, like hello@example.com.</p>
+      </div>
+      <div className="demo-field">
+        <Text tone="muted">Every size lines up with the button of the same size.</Text>
+        {(["xs", "sm", "md", "lg", "xl"] as const).map((size) => (
+          <div key={size} className="demo-row">
+            <Input size={size} icon="search" placeholder={`Search, ${size}`} aria-label={`Search, ${size}`} />
+            <Button size={size}>Search</Button>
+          </div>
+        ))}
       </div>
     </div>
   );

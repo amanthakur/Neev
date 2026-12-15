@@ -71,7 +71,7 @@
   height: 2rem;
   padding: 0 0.75rem;
   border: 0;
-  border-radius: var(--nv-radius-pill);
+  border-radius: var(--nv-radius-md);
   background: var(--nv-fill);
   color: var(--nv-fill-ink);
   font: 600 var(--nv-text-sm)/1 var(--nv-font-sans);

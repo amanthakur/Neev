@@ -345,7 +345,7 @@
   margin: -0.25rem -0.5rem 0 0;
   padding: 0;
   border: 0;
-  border-radius: var(--nv-radius-pill);
+  border-radius: var(--nv-radius-md);
   background: none;
   color: var(--nv-ink-3);
   cursor: pointer;
