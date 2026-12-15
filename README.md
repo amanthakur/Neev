@@ -1,7 +1,8 @@
 # Neev
 
-A free, open-source design system for dashboards and apps, written from scratch in React. Install it from GitHub,
-import the components you need, and change anything with CSS.
+A free, open-source design system for AI-native work apps, written from scratch in React. About 140 components,
+foundations and AI patterns with full guidelines. Install it from GitHub, import what you need, and change anything
+with CSS.
 
 Neev is Hindi for foundation. It grew out of the design system behind
 [Aman’s portfolio](https://www.amanux.online/design-system/): neutral greys carry the interface, and one purple marks
@@ -63,10 +64,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 | Group | Components |
 | --- | --- |
-| Basic | Button, Input, Textarea, Select, Label, Checkbox, RadioGroup and Radio, Switch, Badge, Card, Dialog, DropdownMenu, Tabs, Tooltip, Toast |
-| Dashboard | SidebarLayout, TopBar, StatCard, DataTable, LineChart, BarChart, EmptyState, Skeleton, FormLayout and Field, Table, ThemeToggle |
-| AI | Chatbot, AssistantChat, ChatThread, Message, ChatComposer, useChat, Markdown, SourceList, Citation, ApprovalCard, Confidence, PromptSuggestions, AiMark, AiLabel, AiStatus, Reasoning, AgentSteps, AiRules and AiRulePanel |
-| Also | Icon (55 icons), ThemeProvider, ThemeScript, useTheme, tokens as CSS (`neev/tokens.css`) and JSON (`neev/tokens.json`) |
+| Foundations | Tokens for colour, type (7 headings, 3 body sizes, metrics, code), spacing (2–80px and negatives), radius, borders, elevation surfaces, shadows, layers, motion and breakpoints, with a guideline page for each |
+| Primitives | Box, Stack, Inline, Flex, Grid and GridItem, Bleed, Text, Heading, MetricText, Pressable, Link, FocusRing, VisuallyHidden, Portal, Show and Hide, useBreakpoint, useMediaQuery |
+| Forms and inputs | Button, Input, Textarea, Select, Combobox (search, groups, multi-select), Checkbox, RadioGroup, Switch, Range, Calendar, DatePicker, TimePicker, DateTimePicker, InlineEdit, FormLayout and Field, ThemeToggle |
+| Images and icons | Avatar, AvatarGroup, Image, Tile, ObjectIcon, Icon (85 icons) |
+| Labels | Badge, Lozenge, Tag and TagGroup, DateLabel |
+| Layout | SidebarLayout, TopBar, Page, PageHeader, Panel, Card |
+| Loading and status | Spinner, Skeleton, ProgressBar, ProgressDots, ProgressTracker |
+| Messages | Banner, SectionMessage, InlineMessage, Toast (also as flags), EmptyState |
+| Navigation | Breadcrumbs, Pagination, Tabs, Menu (MenuGroup, MenuSection, MenuItem) |
+| Overlays | Dialog (5 sizes, warning and danger), Drawer, Popup, InlineDialog, DropdownMenu, Tooltip, Spotlight tour |
+| Text and data | DataTable (search, sort, pages, row selection, bulk actions), Table, TableTree, SortableList, StatCard, LineChart, BarChart, Code, CodeBlock, Comment |
+| AI | Chatbot, AssistantChat, ChatThread, Message, ChatComposer, useChat, Markdown, SourceList, Citation, ApprovalCard, Confidence, PromptSuggestions, AiMark, AiLabel, AiStatus, Reasoning, AgentSteps, GeneratingBorder, AiButton, AiSkillTag, AiSuggestion, AiRules and AiRulePanel |
+| Also | ThemeProvider, ThemeScript, useTheme, tokens as CSS (`neev/tokens.css`) and JSON (`neev/tokens.json`) |
 
 The [example dashboard](https://amanthakur.github.io/Neev/examples/dashboard/) uses the basic and dashboard
 components, with a chatbot in the corner. The [example AI assistant](https://amanthakur.github.io/Neev/examples/assistant/)
@@ -109,8 +119,8 @@ To try it without a model, use `createMockResponder({ text: "Hello" })`. The
 - **Accessible.** Keyboard and screen reader support on every component, following the WAI-ARIA patterns. Text meets
   WCAG AA contrast in both themes; a test checks every token pair. Charts carry a hidden data table and can be read
   point by point with the arrow keys.
-- **Touch and motion.** Controls are 40px tall with a mouse and 44px on touch screens. Animation stops for people who
-  ask for reduced motion.
+- **Dense, for work.** 14px body text and 32px controls with a mouse, 44px controls on touch screens. Animation stops
+  for people who ask for reduced motion.
 - **Server components.** Interactive components are marked `"use client"`, so you can import them anywhere in the
   Next.js App Router.
 

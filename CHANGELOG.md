@@ -5,7 +5,34 @@ follow [Semantic Versioning](https://semver.org/). Pin a release with `npm insta
 
 ## Unreleased
 
+### Changed
+
+- Neev is now dense, like a work tool: body text is 14px and controls are 32px with a mouse (44px on touch). Every
+  existing component moved to the new scale.
+- Spacing tokens are a new 14-step scale from `--nv-space-3xs` (2px) to `--nv-space-7xl` (80px). `--nv-space-l` is
+  now 16px, and `--nv-space-xs` is 6px. Radius steps are smaller to suit the denser controls.
+- The docs are grouped like a full design system: Foundations, Primitives, Forms and inputs, Images and icons,
+  Labels, Layout, Loading, Messages, Navigation, Overlays, Status, Text and data, and AI.
+
 ### Added
+
+- Foundations: type, weight and composite font tokens; negative spacing; border widths and the focus ring;
+  elevation surfaces with hover and pressed states; an overflow shadow; layer tokens; motion durations, curves and
+  named transitions; breakpoints; an information tone; AI gradient, glow and duration. Guideline pages for colour,
+  typography, spacing, elevation, motion, radius and border, grid and breakpoints, iconography, accessibility and
+  writing.
+- Primitives: Box, Stack, Inline, Flex, Grid, GridItem, Bleed, Text, Heading, MetricText, Pressable, Link, FocusRing,
+  VisuallyHidden, Portal, Show, Hide, useBreakpoint and useMediaQuery.
+- Forms: Calendar, DatePicker, TimePicker, DateTimePicker, Combobox, Range and InlineEdit.
+- Images, labels and status: Avatar, AvatarGroup, Image, Tile, ObjectIcon, Lozenge, Tag, TagGroup, DateLabel,
+  Spinner, ProgressBar, ProgressDots, ProgressTracker and Comment.
+- Messages and overlays: Banner, SectionMessage, InlineMessage, Popup, InlineDialog, Drawer and Spotlight. Dialog has
+  xl and full sizes and warning and danger looks; toasts take two actions and a bold look, to work as flags.
+- Navigation and data: Breadcrumbs, Pagination, MenuGroup, MenuSection, MenuItem, Page, PageHeader, Panel, Code,
+  TableTree and SortableList. CodeBlock has line numbers and highlighted lines. DataTable selects rows, with bulk
+  actions.
+- AI: GeneratingBorder, AiButton, AiSkillTag and AiSuggestion, and a rewritten Designing for AI guide with eight rules.
+- 30 icons.
 
 - AI components for AI-native apps, built by hand like the rest:
   - `Chatbot`: a help assistant that opens from a corner button and leaves the page usable.
