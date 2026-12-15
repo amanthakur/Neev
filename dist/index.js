@@ -60,3 +60,4 @@ export { ButtonGroup, Divider, SectionHeader, FilterBar } from "./components/str
 export { ActivityFeed, NotificationList } from "./components/feeds.js";
 export { ProgressCircle, Gauge, DonutChart } from "./components/rings.js";
 export { TreeView } from "./components/tree-view.js";
+export { CodeInput, Rating, ContextMenu, BadgeGroup } from "./components/small-inputs.js";

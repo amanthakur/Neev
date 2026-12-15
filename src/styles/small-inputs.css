@@ -1,0 +1,150 @@
+/* ---------- Code input ---------- */
+.nv-code-input {
+  display: flex;
+  gap: var(--nv-space-s);
+}
+.nv-code-input__box {
+  width: 3rem;
+  height: 3.5rem;
+  box-sizing: border-box;
+  padding: 0;
+  border: var(--nv-border-thin) solid var(--nv-control-line);
+  border-radius: var(--nv-radius-md);
+  background: var(--nv-surface);
+  color: var(--nv-ink);
+  box-shadow: var(--nv-shadow-xs);
+  font: 600 1.75rem / 1 var(--nv-font-mono);
+  text-align: center;
+  caret-color: var(--nv-accent);
+  transition:
+    border-color var(--nv-motion-hover),
+    box-shadow var(--nv-motion-hover);
+}
+.nv-code-input__box:focus {
+  border-color: var(--nv-accent);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--nv-accent) 28%, transparent);
+}
+.nv-code-input[data-invalid] .nv-code-input__box {
+  border-color: var(--nv-danger);
+}
+.nv-code-input__box:disabled {
+  background: var(--nv-surface-2);
+  opacity: 0.6;
+}
+@media (max-width: 400px) {
+  .nv-code-input { gap: var(--nv-space-xs); }
+  .nv-code-input__box { width: 2.5rem; height: 3rem; font-size: 1.4rem; }
+}
+
+/* ---------- Rating ---------- */
+.nv-rating {
+  --size: 1.25rem;
+  display: inline-flex;
+  gap: 2px;
+}
+.nv-rating[data-size="sm"] { --size: 1rem; }
+.nv-rating[data-size="lg"] { --size: 1.75rem; }
+.nv-rating__star {
+  position: relative;
+  display: grid;
+  width: var(--size);
+  height: var(--size);
+}
+.nv-rating__star > .nv-icon {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  fill: var(--nv-surface-2);
+  stroke: var(--nv-line-strong);
+  stroke-width: 1.25;
+}
+.nv-rating__star > .nv-rating__on {
+  fill: var(--nv-rating);
+  stroke: var(--nv-rating);
+  clip-path: inset(0 calc(100% - var(--fill, 0%)) 0 0);
+}
+.nv-rating__choice {
+  cursor: pointer;
+  transition: transform var(--nv-motion-press);
+}
+.nv-rating__choice:hover {
+  transform: scale(1.12);
+}
+.nv-rating__choice:has(input:focus-visible) {
+  border-radius: var(--nv-radius-xs);
+  outline: var(--nv-border-thick) solid var(--nv-accent);
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  .nv-rating__choice { padding: 0.25rem; }
+}
+
+/* ---------- Context menu ---------- */
+.nv-context-menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+}
+.nv-context-area:focus-visible {
+  border-radius: var(--nv-radius-md);
+  outline: var(--nv-border-thick) solid var(--nv-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Badge group ---------- */
+.nv-badge-group {
+  --tone: var(--nv-accent);
+  --soft: var(--nv-accent-soft);
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  gap: var(--nv-space-s);
+  padding: 3px var(--nv-space-s) 3px 3px;
+  border: var(--nv-border-thin) solid color-mix(in srgb, var(--tone) 22%, transparent);
+  border-radius: var(--nv-radius-pill);
+  background: var(--soft);
+  color: var(--tone);
+  font: var(--nv-weight-medium) var(--nv-text-sm) / 1.3 var(--nv-font-sans);
+  text-decoration: none;
+}
+.nv-badge-group[data-end] {
+  padding: 3px 3px 3px var(--nv-space-m);
+}
+.nv-badge-group[data-tone="neutral"] { --tone: var(--nv-ink-2); --soft: var(--nv-surface-2); }
+.nv-badge-group[data-tone="info"] { --tone: var(--nv-info); --soft: var(--nv-info-soft); }
+.nv-badge-group[data-tone="success"] { --tone: var(--nv-success); --soft: var(--nv-success-soft); }
+.nv-badge-group[data-tone="warning"] { --tone: var(--nv-warning); --soft: var(--nv-warning-soft); }
+.nv-badge-group[data-tone="danger"] { --tone: var(--nv-danger); --soft: var(--nv-danger-soft); }
+.nv-badge-group__badge {
+  flex: none;
+  padding: 1px var(--nv-space-s);
+  border: var(--nv-border-thin) solid color-mix(in srgb, var(--tone) 22%, transparent);
+  border-radius: var(--nv-radius-pill);
+  background: var(--nv-surface);
+  box-shadow: var(--nv-shadow-xs);
+  font-weight: var(--nv-weight-semibold);
+}
+.nv-badge-group__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nv-badge-group__arrow {
+  width: 0.85rem;
+  height: 0.85rem;
+  flex: none;
+  transition: translate var(--nv-motion-press);
+}
+:is(a, button).nv-badge-group {
+  border-style: solid;
+  cursor: pointer;
+}
+:is(a, button).nv-badge-group:hover .nv-badge-group__arrow {
+  translate: 2px 0;
+}
+:is(a, button).nv-badge-group:focus-visible {
+  outline: var(--nv-border-thick) solid var(--nv-accent);
+  outline-offset: 2px;
+}

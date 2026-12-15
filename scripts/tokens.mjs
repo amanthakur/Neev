@@ -13,6 +13,7 @@ export const light = {
   "ink-3": "#6a6a69",
   line: "#e6e6e6", // hairlines
   "line-strong": "#d6d6d5", // edges of cards and secondary buttons
+  rating: "#b47b00", // filled stars, 3:1 on light surfaces
   "control-line": "#8a8a8a", // borders of fields and secondary buttons (3:1)
   accent: "#7a3fb8", // the one purple: links, checked, selected, focus
   "accent-ink": "#ffffff", // text on accent
@@ -89,6 +90,7 @@ export const dark = {
   "ink-3": "#a3a3a3",
   line: "#2e2e2e",
   "line-strong": "#3a3a3a",
+  rating: "#f2bd4b",
   "control-line": "#7a7a7a",
   accent: "#b6a2fa",
   "accent-ink": "#141414",

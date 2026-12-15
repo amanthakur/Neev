@@ -55,6 +55,8 @@ const PAIRS: [string, string, number][] = [
   ["ink-3", "bg", 4.5],
   ["ink-3", "surface-2", 4.5],
   ["ink-2", "surface-2", 4.5],
+  ["rating", "surface", 3],
+  ["rating", "bg", 3],
   ["success-ink", "success", 4.5],
   ["warning-ink", "warning", 4.5],
   ["info", "surface", 4.5],

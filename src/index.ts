@@ -143,3 +143,4 @@ export { ButtonGroup, Divider, SectionHeader, FilterBar, type ButtonGroupProps, 
 export { ActivityFeed, NotificationList, type ActivityFeedProps, type ActivityItem, type NotificationListProps, type NotificationItem } from "./components/feeds.tsx";
 export { ProgressCircle, Gauge, DonutChart, type ProgressCircleProps, type GaugeProps, type DonutChartProps } from "./components/rings.tsx";
 export { TreeView, type TreeViewProps, type TreeNode } from "./components/tree-view.tsx";
+export { CodeInput, Rating, ContextMenu, BadgeGroup, type CodeInputProps, type RatingProps, type ContextMenuProps, type ContextMenuItem, type BadgeGroupProps } from "./components/small-inputs.tsx";
