@@ -8,6 +8,7 @@ export const FOUNDATIONS = [
   { slug: "colour", label: "Colour" },
   { slug: "typography", label: "Typography" },
   { slug: "spacing", label: "Spacing" },
+  { slug: "size", label: "Size" },
   { slug: "elevation", label: "Elevation" },
   { slug: "motion", label: "Motion" },
   { slug: "radius-and-border", label: "Radius and border" },

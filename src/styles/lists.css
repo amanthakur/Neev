@@ -266,7 +266,7 @@
 }
 
 /* ---------- Select panel ---------- */
-.nv-select-panel {
+.nv-popup.nv-select-panel {
   width: min(20rem, calc(100vw - 2rem));
   padding: 0;
 }

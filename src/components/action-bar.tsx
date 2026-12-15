@@ -34,7 +34,8 @@ const isDivider = (x: ActionBarItem): x is { id: string; divider: true } => "div
  *  panels where the space changes. Arrow keys move between buttons; Tab leaves the bar. */
 export function ActionBar({ items, label, size, className }: ActionBarProps) {
   const bar = useRef<HTMLDivElement>(null);
-  const sizes = useRef<{ button: number; divider: number; gap: number } | null>(null);
+  const sizes = useRef<{ widths: number[]; button: number; gap: number } | null>(null);
+  const measured = useRef("");
   const [shown, setShown] = useState(items.length);
   const [active, setActive] = useState(0);
   const signature = items.map((x) => x.id).join("|");
@@ -42,22 +43,26 @@ export function ActionBar({ items, label, size, className }: ActionBarProps) {
   useIsoLayoutEffect(() => {
     const el = bar.current;
     if (!el) return;
+    const outer = (node: HTMLElement) => {
+      const cs = getComputedStyle(node);
+      return node.getBoundingClientRect().width + parseFloat(cs.marginLeft) + parseFloat(cs.marginRight);
+    };
     const fit = () => {
-      if (!sizes.current) {
-        const button = el.querySelector<HTMLElement>(".nv-button");
-        const divider = el.querySelector<HTMLElement>(".nv-action-bar__divider");
-        const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
-        if (!button) return;
-        sizes.current = { button: button.offsetWidth, divider: divider?.offsetWidth ?? 1, gap };
+      if (measured.current !== signature) {
+        const kids = [...el.querySelectorAll<HTMLElement>(":scope > [data-index]")];
+        // Measure with everything in place; show it all first if some items are in the menu.
+        if (kids.length !== items.length) return setShown(items.length);
+        sizes.current = { widths: kids.map(outer), button: outer(kids.find((k) => !k.classList.contains("nv-action-bar__divider")) ?? kids[0]), gap: parseFloat(getComputedStyle(el).columnGap) || 0 };
+        measured.current = signature;
       }
-      const { button, divider, gap } = sizes.current;
+      if (!sizes.current) return;
+      const { widths, button, gap } = sizes.current;
       const width = el.clientWidth;
-      const widths = items.map((x) => (isDivider(x) ? divider : button) + gap);
-      const total = widths.reduce((a, b) => a + b, 0) - gap;
+      const total = widths.reduce((a, b) => a + b + gap, -gap);
       if (total <= width) return setShown(items.length);
       let room = width - button; // space for the More button
       let count = 0;
-      while (count < items.length && room - widths[count] >= 0) room -= widths[count++];
+      while (count < items.length && room - (widths[count] + gap) >= 0) room -= widths[count++] + gap;
       while (count > 0 && isDivider(items[count - 1])) count--;
       setShown(count);
     };
@@ -66,7 +71,7 @@ export function ActionBar({ items, label, size, className }: ActionBarProps) {
     ro.observe(el);
     return () => ro.disconnect();
      
-  }, [signature]);
+  }, [signature, shown]);
 
   const visible = items.slice(0, shown);
   const hidden = items.slice(shown).filter((x, i, all) => !(isDivider(x) && (i === 0 || i === all.length - 1)));
@@ -90,10 +95,10 @@ export function ActionBar({ items, label, size, className }: ActionBarProps) {
   return (
     <div ref={bar} role="toolbar" aria-label={label} className={cx("nv-action-bar", className)} data-size={size} onKeyDown={onKeyDown}>
       {visible.map((x, i) => {
-        if (isDivider(x)) return <span key={x.id} className="nv-action-bar__divider" aria-hidden="true" />;
+        if (isDivider(x)) return <span key={x.id} data-index={i} className="nv-action-bar__divider" aria-hidden="true" />;
         const index = order[i];
         return (
-          <span key={x.id} className="nv-action-bar__item">
+          <span key={x.id} data-index={i} className="nv-action-bar__item">
             <Tooltip content={x.label} describes={false}>
               <Button
                 variant="ghost"

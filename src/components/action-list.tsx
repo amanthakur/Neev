@@ -48,7 +48,7 @@ const isGroup = (x: ActionListItem | ActionListGroup): x is ActionListGroup => "
 function Leading({ leading }: { leading: ActionListItem["leading"] }) {
   if (!leading) return null;
   if (typeof leading === "string") return <Icon name={leading} className="nv-action-list__leading" />;
-  return <Avatar name={leading.avatar} src={leading.src} size="xs" decorative />;
+  return <Avatar name={leading.avatar} src={leading.src} size="sm" decorative />;
 }
 
 function Body({ item }: { item: ActionListItem }) {

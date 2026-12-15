@@ -7,6 +7,14 @@ follow [Semantic Versioning](https://semver.org/). Pin a release with `npm insta
 
 ### Changed
 
+- **One size scale for every control:** 24, 28, 32, 40 and 48px (`xs` to `xl`), each with its own padding, gap,
+  icon and text size. Button, Input, Select, ButtonGroup, SegmentedControl, ActionBar and TokenInput take the same
+  `size` names, so controls of one size line up. **Small is now 28px (it was 24px)**; use `xs` for the old height.
+  Every size is at least 44px on touch screens.
+- **Tighter corners:** controls 6px (`--nv-radius-md`, was 10px), cards and menus 12px (was 14px), dialogs 16px.
+  **Buttons are no longer pills.** Tabs, segmented controls and button groups follow.
+- Button only sets `data-size` when you pass `size`, so buttons inside a sized group take the group's size.
+
 - A cleaner look. Text has three levels: `--nv-ink`, `--nv-ink-2` and the new `--nv-ink-3`. **`--nv-ink-2` is now
   darker** and is meant for descriptions and help; the old, lighter grey is `--nv-ink-3`, for times, captions and
   placeholders. If you used `--nv-ink-2` for meta text, switch it to `--nv-ink-3`.
@@ -25,6 +33,12 @@ follow [Semantic Versioning](https://semver.org/). Pin a release with `npm insta
   Labels, Layout, Loading, Messages, Navigation, Overlays, Status, Text and data, and AI.
 
 ### Added
+
+- Tokens: `--nv-control-h-xs`, `--nv-control-h-xl`, and `--nv-control-px-*`, `--nv-control-gap-*`,
+  `--nv-control-icon-*`, `--nv-control-text-*` for every step. A Size page in Foundations.
+- ActionList, ActionBar, NavList, SegmentedControl, SelectPanel, TokenInput, UnderlineNav, Details, CounterLabel,
+  KeybindingHint, RelativeTime, CopyButton, Truncate, ConfirmationDialog and `useConfirm`, each with a docs page.
+- Tooltip takes `describes={false}` when it repeats the control's own name.
 
 - New tokens: `--nv-ink-3`, `--nv-line-strong`, `--nv-shadow-xs`, `--nv-shadow-button`, `--nv-shadow-button-fill` and
   `--nv-rating`.

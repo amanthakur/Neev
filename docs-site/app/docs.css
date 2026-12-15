@@ -831,3 +831,51 @@ code {
 .f-levels p {
   margin: 0;
 }
+.f-sizes {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.f-sizes__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.f-sizes__row > code {
+  width: 2rem;
+}
+.f-sizes__row > .nv-field-wrap {
+  width: 12rem;
+}
+.f-sizes__row > .nv-select {
+  width: 7rem;
+}
+.demo-split {
+  display: grid;
+  width: 100%;
+  gap: 1rem;
+  align-items: start;
+}
+@media (min-width: 768px) {
+  .demo-split {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.demo-resize {
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.25rem;
+  border: 1px dashed var(--nv-line-strong);
+  border-radius: var(--nv-radius-md);
+}
+.demo-range {
+  display: grid;
+  gap: 0.25rem;
+  max-width: 20rem;
+}
+.demo-help {
+  margin: 0;
+  color: var(--nv-ink-2);
+  font-size: var(--nv-text-sm);
+}

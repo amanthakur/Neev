@@ -1,4 +1,18 @@
 import type { ComponentType } from "react";
+import actionListDemo from "./action-list";
+import actionBarDemo from "./action-bar";
+import navListDemo from "./nav-list";
+import segmentedControlDemo from "./segmented-control";
+import selectPanelDemo from "./select-panel";
+import tokenInputDemo from "./token-input";
+import underlineNavDemo from "./underline-nav";
+import detailsDemo from "./details";
+import counterLabelDemo from "./counter-label";
+import keybindingHintDemo from "./keybinding-hint";
+import relativeTimeDemo from "./relative-time";
+import copyButtonDemo from "./copy-button";
+import truncateDemo from "./truncate";
+import confirmationDialogDemo from "./confirmation-dialog";
 import featuredIconDemo from "./featured-icon";
 import commandMenuDemo from "./command-menu";
 import fileUploaderDemo from "./file-uploader";
@@ -120,4 +134,5 @@ export const demos: Record<string, ComponentType> = {
   "generating-border": generatingBorder, "ai-button": aiButton, "ai-skill-tag": aiSkillTag, "ai-suggestion": aiSuggestion,
   "ai-rules": aiRules, "chatbot": chatbot, "assistant-chat": assistantChat, "chat-thread": chatThread, "chat-composer": chatComposer, "use-chat": useChatDemo, "markdown": markdown, "sources": sources, "approval-card": approvalCard, "confidence": confidence, "prompt-suggestions": promptSuggestions, "ai-indicators": aiIndicators,
   "featured-icon": featuredIconDemo, "command-menu": commandMenuDemo, "file-uploader": fileUploaderDemo, "button-group": buttonGroupDemo, "divider": dividerDemo, "section-header": sectionHeaderDemo, "filter-bar": filterBarDemo, "activity-feed": activityFeedDemo, "notification-list": notificationListDemo, "progress-circle": progressCircleDemo, "gauge": gaugeDemo, "donut-chart": donutChartDemo, "tree-view": treeViewDemo, "code-input": codeInputDemo, "rating": ratingDemo, "context-menu": contextMenuDemo, "badge-group": badgeGroupDemo,
+  "action-list": actionListDemo, "action-bar": actionBarDemo, "nav-list": navListDemo, "segmented-control": segmentedControlDemo, "select-panel": selectPanelDemo, "token-input": tokenInputDemo, "underline-nav": underlineNavDemo, "details": detailsDemo, "counter-label": counterLabelDemo, "keybinding-hint": keybindingHintDemo, "relative-time": relativeTimeDemo, "copy-button": copyButtonDemo, "truncate": truncateDemo, "confirmation-dialog": confirmationDialogDemo,
 };

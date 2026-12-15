@@ -64,17 +64,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 | Group | Components |
 | --- | --- |
-| Foundations | Tokens for colour, type (7 headings, 3 body sizes, metrics, code), spacing (2–80px and negatives), radius, borders, elevation surfaces, shadows, layers, motion and breakpoints, with a guideline page for each |
+| Foundations | Tokens for colour, type (7 headings, 3 body sizes, metrics, code), spacing (2–80px and negatives), five control sizes (24–48px), radius, borders, elevation surfaces, shadows, layers, motion and breakpoints, with a guideline page for each |
 | Primitives | Box, Stack, Inline, Flex, Grid and GridItem, Bleed, Text, Heading, MetricText, Pressable, Link, FocusRing, VisuallyHidden, Portal, Show and Hide, useBreakpoint, useMediaQuery |
-| Forms and inputs | Button, ButtonGroup, Input, Textarea, Select, Combobox (search, groups, multi-select), Checkbox, RadioGroup, Switch, Range, Calendar, DatePicker, TimePicker, DateTimePicker, InlineEdit, CodeInput, Rating, FileUploader, FilterBar, FormLayout and Field, ThemeToggle |
+| Forms and inputs | Button (5 sizes), ButtonGroup, SegmentedControl, CopyButton, Input, Textarea, Select, Combobox (search, groups, multi-select), Checkbox, RadioGroup, Switch, Range, Calendar, DatePicker, TimePicker, DateTimePicker, InlineEdit, CodeInput, Rating, FileUploader, FilterBar, SelectPanel, TokenInput, FormLayout and Field, ThemeToggle |
 | Images and icons | Avatar, AvatarGroup, Image, Tile, ObjectIcon, FeaturedIcon, Icon (85 icons) |
-| Labels | Badge (dot, avatar, removable), BadgeGroup, Lozenge, Tag and TagGroup, DateLabel |
-| Layout | SidebarLayout, TopBar, Page, PageHeader, SectionHeader, Panel, Card, Divider |
+| Labels | Badge (dot, avatar, removable), BadgeGroup, CounterLabel, KeybindingHint, Lozenge, Tag and TagGroup, DateLabel |
+| Layout | SidebarLayout, TopBar, Page, PageHeader, SectionHeader, Panel, Card, Divider, Details (accordion), ActionBar |
 | Loading and status | Spinner, Skeleton, ProgressBar, ProgressCircle, Gauge, ProgressDots, ProgressTracker |
 | Messages | Banner, SectionMessage, InlineMessage, Toast (also as flags), NotificationList, EmptyState |
-| Navigation | Breadcrumbs, Pagination, Tabs, Menu (MenuGroup, MenuSection, MenuItem), TreeView |
-| Overlays | Dialog (5 sizes, warning and danger), Drawer, Popup, InlineDialog, DropdownMenu, ContextMenu, CommandMenu (⌘K), Tooltip, Spotlight tour |
-| Text and data | DataTable (search, sort, pages, row selection, bulk actions), Table, TableTree, SortableList, StatCard, LineChart, BarChart, DonutChart, ActivityFeed, Code, CodeBlock, Comment |
+| Navigation | Breadcrumbs, Pagination, Tabs, Menu (MenuGroup, MenuSection, MenuItem), TreeView, ActionList, NavList, UnderlineNav |
+| Overlays | Dialog (5 sizes, warning and danger), Drawer, Popup, InlineDialog, DropdownMenu, ContextMenu, CommandMenu (⌘K), ConfirmationDialog and useConfirm, Tooltip, Spotlight tour |
+| Text and data | DataTable (search, sort, pages, row selection, bulk actions), Table, TableTree, SortableList, StatCard, LineChart, BarChart, DonutChart, ActivityFeed, RelativeTime, Truncate, Code, CodeBlock, Comment |
 | AI | Chatbot, AssistantChat, ChatThread, Message, ChatComposer, useChat, Markdown, SourceList, Citation, ApprovalCard, Confidence, PromptSuggestions, AiMark, AiLabel, AiStatus, Reasoning, AgentSteps, GeneratingBorder, AiButton, AiSkillTag, AiSuggestion, AiRules and AiRulePanel |
 | Also | ThemeProvider, ThemeScript, useTheme, tokens as CSS (`neev/tokens.css`) and JSON (`neev/tokens.json`) |
 

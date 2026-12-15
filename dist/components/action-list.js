@@ -11,7 +11,7 @@ function Leading({ leading }) {
         return null;
     if (typeof leading === "string")
         return _jsx(Icon, { name: leading, className: "nv-action-list__leading" });
-    return _jsx(Avatar, { name: leading.avatar, src: leading.src, size: "xs", decorative: true });
+    return _jsx(Avatar, { name: leading.avatar, src: leading.src, size: "sm", decorative: true });
 }
 function Body({ item }) {
     return (_jsxs(_Fragment, { children: [_jsx(Leading, { leading: item.leading }), _jsxs("span", { className: "nv-action-list__text", children: [_jsx("span", { className: "nv-action-list__label", children: item.label }), item.description && _jsx("span", { className: "nv-action-list__desc", children: item.description })] }), item.trailing && _jsx("span", { className: "nv-action-list__trailing", children: item.trailing })] }));
