@@ -1,4 +1,17 @@
 import type { ComponentType } from "react";
+import avatar from "./avatar";
+import avatarGroup from "./avatar-group";
+import imageDemo from "./image";
+import tile from "./tile";
+import objectIcon from "./object-icon";
+import lozenge from "./lozenge";
+import tagDemo from "./tag";
+import dateLabel from "./date-label";
+import spinner from "./spinner";
+import progressBar from "./progress-bar";
+import progressDots from "./progress-dots";
+import progressTracker from "./progress-tracker";
+import commentDemo from "./comment";
 import calendarDemo from "./calendar";
 import datePicker from "./date-picker";
 import timePicker from "./time-picker";
@@ -65,5 +78,6 @@ export const demos: Record<string, ComponentType> = {
   textarea, theme, toast, tooltip, "top-bar": topBar,
   "box": box, "stack": stack, "inline": inlineDemo, "flex": flex, "grid": gridDemo, "bleed": bleed, "text": textDemo, "heading": heading, "metric-text": metricText, "pressable": pressable, "link": linkDemo, "focus-ring": focusRing, "visually-hidden": visuallyHidden, "portal": portal, "responsive": responsive,
   "calendar": calendarDemo, "date-picker": datePicker, "time-picker": timePicker, "date-time-picker": dateTimePicker, "combobox": combobox, "range": rangeDemo, "inline-edit": inlineEdit,
+  "avatar": avatar, "avatar-group": avatarGroup, "image": imageDemo, "tile": tile, "object-icon": objectIcon, "lozenge": lozenge, "tag": tagDemo, "date-label": dateLabel, "spinner": spinner, "progress-bar": progressBar, "progress-dots": progressDots, "progress-tracker": progressTracker, "comment": commentDemo,
   "ai-rules": aiRules, "chatbot": chatbot, "assistant-chat": assistantChat, "chat-thread": chatThread, "chat-composer": chatComposer, "use-chat": useChatDemo, "markdown": markdown, "sources": sources, "approval-card": approvalCard, "confidence": confidence, "prompt-suggestions": promptSuggestions, "ai-indicators": aiIndicators,
 };

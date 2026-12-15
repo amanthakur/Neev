@@ -1,0 +1,116 @@
+.nv-comment {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--nv-space-s) var(--nv-space-m);
+  padding: var(--nv-space-xs);
+  border-radius: var(--nv-radius-md);
+  font: var(--nv-font-body);
+  transition: background-color var(--nv-motion-enter);
+}
+.nv-comment[data-highlighted] {
+  background: var(--nv-accent-soft);
+}
+.nv-comment[data-saving] .nv-comment__body {
+  opacity: 0.6;
+}
+.nv-comment__main {
+  display: grid;
+  min-width: 0;
+  gap: var(--nv-space-2xs);
+}
+.nv-comment__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--nv-space-2xs) var(--nv-space-s);
+  font: var(--nv-font-body-sm);
+}
+.nv-comment__author {
+  color: var(--nv-ink);
+  font: var(--nv-font-heading-xs);
+  text-decoration: none;
+}
+a.nv-comment__author:hover {
+  text-decoration: underline;
+}
+.nv-comment__role {
+  padding: 1px var(--nv-space-xs);
+  border-radius: var(--nv-radius-sm);
+  background: var(--nv-surface-2);
+  color: var(--nv-ink-2);
+  font-weight: var(--nv-weight-semibold);
+}
+.nv-comment__time,
+.nv-comment__edited {
+  color: var(--nv-ink-2);
+}
+.nv-comment__restricted {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nv-space-2xs);
+  color: var(--nv-ink-2);
+}
+.nv-comment__restricted .nv-icon {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+.nv-comment__body {
+  color: var(--nv-ink);
+  overflow-wrap: anywhere;
+}
+.nv-comment__body > :first-child { margin-top: 0; }
+.nv-comment__body > :last-child { margin-bottom: 0; }
+.nv-comment__actions,
+.nv-comment__error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nv-space-2xs) var(--nv-space-m);
+  font: var(--nv-font-body-sm);
+}
+.nv-comment__action {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--nv-ink-2);
+  font: inherit;
+  font-weight: var(--nv-weight-semibold);
+  cursor: pointer;
+}
+.nv-comment__action:hover {
+  color: var(--nv-ink);
+  text-decoration: underline;
+}
+.nv-comment__action[aria-pressed="true"] {
+  color: var(--nv-accent);
+}
+.nv-comment__action:focus-visible {
+  border-radius: 2px;
+  outline: var(--nv-border-thick) solid var(--nv-accent);
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  .nv-comment__action {
+    min-height: 2.75rem;
+  }
+}
+.nv-comment__state {
+  margin: 0;
+  color: var(--nv-ink-2);
+  font: var(--nv-font-body-sm);
+}
+.nv-comment__error {
+  color: var(--nv-danger);
+}
+.nv-comment__error .nv-icon {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+.nv-comment__error .nv-comment__action {
+  color: var(--nv-danger);
+}
+.nv-comment__replies {
+  display: grid;
+  gap: var(--nv-space-s);
+  margin-top: var(--nv-space-s);
+}

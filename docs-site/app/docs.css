@@ -756,3 +756,6 @@ code {
   border-radius: var(--nv-radius-sm);
   background: var(--nv-surface-2);
 }
+.demo-stack > .nv-button {
+  justify-self: start;
+}

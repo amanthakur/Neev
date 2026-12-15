@@ -118,3 +118,9 @@ export { Combobox, type ComboboxProps, type ComboboxOption } from "./components/
 export { Range, type RangeProps } from "./components/range.tsx";
 export { InlineEdit, type InlineEditProps } from "./components/inline-edit.tsx";
 export { formatDate, formatTime, parseTypedDate, parseTypedTime, todayISO, type ISODate } from "./lib/dates.ts";
+
+// Images, labels, loading and status.
+export { Avatar, AvatarGroup, Image, Tile, ObjectIcon, objectTypes, initials, type AvatarProps, type AvatarGroupProps, type AvatarSize, type Presence, type AvatarStatus, type ImageProps, type TileProps, type ObjectType } from "./components/images.tsx";
+export { Lozenge, Tag, TagGroup, DateLabel, type LozengeProps, type TagProps, type DateLabelProps, type LabelTone } from "./components/labels.tsx";
+export { Spinner, ProgressBar, ProgressDots, ProgressTracker, type SpinnerProps, type ProgressBarProps, type ProgressDotsProps, type TrackerStep } from "./components/progress.tsx";
+export { Comment, type CommentProps, type CommentAction } from "./components/comment.tsx";

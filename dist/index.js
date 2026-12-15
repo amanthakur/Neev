@@ -38,3 +38,8 @@ export { Combobox } from "./components/combobox.js";
 export { Range } from "./components/range.js";
 export { InlineEdit } from "./components/inline-edit.js";
 export { formatDate, formatTime, parseTypedDate, parseTypedTime, todayISO } from "./lib/dates.js";
+// Images, labels, loading and status.
+export { Avatar, AvatarGroup, Image, Tile, ObjectIcon, objectTypes, initials } from "./components/images.js";
+export { Lozenge, Tag, TagGroup, DateLabel } from "./components/labels.js";
+export { Spinner, ProgressBar, ProgressDots, ProgressTracker } from "./components/progress.js";
+export { Comment } from "./components/comment.js";

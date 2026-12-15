@@ -750,6 +750,250 @@ export const pages: DocPage[] = [
     ],
     accessibility: ["The read view is a button named “{value}, edit {label}”. After saving or cancelling, focus returns to it."],
   },
+
+  // ---------- Phase 3: images, labels, loading, status ----------
+  {
+    slug: "avatar",
+    title: "Avatar",
+    group: "Images and icons",
+    description: "A picture of a person or thing, or their initials when there is no picture. It can show presence and a status.",
+    imports: ["Avatar"],
+    props: [
+      {
+        component: "Avatar",
+        rows: [
+          { name: "name", type: "string", description: "Used for alt text, initials and a colour that stays the same for the same name." },
+          { name: "src", type: "string", description: "A photo. If it fails to load, initials show instead." },
+          { name: "size", type: '"xs" | "sm" | "md" | "lg" | "xl" | "2xl"', default: '"md"', description: "16, 24, 32, 40, 64 or 96px." },
+          { name: "appearance", type: '"circle" | "square"', default: '"circle"', description: "Circles are people; squares are things like teams and shops." },
+          { name: "presence", type: '"online" | "busy" | "focus" | "offline"', description: "A dot at the bottom; also said to screen readers." },
+          { name: "status", type: '"approved" | "declined" | "locked"', description: "A badge at the top for an outcome." },
+          { name: "href / onClick", type: "string / () => void", description: "Makes it a link or a button." },
+          { name: "decorative", type: "boolean", description: "Hides it from screen readers when the name is written next to it." },
+        ],
+      },
+    ],
+    accessibility: ["Presence and status are said with the name, like “Meera Joshi (online)”, never by colour alone."],
+  },
+  {
+    slug: "avatar-group",
+    title: "Avatar group",
+    group: "Images and icons",
+    description: "Several avatars together, overlapped or in a grid, with the rest folded into +N.",
+    imports: ["AvatarGroup"],
+    props: [
+      {
+        component: "AvatarGroup",
+        rows: [
+          { name: "people", type: "{ name, src?, href?, presence? }[]", description: "Who to show." },
+          { name: "max", type: "number", default: "5", description: "How many before +N. The +N shows the other names in a tooltip." },
+          { name: "appearance", type: '"stack" | "grid"', default: '"stack"', description: "Overlap to save space, or rows." },
+          { name: "size / label", type: "AvatarSize / string", description: "The size, and a name for the group read with the count." },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "image",
+    title: "Image",
+    group: "Images and icons",
+    description: "A picture that loads lazily, keeps its shape while loading, fails quietly, and can swap for a dark-theme version.",
+    imports: ["Image"],
+    props: [
+      {
+        component: "Image",
+        extends: "<img>",
+        rows: [
+          { name: "alt", type: "string", description: "Required. Say what matters in the picture; use \"\" only for decoration." },
+          { name: "srcDark", type: "string", description: "Shown when the system is in dark mode." },
+          { name: "aspectRatio", type: "string", description: "Like \"16 / 9\", so the page doesn't jump while it loads." },
+          { name: "radius / fit", type: '"0" … "2xl" / "cover" | "contain"', default: '"md" / "cover"', description: "Corners and cropping." },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "tile",
+    title: "Tile",
+    group: "Images and icons",
+    description: "A rounded square for an icon, an emoji or a logo: app icons, categories, file types.",
+    imports: ["Tile"],
+    props: [
+      {
+        component: "Tile",
+        rows: [
+          { name: "children", type: "ReactNode", description: "An Icon, an emoji or an <img>." },
+          { name: "size", type: '"xs" | "sm" | "md" | "lg" | "xl"', default: '"md"', description: "20 to 56px. The radius grows with it." },
+          { name: "background", type: '"neutral" | "accent" | "info" | "success" | "warning" | "danger" | "inverse" | "none"', default: '"neutral"', description: "The colour." },
+          { name: "label", type: "string", description: "Names it for screen readers. Leave out when the text beside it says the same." },
+          { name: "border", type: "boolean", description: "A hairline, for tiles on a matching background." },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "object-icon",
+    title: "Object icon",
+    group: "Images and icons",
+    description: "A coloured mark for a kind of thing, so people can tell orders, invoices and products apart in mixed lists.",
+    imports: ["ObjectIcon", "objectTypes"],
+    props: [
+      {
+        component: "ObjectIcon",
+        rows: [
+          { name: "type", type: '"order" | "invoice" | "product" | "customer" | "task" | "issue" | "page" | "report" | "folder" | "message" | "image" | "link"', description: "The kind of thing. Each has its own icon and colour." },
+          { name: "size / label", type: "TileProps[\"size\"] / string", default: '"sm"', description: "Size, and a name when no text says the type." },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "lozenge",
+    title: "Lozenge",
+    group: "Labels",
+    description: "A compact status like “In progress” or “Shipped”. One or two words.",
+    imports: ["Lozenge"],
+    props: [
+      {
+        component: "Lozenge",
+        extends: "<span>",
+        rows: [
+          { name: "tone", type: '"neutral" | "accent" | "info" | "success" | "warning" | "danger"', default: '"neutral"', description: "Success: done. Info: in progress. Accent: new. Warning: needs a look. Danger: failed or removed." },
+          { name: "bold", type: "boolean", default: "false", description: "Filled, for the one status that matters most on a screen." },
+          { name: "maxWidth", type: "string", default: '"12rem"', description: "Longer text is cut with an ellipsis." },
+        ],
+      },
+    ],
+    notes: ["Lozenge, Badge and Tag look alike but do different jobs: a lozenge is a status, a badge is a count, a tag is a category people add or remove."],
+  },
+  {
+    slug: "tag",
+    title: "Tag",
+    group: "Labels",
+    description: "A label people add, remove or follow, like a product category. Put several in a TagGroup.",
+    imports: ["Tag", "TagGroup"],
+    props: [
+      {
+        component: "Tag",
+        rows: [
+          { name: "children", type: "ReactNode", description: "The text." },
+          { name: "tone / icon", type: "LabelTone / IconName", description: "Colour and an icon at the start." },
+          { name: "href", type: "string", description: "Links to everything with the tag." },
+          { name: "onRemove", type: "() => void", description: "Shows a remove button named “Remove {text}”." },
+        ],
+      },
+      { component: "TagGroup", rows: [{ name: "label", type: "string", description: "Names the list." }, { name: "align", type: '"start" | "end"', default: '"start"', description: "Which side the tags wrap from." }] },
+    ],
+  },
+  {
+    slug: "date-label",
+    title: "Date label",
+    group: "Labels",
+    description: "A date as a compact label. Due dates turn amber on the day and red when overdue.",
+    imports: ["DateLabel"],
+    props: [
+      {
+        component: "DateLabel",
+        rows: [
+          { name: "value", type: "ISODate", description: "\"2026-12-18\"." },
+          { name: "due", type: "boolean", description: "Colours it by today's date and says “overdue” to screen readers." },
+          { name: "tone / locale / format", type: "…", description: "Set the colour yourself, and how the date is written." },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "spinner",
+    title: "Spinner",
+    group: "Loading",
+    description: "Shows that something is loading when you can't say how long it will take.",
+    imports: ["Spinner"],
+    props: [
+      {
+        component: "Spinner",
+        rows: [
+          { name: "size", type: '"xs" | "sm" | "md" | "lg" | "xl"', default: '"md"', description: "12 to 64px." },
+          { name: "appearance", type: '"inherit" | "accent" | "inverse"', default: '"inherit"', description: "Takes the text colour, the accent, or white on dark fills." },
+          { name: "label", type: "string", default: '"Loading"', description: "What is loading, said to screen readers." },
+        ],
+      },
+    ],
+    notes: ["Show nothing for the first second. For page content, a Skeleton shows the shape that is coming. For long tasks with a known end, use a ProgressBar."],
+  },
+  {
+    slug: "progress-bar",
+    title: "Progress bar",
+    group: "Loading",
+    description: "Shows how far a task has got: an upload, an import, a setup.",
+    imports: ["ProgressBar"],
+    props: [
+      {
+        component: "ProgressBar",
+        rows: [
+          { name: "value", type: "number", description: "From 0 to 1. Leave out while the amount is unknown, and the bar slides." },
+          { name: "label", type: "string", description: "Required. Names the task." },
+          { name: "showLabel", type: "boolean", description: "Shows the label and percentage above." },
+          { name: "appearance", type: '"default" | "success" | "danger" | "inverse"', default: '"default"', description: "Colour." },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "progress-dots",
+    title: "Progress dots",
+    group: "Status",
+    description: "Small dots for where you are in a short sequence, like onboarding cards or a tour.",
+    imports: ["ProgressDots"],
+    props: [
+      {
+        component: "ProgressDots",
+        rows: [
+          { name: "count / selected", type: "number", description: "How many steps, and the current one from 0." },
+          { name: "onSelect", type: "(index) => void", description: "Lets people jump to a step." },
+          { name: "label", type: "string", default: '"Step"', description: "Read as “{label} 2 of 4”." },
+          { name: "size", type: '"sm" | "md"', default: '"md"', description: "Dot size." },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "progress-tracker",
+    title: "Progress tracker",
+    group: "Status",
+    description: "The named steps of a process and where people are in it: checkout, setup, an order's journey.",
+    imports: ["ProgressTracker", "type TrackerStep"],
+    props: [
+      {
+        component: "ProgressTracker",
+        rows: [
+          { name: "steps", type: "TrackerStep[]", description: "{ id, label, status: \"done\" | \"current\" | \"todo\" | \"disabled\", href?, onClick? }. Done steps with a link or click let people go back." },
+          { name: "label", type: "string", default: '"Progress"', description: "Names the navigation." },
+        ],
+      },
+    ],
+    notes: ["On phones, only the current step's label shows; the others stay available to screen readers."],
+  },
+  {
+    slug: "comment",
+    title: "Comment",
+    group: "Text and data",
+    description: "One comment in a discussion, with author, time, actions, sending and error states, and replies.",
+    imports: ["Comment"],
+    props: [
+      {
+        component: "Comment",
+        rows: [
+          { name: "author", type: "{ name, src?, href? }", description: "Who wrote it." },
+          { name: "role / time / edited", type: "ReactNode / ReactNode / boolean", description: "Details next to the name. Use a <time> with dateTime for the time." },
+          { name: "restrictedTo", type: "string", description: "Says who can see it, with a lock." },
+          { name: "actions", type: "{ label, onClick, pressed? }[]", description: "Like, Reply, Edit." },
+          { name: "saving / error", type: "boolean / { message, actions }", description: "While it sends, and if it fails." },
+          { name: "replies", type: "ReactNode", description: "More Comment elements, indented." },
+          { name: "highlighted", type: "boolean", description: "Marks it when someone follows a link to it." },
+        ],
+      },
+    ],
+  },
   // ---------- AI ----------
   {
     slug: "ai-rules",

@@ -1,0 +1,249 @@
+/* ---------- Spinner ---------- */
+.nv-spinner {
+  --size: 1.5rem;
+  display: inline-grid;
+  width: var(--size);
+  height: var(--size);
+  flex: none;
+  place-items: center;
+  color: inherit;
+  vertical-align: middle;
+}
+.nv-spinner[data-size="xs"] { --size: 0.75rem; }
+.nv-spinner[data-size="sm"] { --size: 1rem; }
+.nv-spinner[data-size="lg"] { --size: 2.5rem; }
+.nv-spinner[data-size="xl"] { --size: 4rem; }
+.nv-spinner[data-appearance="accent"] { color: var(--nv-accent); }
+.nv-spinner[data-appearance="inverse"] { color: var(--nv-fill-ink); }
+.nv-spinner svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  animation: nv-spin 0.9s linear infinite;
+}
+.nv-spinner__track {
+  opacity: 0.18;
+}
+.nv-spinner__arc {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 42;
+  stroke-linecap: round;
+  transform-origin: center;
+  animation: nv-spinner-arc 1.8s var(--nv-ease-travel) infinite;
+}
+@keyframes nv-spinner-arc {
+  50% {
+    stroke-dashoffset: 18;
+    rotate: 135deg;
+  }
+  100% {
+    stroke-dashoffset: 42;
+    rotate: 360deg;
+  }
+}
+/* Spinning is the message, so it keeps going with reduced motion, but slower and without the
+   growing arc. */
+@media (prefers-reduced-motion: reduce) {
+  .nv-spinner svg { animation-duration: 2s; }
+  .nv-spinner__arc { animation: none; }
+}
+
+/* ---------- Progress bar ---------- */
+.nv-progress {
+  display: grid;
+  gap: var(--nv-space-xs);
+}
+.nv-progress__top {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--nv-space-s);
+  color: var(--nv-ink);
+  font: var(--nv-font-body-sm);
+}
+.nv-progress__pct {
+  color: var(--nv-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.nv-progress__track {
+  position: relative;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--nv-radius-pill);
+  background: var(--nv-surface-2);
+}
+.nv-progress__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--nv-accent);
+  transition: width var(--nv-motion-move);
+}
+.nv-progress[data-appearance="success"] .nv-progress__fill { background: var(--nv-success); }
+.nv-progress[data-appearance="danger"] .nv-progress__fill { background: var(--nv-danger); }
+.nv-progress[data-appearance="inverse"] .nv-progress__track { background: color-mix(in srgb, var(--nv-fill-ink) 25%, transparent); }
+.nv-progress[data-appearance="inverse"] .nv-progress__fill { background: var(--nv-fill-ink); }
+.nv-progress__track[data-indeterminate] .nv-progress__fill {
+  position: absolute;
+  width: 40%;
+  animation: nv-progress-slide 1.4s var(--nv-ease-travel) infinite;
+}
+@keyframes nv-progress-slide {
+  from { left: -40%; }
+  to { left: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nv-progress__track[data-indeterminate] .nv-progress__fill {
+    left: 0;
+    width: 100%;
+    animation: nv-pulse 2s ease-in-out infinite;
+  }
+}
+
+/* ---------- Progress dots ---------- */
+.nv-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nv-space-s);
+}
+.nv-dots__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--nv-radius-pill);
+  background: var(--nv-control-line);
+  transition:
+    width var(--nv-motion-enter),
+    background-color var(--nv-motion-hover);
+}
+.nv-dots[data-size="sm"] .nv-dots__dot {
+  width: 0.375rem;
+  height: 0.375rem;
+}
+.nv-dots__dot[data-current] {
+  width: 1.25rem;
+  background: var(--nv-accent);
+}
+.nv-dots[data-size="sm"] .nv-dots__dot[data-current] {
+  width: 0.875rem;
+}
+button.nv-dots__dot {
+  position: relative;
+  cursor: pointer;
+}
+/* A 24px press area around each small dot. */
+button.nv-dots__dot::after {
+  content: "";
+  position: absolute;
+  inset: -0.5rem -0.25rem;
+}
+button.nv-dots__dot:hover:not([data-current]) {
+  background: var(--nv-ink-2);
+}
+button.nv-dots__dot:focus-visible {
+  outline: var(--nv-border-thick) solid var(--nv-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Progress tracker ---------- */
+.nv-tracker ol {
+  display: grid;
+  grid-template-columns: repeat(var(--nv-tracker-count), minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nv-tracker__step {
+  position: relative;
+  min-width: 0;
+}
+/* The line to the next step, drawn from this marker's right edge. */
+.nv-tracker__step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 0.75rem;
+  left: calc(50% + 1rem);
+  right: calc(-50% + 1rem);
+  height: 2px;
+  border-radius: 1px;
+  background: var(--nv-line);
+}
+.nv-tracker__step[data-status="done"]:not(:last-child)::after {
+  background: var(--nv-accent);
+}
+.nv-tracker__link {
+  display: grid;
+  justify-items: center;
+  gap: var(--nv-space-xs);
+  width: 100%;
+  padding: 0 var(--nv-space-2xs);
+  border: 0;
+  background: none;
+  color: var(--nv-ink-2);
+  font: var(--nv-font-body-sm);
+  text-align: center;
+  text-decoration: none;
+}
+:is(a, button).nv-tracker__link {
+  cursor: pointer;
+}
+:is(a, button).nv-tracker__link:hover .nv-tracker__label {
+  text-decoration: underline;
+}
+:is(a, button).nv-tracker__link:focus-visible {
+  border-radius: var(--nv-radius-sm);
+  outline: var(--nv-border-thick) solid var(--nv-accent);
+  outline-offset: 2px;
+}
+.nv-tracker__marker {
+  display: grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  box-sizing: border-box;
+  place-items: center;
+  border: var(--nv-border-thick) solid var(--nv-control-line);
+  border-radius: 50%;
+  background: var(--nv-bg);
+  color: var(--nv-ink-2);
+  font: var(--nv-weight-semibold) var(--nv-text-sm) / 1 var(--nv-font-sans);
+}
+.nv-tracker__marker .nv-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+  stroke-width: 2.5;
+}
+.nv-tracker__step[data-status="done"] .nv-tracker__marker {
+  border-color: var(--nv-accent);
+  background: var(--nv-accent);
+  color: var(--nv-accent-ink);
+}
+.nv-tracker__step[data-status="done"] .nv-tracker__link {
+  color: var(--nv-ink);
+}
+.nv-tracker__step[data-status="current"] .nv-tracker__marker {
+  border-color: var(--nv-accent);
+  color: var(--nv-accent);
+  box-shadow: 0 0 0 4px var(--nv-accent-soft);
+}
+.nv-tracker__step[data-status="current"] .nv-tracker__link {
+  color: var(--nv-ink);
+  font-weight: var(--nv-weight-semibold);
+}
+.nv-tracker__step[data-status="disabled"] .nv-tracker__link {
+  opacity: 0.5;
+}
+.nv-tracker__label {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 480px) {
+  .nv-tracker__step:not([data-status="current"]) .nv-tracker__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
