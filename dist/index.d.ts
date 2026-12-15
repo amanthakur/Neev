@@ -52,3 +52,6 @@ export { FeaturedIcon, type FeaturedIconProps } from "./components/featured-icon
 export { CommandMenu, type CommandMenuProps, type CommandItem, type CommandGroup } from "./components/command-menu.tsx";
 export { FileUploader, formatBytes, type FileUploaderProps, type UploadItem } from "./components/file-uploader.tsx";
 export { ButtonGroup, Divider, SectionHeader, FilterBar, type ButtonGroupProps, type DividerProps, type SectionHeaderProps, type FilterBarProps, type AppliedFilter } from "./components/structure.tsx";
+export { ActivityFeed, NotificationList, type ActivityFeedProps, type ActivityItem, type NotificationListProps, type NotificationItem } from "./components/feeds.tsx";
+export { ProgressCircle, Gauge, DonutChart, type ProgressCircleProps, type GaugeProps, type DonutChartProps } from "./components/rings.tsx";
+export { TreeView, type TreeViewProps, type TreeNode } from "./components/tree-view.tsx";

@@ -57,3 +57,6 @@ export { FeaturedIcon } from "./components/featured-icon.js";
 export { CommandMenu } from "./components/command-menu.js";
 export { FileUploader, formatBytes } from "./components/file-uploader.js";
 export { ButtonGroup, Divider, SectionHeader, FilterBar } from "./components/structure.js";
+export { ActivityFeed, NotificationList } from "./components/feeds.js";
+export { ProgressCircle, Gauge, DonutChart } from "./components/rings.js";
+export { TreeView } from "./components/tree-view.js";
