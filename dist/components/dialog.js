@@ -27,7 +27,7 @@ export function DialogTrigger({ onClick, ...props }) {
             setOpen(true);
         }, ...props }));
 }
-export function DialogContent({ title, description, showClose = true, size = "md", className, children, ...props }) {
+export function DialogContent({ title, description, showClose = true, size = "md", appearance = "default", className, children, ...props }) {
     const { open, setOpen, titleId, descriptionId } = useDialog();
     const ref = useRef(null);
     const returnTo = useRef(null);
@@ -43,7 +43,7 @@ export function DialogContent({ title, description, showClose = true, size = "md
             dialog.close();
         }
     }, [open]);
-    return (_jsx("dialog", { ref: ref, className: cx("nv-dialog", className), "data-size": size, "aria-labelledby": titleId, "aria-describedby": description ? descriptionId : undefined, onClose: () => {
+    return (_jsx("dialog", { ref: ref, className: cx("nv-dialog", className), "data-size": size, "data-appearance": appearance !== "default" ? appearance : undefined, "aria-labelledby": titleId, "aria-describedby": description ? descriptionId : undefined, onClose: () => {
             setOpen(false);
             returnTo.current?.focus();
         }, onCancel: (e) => {
@@ -53,7 +53,7 @@ export function DialogContent({ title, description, showClose = true, size = "md
             // A click on the backdrop lands on the <dialog> itself, outside its inner box.
             if (e.target === e.currentTarget)
                 setOpen(false);
-        }, ...props, children: open && (_jsxs("div", { className: "nv-dialog__box", children: [_jsxs("div", { className: "nv-dialog__header", children: [_jsx("h2", { id: titleId, className: "nv-dialog__title", children: title }), description && (_jsx("p", { id: descriptionId, className: "nv-dialog__description", children: description }))] }), children, showClose && (_jsx("button", { type: "button", className: "nv-dialog__close", "aria-label": "Close", onClick: () => setOpen(false), children: _jsx(Icon, { name: "close" }) }))] })) }));
+        }, ...props, children: open && (_jsxs("div", { className: "nv-dialog__box", children: [_jsxs("div", { className: "nv-dialog__header", children: [_jsxs("h2", { id: titleId, className: "nv-dialog__title", children: [appearance !== "default" && _jsx(Icon, { name: appearance === "danger" ? "alert-circle" : "alert", className: "nv-dialog__title-icon" }), title] }), description && (_jsx("p", { id: descriptionId, className: "nv-dialog__description", children: description }))] }), children, showClose && (_jsx("button", { type: "button", className: "nv-dialog__close", "aria-label": "Close", onClick: () => setOpen(false), children: _jsx(Icon, { name: "close" }) }))] })) }));
 }
 /** The row of buttons at the bottom. Primary action last, so it sits on the right. */
 export function DialogFooter({ className, ...props }) {

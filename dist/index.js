@@ -43,3 +43,6 @@ export { Avatar, AvatarGroup, Image, Tile, ObjectIcon, objectTypes, initials } f
 export { Lozenge, Tag, TagGroup, DateLabel } from "./components/labels.js";
 export { Spinner, ProgressBar, ProgressDots, ProgressTracker } from "./components/progress.js";
 export { Comment } from "./components/comment.js";
+// Messages and overlays.
+export { Banner, SectionMessage, InlineMessage } from "./components/messages.js";
+export { Popup, InlineDialog, Drawer, Spotlight } from "./components/overlays.js";

@@ -53,10 +53,11 @@ function ToastCard({ item, paused }) {
         };
     }, [paused, duration, item.id]);
     const icon = ICON[tone];
-    return (_jsxs("li", { className: "nv-toast", "data-tone": tone, children: [icon && _jsx(Icon, { name: icon, className: "nv-toast__icon" }), _jsxs("div", { className: "nv-toast__text", children: [_jsx("p", { className: "nv-toast__title", children: item.title }), item.description && _jsx("p", { className: "nv-toast__description", children: item.description })] }), item.action && (_jsx("button", { type: "button", className: "nv-toast__action", onClick: () => {
-                    item.action?.onClick();
-                    toast.dismiss(item.id);
-                }, children: item.action.label })), _jsx("button", { type: "button", className: "nv-toast__close", "aria-label": "Dismiss", onClick: () => toast.dismiss(item.id), children: _jsx(Icon, { name: "close" }) })] }));
+    const actions = [...(item.action ? [item.action] : []), ...(item.actions ?? [])].slice(0, 2);
+    return (_jsxs("li", { className: "nv-toast", "data-tone": tone, "data-appearance": item.appearance === "bold" ? "bold" : undefined, "data-actions": actions.length > 1 ? "" : undefined, children: [icon && _jsx(Icon, { name: icon, className: "nv-toast__icon" }), _jsxs("div", { className: "nv-toast__text", children: [_jsx("p", { className: "nv-toast__title", children: item.title }), item.description && _jsx("p", { className: "nv-toast__description", children: item.description })] }), actions.length > 0 && (_jsx("div", { className: "nv-toast__actions", children: actions.map((a) => (_jsx("button", { type: "button", className: "nv-toast__action", onClick: () => {
+                        a.onClick();
+                        toast.dismiss(item.id);
+                    }, children: a.label }, a.label))) })), _jsx("button", { type: "button", className: "nv-toast__close", "aria-label": "Dismiss", onClick: () => toast.dismiss(item.id), children: _jsx(Icon, { name: "close" }) })] }));
 }
 /** Where toasts appear. Messages are read out by screen readers politely, without interrupting.
  *  Timers pause while the pointer or keyboard focus is on a toast. */

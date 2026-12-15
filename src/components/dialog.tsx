@@ -49,11 +49,13 @@ export type DialogContentProps = Omit<ComponentProps<"dialog">, "open" | "title"
   description?: ReactNode;
   /** The close button in the corner. */
   showClose?: boolean;
-  /** Width: sm 26rem, md 32rem, lg 42rem. */
-  size?: "sm" | "md" | "lg";
+  /** Width: sm 26rem, md 32rem, lg 42rem, xl 60rem. Full fills the screen, for editors and long forms. */
+  size?: "sm" | "md" | "lg" | "xl" | "full";
+  /** Warning and danger add an icon and colour to the title, for confirming risky actions. */
+  appearance?: "default" | "warning" | "danger";
 };
 
-export function DialogContent({ title, description, showClose = true, size = "md", className, children, ...props }: DialogContentProps) {
+export function DialogContent({ title, description, showClose = true, size = "md", appearance = "default", className, children, ...props }: DialogContentProps) {
   const { open, setOpen, titleId, descriptionId } = useDialog();
   const ref = useRef<HTMLDialogElement>(null);
   const returnTo = useRef<HTMLElement | null>(null);
@@ -74,6 +76,7 @@ export function DialogContent({ title, description, showClose = true, size = "md
       ref={ref}
       className={cx("nv-dialog", className)}
       data-size={size}
+      data-appearance={appearance !== "default" ? appearance : undefined}
       aria-labelledby={titleId}
       aria-describedby={description ? descriptionId : undefined}
       onClose={() => {
@@ -94,6 +97,7 @@ export function DialogContent({ title, description, showClose = true, size = "md
         <div className="nv-dialog__box">
           <div className="nv-dialog__header">
             <h2 id={titleId} className="nv-dialog__title">
+              {appearance !== "default" && <Icon name={appearance === "danger" ? "alert-circle" : "alert"} className="nv-dialog__title-icon" />}
               {title}
             </h2>
             {description && (

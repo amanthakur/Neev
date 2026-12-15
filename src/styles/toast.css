@@ -47,7 +47,7 @@
 .nv-toast[data-tone="success"] .nv-toast__icon { color: var(--nv-success); }
 .nv-toast[data-tone="error"] .nv-toast__icon { color: var(--nv-danger); }
 .nv-toast[data-tone="warning"] .nv-toast__icon { color: var(--nv-warning); }
-.nv-toast[data-tone="info"] .nv-toast__icon { color: var(--nv-accent); }
+.nv-toast[data-tone="info"] .nv-toast__icon { color: var(--nv-info); }
 .nv-toast__text {
   display: grid;
   flex: 1;
@@ -97,4 +97,50 @@
 .nv-toast__close .nv-icon {
   width: 1rem;
   height: 1rem;
+}
+
+.nv-toast__actions {
+  display: flex;
+  flex: none;
+  gap: var(--nv-space-xs);
+}
+/* With two actions, they move under the text so neither gets squeezed. */
+.nv-toast[data-actions] {
+  flex-wrap: wrap;
+}
+.nv-toast[data-actions] .nv-toast__text {
+  flex: 1 1 0;
+}
+.nv-toast[data-actions] .nv-toast__actions {
+  order: 3;
+  width: 100%;
+  padding-left: 1.85rem;
+}
+.nv-toast__actions .nv-toast__action + .nv-toast__action {
+  background: transparent;
+  color: var(--nv-ink);
+  box-shadow: inset 0 0 0 1px var(--nv-control-line);
+}
+
+/* Bold: filled with the tone. */
+.nv-toast[data-appearance="bold"][data-tone="neutral"] { background: var(--nv-fill); color: var(--nv-fill-ink); }
+.nv-toast[data-appearance="bold"][data-tone="success"] { background: var(--nv-success); color: var(--nv-success-ink); }
+.nv-toast[data-appearance="bold"][data-tone="error"] { background: var(--nv-danger); color: var(--nv-danger-ink); }
+.nv-toast[data-appearance="bold"][data-tone="warning"] { background: var(--nv-warning); color: var(--nv-warning-ink); }
+.nv-toast[data-appearance="bold"][data-tone="info"] { background: var(--nv-info); color: var(--nv-info-ink); }
+.nv-toast[data-appearance="bold"] :is(.nv-toast__icon, .nv-toast__description, .nv-toast__close) {
+  color: inherit;
+}
+.nv-toast[data-appearance="bold"] .nv-toast__description {
+  opacity: 0.9;
+}
+.nv-toast[data-appearance="bold"] .nv-toast__close:hover {
+  background: color-mix(in srgb, currentColor 15%, transparent);
+}
+.nv-toast[data-appearance="bold"] .nv-toast__action {
+  background: color-mix(in srgb, currentColor 18%, transparent);
+  color: inherit;
+}
+.nv-toast[data-appearance="bold"] .nv-toast__actions .nv-toast__action + .nv-toast__action {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent);
 }

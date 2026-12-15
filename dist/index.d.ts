@@ -40,3 +40,5 @@ export { Avatar, AvatarGroup, Image, Tile, ObjectIcon, objectTypes, initials, ty
 export { Lozenge, Tag, TagGroup, DateLabel, type LozengeProps, type TagProps, type DateLabelProps, type LabelTone } from "./components/labels.tsx";
 export { Spinner, ProgressBar, ProgressDots, ProgressTracker, type SpinnerProps, type ProgressBarProps, type ProgressDotsProps, type TrackerStep } from "./components/progress.tsx";
 export { Comment, type CommentProps, type CommentAction } from "./components/comment.tsx";
+export { Banner, SectionMessage, InlineMessage, type BannerProps, type SectionMessageProps, type InlineMessageProps, type MessageTone, type MessageAction } from "./components/messages.tsx";
+export { Popup, InlineDialog, Drawer, Spotlight, type PopupProps, type PopupTriggerProps, type InlineDialogProps, type DrawerProps, type SpotlightProps, type SpotlightStep } from "./components/overlays.tsx";

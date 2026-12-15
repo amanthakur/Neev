@@ -10,6 +10,10 @@ export type ToastOptions = {
   tone?: ToastTone;
   /** One button in the toast, like "Undo". */
   action?: { label: string; onClick: () => void };
+  /** Up to two buttons, for flags that need a choice: "View order", "Dismiss". */
+  actions?: { label: string; onClick: () => void }[];
+  /** Bold fills the toast with its tone, for the few messages people must not miss. */
+  appearance?: "subtle" | "bold";
   /** Milliseconds before it goes. Errors stay twice as long. Pass Infinity to keep it until closed. */
   duration?: number;
 };
@@ -69,24 +73,30 @@ function ToastCard({ item, paused }: { item: ToastItem; paused: boolean }) {
     };
   }, [paused, duration, item.id]);
   const icon = ICON[tone];
+  const actions = [...(item.action ? [item.action] : []), ...(item.actions ?? [])].slice(0, 2);
   return (
-    <li className="nv-toast" data-tone={tone}>
+    <li className="nv-toast" data-tone={tone} data-appearance={item.appearance === "bold" ? "bold" : undefined} data-actions={actions.length > 1 ? "" : undefined}>
       {icon && <Icon name={icon} className="nv-toast__icon" />}
       <div className="nv-toast__text">
         <p className="nv-toast__title">{item.title}</p>
         {item.description && <p className="nv-toast__description">{item.description}</p>}
       </div>
-      {item.action && (
-        <button
-          type="button"
-          className="nv-toast__action"
-          onClick={() => {
-            item.action?.onClick();
-            toast.dismiss(item.id);
-          }}
-        >
-          {item.action.label}
-        </button>
+      {actions.length > 0 && (
+        <div className="nv-toast__actions">
+          {actions.map((a) => (
+            <button
+              key={a.label}
+              type="button"
+              className="nv-toast__action"
+              onClick={() => {
+                a.onClick();
+                toast.dismiss(item.id);
+              }}
+            >
+              {a.label}
+            </button>
+          ))}
+        </div>
       )}
       <button type="button" className="nv-toast__close" aria-label="Dismiss" onClick={() => toast.dismiss(item.id)}>
         <Icon name="close" />

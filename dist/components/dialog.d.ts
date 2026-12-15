@@ -16,10 +16,12 @@ export type DialogContentProps = Omit<ComponentProps<"dialog">, "open" | "title"
     description?: ReactNode;
     /** The close button in the corner. */
     showClose?: boolean;
-    /** Width: sm 26rem, md 32rem, lg 42rem. */
-    size?: "sm" | "md" | "lg";
+    /** Width: sm 26rem, md 32rem, lg 42rem, xl 60rem. Full fills the screen, for editors and long forms. */
+    size?: "sm" | "md" | "lg" | "xl" | "full";
+    /** Warning and danger add an icon and colour to the title, for confirming risky actions. */
+    appearance?: "default" | "warning" | "danger";
 };
-export declare function DialogContent({ title, description, showClose, size, className, children, ...props }: DialogContentProps): import("react").JSX.Element;
+export declare function DialogContent({ title, description, showClose, size, appearance, className, children, ...props }: DialogContentProps): import("react").JSX.Element;
 /** The row of buttons at the bottom. Primary action last, so it sits on the right. */
 export declare function DialogFooter({ className, ...props }: ComponentProps<"div">): import("react").JSX.Element;
 /** A Button that closes the dialog. */

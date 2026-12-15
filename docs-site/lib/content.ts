@@ -369,7 +369,7 @@ export const pages: DocPage[] = [
     imports: ["Dialog", "DialogTrigger", "DialogContent", "DialogFooter", "DialogClose"],
     props: [
       { component: "Dialog", rows: [{ name: "open / defaultOpen", type: "boolean", description: "Control it, or let it manage itself." }, { name: "onOpenChange", type: "(open: boolean) => void", description: "Called when it opens or closes." }] },
-      { component: "DialogContent", extends: "<dialog>", rows: [{ name: "title", type: "ReactNode", description: "Required. The dialog's heading and accessible name." }, { name: "description", type: "ReactNode", description: "Read when the dialog opens." }, { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "Width." }, { name: "showClose", type: "boolean", default: "true", description: "The close button in the corner." }, className] },
+      { component: "DialogContent", extends: "<dialog>", rows: [{ name: "title", type: "ReactNode", description: "Required. The dialog's heading and accessible name." }, { name: "description", type: "ReactNode", description: "Read when the dialog opens." }, { name: "size", type: '"sm" | "md" | "lg" | "xl" | "full"', default: '"md"', description: "Width: 26, 32, 42 or 60rem. Full fills the screen, for editors and long forms." }, { name: "appearance", type: '"default" | "warning" | "danger"', default: '"default"', description: "Adds an icon and colour to the title when confirming a risky action." }, { name: "showClose", type: "boolean", default: "true", description: "The close button in the corner." }, className] },
       { component: "DialogTrigger / DialogClose", extends: "Button", rows: [{ name: "…", type: "ButtonProps", description: "Every Button prop. They open or close the dialog." }] },
     ],
     accessibility: ["Focus moves inside and stays there. Escape, the close button and a click on the backdrop close it, and focus returns to the trigger. The page behind is hidden from screen readers."],
@@ -417,7 +417,7 @@ export const pages: DocPage[] = [
     description: "A brief message about something that just happened, in the corner of the screen.",
     imports: ["Toaster", "toast"],
     props: [
-      { component: "toast(title, options)", rows: [{ name: "description", type: "ReactNode", description: "A second line." }, { name: "action", type: "{ label, onClick }", description: "One button, like Undo." }, { name: "duration", type: "number", default: "5000", description: "Milliseconds. Errors stay 10 seconds. Infinity keeps it until closed." }] },
+      { component: "toast(title, options)", rows: [{ name: "description", type: "ReactNode", description: "A second line." }, { name: "action", type: "{ label, onClick }", description: "One button, like Undo." }, { name: "actions", type: "{ label, onClick }[]", description: "Up to two buttons, shown under the text: “View orders”, “Tell customers”." }, { name: "appearance", type: '"subtle" | "bold"', default: '"subtle"', description: "Bold fills it with its tone, for the few messages people must not miss." }, { name: "duration", type: "number", default: "5000", description: "Milliseconds. Errors stay 10 seconds. Infinity keeps it until closed." }] },
       { component: "Toaster", rows: [{ name: "position", type: '"bottom-right" | "bottom-center" | "top-right" | "top-center"', default: '"bottom-right"', description: "Where toasts stack." }, className] },
     ],
     notes: ["Put one <Toaster /> in your layout, then call toast(\"Saved\"), toast.success, toast.error, toast.warning or toast.info anywhere.", "Name the toast after the action: a Publish button produces “Published”."],
@@ -993,6 +993,148 @@ export const pages: DocPage[] = [
         ],
       },
     ],
+  },
+
+  // ---------- Phase 4: messages and overlays ----------
+  {
+    slug: "banner",
+    title: "Banner",
+    group: "Messages",
+    description: "A full-width message at the top of the page for something that affects everything: an outage, a billing problem, maintenance tonight.",
+    imports: ["Banner"],
+    props: [
+      {
+        component: "Banner",
+        rows: [
+          { name: "tone", type: '"warning" | "danger" | "announcement"', default: '"warning"', description: "Problems are alerts; announcements are news." },
+          { name: "children", type: "ReactNode", description: "One sentence." },
+          { name: "action", type: "{ label, href? | onClick? }", description: "One link or button after the text, like “Update payment”." },
+          { name: "onDismiss", type: "() => void", description: "Announcements only. Problems stay until they are fixed." },
+          { name: "icon", type: "IconName", description: "Replace the default icon." },
+        ],
+      },
+    ],
+    notes: ["Show one banner at a time, above everything else including the top bar."],
+    accessibility: ["Warning and danger banners are alerts, so screen readers read them at once. Announcements are polite status messages."],
+  },
+  {
+    slug: "section-message",
+    title: "Section message",
+    group: "Messages",
+    description: "A message about one part of a page, shown in that part: a warning above a form, a tip in a list, a result after an import.",
+    imports: ["SectionMessage"],
+    props: [
+      {
+        component: "SectionMessage",
+        rows: [
+          { name: "tone", type: '"info" | "success" | "warning" | "danger" | "discovery"', default: '"info"', description: "Discovery is for something new to try." },
+          { name: "title / children", type: "ReactNode", description: "A short title and the detail." },
+          { name: "actions", type: "{ label, href? | onClick? }[]", description: "Links or buttons under the text." },
+          { name: "onDismiss", type: "() => void", description: "A close button, for tips people can hide." },
+          { name: "icon", type: "IconName", description: "Replace the default icon." },
+        ],
+      },
+    ],
+    notes: ["Section messages stay until the situation changes. For news about something that just happened, use a Toast; for a problem with one field, an error under the field."],
+  },
+  {
+    slug: "inline-message",
+    title: "Inline message",
+    group: "Messages",
+    description: "A small message next to the thing it's about, like “2 problems” beside a row. Pressing it shows the details.",
+    imports: ["InlineMessage"],
+    props: [
+      {
+        component: "InlineMessage",
+        rows: [
+          { name: "tone", type: '"info" | "success" | "warning" | "danger" | "discovery"', default: '"info"', description: "Colour and icon." },
+          { name: "title", type: "string", description: "The short summary next to the icon." },
+          { name: "secondaryText", type: "string", description: "A lighter second part, like “Last checked 2 min ago”." },
+          { name: "children", type: "ReactNode", description: "The details, shown in a popup." },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "popup",
+    title: "Popup",
+    group: "Overlays",
+    description: "A small panel next to the control that opened it, for filters, settings or details. The page stays usable.",
+    imports: ["Popup"],
+    props: [
+      {
+        component: "Popup",
+        rows: [
+          { name: "trigger", type: "(props) => ReactElement", description: "Render the control and spread the props on it: (p) => <Button {...p}>Filters</Button>." },
+          { name: "children", type: "ReactNode | (close) => ReactNode", description: "The content. A function gets close, for an Apply button." },
+          { name: "label", type: "string", description: "Names the popup for screen readers." },
+          { name: "open / defaultOpen / onOpenChange", type: "boolean", description: "Control it, or let it manage itself." },
+          { name: "placement", type: '{ side?: "top" | "bottom", align?: "start" | "center" | "end" }', description: "Where it sits. It flips when there is no room." },
+          { name: "autoFocus", type: "boolean", default: "true", description: "Moves focus to the first control inside." },
+          { name: "arrow", type: "boolean", default: "false", description: "A pointer to the trigger." },
+        ],
+      },
+    ],
+    notes: ["For a list of actions, use DropdownMenu. For something people must answer before going on, use Dialog."],
+    accessibility: ["It is a non-modal dialog. Escape, a press outside or a close inside shut it; closing from inside returns focus to the trigger."],
+  },
+  {
+    slug: "inline-dialog",
+    title: "Inline dialog",
+    group: "Overlays",
+    description: "A popup with an arrow that explains the thing it points at, like a short how-to beside a setting.",
+    imports: ["InlineDialog"],
+    props: [
+      {
+        component: "InlineDialog",
+        rows: [
+          { name: "children", type: "ReactElement", description: "One focusable control, like a Button. It keeps its own onClick." },
+          { name: "content", type: "ReactNode", description: "The explanation." },
+          { name: "label", type: "string", description: "Names the dialog." },
+          { name: "placement / open / onOpenChange", type: "…", description: "As in Popup." },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "drawer",
+    title: "Drawer",
+    group: "Overlays",
+    description: "A panel that slides in from an edge for a task that needs room but keeps people in context: order details, filters on a phone.",
+    imports: ["Drawer"],
+    props: [
+      {
+        component: "Drawer",
+        rows: [
+          { name: "open / onOpenChange", type: "boolean / (open) => void", description: "Controlled." },
+          { name: "title / description", type: "ReactNode", description: "The heading and a line under it." },
+          { name: "footer", type: "ReactNode", description: "Buttons pinned to the bottom." },
+          { name: "side", type: '"right" | "left" | "bottom"', default: '"right"', description: "Left for navigation, right for details, bottom for phones." },
+          { name: "size", type: '"sm" | "md" | "lg" | "full"', default: '"md"', description: "22, 28 or 40rem wide (bottom: 40, 60 or 85% tall)." },
+        ],
+      },
+    ],
+    accessibility: ["It is a modal dialog: focus stays inside, Escape and the backdrop close it, and focus returns to what opened it."],
+  },
+  {
+    slug: "spotlight",
+    title: "Spotlight",
+    group: "Overlays",
+    description: "A short tour that dims the page and lights up one thing at a time with a card that explains it.",
+    imports: ["Spotlight", "type SpotlightStep"],
+    props: [
+      {
+        component: "Spotlight",
+        rows: [
+          { name: "steps", type: "SpotlightStep[]", description: "{ target: selector or ref, title, content, image? }." },
+          { name: "open", type: "boolean", description: "Shows the tour." },
+          { name: "onClose", type: '(reason: "done" | "skip") => void', description: "Called after the last step, or when people skip or press Escape." },
+          { name: "startAt", type: "number", default: "0", description: "The first step." },
+        ],
+      },
+    ],
+    notes: ["Keep tours to two to five steps, show them once after a real change, and always let people skip. Most features should explain themselves without one."],
+    accessibility: ["It is a modal dialog named by the step's title. Focus starts on Next; Escape skips."],
   },
   // ---------- AI ----------
   {

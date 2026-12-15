@@ -8,6 +8,13 @@ export type ToastOptions = {
         label: string;
         onClick: () => void;
     };
+    /** Up to two buttons, for flags that need a choice: "View order", "Dismiss". */
+    actions?: {
+        label: string;
+        onClick: () => void;
+    }[];
+    /** Bold fills the toast with its tone, for the few messages people must not miss. */
+    appearance?: "subtle" | "bold";
     /** Milliseconds before it goes. Errors stay twice as long. Pass Infinity to keep it until closed. */
     duration?: number;
 };
