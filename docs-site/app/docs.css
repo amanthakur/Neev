@@ -756,7 +756,7 @@ code {
   border-radius: var(--nv-radius-sm);
   background: var(--nv-surface-2);
 }
-.demo-stack > .nv-button {
+.demo-stack > :is(.nv-button, .nv-ai-button) {
   justify-self: start;
 }
 .demo-panel {
@@ -784,4 +784,25 @@ code {
 }
 .demo-panel .nv-panel__resize {
   display: block;
+}
+.ai-rule-list {
+  display: grid;
+  gap: var(--nv-space-2xl);
+  margin: var(--nv-space-l) 0 0;
+  padding-left: 1.5rem;
+}
+.ai-rule-list > li::marker {
+  color: var(--nv-accent);
+  font: var(--nv-font-heading-sm);
+}
+.ai-rule-list h3 {
+  margin: 0 0 var(--nv-space-xs);
+  font: var(--nv-font-heading-sm);
+}
+.ai-rule-list p {
+  margin: 0 0 var(--nv-space-s);
+}
+.ai-rule-list ul {
+  margin: 0 0 var(--nv-space-s);
+  padding-left: 1.1rem;
 }

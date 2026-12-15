@@ -1601,6 +1601,83 @@ export const pages: DocPage[] = [
     ],
     accessibility: ["The status line is a polite live region.", "Step status is shown by an icon and said in text to screen readers."],
   },
+
+  {
+    slug: "generating-border",
+    title: "Generating border",
+    group: "AI",
+    description: "A border that turns in the AI colours while AI writes into something, and settles into a hairline when it stops.",
+    imports: ["GeneratingBorder"],
+    props: [
+      {
+        component: "GeneratingBorder",
+        rows: [
+          { name: "active", type: "boolean", description: "True while AI is writing into the content." },
+          { name: "children", type: "ReactNode", description: "The field, card or document being written." },
+          { name: "radius", type: '"sm" | "md" | "lg" | "xl"', default: '"lg"', description: "Match the radius of what it wraps." },
+          { name: "label", type: "string", default: '"AI is writing"', description: "Said to screen readers while active." },
+        ],
+      },
+    ],
+    notes: ["Use one at a time, only while AI is actually writing. Pair it with an AiStatus that says what is happening. With reduced motion it stays still."],
+  },
+  {
+    slug: "ai-button",
+    title: "AI button",
+    group: "AI",
+    description: "A button that starts something AI does, like “Summarise” or “Draft reply”. Its gradient mark says AI before the words do.",
+    imports: ["AiButton"],
+    props: [
+      {
+        component: "AiButton",
+        extends: "<button>",
+        rows: [
+          { name: "appearance", type: '"subtle" | "bold"', default: '"subtle"', description: "Bold is for the one AI entry point on a screen." },
+          { name: "size", type: '"sm" | "md"', default: '"md"', description: "24 or 32px tall." },
+          { name: "working", type: "boolean", description: "The mark turns and the button is disabled while the AI works." },
+          { name: "icon", type: "IconName", default: '"spark"', description: "The mark's icon." },
+        ],
+      },
+    ],
+    notes: ["Name the result, not the technology: “Summarise order notes”, not “Use AI”."],
+  },
+  {
+    slug: "ai-skill-tag",
+    title: "AI skill tag",
+    group: "AI",
+    description: "Names a skill or tool the AI used or will use, so people see how it got an answer and can turn a skill off.",
+    imports: ["AiSkillTag"],
+    props: [
+      {
+        component: "AiSkillTag",
+        rows: [
+          { name: "children", type: "ReactNode", description: "The skill, like “Search orders”." },
+          { name: "icon", type: "IconName", default: '"zap"', description: "An icon for the skill." },
+          { name: "onRemove", type: "() => void", description: "A button named “Turn off {skill}”." },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "ai-suggestion",
+    title: "AI suggestion",
+    group: "AI",
+    description: "A suggestion people review before anything changes: use it, edit it, try another, or discard it.",
+    imports: ["AiSuggestion"],
+    props: [
+      {
+        component: "AiSuggestion",
+        rows: [
+          { name: "title / children", type: "ReactNode", description: "What it is, and the suggested content." },
+          { name: "original", type: "ReactNode", description: "What it would replace, struck through for comparison." },
+          { name: "onAccept / onDiscard", type: "() => void", description: "Required. Nothing changes until people choose." },
+          { name: "onEdit / onRetry", type: "() => void", description: "Edit before using; ask for another version." },
+          { name: "acceptLabel", type: "string", default: '"Use this"', description: "Name the result: “Send reply”, “Replace description”." },
+          { name: "working", type: "boolean", description: "Shows the generating border while a new version comes." },
+        ],
+      },
+    ],
+  },
 ];
 
 export const pageBySlug = (slug: string) => pages.find((p) => p.slug === slug);

@@ -268,3 +268,51 @@ describe("textStreamResponder", () => {
     await act(async () => {});
   });
 });
+
+describe("Generative parts", () => {
+  it("generating border is busy only while active", async () => {
+    const { GeneratingBorder } = await import("../src/index.ts");
+    const { rerender, container } = render(
+      <GeneratingBorder active>
+        <p>Draft</p>
+      </GeneratingBorder>,
+    );
+    const box = container.querySelector(".nv-ai-border")!;
+    expect(box).toHaveAttribute("aria-busy", "true");
+    expect(screen.getByText("AI is writing")).toBeInTheDocument();
+    rerender(
+      <GeneratingBorder active={false}>
+        <p>Draft</p>
+      </GeneratingBorder>,
+    );
+    expect(box).not.toHaveAttribute("aria-busy");
+    expect(screen.queryByText("AI is writing")).toBeNull();
+  });
+
+  it("AI button, skill tag and suggestion", async () => {
+    const { AiButton, AiSkillTag, AiSuggestion } = await import("../src/index.ts");
+    const accept = vi.fn();
+    const discard = vi.fn();
+    const off = vi.fn();
+    const { container } = render(
+      <>
+        <AiButton working>Summarise</AiButton>
+        <AiSkillTag onRemove={off}>Search orders</AiSkillTag>
+        <AiSuggestion title="Shorter description" original="A very long description." onAccept={accept} onDiscard={discard} onRetry={() => {}}>
+          Hand-printed in Bagru.
+        </AiSuggestion>
+      </>,
+    );
+    expect(screen.getByRole("button", { name: "Summarise" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Summarise" })).toHaveAttribute("aria-busy", "true");
+    await userEvent.click(screen.getByRole("button", { name: "Turn off Search orders" }));
+    expect(off).toHaveBeenCalled();
+    const s = screen.getByRole("region", { name: "Shorter description" });
+    expect(within(s).getByText("A very long description.").tagName).toBe("DEL");
+    await userEvent.click(within(s).getByRole("button", { name: "Use this" }));
+    expect(accept).toHaveBeenCalled();
+    await userEvent.click(within(s).getByRole("button", { name: "Discard" }));
+    expect(discard).toHaveBeenCalled();
+    expect(await axeViolations(container)).toEqual([]);
+  });
+});

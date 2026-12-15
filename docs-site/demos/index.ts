@@ -1,4 +1,8 @@
 import type { ComponentType } from "react";
+import generatingBorder from "./generating-border";
+import aiButton from "./ai-button";
+import aiSkillTag from "./ai-skill-tag";
+import aiSuggestion from "./ai-suggestion";
 import breadcrumbs from "./breadcrumbs";
 import pagination from "./pagination";
 import menuDemo from "./menu";
@@ -96,5 +100,6 @@ export const demos: Record<string, ComponentType> = {
   "avatar": avatar, "avatar-group": avatarGroup, "image": imageDemo, "tile": tile, "object-icon": objectIcon, "lozenge": lozenge, "tag": tagDemo, "date-label": dateLabel, "spinner": spinner, "progress-bar": progressBar, "progress-dots": progressDots, "progress-tracker": progressTracker, "comment": commentDemo,
   "banner": banner, "section-message": sectionMessage, "inline-message": inlineMessage, "popup": popup, "inline-dialog": inlineDialog, "drawer": drawer, "spotlight": spotlight,
   "breadcrumbs": breadcrumbs, "pagination": pagination, "menu": menuDemo, "page-header": pageHeader, "panel": panelDemo, "code": codeDemo, "table-tree": tableTree, "sortable-list": sortableList,
+  "generating-border": generatingBorder, "ai-button": aiButton, "ai-skill-tag": aiSkillTag, "ai-suggestion": aiSuggestion,
   "ai-rules": aiRules, "chatbot": chatbot, "assistant-chat": assistantChat, "chat-thread": chatThread, "chat-composer": chatComposer, "use-chat": useChatDemo, "markdown": markdown, "sources": sources, "approval-card": approvalCard, "confidence": confidence, "prompt-suggestions": promptSuggestions, "ai-indicators": aiIndicators,
 };

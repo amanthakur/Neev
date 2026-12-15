@@ -256,6 +256,12 @@ export const shared = {
   "motion-exit": "120ms cubic-bezier(0.5, 0, 0.75, 0)",
   "motion-move": "400ms cubic-bezier(0.77, 0, 0.175, 1)",
 
+  // AI. The gradient means AI and only AI. The glow sits under AI surfaces while they work.
+  "ai-gradient": "linear-gradient(135deg, var(--nv-ai-from), var(--nv-ai-to))",
+  "ai-glow": "0 0 0 1px color-mix(in srgb, var(--nv-ai-from) 35%, transparent), 0 4px 24px -4px color-mix(in srgb, var(--nv-ai-to) 45%, transparent)",
+  // One slow turn of the generating border: slow enough to read as calm work, not an alarm.
+  "dur-ai": "2400ms",
+
   // Breakpoints, for JavaScript and documentation. CSS media queries cannot read variables, so
   // Neev's own CSS writes the same numbers.
   "bp-sm": "640px",

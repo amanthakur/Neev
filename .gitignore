@@ -11,3 +11,4 @@ docs-site/out/
 docs-site/next-env.d.ts
 
 # dist/ is committed on purpose: people install Neev straight from GitHub.
+docs-site/AGENTS.md

@@ -135,3 +135,4 @@ export { Page, PageHeader, Panel, type PageProps, type PageHeaderProps, type Pan
 export { Code, type CodeBlockProps } from "./components/code.tsx";
 export { TableTree, type TableTreeProps, type TreeColumn } from "./components/table-tree.tsx";
 export { SortableList, type SortableListProps } from "./components/sortable.tsx";
+export { GeneratingBorder, AiButton, AiSkillTag, AiSuggestion, type GeneratingBorderProps, type AiButtonProps, type AiSkillTagProps, type AiSuggestionProps } from "./ai/generative.tsx";

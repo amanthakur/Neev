@@ -3,19 +3,63 @@ import Link from "next/link";
 import { AiRules } from "neev";
 import { CodeBlock } from "@/components/code-block";
 import { PageHeader, Section } from "@/components/prose";
+import { DoDont, SpecTable } from "@/components/spec";
 import { pageBySlug } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Designing for AI",
-  description: "How Neev's AI components keep people informed and in charge, and which one to use when.",
+  description: "Eight rules for AI features in Neev products, the components for each, and how AI looks, moves and speaks.",
 };
 
-const MOMENTS: [string, string, string][] = [
-  ["Before people ask", "Show what it does well and what it can’t do, so the first question is a good one.", "prompt-suggestions"],
-  ["While it works", "Say exactly what it is doing, step by step. Let people stop it.", "ai-indicators"],
-  ["When it answers", "Point to where each fact came from. Say how sure it is when that matters.", "sources"],
-  ["Before it acts", "Show what will happen and to whom, and wait for a yes. Warn when it can’t be undone.", "approval-card"],
-  ["After it answers", "Let people copy, retry, edit their question and say whether it helped.", "chat-thread"],
+const RULES: { title: string; body: string; how: string[]; slugs: string[] }[] = [
+  {
+    title: "Say it is AI",
+    body: "People trust what they can place. Mark what AI wrote, changed or suggested, at the point where they see it.",
+    how: ["An AI label beside anything AI wrote or edited.", "The AI mark next to the assistant’s name and on AI buttons.", "One line under the message box that answers can be wrong."],
+    slugs: ["ai-indicators", "ai-button"],
+  },
+  {
+    title: "Set expectations before the first question",
+    body: "A blank box asks people to guess. Show what the AI does well and what it can’t do, so the first try works.",
+    how: ["Suggested prompts on an empty chat.", "A short list of limits: what it can’t see or change.", "Skill tags for the tools it can use."],
+    slugs: ["prompt-suggestions", "ai-skill-tag"],
+  },
+  {
+    title: "Show the work",
+    body: "Waiting is easier when you can see progress. Say exactly what the AI is doing, then show how it got the answer.",
+    how: ["A specific status line: “Reading 3 invoices”, never “Thinking…”.", "Agent steps for each tool call, and reasoning folded away.", "A generating border on whatever it is writing into."],
+    slugs: ["ai-indicators", "generating-border"],
+  },
+  {
+    title: "Point to the source",
+    body: "An answer people can check is an answer they can use. Link each claim to where it came from, and highlight the words.",
+    how: ["Numbered citations in the text.", "A source list with the supporting quote marked.", "No source? Say so, and lower the confidence."],
+    slugs: ["sources", "markdown"],
+  },
+  {
+    title: "Be honest about doubt",
+    body: "AI is sometimes wrong. Design for that day: say how sure it is when it matters, and how to check.",
+    how: ["A confidence level in words, with the reason.", "An action to check the source when confidence is low.", "Errors that say what failed and offer Try again."],
+    slugs: ["confidence"],
+  },
+  {
+    title: "Ask before acting",
+    body: "Reading is safe; changing things is not. Anything that sends, pays, deletes or publishes waits for a person’s yes.",
+    how: ["An approval card that shows what, to whom and how much.", "A clear warning when it can’t be undone.", "The result said afterwards, with Undo when possible."],
+    slugs: ["approval-card"],
+  },
+  {
+    title: "Keep people in charge",
+    body: "People must be able to stop it, change their minds and fix its work, at any point.",
+    how: ["Stop while it streams; Escape works too.", "Edit a question and get a new answer; retry any reply.", "Suggestions that change nothing until accepted."],
+    slugs: ["chat-composer", "ai-suggestion"],
+  },
+  {
+    title: "Learn in the open",
+    body: "Feedback only helps if people see it land. Make it quick to give and say when it was heard.",
+    how: ["Thumbs up and down on each reply, with a short thank-you.", "Corrections used in the same conversation.", "Say what is stored, and let people clear their history."],
+    slugs: ["chat-thread", "assistant-chat"],
+  },
 ];
 
 const WRITING: [string, string, string][] = [
@@ -24,63 +68,75 @@ const WRITING: [string, string, string][] = [
   ["State limits plainly", "“Can’t see payments”", "“As an AI, I am unable to…”"],
   ["Admit doubt with a reason", "“Low confidence: only one source says this”", "A confident tone with no source"],
   ["Thank, then act on feedback", "“Thanks for the feedback”", "“I’m so sorry for the confusion!”"],
+  ["Talk about results, not models", "“Summarise order notes”", "“Use our AI model”"],
 ];
 
-const PICK: [string, string][] = [
-  ["A help assistant on every page", "chatbot"],
-  ["A full chat app, like a work assistant", "assistant-chat"],
-  ["Your own chat layout", "chat-thread"],
-  ["AI writing inside a form or editor", "ai-indicators"],
-  ["Any action with consequences", "approval-card"],
-];
+const title = (slug: string) => pageBySlug(slug)?.title ?? slug;
 
 export default function DesigningForAi() {
   return (
     <article>
       <PageHeader
         title="Designing for AI"
-        lede="Neev is built for products where AI does real work. These rules keep people informed and in charge of it, and every AI component follows them."
+        lede="Neev is made for products where AI does real work next to people. These rules keep people informed and in charge, and each one has components that follow it."
       />
 
-      <Section title="Four rules" id="rules">
-        <p>The panels below are a component, AiRules. Use them in onboarding or a settings page to tell people how your AI behaves.</p>
+      <Section title="The rules at a glance" id="glance">
+        <p>The panels below are a component, AiRules. Use them in onboarding or settings to tell people how your AI behaves.</p>
         <div className="ai-rules-wide">
           <AiRules headingLevel={3} />
         </div>
       </Section>
 
-      <Section title="Say it is AI" id="disclose">
-        <ul>
-          <li>Mark anything AI wrote or changed with an <Link href="/docs/ai-indicators/">AI label</Link>, and keep the mark beside the assistant’s name.</li>
-          <li>Say that answers can be wrong once, under the message box, not on every reply.</li>
-          <li>The purple-to-pink gradient means AI and only AI. Don’t use it for decoration or for features without AI, so people learn what it means.</li>
-        </ul>
-      </Section>
-
-      <Section title="The moments that matter" id="moments">
-        <p>An AI feature has five moments. Each one links to the component made for it.</p>
-        <ol className="ai-moments">
-          {MOMENTS.map(([title, body, slug]) => (
-            <li key={title}>
-              <strong>
-                <Link href={`/docs/${slug}/`}>{title}</Link>.
-              </strong>{" "}
-              {body}
+      <Section title="Eight rules" id="rules">
+        <ol className="ai-rule-list">
+          {RULES.map((r) => (
+            <li key={r.title}>
+              <h3>{r.title}</h3>
+              <p>{r.body}</p>
+              <ul>
+                {r.how.map((h) => (
+                  <li key={h}>{h}</li>
+                ))}
+              </ul>
+              <p className="muted">
+                Components:{" "}
+                {r.slugs.map((s, i) => (
+                  <span key={s}>
+                    {i > 0 && ", "}
+                    <Link href={`/docs/${s}/`}>{title(s)}</Link>
+                  </span>
+                ))}
+              </p>
             </li>
           ))}
         </ol>
       </Section>
 
-      <Section title="Keep people in charge" id="control">
+      <Section title="Colour, motion and elevation" id="look">
+        <SpecTable
+          label="AI tokens"
+          head={["Token", "Use"]}
+          rows={[
+            [<code key="a">--nv-ai-gradient</code>, "Means AI and only AI: the mark, AI buttons, skill tags, the generating border. Never decoration."],
+            [<code key="b">--nv-ai-from / --nv-ai-to</code>, "The two ends of the gradient, chosen for each theme."],
+            [<code key="c">--nv-ai-glow</code>, "A soft glow under an AI surface while it works. Gone when it stops."],
+            [<code key="d">--nv-dur-ai</code>, "2.4 seconds: one turn of the generating border. Slow enough to read as calm work."],
+          ]}
+        />
         <ul>
-          <li><strong>Stop at any time.</strong> While an answer streams, the send button becomes Stop, and Escape stops it too. What arrived stays, marked as stopped.</li>
-          <li><strong>Change the question.</strong> People can edit what they sent; the answer after it is replaced.</li>
-          <li><strong>Ask before acting.</strong> Sending, paying, deleting and publishing always go through an <Link href="/docs/approval-card/">approval card</Link>. The AI never takes those steps on its own.</li>
-          <li><strong>Errors offer a way forward.</strong> A failed reply says what went wrong and offers Try again.</li>
+          <li>Only one thing moves for AI at a time: the status orb, or the generating border, not both on the same thing.</li>
+          <li>AI motion stops the moment the work stops. A turning border on finished text says the wrong thing.</li>
+          <li>With reduced motion, the border and orb hold still and the words carry the message.</li>
+          <li>AI surfaces sit at the same elevation as everything else. AI is part of the product, not a layer above it.</li>
         </ul>
+        <DoDont
+          doThis={<p>Use the gradient on the one AI entry point and on things AI made.</p>}
+          notThis={<p>Don’t put the gradient on features without AI, or use it to make something look new.</p>}
+        />
       </Section>
 
-      <Section title="Writing for AI" id="writing">
+      <Section title="Voice and tone" id="writing">
         <p>The AI’s words are part of the interface. Write the status lines, labels and system messages around it with the same care.</p>
         <div className="table-scroll">
           <table className="ai-writing">
@@ -108,25 +164,31 @@ export default function DesigningForAi() {
         <ul>
           <li>Streaming text is not read word by word. The thread announces the whole reply once it finishes.</li>
           <li>The thread follows new text only while you are at the bottom, so reading earlier messages is never interrupted.</li>
-          <li>Status, confidence and step state are always said in words, never by colour or motion alone. The moving status mark stops with reduced motion.</li>
-          <li>Markdown from a model is turned into React elements. Raw HTML shows as text, and only safe links work.</li>
+          <li>Status, confidence and step state are always said in words, never by colour or motion alone.</li>
+          <li>Markdown from a model becomes React elements. Raw HTML shows as text, and only safe links work.</li>
         </ul>
       </Section>
 
       <Section title="Which component" id="pick">
-        <ul>
-          {PICK.map(([need, slug]) => (
-            <li key={slug}>
-              {need}: <Link href={`/docs/${slug}/`}>{pageBySlug(slug)?.title}</Link>
-            </li>
-          ))}
-        </ul>
+        <SpecTable
+          label="Which AI component to use"
+          head={["You need", "Use"]}
+          rows={[
+            ["A help assistant on every page", "chatbot"],
+            ["A full chat app, like a work assistant", "assistant-chat"],
+            ["Your own chat layout", "chat-thread"],
+            ["AI that writes into a field or document", "generating-border"],
+            ["An AI rewrite people review first", "ai-suggestion"],
+            ["A button that starts AI work", "ai-button"],
+            ["Any action with consequences", "approval-card"],
+          ].map(([need, slug]) => [need, <Link key={slug} href={`/docs/${slug}/`}>{title(slug)}</Link>])}
+        />
       </Section>
 
       <Section title="Connect your model" id="connect">
         <p>
-          Every chat component takes a <code>respond</code> function. Return the answer, or stream it. Call your model from your own server, so the API key never reaches the browser. More on the{" "}
-          <Link href="/docs/use-chat/">chat engine</Link> page.
+          Every chat component takes a <code>respond</code> function. Return the answer, or stream it. Call your model from your own server, so the API key never
+          reaches the browser. More on the <Link href="/docs/use-chat/">chat engine</Link> page.
         </p>
         <CodeBlock
           title="app/assistant.tsx"
