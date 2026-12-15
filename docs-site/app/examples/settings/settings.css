@@ -1,0 +1,64 @@
+/* Layout for the example settings page, built only from Neev tokens. */
+.set {
+  display: grid;
+  max-width: 64rem;
+  margin: 0 auto;
+  gap: 1.5rem;
+  padding: clamp(1rem, 4vw, 2.5rem) clamp(1rem, 4vw, 2rem) 4rem;
+}
+.set-form {
+  display: grid;
+  padding-top: 1.5rem;
+}
+.set-row {
+  display: grid;
+  gap: 0.5rem 2rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--nv-line);
+}
+@media (min-width: 768px) {
+  .set-row {
+    grid-template-columns: minmax(0, 17.5rem) minmax(0, 32rem);
+  }
+}
+.set-row__label {
+  color: var(--nv-ink);
+  font-weight: 600;
+}
+.set-row__label p {
+  margin: 0.125rem 0 0;
+  color: var(--nv-ink-3);
+  font-weight: 400;
+}
+.set-pair {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+}
+.set-photo {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+.set-photo > :last-child {
+  flex: 1;
+  min-width: 0;
+}
+@media (max-width: 479px) {
+  .set-photo {
+    flex-direction: column;
+  }
+}
+.set-switches {
+  display: grid;
+  gap: 0.75rem;
+}
+.set-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding-top: 1.25rem;
+}
+.set .nv-divider {
+  margin-top: 2rem;
+}

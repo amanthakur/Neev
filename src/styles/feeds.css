@@ -308,8 +308,17 @@ li[data-unread] .nv-notifications__item-title {
 .nv-gauge__centre {
   font: var(--nv-font-metric-sm);
 }
+.nv-donut__chart {
+  margin-inline: auto;
+  container-type: inline-size;
+}
+.nv-donut__centre {
+  max-width: 74%;
+}
 .nv-donut__centre strong {
   font: var(--nv-font-metric-md);
+  /* Long totals shrink to stay inside the hole. */
+  font-size: clamp(0.875rem, 12cqi, 1.75rem);
   letter-spacing: -0.04em;
 }
 .nv-donut__centre span {

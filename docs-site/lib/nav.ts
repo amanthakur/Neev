@@ -38,6 +38,9 @@ export const nav = [
     links: [
       { href: "/examples/dashboard/", label: "Dashboard" },
       { href: "/examples/assistant/", label: "AI assistant" },
+      { href: "/examples/settings/", label: "Settings" },
+      { href: "/examples/sign-in/", label: "Sign in" },
+      { href: "/examples/page-not-found/", label: "Page not found" },
     ],
   },
 ];

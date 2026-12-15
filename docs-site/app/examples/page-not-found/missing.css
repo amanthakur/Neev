@@ -1,0 +1,71 @@
+/* Layout for the example 404 page, built only from Neev tokens. */
+.nf {
+  display: grid;
+  width: min(100% - 2rem, 32rem);
+  min-height: 100dvh;
+  margin: 0 auto;
+  align-content: center;
+  justify-items: center;
+  gap: 1rem;
+  padding: 3rem 0;
+  text-align: center;
+}
+.nf h1 {
+  margin: 0;
+  color: var(--nv-ink);
+  font-size: var(--nv-text-3xl);
+  line-height: 1.15;
+}
+.nf__code {
+  margin: 0.5rem 0 -0.5rem;
+  color: var(--nv-accent);
+  font-weight: 600;
+}
+.nf__lead {
+  margin: 0;
+  color: var(--nv-ink-2);
+}
+.nf__search {
+  display: flex;
+  width: 100%;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.nf__search > :first-child {
+  flex: 1;
+}
+.nf__places {
+  display: grid;
+  width: 100%;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--nv-line);
+  text-align: start;
+}
+.nf__places a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0.5rem;
+  border-bottom: 1px solid var(--nv-line);
+  color: var(--nv-ink-2);
+  text-decoration: none;
+}
+.nf__places a:hover {
+  background: var(--nv-surface-hover);
+}
+.nf__places a > span {
+  display: grid;
+  flex: 1;
+}
+.nf__places strong {
+  color: var(--nv-ink);
+}
+.nf__places a > .nv-icon:first-child {
+  color: var(--nv-ink-3);
+}
+.nf__places a:focus-visible {
+  outline: var(--nv-border-thick) solid var(--nv-accent);
+  outline-offset: -2px;
+}

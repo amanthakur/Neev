@@ -23,7 +23,8 @@
 .nv-stat__footer {
   display: flex;
   justify-content: flex-end;
-  margin: var(--nv-space-xs) calc(var(--nv-space-l) * -1) calc(var(--nv-space-l) * -1);
+  /* Sits at the bottom, so footers line up across a row of cards. */
+  margin: auto calc(var(--nv-space-l) * -1) calc(var(--nv-space-l) * -1);
   padding: var(--nv-space-m) var(--nv-space-l);
   border-top: var(--nv-border-thin) solid var(--nv-line);
 }

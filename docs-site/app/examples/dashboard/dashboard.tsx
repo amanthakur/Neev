@@ -4,8 +4,14 @@
 import { useState, type FormEvent } from "react";
 import {
   Badge,
+  ActivityFeed,
   Chatbot,
+  CommandMenu,
   createMockResponder,
+  DonutChart,
+  NotificationList,
+  Popup,
+  type NotificationItem,
   BarChart,
   Button,
   Card,
@@ -175,6 +181,80 @@ const askNeev = createMockResponder(
   { speed: 22 },
 );
 
+const firstNotes: NotificationItem[] = [
+  { id: "n1", title: "Kabir Mehta asked to change his address", body: "Order NV-4818 hasn’t shipped yet.", time: "8 min ago", unread: true, actor: { name: "Kabir Mehta" } },
+  { id: "n2", title: "Indigo dabu bedsheets are low", body: "6 left. They sell about 4 a week.", time: "1 h ago", unread: true, icon: "box", tone: "warning" },
+  { id: "n3", title: "November payout sent", body: "₹4,82,300 reached the studio account.", time: "Yesterday", icon: "rupee", tone: "success" },
+];
+
+function Notifications() {
+  const [items, setItems] = useState(firstNotes);
+  const unread = items.filter((n) => n.unread).length;
+  return (
+    <Popup
+      label="Notifications"
+      placement={{ side: "bottom", align: "end" }}
+      trigger={(p) => (
+        <span className="bell">
+          <Button {...p} variant="ghost" size="icon" icon="bell" aria-label={unread ? `Notifications, ${unread} unread` : "Notifications"} />
+          {unread > 0 && <span className="bell__dot" aria-hidden="true" />}
+        </span>
+      )}
+    >
+      <NotificationList
+        className="notes"
+        items={items}
+        onOpen={(id) => setItems((all) => all.map((x) => (x.id === id ? { ...x, unread: false } : x)))}
+        onMarkAllRead={() => setItems((all) => all.map((x) => ({ ...x, unread: false })))}
+      />
+    </Popup>
+  );
+}
+
+function Search() {
+  const [open, setOpen] = useState(false);
+  const go = (what: string) => () => toast(what);
+  return (
+    <>
+      <button type="button" className="search-button hide-sm" onClick={() => setOpen(true)}>
+        <span>Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <Button className="show-sm" variant="ghost" size="icon" icon="search" aria-label="Search" onClick={() => setOpen(true)} />
+      <CommandMenu
+        open={open}
+        onOpenChange={setOpen}
+        label="Search the studio"
+        placeholder="Search orders, customers and pages"
+        groups={[
+          {
+            title: "Go to",
+            items: [
+              { id: "orders", label: "Orders", icon: "bag", onSelect: go("Orders opened") },
+              { id: "customers", label: "Customers", icon: "users", onSelect: go("Customers opened") },
+              { id: "stock", label: "Stock", icon: "box", keywords: "inventory", onSelect: go("Stock opened") },
+            ],
+          },
+          {
+            title: "Actions",
+            items: [
+              { id: "new", label: "New order", icon: "plus", onSelect: go("New order started") },
+              { id: "export", label: "Export December report", icon: "download", onSelect: go("Report downloaded") },
+              { id: "theme", label: "Change theme", icon: "moon", description: "Light, dark or match the system", onSelect: go("Use the theme button in the sidebar") },
+            ],
+          },
+        ]}
+      />
+    </>
+  );
+}
+
+const share = (() => {
+  const counts = new Map<string, number>();
+  for (const o of orders) counts.set(o.channel, (counts.get(o.channel) ?? 0) + o.amount);
+  return [...counts].map(([label, value]) => ({ label, value })).sort((a, b) => b.value - a.value);
+})();
+
 export function Dashboard() {
   const [loading, setLoading] = useState(false);
   const pending = orders.filter((o) => o.status === "Pending");
@@ -217,6 +297,8 @@ export function Dashboard() {
           <SidebarTrigger />
           <TopBarTitle description="December 2026, all channels">Overview</TopBarTitle>
           <TopBarActions>
+            <Search />
+            <Notifications />
             <Tooltip content="Refresh numbers">
               <Button variant="ghost" size="icon" icon="refresh" aria-label="Refresh numbers" onClick={refresh} disabled={loading} />
             </Tooltip>
@@ -229,10 +311,10 @@ export function Dashboard() {
 
         <main className="dash" aria-busy={loading}>
           <section className="stats" aria-label="Key numbers">
-            <StatCard label="Revenue" value={rupees(revenue)} change={((revenue - lastMonth) / lastMonth) * 100} changeLabel="vs November" icon="rupee" trend={monthly.map((m) => m.revenue)} loading={loading} />
-            <StatCard label="Orders" value="1,204" change={6.2} changeLabel="vs November" icon="bag" trend={[820, 880, 910, 1010, 990, 1080, 1134, 1204]} loading={loading} />
-            <StatCard label="Returning customers" value="38%" change={2.4} changeLabel="vs November" icon="users" loading={loading} />
-            <StatCard label="Refund rate" value="1.8%" change={0.6} goodWhen="down" changeLabel="vs November" icon="undo" loading={loading} />
+            <StatCard featured label="Revenue" value={rupees(revenue)} change={((revenue - lastMonth) / lastMonth) * 100} changeLabel="vs November" icon="rupee" trend={monthly.map((m) => m.revenue)} loading={loading} footer={<Button variant="link" href="#">View report</Button>} />
+            <StatCard featured label="Orders" value="1,204" change={6.2} changeLabel="vs November" icon="bag" trend={[820, 880, 910, 1010, 990, 1080, 1134, 1204]} loading={loading} footer={<Button variant="link" href="#">View orders</Button>} />
+            <StatCard featured label="Returning customers" value="38%" change={2.4} changeLabel="vs November" icon="users" loading={loading} footer={<Button variant="link" href="#">View customers</Button>} />
+            <StatCard featured label="Refund rate" value="1.8%" change={0.6} goodWhen="down" changeLabel="vs November" icon="undo" loading={loading} footer={<Button variant="link" href="#">View refunds</Button>} />
           </section>
 
           <div className="charts">
@@ -274,6 +356,29 @@ export function Dashboard() {
                     height={240}
                   />
                 )}
+              </CardBody>
+            </Card>
+          </div>
+
+          <div className="charts">
+            <Card>
+              <CardHeader level={2} title="Sales by channel" description="December, by value." />
+              <CardBody>
+                <DonutChart title="Sales by channel, December" data={share} format={rupees} centre={rupees(share.reduce((t, d) => t + d.value, 0))} centreLabel="Total" />
+              </CardBody>
+            </Card>
+            <Card className="wide-end">
+              <CardHeader level={2} title="Recent activity" description="What happened in the studio today." />
+              <CardBody>
+                <ActivityFeed
+                  label="Recent activity"
+                  items={[
+                    { id: "a1", actor: { name: "Meera Iyer" }, action: "shipped 4 orders to Mumbai", time: "10:42" },
+                    { id: "a2", actor: { name: "Rohan Das" }, action: "added 20 Bagru cushion covers to stock", time: "09:15" },
+                    { id: "a3", icon: "spark", action: "Ask Neev drafted a reply to Kabir Mehta", time: "08:58", content: "“Your address is updated. The order leaves Jaipur tomorrow.”" },
+                    { id: "a4", actor: { name: "Zoya Khan" }, action: "refunded order NV-4790", time: "Yesterday" },
+                  ]}
+                />
               </CardBody>
             </Card>
           </div>
