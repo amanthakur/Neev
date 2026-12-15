@@ -8,7 +8,7 @@ const PRESENCE_TEXT = { online: "online", busy: "busy", focus: "focusing", offli
 const STATUS_TEXT = { approved: "approved", declined: "declined", locked: "locked" };
 const STATUS_ICON = { approved: "check", declined: "close", locked: "lock" };
 const TONES = ["accent", "info", "success", "warning", "danger"];
-/** Up to two letters from a name: "Meera Joshi" → "MJ", "Indigo Loom" → "IL", "kabir" → "K". */
+/** Up to two letters from a name: "Meera Joshi" → "MJ", "Neev Studio" → "NS", "kabir" → "K". */
 export function initials(name) {
     const words = name.trim().split(/\s+/).filter(Boolean);
     const letters = words.length > 1 ? words[0][0] + words[words.length - 1][0] : (words[0]?.[0] ?? "?");

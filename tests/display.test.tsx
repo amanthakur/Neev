@@ -29,14 +29,14 @@ describe("Avatar", () => {
       <>
         <Avatar name="Meera Joshi" presence="online" />
         <Avatar name="Kabir Rao" src="/missing.jpg" status="approved" />
-        <Avatar name="Indigo Loom" appearance="square" href="/team" />
+        <Avatar name="Neev" appearance="square" href="/team" />
       </>,
     );
     expect(screen.getByRole("img", { name: "Meera Joshi (online)" })).toHaveTextContent("MJ");
     const kabir = screen.getByRole("img", { name: "Kabir Rao (approved)" });
     fireEvent.error(kabir.querySelector("img")!);
     expect(kabir).toHaveTextContent("KR");
-    expect(screen.getByRole("link", { name: "Indigo Loom" })).toHaveAttribute("data-shape", "square");
+    expect(screen.getByRole("link", { name: "Neev" })).toHaveAttribute("data-shape", "square");
     return axeViolations(container).then((v) => expect(v).toEqual([]));
   });
 

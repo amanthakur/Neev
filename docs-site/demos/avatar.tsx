@@ -10,7 +10,7 @@ export default function AvatarDemo() {
       <Avatar name="Ananya Iyer" size="lg" status="approved" />
       <Avatar name="Dev Sharma" size="md" presence="focus" />
       <Avatar name="Isha Patel" size="sm" />
-      <Avatar name="Indigo Loom" appearance="square" size="lg" />
+      <Avatar name="Neev" appearance="square" size="lg" />
     </Inline>
   );
 }

@@ -18,7 +18,7 @@ const messages: ChatMessage[] = [
 export default function ChatThreadDemo() {
   return (
     <div className="demo-chat">
-      <ChatThread messages={messages} assistantName="Loom" onRetry={() => {}} onEdit={() => {}} onFeedback={() => {}} label="Reply to Meera" />
+      <ChatThread messages={messages} assistantName="Neev" onRetry={() => {}} onEdit={() => {}} onFeedback={() => {}} label="Reply to Meera" />
     </div>
   );
 }

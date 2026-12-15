@@ -19,7 +19,7 @@ export default function SidebarLayoutDemo() {
     <SidebarLayout className="demo-shell">
       <Sidebar label="Demo">
         <SidebarHeader>
-          <strong className="demo-brand">Indigo Loom</strong>
+          <strong className="demo-brand">Neev</strong>
         </SidebarHeader>
         <SidebarNav>
           <SidebarItem href="#" icon="grid" active>Overview</SidebarItem>

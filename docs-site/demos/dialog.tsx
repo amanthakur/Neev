@@ -9,7 +9,7 @@ export default function DialogDemo() {
       <DialogContent title="Invite a teammate" description="They can see orders and stock, but not payouts.">
         <div className="demo-field">
           <Label htmlFor="invite">Email</Label>
-          <Input id="invite" type="email" placeholder="name@indigoloom.in" />
+          <Input id="invite" type="email" placeholder="name@example.com" />
         </div>
         <DialogFooter>
           <DialogClose variant="ghost">Cancel</DialogClose>

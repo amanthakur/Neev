@@ -21,7 +21,7 @@ export type AvatarProps = {
     decorative?: boolean;
     className?: string;
 };
-/** Up to two letters from a name: "Meera Joshi" → "MJ", "Indigo Loom" → "IL", "kabir" → "K". */
+/** Up to two letters from a name: "Meera Joshi" → "MJ", "Neev Studio" → "NS", "kabir" → "K". */
 export declare function initials(name: string): string;
 /** A picture of a person or thing, or their initials when there is no picture or it fails to load. */
 export declare function Avatar({ name, src, size, appearance, presence, status, href, onClick, decorative, className }: AvatarProps): import("react").JSX.Element;

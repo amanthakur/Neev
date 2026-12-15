@@ -11,14 +11,14 @@ export default function FormLayoutDemo() {
       onSubmit={(e) => {
         e.preventDefault();
         const email = String(new FormData(e.currentTarget).get("email") ?? "");
-        if (!email.includes("@")) return setError("Enter the whole email address, like orders@indigoloom.in.");
+        if (!email.includes("@")) return setError("Enter the whole email address, like orders@example.com.");
         setError(undefined);
         toast.success("Settings saved");
       }}
     >
       <FormSection title="Shop" description="Shown on invoices and packing slips.">
         <Field label="Shop name">
-          <Input name="shop" defaultValue="Indigo Loom" />
+          <Input name="shop" defaultValue="Neev" />
         </Field>
         <Field label="Order email" error={error}>
           <Input name="email" type="email" defaultValue="orders" />

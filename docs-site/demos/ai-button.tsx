@@ -7,7 +7,7 @@ export default function AiButtonDemo() {
   const [working, setWorking] = useState(false);
   return (
     <Inline gap="m" wrap>
-      <AiButton appearance="bold">Ask Loom</AiButton>
+      <AiButton appearance="bold">Ask Neev</AiButton>
       <AiButton
         working={working}
         onClick={() => {

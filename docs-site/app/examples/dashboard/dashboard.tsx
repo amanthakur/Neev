@@ -155,7 +155,7 @@ function NewOrder() {
 }
 
 // Scripted answers for the example. A real app connects its own model with a responder.
-const askLoom = createMockResponder(
+const askNeev = createMockResponder(
   (messages) => {
     const q = messages[messages.length - 1].content.toLowerCase();
     if (q.includes("late"))
@@ -192,9 +192,9 @@ export function Dashboard() {
     <SidebarLayout>
       <Sidebar label="Studio">
         <SidebarHeader>
-          <span className="logo" aria-hidden="true">i</span>
+          <span className="logo" aria-hidden="true">n</span>
           <span className="studio nv-sidebar__hide-on-rail">
-            <strong>Indigo Loom</strong>
+            <strong>Neev</strong>
             <span>Jaipur studio</span>
           </span>
         </SidebarHeader>
@@ -328,8 +328,8 @@ export function Dashboard() {
       </SidebarInset>
       <Toaster />
       <Chatbot
-        respond={askLoom}
-        title="Ask Loom"
+        respond={askNeev}
+        title="Ask Neev"
         subtitle="AI assistant. Answers can be wrong."
         greeting="I can explain these numbers or find an order."
         suggestions={[

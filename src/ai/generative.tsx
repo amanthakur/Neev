@@ -41,7 +41,7 @@ export type AiButtonProps = ComponentProps<"button"> & {
   icon?: IconName;
 };
 
-/** A button that starts something AI does: “Summarise”, “Draft reply”, “Ask Loom”. Its gradient
+/** A button that starts something AI does: “Summarise”, “Draft reply”, “Ask Neev”. Its gradient
  *  mark says AI before people read the words. Name the result, not the technology. */
 export function AiButton({ appearance = "subtle", size = "md", working, icon = "spark", className, children, disabled, type = "button", ...props }: AiButtonProps) {
   return (

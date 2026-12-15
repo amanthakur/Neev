@@ -21,7 +21,7 @@ export type AiButtonProps = ComponentProps<"button"> & {
     working?: boolean;
     icon?: IconName;
 };
-/** A button that starts something AI does: “Summarise”, “Draft reply”, “Ask Loom”. Its gradient
+/** A button that starts something AI does: “Summarise”, “Draft reply”, “Ask Neev”. Its gradient
  *  mark says AI before people read the words. Name the result, not the technology. */
 export declare function AiButton({ appearance, size, working, icon, className, children, disabled, type, ...props }: AiButtonProps): import("react").JSX.Element;
 export type AiSkillTagProps = {

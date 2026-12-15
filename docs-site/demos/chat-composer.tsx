@@ -17,7 +17,7 @@ export default function ChatComposerDemo() {
             <option value="deep">Thorough</option>
           </Select>
         }
-        disclaimer="Loom can make mistakes. Check important details."
+        disclaimer="Neev can make mistakes. Check important details."
       />
       <p className="muted" aria-live="polite">{sent ? `Sent: ${sent}` : "Nothing sent yet."}</p>
     </div>

@@ -18,7 +18,7 @@ const earlier: Conversation[] = [
     updatedAt: 2,
     messages: [
       { id: "a", role: "user", content: "Write a short welcome email for new wholesale buyers." },
-      { id: "b", role: "assistant", status: "done", content: "Subject: Welcome to Indigo Loom\n\nThank you for your first order. Every piece is printed by hand in Bagru, so small variations are part of the work. Your orders ship within **5 working days**." },
+      { id: "b", role: "assistant", status: "done", content: "Subject: Welcome to Neev\n\nThank you for your first order. Every piece is printed by hand in Bagru, so small variations are part of the work. Your orders ship within **5 working days**." },
     ],
   },
   {
@@ -37,11 +37,11 @@ export function Assistant() {
     <div className="example-assistant">
       <AssistantChat
         respond={respond}
-        assistantName="Loom"
+        assistantName="Neev"
         greeting="What should we look at today?"
         models={[
-          { id: "fast", label: "Loom Fast" },
-          { id: "deep", label: "Loom Thorough" },
+          { id: "fast", label: "Neev Fast" },
+          { id: "deep", label: "Neev Thorough" },
         ]}
         suggestions={[
           { prompt: "How are December sales going?", icon: "chart" },

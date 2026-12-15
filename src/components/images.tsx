@@ -36,7 +36,7 @@ const STATUS_TEXT: Record<AvatarStatus, string> = { approved: "approved", declin
 const STATUS_ICON: Record<AvatarStatus, IconName> = { approved: "check", declined: "close", locked: "lock" };
 const TONES = ["accent", "info", "success", "warning", "danger"] as const;
 
-/** Up to two letters from a name: "Meera Joshi" → "MJ", "Indigo Loom" → "IL", "kabir" → "K". */
+/** Up to two letters from a name: "Meera Joshi" → "MJ", "Neev Studio" → "NS", "kabir" → "K". */
 export function initials(name: string) {
   const words = name.trim().split(/\s+/).filter(Boolean);
   const letters = words.length > 1 ? words[0][0] + words[words.length - 1][0] : (words[0]?.[0] ?? "?");

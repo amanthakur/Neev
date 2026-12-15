@@ -11,7 +11,7 @@ export default function ApprovalCardDemo() {
     <div className="demo-stack">
       <ApprovalCard
         title="Email 3 customers about the delay"
-        description="Loom wrote these from the order notes."
+        description="Neev wrote these from the order notes."
         risk="irreversible"
         state={state}
         approveLabel="Send emails"

@@ -11,7 +11,7 @@ import { AiLabel } from "./parts.js";
 export function GeneratingBorder({ active, children, radius = "lg", label = "AI is writing", className }) {
     return (_jsxs("div", { className: cx("nv-ai-border", className), "data-active": active ? "" : undefined, "data-radius": radius, "aria-busy": active || undefined, children: [_jsx("div", { className: "nv-ai-border__inner", children: children }), active && _jsx("span", { className: "nv-sr-only", children: label })] }));
 }
-/** A button that starts something AI does: “Summarise”, “Draft reply”, “Ask Loom”. Its gradient
+/** A button that starts something AI does: “Summarise”, “Draft reply”, “Ask Neev”. Its gradient
  *  mark says AI before people read the words. Name the result, not the technology. */
 export function AiButton({ appearance = "subtle", size = "md", working, icon = "spark", className, children, disabled, type = "button", ...props }) {
     return (_jsxs("button", { type: type, className: cx("nv-ai-button", className), "data-appearance": appearance, "data-size": size, "data-working": working ? "" : undefined, disabled: disabled || working, "aria-busy": working || undefined, ...props, children: [_jsx("span", { className: "nv-ai-button__mark", "aria-hidden": "true", children: _jsx(Icon, { name: icon }) }), children] }));

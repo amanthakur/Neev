@@ -7,7 +7,7 @@ export default function InputDemo() {
     <div className="demo-stack">
       <div className="demo-field">
         <Label htmlFor="shop">Shop name</Label>
-        <Input id="shop" placeholder="Indigo Loom" />
+        <Input id="shop" placeholder="Neev" />
       </div>
       <div className="demo-field">
         <Label htmlFor="find">Search orders</Label>
@@ -16,7 +16,7 @@ export default function InputDemo() {
       <div className="demo-field">
         <Label htmlFor="email">Email</Label>
         <Input id="email" type="email" defaultValue="hello@" aria-invalid aria-describedby="email-error" />
-        <p id="email-error" className="demo-error">Enter the whole email address, like hello@indigoloom.in.</p>
+        <p id="email-error" className="demo-error">Enter the whole email address, like hello@example.com.</p>
       </div>
     </div>
   );

@@ -24,7 +24,7 @@ export default function AssistantChatDemo() {
     <div className="demo-assistant">
       <AssistantChat
         respond={respond}
-        assistantName="Loom"
+        assistantName="Neev"
         headingLevel={2}
         models={[{ id: "fast", label: "Fast" }, { id: "deep", label: "Thorough" }]}
         suggestions={[
