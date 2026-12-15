@@ -1857,7 +1857,7 @@ export const pages: DocPage[] = [
       { name: "value", type: "number", description: "Required. From 0 to 1." },
       { name: "label", type: "string", description: "Required. What is measured: “Storage used”." },
       { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "" },
-      { name: "children", type: "ReactNode | null", description: "Text in the middle. Defaults to the percentage; null for none." },
+      { name: "children", type: "ReactNode | null", description: "Text in the middle. Defaults to the percentage; null for none. Longer text wraps onto two lines." },
       { name: "tone", type: '"accent" | "success" | "warning" | "danger"', default: '"accent"', description: "Warning or danger as a limit gets close." },
       className] }],
     accessibility: ["A progressbar with your label and the value."],
@@ -1871,7 +1871,7 @@ export const pages: DocPage[] = [
     props: [{ component: "Gauge", rows: [
       { name: "rings", type: "{ label, value, display? }[]", description: "Required. Up to four, outermost first. Value from 0 to 1; display is what the legend shows." },
       { name: "label", type: "string", description: "Required. Names the whole gauge." },
-      { name: "centre", type: "ReactNode", description: "Text in the middle." },
+      { name: "centre", type: "ReactNode", description: "Text in the middle. Keep it to a few characters, like 3/4 or 82%." },
       { name: "size", type: '"md" | "lg"', default: '"md"', description: "" },
       className] }],
     notes: ["The legend carries the numbers, so the rings can stay thin and quiet."],

@@ -16,7 +16,7 @@ export default function DonutChartDemo() {
           { label: "Studio store", value: 37_000 },
         ]}
         format={rupees}
-        summary="The website brings in 44% of sales, more than wholesale and the marketplace together would suggest."
+        summary="The website brings in 44% of sales. Wholesale is next, at 27%."
       />
     </div>
   );

@@ -3895,8 +3895,10 @@ li[data-unread] .nv-notifications__item-title {
 .nv-ring__centre {
   position: absolute;
   color: var(--nv-ink);
-  font: 700 calc(var(--size) * 0.22) / 1 var(--nv-font-mono);
+  max-width: 62%;
+  font: 700 calc(var(--size) * 0.2) / 1 var(--nv-font-mono);
   letter-spacing: -0.03em;
+  text-align: center;
   font-variant-numeric: tabular-nums;
 }
 .nv-gauge,
@@ -3936,8 +3938,15 @@ li[data-unread] .nv-notifications__item-title {
   color: var(--nv-ink);
   text-align: center;
 }
+.nv-gauge__rings {
+  container-type: inline-size;
+}
 .nv-gauge__centre {
+  max-width: 46%;
   font: var(--nv-font-metric-sm);
+  /* The hole is small; keep the centre to a few characters. */
+  font-size: clamp(0.6875rem, 8.5cqi, 1.25rem);
+  line-height: 1.1;
 }
 .nv-donut__chart {
   margin-inline: auto;
@@ -7158,7 +7167,8 @@ button.nv-dots__dot:focus-visible {
   width: 100%;
   height: 100%;
   fill: var(--nv-surface-2);
-  stroke: var(--nv-line-strong);
+  /* Empty stars need 3:1 against the page, like any control edge. */
+  stroke: var(--nv-control-line);
   stroke-width: 1.25;
 }
 .nv-rating__star > .nv-rating__on {

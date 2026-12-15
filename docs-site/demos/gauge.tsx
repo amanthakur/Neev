@@ -7,7 +7,7 @@ export default function GaugeDemo() {
     <div className="demo-wide">
       <Gauge
         label="December goals"
-        centre="3 of 4"
+        centre="3/4"
         rings={[
           { label: "Revenue", value: 0.88, display: "₹4.8L of ₹5.5L" },
           { label: "Orders shipped", value: 1, display: "1,204 of 1,200" },
