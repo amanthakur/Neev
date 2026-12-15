@@ -15,7 +15,7 @@
   border-radius: 22px 22px 6px 22px;
   background: var(--nv-bubble);
   color: var(--nv-bubble-ink);
-  font-size: 1rem;
+  font-size: var(--nv-text-md);
   line-height: 1.55;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
@@ -40,7 +40,7 @@
   border-radius: var(--nv-radius-sm);
   background: var(--nv-surface);
   color: var(--nv-ink);
-  font-size: 0.8125rem;
+  font-size: var(--nv-text-sm);
 }
 .nv-msg__files .nv-icon,
 .nv-composer__files .nv-icon {
@@ -73,7 +73,7 @@
 .nv-msg__name {
   margin: 0.3rem 0 -0.2rem;
   color: var(--nv-ink);
-  font-size: 0.875rem;
+  font-size: var(--nv-text-md);
   font-weight: 600;
 }
 .nv-msg__answer[data-streaming] .nv-markdown > :last-child::after {
@@ -95,7 +95,7 @@
 .nv-msg__note {
   margin: 0;
   color: var(--nv-ink-2);
-  font-size: 0.8125rem;
+  font-size: var(--nv-text-sm);
   font-style: italic;
 }
 .nv-msg__error {
@@ -107,7 +107,7 @@
   border-radius: var(--nv-radius-md);
   background: var(--nv-danger-soft);
   color: var(--nv-danger);
-  font-size: 0.875rem;
+  font-size: var(--nv-text-md);
 }
 .nv-msg__error .nv-icon {
   width: 1.05rem;
@@ -159,7 +159,7 @@
 .nv-msg-actions__thanks {
   margin-left: 0.35rem;
   color: var(--nv-ink-2);
-  font-size: 0.8125rem;
+  font-size: var(--nv-text-sm);
 }
 /* The edit button on your own messages shows on hover and focus. */
 .nv-msg-actions--user {
@@ -218,7 +218,7 @@
   background: var(--nv-surface);
   color: var(--nv-ink);
   box-shadow: var(--nv-e3);
-  font: 600 0.8125rem/1 var(--nv-font-sans);
+  font: 600 var(--nv-text-sm)/1 var(--nv-font-sans);
   translate: -50% 0;
   cursor: pointer;
 }
@@ -264,7 +264,7 @@
   outline: none;
   background: none;
   color: var(--nv-ink);
-  font: 400 1.0625rem/1.5 var(--nv-font-sans);
+  font: 400 var(--nv-text-lg)/1.5 var(--nv-font-sans);
   field-sizing: content;
   resize: none;
 }
@@ -371,7 +371,7 @@
 .nv-composer__disclaimer {
   margin: 0;
   color: var(--nv-ink-2);
-  font-size: 0.75rem;
+  font-size: var(--nv-text-sm);
   text-align: center;
 }
 
@@ -385,16 +385,16 @@
   bottom: max(1rem, env(safe-area-inset-bottom));
   z-index: 60;
   display: inline-flex;
-  height: 3rem;
+  height: var(--nv-control-h-lg);
   align-items: center;
-  gap: 0.55rem;
+  gap: var(--nv-space-s);
   padding: 0 1.15rem 0 0.75rem;
   border: 0;
   border-radius: var(--nv-radius-pill);
   background: var(--nv-fill);
   color: var(--nv-fill-ink);
   box-shadow: var(--nv-e3);
-  font: 600 0.9375rem/1 var(--nv-font-sans);
+  font: 600 var(--nv-text-md)/1 var(--nv-font-sans);
   cursor: pointer;
   transition: transform 160ms var(--nv-ease-arrive);
 }
@@ -452,13 +452,13 @@
 }
 .nv-chatbot__titles h2 {
   margin: 0;
-  font: 700 0.9375rem/1.3 var(--nv-font-mono);
+  font: 700 var(--nv-text-md)/1.3 var(--nv-font-mono);
   letter-spacing: -0.02em;
 }
 .nv-chatbot__titles p {
   margin: 0;
   color: var(--nv-ink-2);
-  font-size: 0.75rem;
+  font-size: var(--nv-text-sm);
 }
 .nv-chatbot__icon {
   display: grid;
@@ -485,7 +485,7 @@
   padding: 1rem;
 }
 .nv-chatbot .nv-markdown {
-  font-size: 0.9375rem;
+  font-size: var(--nv-text-md);
 }
 .nv-chatbot .nv-composer {
   padding: 0 0.75rem 0.75rem;
@@ -502,7 +502,7 @@
 }
 .nv-chatbot__empty > p {
   margin: 0;
-  font-size: 1rem;
+  font-size: var(--nv-text-md);
   line-height: 1.5;
 }
 .nv-chatbot__empty .nv-prompts {
@@ -551,7 +551,7 @@
   border-radius: var(--nv-radius-sm);
   background: none;
   color: var(--nv-ink);
-  font: 600 0.9375rem/1 var(--nv-font-sans);
+  font: 600 var(--nv-text-md)/1 var(--nv-font-sans);
   cursor: pointer;
 }
 .nv-assistant__new:hover {
@@ -565,7 +565,7 @@
   margin: 0 0 0.25rem;
   padding: 0 0.75rem;
   color: var(--nv-ink-2);
-  font-size: 0.75rem;
+  font-size: var(--nv-text-sm);
   font-weight: 600;
 }
 .nv-assistant__history ul {
@@ -586,7 +586,7 @@
   border-radius: var(--nv-radius-sm);
   background: none;
   color: var(--nv-ink);
-  font: 400 0.875rem/2.5rem var(--nv-font-sans);
+  font: 400 var(--nv-text-md)/2.5rem var(--nv-font-sans);
   text-align: left;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -632,7 +632,7 @@
   flex: 1;
   overflow: hidden;
   margin: 0;
-  font: 600 0.9375rem/1.3 var(--nv-font-sans);
+  font: 600 var(--nv-text-md)/1.3 var(--nv-font-sans);
   letter-spacing: 0;
   text-overflow: ellipsis;
   white-space: nowrap;

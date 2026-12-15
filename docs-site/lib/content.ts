@@ -1,11 +1,27 @@
 // What the docs say about each component. The live demo is demos/<slug>.tsx; its source is shown
 // as the example, so every example on the site runs.
 
+export const GROUPS = [
+  "Primitives",
+  "Forms and inputs",
+  "Images and icons",
+  "Labels",
+  "Layout and structure",
+  "Loading",
+  "Messages",
+  "Navigation",
+  "Overlays",
+  "Status",
+  "Text and data",
+  "AI",
+] as const;
+export type Group = (typeof GROUPS)[number];
+
 export type Prop = { name: string; type: string; default?: string; description: string };
 export type DocPage = {
   slug: string;
   title: string;
-  group: "Basic" | "Dashboard" | "AI";
+  group: Group;
   description: string;
   /** What to import from "neev". */
   imports: string[];
@@ -17,10 +33,242 @@ export type DocPage = {
 const className: Prop = { name: "className", type: "string", description: "Extra classes. Your CSS wins over Neev's, because Neev's styles sit in a cascade layer." };
 
 export const pages: DocPage[] = [
+  // ---------- Primitives ----------
+  {
+    slug: "box",
+    title: "Box",
+    group: "Primitives",
+    description: "The base of every layout: an element that takes Neev's spacing, surfaces, radius and shadows as props, so you never write one-off CSS for padding or backgrounds.",
+    imports: ["Box"],
+    props: [
+      {
+        component: "Box",
+        extends: "<div>",
+        rows: [
+          { name: "as", type: "ElementType", default: '"div"', description: "The element to render: section, article, li…" },
+          { name: "padding / paddingInline / paddingBlock", type: "Space", description: "Steps on the spacing scale, from 0 and 3xs (2px) to 7xl (80px)." },
+          { name: "background", type: '"default" | "sunken" | "raised" | "overlay" | "neutral" | "accent" | "success" | "warning" | "danger" | "info" | "inverse"', description: "A surface or a tone. Raised and overlay bring their own shadow." },
+          { name: "shadow", type: '"none" | "raised" | "overlay"', description: "Set or remove the shadow yourself." },
+          { name: "radius", type: '"0" | "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "pill" | "tile"', description: "Corner radius from the scale." },
+          { name: "border", type: "boolean", default: "false", description: "A hairline in the line colour." },
+          className,
+        ],
+      },
+    ],
+  },
+  {
+    slug: "stack",
+    title: "Stack",
+    group: "Primitives",
+    description: "Puts children in a column with even space between them. The most used layout in Neev.",
+    imports: ["Stack"],
+    props: [
+      {
+        component: "Stack",
+        extends: "<div>",
+        rows: [
+          { name: "gap", type: "Space", description: "Space between children." },
+          { name: "align", type: '"start" | "center" | "end" | "stretch" | "baseline"', default: '"stretch"', description: "Across the column." },
+          { name: "justify", type: '"start" | "center" | "end" | "between" | "around" | "evenly"', description: "Down the column, when it is taller than its children." },
+          { name: "grow", type: "boolean", description: "Fills the space left in its parent." },
+          { name: "as", type: "ElementType", default: '"div"', description: "Use ul or ol for lists." },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "inline",
+    title: "Inline",
+    group: "Primitives",
+    description: "Puts children in a row, optionally wrapping, with even space and an optional separator between them.",
+    imports: ["Inline"],
+    props: [
+      {
+        component: "Inline",
+        extends: "<div>",
+        rows: [
+          { name: "gap / rowGap", type: "Space", description: "Space between items, and between rows when it wraps." },
+          { name: "align", type: '"start" | "center" | "end" | "stretch" | "baseline"', default: '"center"', description: "Vertical alignment." },
+          { name: "justify", type: '"start" | "center" | "end" | "between" | "around" | "evenly"', description: "Use between to push items to both ends." },
+          { name: "wrap", type: "boolean", default: "false", description: "Lets items move to a new line." },
+          { name: "separator", type: "ReactNode", description: "Placed between items, like a dot. Hidden from screen readers." },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "flex",
+    title: "Flex",
+    group: "Primitives",
+    description: "Full flexbox control for layouts Stack and Inline don't cover. Its direction can change at each breakpoint.",
+    imports: ["Flex"],
+    props: [
+      {
+        component: "Flex",
+        extends: "<div>",
+        rows: [
+          { name: "direction", type: 'Responsive<"row" | "column" | "row-reverse" | "column-reverse">', default: '"row"', description: "A value, or one per breakpoint: { base: \"column\", md: \"row\" }." },
+          { name: "gap / rowGap / columnGap", type: "Space", description: "Spacing." },
+          { name: "align / justify / wrap", type: "…", description: "As in Inline." },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "grid",
+    title: "Grid",
+    group: "Primitives",
+    description: "A CSS grid on Neev's spacing, with columns that change per screen size without writing media queries.",
+    imports: ["Grid", "GridItem"],
+    props: [
+      {
+        component: "Grid",
+        extends: "<div>",
+        rows: [
+          { name: "columns", type: "Responsive<number | string>", default: "12", description: "Equal columns, or a track list like \"16rem 1fr\". { base: 1, md: 3 } changes at each breakpoint." },
+          { name: "gap / rowGap / columnGap", type: "Space", description: "Spacing." },
+          { name: "align", type: '"start" | "center" | "end" | "stretch"', description: "Vertical alignment of cells." },
+        ],
+      },
+      { component: "GridItem", extends: "<div>", rows: [{ name: "span", type: 'Responsive<number | "full">', description: "Columns to span, per breakpoint." }, { name: "start", type: "number", description: "The column it starts at." }] },
+    ],
+  },
+  {
+    slug: "bleed",
+    title: "Bleed",
+    group: "Primitives",
+    description: "Lets content reach past its container's padding, like an image that runs to the edges of a padded card.",
+    imports: ["Bleed"],
+    props: [{ component: "Bleed", extends: "<div>", rows: [{ name: "inline / block / all", type: "NegativeSpace", description: "How far to pull past each side: 3xs to 3xl. Match the container's padding." }] }],
+  },
+  {
+    slug: "text",
+    title: "Text",
+    group: "Primitives",
+    description: "Body text on Neev's type scale, with tones for meaning and a clamp for long content.",
+    imports: ["Text"],
+    props: [
+      {
+        component: "Text",
+        extends: "<span>",
+        rows: [
+          { name: "as", type: "ElementType", default: '"span"', description: "Use p for paragraphs." },
+          { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "12, 14 or 16px." },
+          { name: "weight", type: '"regular" | "medium" | "semibold" | "bold"', description: "Font weight." },
+          { name: "tone", type: '"default" | "muted" | "accent" | "success" | "warning" | "danger" | "info" | "inverse" | "disabled"', description: "Text colour by meaning." },
+          { name: "maxLines", type: "number", description: "Cuts after this many lines with an ellipsis." },
+          { name: "mono / tabular", type: "boolean", description: "Geist Mono, or figures of equal width." },
+          { name: "align", type: '"start" | "center" | "end"', description: "Text alignment." },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "heading",
+    title: "Heading",
+    group: "Primitives",
+    description: "Seven heading sizes. The size sets the look and, unless you say otherwise, the level.",
+    imports: ["Heading"],
+    props: [
+      {
+        component: "Heading",
+        rows: [
+          { name: "size", type: '"2xs" | "xs" | "sm" | "md" | "lg" | "xl" | "2xl"', description: "2xl and xl render h1, lg h2, md h3, sm h4, xs h5, 2xs h6." },
+          { name: "as", type: '"h1" … "h6" | ElementType', description: "Sets the level when the outline needs a different one from the size." },
+          { name: "tone / maxLines", type: "Tone / number", description: "As in Text." },
+        ],
+      },
+    ],
+    accessibility: ["Keep one h1 per page and don't skip levels. Choose the level for the outline, then the size for the look."],
+  },
+  {
+    slug: "metric-text",
+    title: "Metric text",
+    group: "Primitives",
+    description: "Big numbers for dashboards: Geist Mono, bold, with figures that line up in a column.",
+    imports: ["MetricText"],
+    props: [{ component: "MetricText", extends: "<span>", rows: [{ name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "16, 24 or 28px." }, { name: "tone", type: "Tone", description: "Colour by meaning." }] }],
+    notes: ["Format numbers before passing them, with the reader's locale: ₹4,82,300 in India, $482,300 elsewhere."],
+  },
+  {
+    slug: "pressable",
+    title: "Pressable",
+    group: "Primitives",
+    description: "A button with no look of its own, for custom clickable things like rows, cards and tiles. It brings focus, hover and pressed states.",
+    imports: ["Pressable"],
+    props: [
+      {
+        component: "Pressable",
+        extends: "<button>",
+        rows: [
+          { name: "background", type: '"transparent" | "default" | "raised" | "overlay"', default: '"transparent"', description: "The surface, with its matching hover and pressed colours." },
+          { name: "padding", type: "Space", description: "Inner space." },
+          { name: "radius", type: "Radius", default: '"sm"', description: "Corner radius." },
+        ],
+      },
+    ],
+    accessibility: ["It is a real button, so it works with Enter and Space. For something that goes to another page, use Link instead."],
+  },
+  {
+    slug: "link",
+    title: "Link",
+    group: "Primitives",
+    description: "A text link. Links go somewhere; buttons do something.",
+    imports: ["Link"],
+    props: [
+      {
+        component: "Link",
+        extends: "<a>",
+        rows: [
+          { name: "appearance", type: '"default" | "subtle" | "inverse"', default: '"default"', description: "Subtle links only underline on hover; use them in dense tables, not in sentences." },
+          { name: "external", type: "boolean", default: "false", description: "Opens a new tab, shows an arrow, and tells screen readers." },
+        ],
+      },
+    ],
+    accessibility: ["Links in a sentence are always underlined, so they don't rely on colour.", "Link text should make sense alone: “Read the care guide”, not “here”."],
+  },
+  {
+    slug: "focus-ring",
+    title: "Focus ring",
+    group: "Primitives",
+    description: "Gives any custom focusable element Neev's focus ring, shown only when people use the keyboard.",
+    imports: ["FocusRing"],
+    props: [{ component: "FocusRing", rows: [{ name: "children", type: "ReactElement", description: "One focusable element." }, { name: "inset", type: "boolean", default: "false", description: "Draws the ring inside, for things at the edge of a scroll area." }] }],
+  },
+  {
+    slug: "visually-hidden",
+    title: "Visually hidden",
+    group: "Primitives",
+    description: "Text only screen readers announce: a name for an icon, extra context for a link.",
+    imports: ["VisuallyHidden"],
+    props: [{ component: "VisuallyHidden", extends: "<span>", rows: [{ name: "as", type: "ElementType", default: '"span"', description: "Use h2 for a hidden heading that names a region." }] }],
+  },
+  {
+    slug: "portal",
+    title: "Portal",
+    group: "Primitives",
+    description: "Renders children at the end of the page body, above everything else, while they keep React context.",
+    imports: ["Portal"],
+    props: [{ component: "Portal", rows: [{ name: "children", type: "ReactNode", description: "What to render." }, { name: "container", type: "Element", description: "Somewhere other than <body>." }] }],
+    notes: ["Nothing renders on the server; the content appears after the first render in the browser. Neev's menus and dialogs don't need a portal, because they use the browser's top layer."],
+  },
+  {
+    slug: "responsive",
+    title: "Responsive",
+    group: "Primitives",
+    description: "Show and Hide content by screen size in CSS, and read the breakpoint in JavaScript when you must.",
+    imports: ["Show", "Hide", "useBreakpoint", "useMediaQuery", "breakpoints"],
+    props: [
+      { component: "Show / Hide", rows: [{ name: "above", type: '"sm" | "md" | "lg" | "xl"', description: "From this breakpoint and wider." }, { name: "below", type: '"sm" | "md" | "lg" | "xl"', description: "Narrower than this breakpoint." }, { name: "as", type: "ElementType", default: '"div"', description: "The wrapper element." }] },
+      { component: "Hooks", rows: [{ name: "useBreakpoint()", type: '"base" | "sm" | "md" | "lg" | "xl"', description: "The current breakpoint." }, { name: "useMediaQuery(query)", type: "boolean", description: "Any media query." }, { name: "breakpoints", type: "{ sm: 640, md: 900, lg: 1200, xl: 1440 }", description: "The values." }] },
+    ],
+    notes: ["Prefer Show and Hide: they work in CSS, so nothing jumps on load. The hooks return false on the server and update after the first render."],
+  },
+
   {
     slug: "button",
     title: "Button",
-    group: "Basic",
+    group: "Forms and inputs",
     description: "Starts an action. One primary button per area; secondary for everything else.",
     imports: ["Button"],
     props: [
@@ -42,7 +290,7 @@ export const pages: DocPage[] = [
   {
     slug: "input",
     title: "Input",
-    group: "Basic",
+    group: "Forms and inputs",
     description: "A single-line text field. Input, Textarea and Select share one look.",
     imports: ["Input", "Label"],
     props: [{ component: "Input", extends: "<input>", rows: [{ name: "icon", type: "IconName", description: "An icon inside the field, at the start, like search." }, { name: "aria-invalid", type: "boolean", description: "Turns the border red. Pair it with a message that says how to fix the value." }, className] }],
@@ -51,7 +299,7 @@ export const pages: DocPage[] = [
   {
     slug: "textarea",
     title: "Textarea",
-    group: "Basic",
+    group: "Forms and inputs",
     description: "A multi-line text field that grows with its content up to 16rem, then scrolls.",
     imports: ["Textarea", "Label"],
     props: [{ component: "Textarea", extends: "<textarea>", rows: [className] }],
@@ -59,7 +307,7 @@ export const pages: DocPage[] = [
   {
     slug: "select",
     title: "Select",
-    group: "Basic",
+    group: "Forms and inputs",
     description: "The browser's own select, styled. It is the most accessible choice and the best one on phones.",
     imports: ["Select", "Label"],
     props: [{ component: "Select", extends: "<select>", rows: [{ name: "size", type: '"sm" | "md"', default: '"md"', description: "sm is a pill, for toolbars and table footers." }, { name: "children", type: "<option> and <optgroup>", description: "Native options." }, className] }],
@@ -68,7 +316,7 @@ export const pages: DocPage[] = [
   {
     slug: "checkbox",
     title: "Checkbox",
-    group: "Basic",
+    group: "Forms and inputs",
     description: "Turns one option on or off. A real checkbox, so it works in forms and with every screen reader.",
     imports: ["Checkbox"],
     props: [{ component: "Checkbox", extends: "<input type=\"checkbox\">", rows: [{ name: "label", type: "ReactNode", description: "A label beside the box. Leave it out and use <Label htmlFor> when the label sits elsewhere." }, { name: "indeterminate", type: "boolean", default: "false", description: "A dash: some, not all, of a group is checked." }, className] }],
@@ -77,7 +325,7 @@ export const pages: DocPage[] = [
   {
     slug: "radio-group",
     title: "Radio group",
-    group: "Basic",
+    group: "Forms and inputs",
     description: "Pick one of a few options that should all stay visible. For more than five, use Select.",
     imports: ["RadioGroup", "Radio"],
     props: [
@@ -89,7 +337,7 @@ export const pages: DocPage[] = [
   {
     slug: "switch",
     title: "Switch",
-    group: "Basic",
+    group: "Forms and inputs",
     description: "Turns a setting on or off at once. Inside a form that is submitted, use a Checkbox.",
     imports: ["Switch"],
     props: [{ component: "Switch", extends: "<button>", rows: [{ name: "checked / defaultChecked", type: "boolean", description: "On or off." }, { name: "onCheckedChange", type: "(checked: boolean) => void", description: "Called on change." }, { name: "label", type: "ReactNode", description: "A label beside the switch." }, { name: "name", type: "string", description: "Sends \"on\" with a form while on." }, { name: "size", type: '"sm" | "md"', default: '"md"', description: "Track size." }, className] }],
@@ -97,7 +345,7 @@ export const pages: DocPage[] = [
   {
     slug: "badge",
     title: "Badge",
-    group: "Basic",
+    group: "Labels",
     description: "A short status or category. The words say the state; colour only backs them up.",
     imports: ["Badge"],
     props: [{ component: "Badge", extends: "<span>", rows: [{ name: "tone", type: '"neutral" | "accent" | "success" | "warning" | "danger" | "outline" | "solid"', default: '"neutral"', description: "Colour." }, { name: "icon", type: "IconName", description: "A small icon before the text." }, className] }],
@@ -105,7 +353,7 @@ export const pages: DocPage[] = [
   {
     slug: "card",
     title: "Card",
-    group: "Basic",
+    group: "Layout and structure",
     description: "A surface for one group of content. A 1px ring draws its edge, so it needs no border.",
     imports: ["Card", "CardHeader", "CardBody", "CardFooter"],
     props: [
@@ -116,7 +364,7 @@ export const pages: DocPage[] = [
   {
     slug: "dialog",
     title: "Dialog",
-    group: "Basic",
+    group: "Overlays",
     description: "A modal window for a short task or a decision. Built on the browser's <dialog>.",
     imports: ["Dialog", "DialogTrigger", "DialogContent", "DialogFooter", "DialogClose"],
     props: [
@@ -129,7 +377,7 @@ export const pages: DocPage[] = [
   {
     slug: "dropdown-menu",
     title: "Dropdown menu",
-    group: "Basic",
+    group: "Overlays",
     description: "A list of actions behind a button, such as the actions for one table row.",
     imports: ["DropdownMenu", "DropdownMenuTrigger", "DropdownMenuContent", "DropdownMenuItem", "DropdownMenuCheckboxItem", "DropdownMenuLabel", "DropdownMenuSeparator"],
     props: [
@@ -143,7 +391,7 @@ export const pages: DocPage[] = [
   {
     slug: "tabs",
     title: "Tabs",
-    group: "Basic",
+    group: "Navigation",
     description: "Switch between views of the same thing. The selection slides to the chosen tab.",
     imports: ["Tabs", "TabsList", "TabsTrigger", "TabsPanel"],
     props: [
@@ -156,7 +404,7 @@ export const pages: DocPage[] = [
   {
     slug: "tooltip",
     title: "Tooltip",
-    group: "Basic",
+    group: "Overlays",
     description: "A short hint on hover and keyboard focus, mostly to name icon buttons.",
     imports: ["Tooltip"],
     props: [{ component: "Tooltip", rows: [{ name: "content", type: "ReactNode", description: "Required. The hint." }, { name: "children", type: "ReactElement", description: "One focusable element." }, { name: "side", type: '"top" | "bottom"', default: '"top"', description: "Preferred side." }, { name: "align", type: '"start" | "center" | "end"', default: '"center"', description: "Alignment." }, { name: "delay", type: "number", default: "300", description: "Milliseconds before it opens on hover. Focus opens it at once." }, className] }],
@@ -165,7 +413,7 @@ export const pages: DocPage[] = [
   {
     slug: "toast",
     title: "Toast",
-    group: "Basic",
+    group: "Messages",
     description: "A brief message about something that just happened, in the corner of the screen.",
     imports: ["Toaster", "toast"],
     props: [
@@ -178,7 +426,7 @@ export const pages: DocPage[] = [
   {
     slug: "sidebar-layout",
     title: "Sidebar layout",
-    group: "Dashboard",
+    group: "Layout and structure",
     description: "The app shell. A sidebar that folds into a rail of icons on desktop and becomes a drawer below 1024px.",
     imports: ["SidebarLayout", "Sidebar", "SidebarHeader", "SidebarNav", "SidebarGroupLabel", "SidebarItem", "SidebarFooter", "SidebarTrigger", "SidebarInset"],
     props: [
@@ -192,7 +440,7 @@ export const pages: DocPage[] = [
   {
     slug: "top-bar",
     title: "Top bar",
-    group: "Dashboard",
+    group: "Layout and structure",
     description: "The sticky bar at the top of the main area, with the page title and actions.",
     imports: ["TopBar", "TopBarTitle", "TopBarActions"],
     props: [{ component: "TopBarTitle", extends: "<div>", rows: [{ name: "children", type: "ReactNode", description: "The page's h1." }, { name: "description", type: "ReactNode", description: "A line under it. Hidden on phones." }] }],
@@ -201,7 +449,7 @@ export const pages: DocPage[] = [
   {
     slug: "stat-card",
     title: "Stat card",
-    group: "Dashboard",
+    group: "Text and data",
     description: "One number that matters, how it changed, and whether that change is good.",
     imports: ["StatCard"],
     props: [
@@ -225,7 +473,7 @@ export const pages: DocPage[] = [
   {
     slug: "data-table",
     title: "Data table",
-    group: "Dashboard",
+    group: "Text and data",
     description: "A table people can search, sort and page through. No table library needed.",
     imports: ["DataTable", "type Column"],
     props: [
@@ -262,7 +510,7 @@ export const pages: DocPage[] = [
   {
     slug: "charts",
     title: "Charts",
-    group: "Dashboard",
+    group: "Text and data",
     description: "Line, area and bar charts drawn in SVG, coloured by the chart tokens.",
     imports: ["LineChart", "BarChart"],
     props: [
@@ -292,7 +540,7 @@ export const pages: DocPage[] = [
   {
     slug: "empty-state",
     title: "Empty state",
-    group: "Dashboard",
+    group: "Messages",
     description: "What to show when there is nothing yet, or a search finds nothing. Lead with what people can do.",
     imports: ["EmptyState"],
     props: [{ component: "EmptyState", extends: "<div>", rows: [{ name: "title", type: "ReactNode", description: "Required." }, { name: "description", type: "ReactNode", description: "Why it is empty and what to do next." }, { name: "icon", type: "IconName", description: "In a soft purple tile." }, { name: "action", type: "ReactNode", description: "Usually one button." }, { name: "headingLevel", type: "2 | 3 | 4", default: "3", description: "Heading level." }] }],
@@ -300,7 +548,7 @@ export const pages: DocPage[] = [
   {
     slug: "skeleton",
     title: "Skeleton",
-    group: "Dashboard",
+    group: "Loading",
     description: "Grey shapes that stand in for content while it loads.",
     imports: ["Skeleton"],
     props: [{ component: "Skeleton", extends: "<div>", rows: [className] }],
@@ -309,7 +557,7 @@ export const pages: DocPage[] = [
   {
     slug: "form-layout",
     title: "Form layout",
-    group: "Dashboard",
+    group: "Forms and inputs",
     description: "Form sections with the title on the left, fields in two columns, and a row of actions.",
     imports: ["FormLayout", "FormSection", "Field", "FormActions"],
     props: [
@@ -321,7 +569,7 @@ export const pages: DocPage[] = [
   {
     slug: "table",
     title: "Table",
-    group: "Dashboard",
+    group: "Text and data",
     description: "A plain table for small, fixed data such as invoice lines. For search, sort and pages, use Data table.",
     imports: ["Table"],
     props: [{ component: "Table", extends: "<table>", rows: [{ name: "label", type: "string", description: "Makes the scroll area a labelled region that keyboards can reach." }, className] }],
@@ -329,7 +577,7 @@ export const pages: DocPage[] = [
   {
     slug: "theme",
     title: "Theme toggle",
-    group: "Dashboard",
+    group: "Forms and inputs",
     description: "Light, dark or follow the device, remembered per browser.",
     imports: ["ThemeProvider", "ThemeScript", "ThemeToggle", "useTheme"],
     props: [

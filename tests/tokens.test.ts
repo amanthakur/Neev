@@ -51,6 +51,18 @@ const PAIRS: [string, string, number][] = [
   ["ai-panel-ink", "ai-panel-prompts", 4.5],
   ["bubble-ink", "bubble", 4.5],
   ["ai-from", "surface", 3],
+  ["success-ink", "success", 4.5],
+  ["warning-ink", "warning", 4.5],
+  ["info", "surface", 4.5],
+  ["info", "info-soft", 4.5],
+  ["info-ink", "info", 4.5],
+  ["ink", "surface-sunken", 4.5],
+  ["ink-2", "surface-sunken", 4.5],
+  ["ink", "surface-overlay", 4.5],
+  ["ink-2", "surface-overlay", 4.5],
+  ["ink", "overlay-hover", 4.5],
+  ["ink", "raised-hover", 4.5],
+  ["accent", "surface-overlay", 4.5],
 ];
 
 describe("tokens", () => {

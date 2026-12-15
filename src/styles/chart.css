@@ -13,12 +13,12 @@
   gap: 0.15rem;
 }
 .nv-chart__title {
-  font-size: 0.875rem;
+  font-size: var(--nv-text-md);
   font-weight: 600;
 }
 .nv-chart__description {
   color: var(--nv-ink-2);
-  font-size: 0.875rem;
+  font-size: var(--nv-text-md);
 }
 .nv-chart__plot {
   position: relative;
@@ -75,7 +75,7 @@
   border-radius: var(--nv-radius-sm);
   background: var(--nv-surface);
   box-shadow: var(--nv-e4);
-  font-size: 0.75rem;
+  font-size: var(--nv-text-sm);
   pointer-events: none;
 }
 .nv-chart__tip[data-flip] {
@@ -97,7 +97,7 @@
   margin-left: auto;
   padding-left: 0.75rem;
   color: var(--nv-ink);
-  font: 600 0.75rem/1 var(--nv-font-mono);
+  font: 600 var(--nv-text-sm)/1 var(--nv-font-mono);
   font-variant-numeric: tabular-nums;
 }
 .nv-chart__tip-row i,
@@ -115,7 +115,7 @@
   margin: 0;
   padding: 0;
   color: var(--nv-ink-2);
-  font-size: 0.75rem;
+  font-size: var(--nv-text-sm);
   list-style: none;
 }
 .nv-chart__legend li {

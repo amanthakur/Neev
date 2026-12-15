@@ -65,14 +65,14 @@
 }
 .nv-dialog__title {
   margin: 0;
-  font: 700 1.125rem/1.3 var(--nv-font-mono);
+  font: 700 var(--nv-text-lg)/1.3 var(--nv-font-mono);
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
 .nv-dialog__description {
   margin: 0;
   color: var(--nv-ink-2);
-  font-size: 0.875rem;
+  font-size: var(--nv-text-md);
   line-height: 1.5;
 }
 .nv-dialog__close {

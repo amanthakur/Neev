@@ -2,7 +2,7 @@ body {
   margin: 0;
   background: var(--nv-bg);
   color: var(--nv-ink);
-  font-family: var(--nv-font-sans);
+  font: var(--nv-font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

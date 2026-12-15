@@ -29,3 +29,6 @@ export { ChatThread, ChatComposer, Message, MessageActions } from "./ai/chat.js"
 export { Chatbot } from "./ai/chatbot.js";
 export { AssistantChat } from "./ai/assistant.js";
 export { AiRulePanel, AiRules } from "./ai/rules.js";
+// Foundations: layout and type primitives, responsive helpers.
+export { Box, Stack, Inline, Flex, Grid, GridItem, Bleed, Text, Heading, MetricText, Pressable, Link, FocusRing, VisuallyHidden, Portal, Show, Hide, } from "./components/primitives.js";
+export { breakpoints, useMediaQuery, useBreakpoint, mediaAbove, mediaBelow } from "./lib/responsive.js";

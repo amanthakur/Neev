@@ -15,7 +15,7 @@
 .nv-sidebar {
   display: none;
   flex: none;
-  width: 16.5rem;
+  width: 15rem;
   background: var(--nv-side-bg);
   transition: width 280ms var(--nv-ease);
 }
@@ -25,7 +25,7 @@
   }
 }
 .nv-shell[data-collapsed] .nv-sidebar {
-  width: 4.25rem;
+  width: 3.75rem;
 }
 .nv-sidebar__inner {
   position: sticky;
@@ -34,8 +34,8 @@
   height: 100dvh;
   box-sizing: border-box;
   flex-direction: column;
-  gap: 1.5rem;
-  padding: 1rem 0.75rem;
+  gap: var(--nv-space-l);
+  padding: var(--nv-space-m) var(--nv-space-s);
   overflow: hidden auto;
 }
 .nv-sidebar__header {
@@ -54,21 +54,21 @@
   margin: 1rem 0 0.25rem;
   padding: 0 0.75rem;
   color: var(--nv-ink-2);
-  font: 600 0.75rem/1.3 var(--nv-font-sans);
+  font: 600 var(--nv-text-sm)/1.3 var(--nv-font-sans);
 }
 .nv-sidebar__group:first-child {
   margin-top: 0;
 }
 .nv-sidebar__item {
   display: flex;
-  min-height: 2.75rem;
+  min-height: var(--nv-control-h);
   align-items: center;
-  gap: 0.75rem;
-  padding: 0 0.75rem;
+  gap: var(--nv-space-s);
+  padding: 0 var(--nv-space-s);
   border-radius: var(--nv-radius-sm);
   color: var(--nv-ink);
   --nv-link-ink: var(--nv-ink);
-  font: 400 0.9375rem/1.2 var(--nv-font-sans);
+  font: 400 var(--nv-text-md)/1.2 var(--nv-font-sans);
   text-decoration: none;
   white-space: nowrap;
   transition: background-color var(--nv-dur-fast) var(--nv-ease);
@@ -84,8 +84,8 @@
   outline-offset: -2px;
 }
 .nv-sidebar__item > .nv-icon {
-  width: 1.15rem;
-  height: 1.15rem;
+  width: 1rem;
+  height: 1rem;
   color: var(--nv-ink-2);
 }
 .nv-sidebar__item[aria-current="page"] > .nv-icon {
@@ -100,7 +100,7 @@
 }
 .nv-sidebar__end {
   color: var(--nv-ink-2);
-  font: 500 0.75rem/1 var(--nv-font-mono);
+  font: 500 var(--nv-text-sm)/1 var(--nv-font-mono);
   font-variant-numeric: tabular-nums;
 }
 .nv-sidebar__footer {
@@ -202,7 +202,7 @@
   top: 0;
   z-index: 30;
   display: flex;
-  min-height: 4rem;
+  min-height: 3.5rem;
   box-sizing: border-box;
   flex-wrap: wrap;
   align-items: center;
@@ -228,7 +228,7 @@
 .nv-topbar__title h1 {
   overflow: hidden;
   margin: 0;
-  font: 700 1.125rem/1.25 var(--nv-font-mono);
+  font: 700 var(--nv-text-lg)/1.25 var(--nv-font-mono);
   letter-spacing: -0.03em;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -237,7 +237,7 @@
   overflow: hidden;
   margin: 0;
   color: var(--nv-ink-2);
-  font-size: 0.75rem;
+  font-size: var(--nv-text-sm);
   text-overflow: ellipsis;
   white-space: nowrap;
 }

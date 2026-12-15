@@ -9,7 +9,7 @@
   width: 100%;
   border-collapse: collapse;
   color: var(--nv-ink);
-  font: 400 0.875rem/1.4 var(--nv-font-sans);
+  font: 400 var(--nv-text-md)/1.4 var(--nv-font-sans);
 }
 .nv-table caption {
   margin-top: 0.75rem;
@@ -20,7 +20,7 @@
   height: 2.75rem;
   padding: 0 0.75rem;
   color: var(--nv-ink-2);
-  font-size: 0.75rem;
+  font-size: var(--nv-text-sm);
   font-weight: 600;
   text-align: start;
   white-space: nowrap;
@@ -123,7 +123,7 @@
   justify-content: space-between;
   gap: 0.75rem;
   color: var(--nv-ink-2);
-  font-size: 0.875rem;
+  font-size: var(--nv-text-md);
 }
 .nv-data-table__count {
   margin: 0;

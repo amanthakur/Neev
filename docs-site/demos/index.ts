@@ -1,4 +1,19 @@
 import type { ComponentType } from "react";
+import box from "./box";
+import stack from "./stack";
+import inlineDemo from "./inline";
+import flex from "./flex";
+import gridDemo from "./grid";
+import bleed from "./bleed";
+import textDemo from "./text";
+import heading from "./heading";
+import metricText from "./metric-text";
+import pressable from "./pressable";
+import linkDemo from "./link";
+import focusRing from "./focus-ring";
+import visuallyHidden from "./visually-hidden";
+import portal from "./portal";
+import responsive from "./responsive";
 import aiRules from "./ai-rules";
 import chatbot from "./chatbot";
 import assistantChat from "./assistant-chat";
@@ -41,5 +56,6 @@ export const demos: Record<string, ComponentType> = {
   "empty-state": emptyState, "form-layout": formLayout, input, "radio-group": radioGroup, select,
   "sidebar-layout": sidebarLayout, skeleton, "stat-card": statCard, switch: switchDemo, table, tabs,
   textarea, theme, toast, tooltip, "top-bar": topBar,
+  "box": box, "stack": stack, "inline": inlineDemo, "flex": flex, "grid": gridDemo, "bleed": bleed, "text": textDemo, "heading": heading, "metric-text": metricText, "pressable": pressable, "link": linkDemo, "focus-ring": focusRing, "visually-hidden": visuallyHidden, "portal": portal, "responsive": responsive,
   "ai-rules": aiRules, "chatbot": chatbot, "assistant-chat": assistantChat, "chat-thread": chatThread, "chat-composer": chatComposer, "use-chat": useChatDemo, "markdown": markdown, "sources": sources, "approval-card": approvalCard, "confidence": confidence, "prompt-suggestions": promptSuggestions, "ai-indicators": aiIndicators,
 };

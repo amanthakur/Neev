@@ -1,0 +1,224 @@
+/* ---------- Layout primitives ---------- */
+.nv-box {
+  box-sizing: border-box;
+}
+.nv-stack {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+.nv-inline {
+  display: flex;
+  min-width: 0;
+  flex-direction: row;
+}
+.nv-inline__sep {
+  color: var(--nv-ink-2);
+}
+.nv-flex {
+  display: flex;
+  min-width: 0;
+  flex-direction: var(--nv-dir-base, row);
+}
+@media (min-width: 640px) {
+  .nv-flex { flex-direction: var(--nv-dir-sm, var(--nv-dir-base, row)); }
+}
+@media (min-width: 900px) {
+  .nv-flex { flex-direction: var(--nv-dir-md, var(--nv-dir-sm, var(--nv-dir-base, row))); }
+}
+@media (min-width: 1200px) {
+  .nv-flex { flex-direction: var(--nv-dir-lg, var(--nv-dir-md, var(--nv-dir-sm, var(--nv-dir-base, row)))); }
+}
+@media (min-width: 1440px) {
+  .nv-flex { flex-direction: var(--nv-dir-xl, var(--nv-dir-lg, var(--nv-dir-md, var(--nv-dir-sm, var(--nv-dir-base, row))))); }
+}
+
+/* A responsive value falls back to the next smaller breakpoint that has one. */
+.nv-grid {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: var(--nv-cols-base, repeat(12, minmax(0, 1fr)));
+}
+.nv-grid__item {
+  min-width: 0;
+  grid-column: var(--nv-span-base, auto);
+}
+@media (min-width: 640px) {
+  .nv-grid { grid-template-columns: var(--nv-cols-sm, var(--nv-cols-base, repeat(12, minmax(0, 1fr)))); }
+  .nv-grid__item { grid-column: var(--nv-span-sm, var(--nv-span-base, auto)); }
+}
+@media (min-width: 900px) {
+  .nv-grid { grid-template-columns: var(--nv-cols-md, var(--nv-cols-sm, var(--nv-cols-base, repeat(12, minmax(0, 1fr))))); }
+  .nv-grid__item { grid-column: var(--nv-span-md, var(--nv-span-sm, var(--nv-span-base, auto))); }
+}
+@media (min-width: 1200px) {
+  .nv-grid { grid-template-columns: var(--nv-cols-lg, var(--nv-cols-md, var(--nv-cols-sm, var(--nv-cols-base, repeat(12, minmax(0, 1fr)))))); }
+  .nv-grid__item { grid-column: var(--nv-span-lg, var(--nv-span-md, var(--nv-span-sm, var(--nv-span-base, auto)))); }
+}
+@media (min-width: 1440px) {
+  .nv-grid { grid-template-columns: var(--nv-cols-xl, var(--nv-cols-lg, var(--nv-cols-md, var(--nv-cols-sm, var(--nv-cols-base, repeat(12, minmax(0, 1fr))))))); }
+  .nv-grid__item { grid-column: var(--nv-span-xl, var(--nv-span-lg, var(--nv-span-md, var(--nv-span-sm, var(--nv-span-base, auto))))); }
+}
+
+/* ---------- Type ---------- */
+.nv-text {
+  margin: 0;
+  color: var(--nv-ink);
+  font: var(--nv-font-body);
+}
+.nv-text[data-size="sm"] { font: var(--nv-font-body-sm); }
+.nv-text[data-size="lg"] { font: var(--nv-font-body-lg); }
+p.nv-text + p.nv-text {
+  margin-top: var(--nv-space-m);
+}
+.nv-heading {
+  margin: 0;
+  color: var(--nv-ink);
+  text-wrap: balance;
+}
+.nv-heading[data-size="2xl"] { font: var(--nv-font-heading-2xl); letter-spacing: -0.04em; }
+.nv-heading[data-size="xl"] { font: var(--nv-font-heading-xl); letter-spacing: -0.04em; }
+.nv-heading[data-size="lg"] { font: var(--nv-font-heading-lg); letter-spacing: -0.035em; }
+.nv-heading[data-size="md"] { font: var(--nv-font-heading-md); letter-spacing: -0.03em; }
+.nv-heading[data-size="sm"] { font: var(--nv-font-heading-sm); }
+.nv-heading[data-size="xs"] { font: var(--nv-font-heading-xs); }
+.nv-heading[data-size="2xs"] { font: var(--nv-font-heading-2xs); }
+.nv-metric {
+  color: var(--nv-ink);
+  font: var(--nv-font-metric-md);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+.nv-metric[data-size="sm"] { font: var(--nv-font-metric-sm); letter-spacing: -0.02em; }
+.nv-metric[data-size="lg"] { font: var(--nv-font-metric-lg); }
+:is(.nv-text, .nv-heading, .nv-metric)[data-tone="muted"] { color: var(--nv-ink-2); }
+:is(.nv-text, .nv-heading, .nv-metric)[data-tone="accent"] { color: var(--nv-accent); }
+:is(.nv-text, .nv-heading, .nv-metric)[data-tone="success"] { color: var(--nv-success); }
+:is(.nv-text, .nv-heading, .nv-metric)[data-tone="warning"] { color: var(--nv-warning); }
+:is(.nv-text, .nv-heading, .nv-metric)[data-tone="danger"] { color: var(--nv-danger); }
+:is(.nv-text, .nv-heading, .nv-metric)[data-tone="info"] { color: var(--nv-info); }
+:is(.nv-text, .nv-heading, .nv-metric)[data-tone="inverse"] { color: var(--nv-fill-ink); }
+:is(.nv-text, .nv-heading, .nv-metric)[data-tone="disabled"] { color: var(--nv-ink-2); opacity: 0.6; }
+:is(.nv-text, .nv-heading)[data-clamp] {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+}
+
+/* ---------- Pressable ---------- */
+.nv-pressable {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  transition: background-color var(--nv-motion-hover);
+}
+.nv-pressable[data-surface="default"] { background: var(--nv-bg); }
+.nv-pressable[data-surface="raised"] { background: var(--nv-surface-raised); box-shadow: var(--nv-shadow-raised); }
+.nv-pressable[data-surface="overlay"] { background: var(--nv-surface-overlay); box-shadow: var(--nv-shadow-overlay); }
+.nv-pressable:hover { background: var(--nv-hover); }
+.nv-pressable[data-surface="default"]:hover { background: var(--nv-surface-hover); }
+.nv-pressable[data-surface="raised"]:hover { background: var(--nv-raised-hover); }
+.nv-pressable[data-surface="overlay"]:hover { background: var(--nv-overlay-hover); }
+.nv-pressable:active { background: var(--nv-selected); }
+.nv-pressable[data-surface="default"]:active { background: var(--nv-surface-pressed); }
+.nv-pressable[data-surface="raised"]:active { background: var(--nv-raised-pressed); }
+.nv-pressable[data-surface="overlay"]:active { background: var(--nv-overlay-pressed); }
+.nv-pressable:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* ---------- Link ---------- */
+.nv-link {
+  display: inline;
+  color: var(--nv-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  border-radius: 2px;
+}
+.nv-link:hover {
+  text-decoration-thickness: 2px;
+}
+.nv-link[data-appearance="subtle"] {
+  color: var(--nv-ink);
+  text-decoration-color: transparent;
+}
+.nv-link[data-appearance="subtle"]:hover {
+  text-decoration-color: currentColor;
+}
+.nv-link[data-appearance="inverse"] {
+  color: var(--nv-fill-ink);
+}
+.nv-link > .nv-icon {
+  width: 0.85em;
+  height: 0.85em;
+  margin-left: 0.1em;
+  vertical-align: -0.05em;
+}
+
+/* ---------- Focus ring ---------- */
+.nv-focus-ring {
+  outline: none;
+}
+.nv-focus-ring:focus-visible {
+  outline: var(--nv-border-thick) solid var(--nv-accent);
+  outline-offset: 2px;
+}
+.nv-focus-ring--inset:focus-visible {
+  outline-offset: -2px;
+}
+
+/* ---------- Show and hide by screen size ---------- */
+@media (min-width: 640px) {
+  .nv-show[data-below="sm"], .nv-hide[data-above="sm"] { display: none; }
+}
+@media (min-width: 900px) {
+  .nv-show[data-below="md"], .nv-hide[data-above="md"] { display: none; }
+}
+@media (min-width: 1200px) {
+  .nv-show[data-below="lg"], .nv-hide[data-above="lg"] { display: none; }
+}
+@media (min-width: 1440px) {
+  .nv-show[data-below="xl"], .nv-hide[data-above="xl"] { display: none; }
+}
+@media (max-width: 639.98px) {
+  .nv-show[data-above="sm"], .nv-hide[data-below="sm"] { display: none; }
+}
+@media (max-width: 899.98px) {
+  .nv-show[data-above="md"], .nv-hide[data-below="md"] { display: none; }
+}
+@media (max-width: 1199.98px) {
+  .nv-show[data-above="lg"], .nv-hide[data-below="lg"] { display: none; }
+}
+@media (max-width: 1439.98px) {
+  .nv-show[data-above="xl"], .nv-hide[data-below="xl"] { display: none; }
+}
+
+/* ---------- Overflow shadow ----------
+   Add to a horizontal scroll area: a shadow shows on each edge that has more content past it.
+   The covers scroll with the content and hide the shadow when you reach that edge. */
+.nv-overflow-shadow {
+  overflow-x: auto;
+  background:
+    linear-gradient(to right, var(--nv-overflow-bg, var(--nv-bg)) 30%, transparent) left / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--nv-overflow-bg, var(--nv-bg)) 30%, transparent) right / 2.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgb(0 0 0 / 0.14), transparent) left / 0.75rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / 0.14), transparent) right / 0.75rem 100% no-repeat scroll;
+  background-color: var(--nv-overflow-bg, var(--nv-bg));
+}
+.dark .nv-overflow-shadow {
+  background:
+    linear-gradient(to right, var(--nv-overflow-bg, var(--nv-bg)) 30%, transparent) left / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--nv-overflow-bg, var(--nv-bg)) 30%, transparent) right / 2.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgb(0 0 0 / 0.6), transparent) left / 0.75rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / 0.6), transparent) right / 0.75rem 100% no-repeat scroll;
+  background-color: var(--nv-overflow-bg, var(--nv-bg));
+}

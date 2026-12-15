@@ -25,6 +25,25 @@ export const light = {
   "success-soft": "#eaf6ef",
   warning: "#9a5b00",
   "warning-soft": "#fdf3dc",
+  // Text on a filled tone: bold lozenges, banners, the count on a badge.
+  "success-ink": "#ffffff",
+  "warning-ink": "#ffffff",
+  info: "#2f62a3", // neutral news: tips, updates, things in progress
+  "info-ink": "#ffffff",
+  "info-soft": "#eaf1fb",
+  // Elevation. Sunken is a well for grouped content, raised is for cards that move, overlay is for
+  // anything that floats above the page: menus, dialogs, drawers. Each has hover and pressed states.
+  "surface-sunken": "#f2f2f2",
+  "surface-raised": "#ffffff",
+  "surface-overlay": "#ffffff",
+  "surface-hover": "#f2f2f2",
+  "surface-pressed": "#e9e9e9",
+  "raised-hover": "#f8f8f8",
+  "raised-pressed": "#f0f0f0",
+  "overlay-hover": "#f3f3f3",
+  "overlay-pressed": "#eaeaea",
+  // Shows that more content scrolls past an edge, like a wide table.
+  "shadow-overflow": "0 0 10px 2px rgb(0 0 0 / 0.12)",
   "side-bg": "#f3f3f3", // the sidebar
   "seg-on": "#ffffff", // the selected segment of a segmented control
   glass: "rgb(250 250 250 / 0.84)", // the top bar
@@ -76,6 +95,22 @@ export const dark = {
   "success-soft": "#1d2b23",
   warning: "#f2c26b",
   "warning-soft": "#332a14",
+  "success-ink": "#141414",
+  "warning-ink": "#141414",
+  info: "#9fc1f5",
+  "info-ink": "#141414",
+  "info-soft": "#1b2738",
+  // In the dark, higher surfaces are lighter, because shadows barely show.
+  "surface-sunken": "#0e0e0e",
+  "surface-raised": "#1e1e1e",
+  "surface-overlay": "#262626",
+  "surface-hover": "#1b1b1b",
+  "surface-pressed": "#222222",
+  "raised-hover": "#242424",
+  "raised-pressed": "#2a2a2a",
+  "overlay-hover": "#2e2e2e",
+  "overlay-pressed": "#353535",
+  "shadow-overflow": "0 0 12px 2px rgb(0 0 0 / 0.6)",
   "side-bg": "#1a1a1a",
   "seg-on": "#333333",
   glass: "rgb(20 20 20 / 0.82)",
@@ -102,32 +137,129 @@ export const dark = {
 };
 
 // The same in both themes.
+const sans = "var(--nv-font-sans)";
+const mono = "var(--nv-font-mono)";
+
 export const shared = {
   "font-sans": '"Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
   "font-mono": '"Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
   "font-note": '"Newsreader", Georgia, "Times New Roman", serif',
-  // Radius grows with the size of the thing.
-  "radius-xs": "6px", // checkboxes
-  "radius-sm": "10px", // menu items, small tiles
-  "radius-md": "14px", // fields
-  "radius-lg": "22px", // cards
-  "radius-xl": "28px", // dialogs, big modules
-  "radius-pill": "999px", // buttons, chips, badges
-  // One spacing scale on an 8px rhythm.
-  "space-xs": "8px",
-  "space-s": "12px",
-  "space-m": "16px",
-  "space-l": "24px",
-  "space-xl": "32px",
-  "space-2xl": "48px",
-  // Controls are 40px with a mouse and 44px on touch screens (see the coarse pointer rule).
-  "control-h": "2.5rem",
-  "control-h-sm": "2.25rem",
-  // Motion: fast start, long soft stop. Nothing eases in, so nothing waits to move.
-  ease: "cubic-bezier(0.16, 1, 0.3, 1)",
-  "ease-arrive": "cubic-bezier(0.23, 1, 0.32, 1)",
-  "ease-travel": "cubic-bezier(0.77, 0, 0.175, 1)",
-  "dur-fast": "150ms",
-  dur: "250ms",
-  "dur-slow": "400ms",
+
+  // Type. A dense scale for working apps: body text is 14px. Sizes are in rem, so they follow the
+  // reader's browser text size.
+  "text-xs": "0.6875rem", // 11px, the smallest: chart ticks and counters
+  "text-sm": "0.75rem", // 12px, secondary details and fine print
+  "text-md": "0.875rem", // 14px, body text and most components
+  "text-lg": "1rem", // 16px, long reading and chat
+  "text-xl": "1.25rem", // 20px
+  "text-2xl": "1.5rem", // 24px
+  "text-3xl": "1.75rem", // 28px
+  "text-4xl": "2rem", // 32px
+  "weight-regular": "400",
+  "weight-medium": "500",
+  "weight-semibold": "600",
+  "weight-bold": "700",
+  // Composite styles: use them as `font: var(--nv-font-body)`.
+  "font-body-sm": `400 0.75rem/1rem ${sans}`,
+  "font-body": `400 0.875rem/1.25rem ${sans}`,
+  "font-body-lg": `400 1rem/1.5rem ${sans}`,
+  // Headings: the larger four use Geist Mono, Neev's display voice; the smaller three stay in Geist.
+  "font-heading-2xl": `700 2rem/2.25rem ${mono}`,
+  "font-heading-xl": `700 1.75rem/2rem ${mono}`,
+  "font-heading-lg": `700 1.5rem/1.75rem ${mono}`,
+  "font-heading-md": `700 1.25rem/1.5rem ${mono}`,
+  "font-heading-sm": `600 1rem/1.25rem ${sans}`,
+  "font-heading-xs": `600 0.875rem/1.25rem ${sans}`,
+  "font-heading-2xs": `600 0.75rem/1rem ${sans}`,
+  // Big numbers in dashboards. Use with font-variant-numeric: tabular-nums.
+  "font-metric-lg": `700 1.75rem/2rem ${mono}`,
+  "font-metric-md": `700 1.5rem/1.75rem ${mono}`,
+  "font-metric-sm": `700 1rem/1.25rem ${mono}`,
+  "font-code": `400 0.75rem/1.25rem ${mono}`,
+
+  // Spacing on a 4px grid with 8px as the main step. Small steps (2–8px) sit inside components,
+  // medium steps (12–24px) between parts of a component, large steps (32–80px) lay out the page.
+  "space-0": "0",
+  "space-3xs": "0.125rem", // 2px
+  "space-2xs": "0.25rem", // 4px
+  "space-xs": "0.375rem", // 6px
+  "space-s": "0.5rem", // 8px
+  "space-m": "0.75rem", // 12px
+  "space-l": "1rem", // 16px
+  "space-xl": "1.25rem", // 20px
+  "space-2xl": "1.5rem", // 24px
+  "space-3xl": "2rem", // 32px
+  "space-4xl": "2.5rem", // 40px
+  "space-5xl": "3rem", // 48px
+  "space-6xl": "4rem", // 64px
+  "space-7xl": "5rem", // 80px
+  // Negative steps pull content past its container's padding. Prefer the Bleed component.
+  "space-neg-3xs": "-0.125rem",
+  "space-neg-2xs": "-0.25rem",
+  "space-neg-xs": "-0.375rem",
+  "space-neg-s": "-0.5rem",
+  "space-neg-m": "-0.75rem",
+  "space-neg-l": "-1rem",
+  "space-neg-xl": "-1.25rem",
+  "space-neg-2xl": "-1.5rem",
+  "space-neg-3xl": "-2rem",
+
+  // Radius grows with the size of the thing. Neev is rounder than most systems on purpose.
+  "radius-xs": "4px", // checkboxes, keyboard keys, small badges
+  "radius-sm": "6px", // lozenges, tags, menu items, tooltips
+  "radius-md": "10px", // fields and other controls
+  "radius-lg": "14px", // cards, menus, popups
+  "radius-xl": "20px", // dialogs, drawers, page sections
+  "radius-2xl": "28px", // large media
+  "radius-pill": "999px", // buttons, avatars, chips
+  "radius-tile": "25%", // tiles and object icons: scales with their size
+
+  // Borders.
+  "border-thin": "1px",
+  "border-thick": "2px", // selected cards, focus rings, the current tab
+  "focus-ring": "0 0 0 2px var(--nv-bg), 0 0 0 4px var(--nv-accent)",
+
+  // Controls are 32px with a mouse and 44px on touch screens (see the coarse pointer rule).
+  "control-h": "2rem",
+  "control-h-sm": "1.5rem",
+  "control-h-lg": "2.5rem",
+
+  // Elevation shadows by role. They always pair with the surface of the same name.
+  "shadow-raised": "var(--nv-e1)",
+  "shadow-overlay": "var(--nv-e3)",
+
+  // Layers, from the page up. Things higher in the list cover things lower down.
+  "z-sticky": "100",
+  "z-nav": "200",
+  "z-popup": "400",
+  "z-drawer": "500",
+  "z-dialog": "600",
+  "z-flag": "700",
+  "z-spotlight": "800",
+  "z-tooltip": "900",
+
+  // Motion. Hover and press feel instant; things that enter take longer; things that leave are
+  // quicker than they arrived. Nothing eases in, so nothing waits to move.
+  "dur-instant": "50ms", // hover backgrounds
+  "dur-fast": "150ms", // presses, small menus, tooltips
+  dur: "250ms", // popups, dialogs, tabs
+  "dur-slow": "400ms", // drawers, large panels, page changes
+  "dur-exit": "120ms", // anything leaving
+  ease: "cubic-bezier(0.16, 1, 0.3, 1)", // standard: fast start, long soft stop
+  "ease-arrive": "cubic-bezier(0.23, 1, 0.32, 1)", // entering: pops, popups, flags
+  "ease-travel": "cubic-bezier(0.77, 0, 0.175, 1)", // moving from place to place
+  "ease-exit": "cubic-bezier(0.5, 0, 0.75, 0)", // leaving: speeds up as it goes
+  // Semantic motion, as transition timings: `transition: opacity var(--nv-motion-enter)`.
+  "motion-hover": "50ms cubic-bezier(0.16, 1, 0.3, 1)",
+  "motion-press": "150ms cubic-bezier(0.16, 1, 0.3, 1)",
+  "motion-enter": "250ms cubic-bezier(0.23, 1, 0.32, 1)",
+  "motion-exit": "120ms cubic-bezier(0.5, 0, 0.75, 0)",
+  "motion-move": "400ms cubic-bezier(0.77, 0, 0.175, 1)",
+
+  // Breakpoints, for JavaScript and documentation. CSS media queries cannot read variables, so
+  // Neev's own CSS writes the same numbers.
+  "bp-sm": "640px",
+  "bp-md": "900px",
+  "bp-lg": "1200px",
+  "bp-xl": "1440px",
 };

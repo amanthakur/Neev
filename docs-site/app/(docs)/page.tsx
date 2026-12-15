@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Button, Card, CardHeader } from "neev";
 import { CodeBlock } from "@/components/code-block";
 import { Section } from "@/components/prose";
-import { pages } from "@/lib/content";
+import { GROUPS, pages } from "@/lib/content";
 import { REPO } from "@/lib/nav";
 
 const START = `npm install github:amanthakur/Neev`;
@@ -55,10 +55,10 @@ export default function Home() {
 
       <Section title="What you get" id="contents">
         <div className="cards">
-          {(["Basic", "Dashboard"] as const).map((g) => (
+          {GROUPS.filter((g) => pages.some((p) => p.group === g)).map((g) => (
             <Card key={g}>
               <CardHeader
-                title={g === "Basic" ? "Basic components" : "Dashboard components"}
+                title={g}
                 description={
                   <>
                     {pages
@@ -83,7 +83,7 @@ export default function Home() {
           <li>Plain CSS on design tokens like <code>--nv-accent</code>. It works with Tailwind, CSS modules or nothing at all, and your CSS always wins because Neev’s sits in a cascade layer.</li>
           <li>Light and dark themes with chosen values, not inverted ones. Geist and Geist Mono are bundled.</li>
           <li>Keyboard and screen reader support on every component, tested with axe. Text meets WCAG AA contrast in both themes.</li>
-          <li>Controls are 40px tall with a mouse and 44px on touch screens. Motion stops for people who ask for less.</li>
+          <li>Dense like a working tool: 14px text and 32px controls with a mouse, 44px controls on touch screens. Motion stops for people who ask for less.</li>
         </ul>
       </Section>
 

@@ -46,6 +46,21 @@ const GROUPS: { title: string; note: string; tokens: [string, string, string?][]
       ["danger", "Errors and destructive actions.", "danger-soft"],
       ["success", "Paid, done, a good change.", "success-soft"],
       ["warning", "Pending, needs a look.", "warning-soft"],
+      ["info", "Tips, updates, in progress.", "info-soft"],
+      ["success-ink", "Text on a filled success tone.", "success"],
+      ["warning-ink", "Text on a filled warning tone.", "warning"],
+      ["info-ink", "Text on a filled information tone.", "info"],
+    ],
+  },
+  {
+    title: "Elevation surfaces",
+    note: "Each surface has hover and pressed states. Text on every surface passes 4.5:1, checked by the tests.",
+    tokens: [
+      ["surface-sunken", "Wells below the page."],
+      ["surface-raised", "Cards people can move or open."],
+      ["surface-overlay", "Menus, popups, dialogs, drawers."],
+      ["overlay-hover", "Hovered item on an overlay."],
+      ["raised-hover", "Hovered raised card."],
     ],
   },
   {

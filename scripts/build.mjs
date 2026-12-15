@@ -44,6 +44,7 @@ ${vars(dark, "      ")}
     :root {
       --nv-control-h: 2.75rem;
       --nv-control-h-sm: 2.75rem;
+      --nv-control-h-lg: 2.75rem;
     }
   }
   /* More contrast on request: secondary text becomes full ink, hairlines become control lines. */

@@ -48,13 +48,13 @@
   flex: none;
   align-items: center;
   gap: 0.4rem;
-  height: var(--nv-control-h-sm);
+  height: calc(var(--nv-control-h) - 0.25rem);
   padding: 0 1rem;
   border: 0;
   border-radius: var(--nv-radius-pill);
   background: none;
   color: var(--nv-ink-2);
-  font: 400 0.875rem/1 var(--nv-font-sans);
+  font: 400 var(--nv-text-md)/1 var(--nv-font-sans);
   white-space: nowrap;
   cursor: pointer;
   transition:

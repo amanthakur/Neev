@@ -1,6 +1,23 @@
-import { pages } from "./content";
+import { GROUPS, pages } from "./content";
 
 export const REPO = "https://github.com/amanthakur/Neev";
+
+/** Guideline pages that sit outside the component list. */
+export const FOUNDATIONS = [
+  { slug: "tokens", label: "Tokens" },
+  { slug: "colour", label: "Colour" },
+  { slug: "typography", label: "Typography" },
+  { slug: "spacing", label: "Spacing" },
+  { slug: "elevation", label: "Elevation" },
+  { slug: "motion", label: "Motion" },
+  { slug: "radius-and-border", label: "Radius and border" },
+  { slug: "breakpoints", label: "Grid and breakpoints" },
+  { slug: "iconography", label: "Iconography" },
+  { slug: "accessibility", label: "Accessibility" },
+  { slug: "writing", label: "Writing" },
+];
+
+const byGroup = (g: string) => pages.filter((p) => p.group === g).map((p) => ({ href: `/docs/${p.slug}/`, label: p.title }));
 
 export const nav = [
   {
@@ -8,16 +25,14 @@ export const nav = [
     links: [
       { href: "/", label: "Introduction" },
       { href: "/docs/installation/", label: "Installation" },
-      { href: "/docs/tokens/", label: "Tokens" },
       { href: "/docs/principles/", label: "Principles" },
     ],
   },
-  { label: "Basic", links: pages.filter((p) => p.group === "Basic").map((p) => ({ href: `/docs/${p.slug}/`, label: p.title })) },
-  { label: "Dashboard", links: pages.filter((p) => p.group === "Dashboard").map((p) => ({ href: `/docs/${p.slug}/`, label: p.title })) },
-  {
-    label: "AI",
-    links: [{ href: "/docs/ai/", label: "Designing for AI" }, ...pages.filter((p) => p.group === "AI").map((p) => ({ href: `/docs/${p.slug}/`, label: p.title }))],
-  },
+  { label: "Foundations", links: FOUNDATIONS.map((f) => ({ href: `/docs/${f.slug}/`, label: f.label })) },
+  ...GROUPS.filter((g) => g !== "AI")
+    .map((g) => ({ label: g, links: byGroup(g) }))
+    .filter((g) => g.links.length > 0),
+  { label: "AI", links: [{ href: "/docs/ai/", label: "Designing for AI" }, ...byGroup("AI")] },
   {
     label: "Examples",
     links: [
