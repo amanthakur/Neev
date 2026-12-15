@@ -54,3 +54,6 @@ export { TableTree } from "./components/table-tree.js";
 export { SortableList } from "./components/sortable.js";
 export { GeneratingBorder, AiButton, AiSkillTag, AiSuggestion } from "./ai/generative.js";
 export { FeaturedIcon } from "./components/featured-icon.js";
+export { CommandMenu } from "./components/command-menu.js";
+export { FileUploader, formatBytes } from "./components/file-uploader.js";
+export { ButtonGroup, Divider, SectionHeader, FilterBar } from "./components/structure.js";

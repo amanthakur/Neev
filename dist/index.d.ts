@@ -49,3 +49,6 @@ export { TableTree, type TableTreeProps, type TreeColumn } from "./components/ta
 export { SortableList, type SortableListProps } from "./components/sortable.tsx";
 export { GeneratingBorder, AiButton, AiSkillTag, AiSuggestion, type GeneratingBorderProps, type AiButtonProps, type AiSkillTagProps, type AiSuggestionProps } from "./ai/generative.tsx";
 export { FeaturedIcon, type FeaturedIconProps } from "./components/featured-icon.tsx";
+export { CommandMenu, type CommandMenuProps, type CommandItem, type CommandGroup } from "./components/command-menu.tsx";
+export { FileUploader, formatBytes, type FileUploaderProps, type UploadItem } from "./components/file-uploader.tsx";
+export { ButtonGroup, Divider, SectionHeader, FilterBar, type ButtonGroupProps, type DividerProps, type SectionHeaderProps, type FilterBarProps, type AppliedFilter } from "./components/structure.tsx";
