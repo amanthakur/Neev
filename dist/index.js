@@ -64,3 +64,4 @@ export { CodeInput, Rating, ContextMenu, BadgeGroup } from "./components/small-i
 export { ActionList } from "./components/action-list.js";
 export { ActionBar } from "./components/action-bar.js";
 export { NavList } from "./components/nav-list.js";
+export { SegmentedControl, SelectPanel, TokenInput } from "./components/choosers.js";
