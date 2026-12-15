@@ -1105,7 +1105,7 @@ export const pages: DocPage[] = [
         rows: [
           { name: "children", type: "ReactElement", description: "One focusable control, like a Button. It keeps its own onClick." },
           { name: "content", type: "ReactNode", description: "The explanation." },
-          { name: "label", type: "string", default: '"Command menu"', description: "Names the dialog." },
+          { name: "label", type: "string", description: "Names the dialog." },
           { name: "placement / open / onOpenChange", type: "…", description: "As in Popup." },
         ],
       },
@@ -1717,7 +1717,7 @@ export const pages: DocPage[] = [
         { name: "open / onOpenChange", type: "boolean / (open) => void", description: "Required. You own the open state, so a search button can open it too." },
         { name: "hotkey", type: "string | false", default: '"k"', description: "⌘ or Ctrl plus this key toggles it. False when you wire it yourself." },
         { name: "placeholder", type: "string", default: '"Search for an action or a page"', description: "Say what can be found: “Search orders, customers and pages”." },
-        { name: "label", type: "string", description: "Names the dialog." },
+        { name: "label", type: "string", default: '"Command menu"', description: "Names the dialog." },
         { name: "empty", type: "(query) => ReactNode", description: "Shown when nothing matches." },
         { name: "onSearch", type: "(query) => void", description: "Turns off the built-in filter, for results that come from your server." },
         className] },
