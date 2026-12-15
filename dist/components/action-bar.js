@@ -15,6 +15,7 @@ export function ActionBar({ items, label, size, className }) {
     const sizes = useRef(null);
     const [shown, setShown] = useState(items.length);
     const [active, setActive] = useState(0);
+    const signature = items.map((x) => x.id).join("|");
     useIsoLayoutEffect(() => {
         const el = bar.current;
         if (!el)
@@ -46,7 +47,7 @@ export function ActionBar({ items, label, size, className }) {
         const ro = new ResizeObserver(fit);
         ro.observe(el);
         return () => ro.disconnect();
-    }, [items]);
+    }, [signature]);
     const visible = items.slice(0, shown);
     const hidden = items.slice(shown).filter((x, i, all) => !(isDivider(x) && (i === 0 || i === all.length - 1)));
     const actions = visible.filter((x) => !isDivider(x)).length + (hidden.length ? 1 : 0);

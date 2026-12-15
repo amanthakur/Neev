@@ -148,3 +148,4 @@ export { ActionList, type ActionListProps, type ActionListItem, type ActionListG
 export { ActionBar, type ActionBarProps, type ActionBarItem, type ActionBarAction } from "./components/action-bar.tsx";
 export { NavList, type NavListProps, type NavListItem, type NavListGroup } from "./components/nav-list.tsx";
 export { SegmentedControl, SelectPanel, TokenInput, type SegmentedControlProps, type SegmentedOption, type SelectPanelProps, type SelectPanelItem, type TokenInputProps } from "./components/choosers.tsx";
+export { CounterLabel, KeybindingHint, RelativeTime, formatRelative, CopyButton, Truncate, Details, ConfirmationDialog, useConfirm, UnderlineNav, type CounterLabelProps, type KeybindingHintProps, type RelativeTimeProps, type CopyButtonProps, type TruncateProps, type DetailsProps, type ConfirmOptions, type ConfirmationDialogProps, type UnderlineNavProps, type UnderlineNavItem } from "./components/bits.tsx";

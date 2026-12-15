@@ -37,6 +37,7 @@ export function ActionBar({ items, label, size, className }: ActionBarProps) {
   const sizes = useRef<{ button: number; divider: number; gap: number } | null>(null);
   const [shown, setShown] = useState(items.length);
   const [active, setActive] = useState(0);
+  const signature = items.map((x) => x.id).join("|");
 
   useIsoLayoutEffect(() => {
     const el = bar.current;
@@ -64,7 +65,8 @@ export function ActionBar({ items, label, size, className }: ActionBarProps) {
     const ro = new ResizeObserver(fit);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [items]);
+     
+  }, [signature]);
 
   const visible = items.slice(0, shown);
   const hidden = items.slice(shown).filter((x, i, all) => !(isDivider(x) && (i === 0 || i === all.length - 1)));
