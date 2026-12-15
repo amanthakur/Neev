@@ -6,9 +6,13 @@ export const light = {
   bg: "#fafafa", // the page
   surface: "#ffffff", // cards, panels, menus
   "surface-2": "#f3f3f3", // tracks, quiet fills
-  ink: "#2e2e2e", // text and icons
-  "ink-2": "#6a6a69", // secondary text
+  // Three levels of text: primary for content, secondary for descriptions and labels, tertiary for
+  // hints, timestamps and icons. All three pass 4.5:1 on every surface.
+  ink: "#2e2e2e",
+  "ink-2": "#525251",
+  "ink-3": "#6a6a69",
   line: "#e6e6e6", // hairlines
+  "line-strong": "#d6d6d5", // edges of cards and secondary buttons
   "control-line": "#8a8a8a", // borders of fields and secondary buttons (3:1)
   accent: "#7a3fb8", // the one purple: links, checked, selected, focus
   "accent-ink": "#ffffff", // text on accent
@@ -65,6 +69,10 @@ export const light = {
   // The user's own messages in a chat.
   "bubble": "#2e2e2e",
   "bubble-ink": "#ffffff",
+  // Crisp edges for cards and buttons: a light drop and, on buttons, a soft shade along the bottom.
+  "shadow-xs": "0 1px 2px rgb(16 16 16 / 0.05)",
+  "shadow-button": "0 1px 2px rgb(16 16 16 / 0.05), inset 0 -2px 0 rgb(16 16 16 / 0.04)",
+  "shadow-button-fill": "0 1px 2px rgb(16 16 16 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.14), inset 0 -2px 0 rgb(0 0 0 / 0.18)",
   // Elevation: a 1px ring for the edge, then a tight contact shadow and a soft ambient one.
   e1: "0 0 0 1px rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.04), 0 2px 8px -2px rgb(0 0 0 / 0.05)",
   e2: "0 0 0 1px rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 24px -10px rgb(0 0 0 / 0.14)",
@@ -77,8 +85,10 @@ export const dark = {
   surface: "#1e1e1e",
   "surface-2": "#2a2a2a",
   ink: "#fafafa",
-  "ink-2": "#a3a3a3",
+  "ink-2": "#c4c4c3",
+  "ink-3": "#a3a3a3",
   line: "#2e2e2e",
+  "line-strong": "#3a3a3a",
   "control-line": "#7a7a7a",
   accent: "#b6a2fa",
   "accent-ink": "#141414",
@@ -130,6 +140,9 @@ export const dark = {
   "bubble": "#2f2f2f",
   "bubble-ink": "#fafafa",
   // A shadow barely shows on a dark page, so each step also gets a faint light ring and top edge.
+  "shadow-xs": "0 1px 2px rgb(0 0 0 / 0.4)",
+  "shadow-button": "0 1px 2px rgb(0 0 0 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.05)",
+  "shadow-button-fill": "0 1px 2px rgb(0 0 0 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.35), inset 0 -2px 0 rgb(0 0 0 / 0.12)",
   e1: "0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.03), 0 2px 6px rgb(0 0 0 / 0.35)",
   e2: "0 0 0 1px rgb(255 255 255 / 0.07), inset 0 1px 0 rgb(255 255 255 / 0.05), 0 2px 4px rgb(0 0 0 / 0.4), 0 10px 28px -10px rgb(0 0 0 / 0.6)",
   e3: "0 0 0 1px rgb(255 255 255 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.06), 0 6px 14px -4px rgb(0 0 0 / 0.5), 0 28px 56px -18px rgb(0 0 0 / 0.75)",

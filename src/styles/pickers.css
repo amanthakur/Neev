@@ -14,6 +14,7 @@
   border: var(--nv-border-thin) solid var(--nv-control-line);
   border-radius: var(--nv-radius-md);
   background: var(--nv-surface);
+  box-shadow: var(--nv-shadow-xs);
   color: var(--nv-ink);
   cursor: text;
   transition:
@@ -21,7 +22,7 @@
     box-shadow var(--nv-dur) var(--nv-ease);
 }
 .nv-picker__field:hover {
-  border-color: var(--nv-ink-2);
+  border-color: var(--nv-ink-3);
 }
 .nv-picker__field:focus-within {
   border-color: var(--nv-accent);
@@ -51,7 +52,7 @@
   font: var(--nv-font-body);
 }
 .nv-picker__input::placeholder {
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
 }
 .nv-picker__input:disabled {
   cursor: not-allowed;
@@ -67,7 +68,7 @@
   border: 0;
   border-radius: var(--nv-radius-sm);
   background: none;
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
 }
 button.nv-picker__button,
 .nv-picker__clear {
@@ -160,7 +161,7 @@ button.nv-picker__button:hover,
   font-weight: var(--nv-weight-medium);
 }
 .nv-listbox__option[aria-disabled="true"] {
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
   cursor: not-allowed;
   opacity: 0.6;
 }
@@ -206,7 +207,7 @@ button.nv-picker__button:hover,
 }
 .nv-listbox__group {
   margin: var(--nv-space-s) var(--nv-space-s) var(--nv-space-2xs);
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
   font: var(--nv-font-heading-2xs);
 }
 .nv-listbox li:first-child > .nv-listbox__group {
@@ -214,7 +215,7 @@ button.nv-picker__button:hover,
 }
 .nv-listbox__empty {
   padding: var(--nv-space-s);
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
   font: var(--nv-font-body);
 }
 
@@ -226,7 +227,7 @@ button.nv-picker__button:hover,
 .nv-combobox__lead {
   width: 1rem;
   height: 1rem;
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
 }
 .nv-combobox__tags {
   display: contents;
@@ -259,7 +260,7 @@ button.nv-picker__button:hover,
   border: 0;
   border-radius: var(--nv-radius-xs);
   background: none;
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
   cursor: pointer;
 }
 .nv-combobox__tag button:hover {
@@ -297,7 +298,7 @@ button.nv-picker__button:hover,
   border: 0;
   border-radius: var(--nv-radius-sm);
   background: none;
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
   cursor: pointer;
 }
 .nv-calendar__nav:hover {
@@ -313,7 +314,7 @@ button.nv-picker__button:hover,
 }
 .nv-calendar__grid th {
   height: 1.75rem;
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
   font: var(--nv-font-body-sm);
   font-weight: var(--nv-weight-semibold);
 }
@@ -344,7 +345,7 @@ button.nv-picker__button:hover,
   outline-offset: -2px;
 }
 .nv-calendar__day[data-outside] {
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
 }
 .nv-calendar__day[data-today] {
   font-weight: var(--nv-weight-bold);
@@ -367,7 +368,7 @@ button.nv-picker__button:hover,
   background: var(--nv-accent-ink);
 }
 .nv-calendar__day[aria-disabled="true"] {
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
   text-decoration: line-through;
   cursor: not-allowed;
   opacity: 0.55;
@@ -472,7 +473,7 @@ button.nv-picker__button:hover,
   position: relative;
   height: 1rem;
   margin: calc(var(--nv-space-xs) * -1) 0.5rem 0;
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
   font: var(--nv-font-body-sm);
 }
 .nv-range__marks span {
@@ -518,7 +519,7 @@ button.nv-picker__button:hover,
   outline-offset: 0;
 }
 .nv-inline-edit__read[data-empty] .nv-inline-edit__value {
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
 }
 .nv-inline-edit__value {
   min-width: 0;
@@ -530,7 +531,7 @@ button.nv-picker__button:hover,
   width: 0.9rem;
   height: 0.9rem;
   flex: none;
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
   opacity: 0;
   transition: opacity var(--nv-motion-hover);
 }

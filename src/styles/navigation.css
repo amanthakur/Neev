@@ -25,7 +25,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
   font: inherit;
   text-decoration: none;
   text-overflow: ellipsis;
@@ -93,7 +93,7 @@
   font-weight: var(--nv-weight-semibold);
 }
 .nv-pagination__item:disabled {
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
   cursor: default;
   opacity: 0.5;
 }
@@ -109,7 +109,7 @@
   display: grid;
   width: 1.5rem;
   place-items: center;
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
 }
 
 /* ---------- Menu group ---------- */
@@ -133,7 +133,7 @@
 }
 .nv-menu-section__title {
   margin: var(--nv-space-s) var(--nv-space-s) var(--nv-space-2xs);
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
   font: var(--nv-font-heading-2xs);
 }
 .nv-menu-item {
@@ -166,7 +166,7 @@
   font-weight: var(--nv-weight-medium);
 }
 .nv-menu-item:disabled {
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
   cursor: not-allowed;
   opacity: 0.6;
 }
@@ -196,7 +196,7 @@
 }
 .nv-menu-item__after {
   flex: none;
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
   font: var(--nv-font-body-sm);
 }
 
@@ -352,7 +352,7 @@
   border: 0;
   border-radius: var(--nv-radius-pill);
   background: none;
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
   cursor: pointer;
 }
 .nv-panel__close:hover {
@@ -397,7 +397,7 @@
 }
 .nv-table-tree__head .nv-table-tree__cell {
   min-height: 2.25rem;
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
   font: var(--nv-font-heading-2xs);
 }
 .nv-table-tree__cell {
@@ -438,7 +438,7 @@
   border: 0;
   border-radius: var(--nv-radius-xs);
   background: none;
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
   cursor: pointer;
 }
 .nv-table-tree__toggle:hover {
@@ -491,7 +491,7 @@
   border: 0;
   border-radius: var(--nv-radius-sm);
   background: none;
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
   cursor: grab;
   touch-action: none;
 }

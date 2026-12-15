@@ -74,7 +74,7 @@
 .nv-avatar__presence[data-presence="online"] { background: var(--nv-success); }
 .nv-avatar__presence[data-presence="busy"] { background: var(--nv-danger); }
 .nv-avatar__presence[data-presence="focus"] { background: var(--nv-accent); }
-.nv-avatar__presence[data-presence="offline"] { background: var(--nv-surface); box-shadow: inset 0 0 0 2px var(--nv-ink-2); }
+.nv-avatar__presence[data-presence="offline"] { background: var(--nv-surface); box-shadow: inset 0 0 0 2px var(--nv-ink-3); }
 .nv-avatar__status {
   top: -1px;
   bottom: auto;
@@ -86,7 +86,7 @@
 }
 .nv-avatar__status[data-status="approved"] { background: var(--nv-success); }
 .nv-avatar__status[data-status="declined"] { background: var(--nv-danger); color: var(--nv-danger-ink); }
-.nv-avatar__status[data-status="locked"] { background: var(--nv-ink-2); color: var(--nv-bg); }
+.nv-avatar__status[data-status="locked"] { background: var(--nv-ink-3); color: var(--nv-bg); }
 .nv-avatar__status .nv-icon {
   width: 70%;
   height: 70%;
@@ -142,7 +142,7 @@
   display: grid;
   min-height: 4rem;
   place-items: center;
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
 }
 .nv-image--failed .nv-icon {
   width: 1.5rem;

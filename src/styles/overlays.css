@@ -139,7 +139,7 @@
   border: 0;
   border-radius: var(--nv-radius-sm);
   background: none;
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
   cursor: pointer;
 }
 .nv-section-message__close:hover {
@@ -178,11 +178,11 @@
 .nv-inline-message__title {
   font-weight: var(--nv-weight-medium);
   text-decoration: underline dotted;
-  text-decoration-color: var(--nv-ink-2);
+  text-decoration-color: var(--nv-ink-3);
   text-underline-offset: 3px;
 }
 .nv-inline-message__secondary {
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
 }
 .nv-inline-message:hover .nv-inline-message__title {
   text-decoration-style: solid;
@@ -347,7 +347,7 @@
   border: 0;
   border-radius: var(--nv-radius-pill);
   background: none;
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
   cursor: pointer;
 }
 .nv-drawer__close:hover {
@@ -446,7 +446,7 @@
   font: var(--nv-font-heading-sm);
 }
 .nv-spotlight__content {
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
 }
 .nv-spotlight__content > :first-child { margin-top: 0; }
 .nv-spotlight__content > :last-child { margin-bottom: 0; }

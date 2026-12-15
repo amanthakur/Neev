@@ -4,17 +4,18 @@
   flex-direction: column;
   gap: 1.25rem;
   padding: var(--nv-space-l);
+  border: var(--nv-border-thin) solid var(--nv-line);
   border-radius: var(--nv-radius-lg);
   background: var(--nv-surface);
   color: var(--nv-ink);
-  box-shadow: var(--nv-e1);
+  box-shadow: var(--nv-shadow-xs);
 }
 .nv-card[data-elevation="raised"] {
+  border-color: transparent;
   box-shadow: var(--nv-e2);
 }
 .nv-card[data-elevation="flat"] {
   box-shadow: none;
-  border: 1px solid var(--nv-line);
 }
 .nv-card[data-interactive] {
   transition:

@@ -7,7 +7,7 @@ export { useReducedMotion } from "./lib/hooks.ts";
 export { Button, type ButtonProps, type ButtonLinkProps, type ButtonVariant, type ButtonSize } from "./components/button.tsx";
 export { Label, Input, Textarea, Select, type InputProps, type SelectProps } from "./components/field.tsx";
 export { Checkbox, RadioGroup, Radio, Switch, type CheckboxProps, type RadioGroupProps, type RadioProps, type SwitchProps } from "./components/choice.tsx";
-export { Badge, type BadgeTone } from "./components/badge.tsx";
+export { Badge, type BadgeTone, type BadgeProps } from "./components/badge.tsx";
 export { Card, CardHeader, CardBody, CardFooter, type CardProps } from "./components/card.tsx";
 export { Dialog, DialogTrigger, DialogContent, DialogFooter, DialogClose, type DialogProps, type DialogContentProps } from "./components/dialog.tsx";
 export {
@@ -136,3 +136,4 @@ export { Code, type CodeBlockProps } from "./components/code.tsx";
 export { TableTree, type TableTreeProps, type TreeColumn } from "./components/table-tree.tsx";
 export { SortableList, type SortableListProps } from "./components/sortable.tsx";
 export { GeneratingBorder, AiButton, AiSkillTag, AiSuggestion, type GeneratingBorderProps, type AiButtonProps, type AiSkillTagProps, type AiSuggestionProps } from "./ai/generative.tsx";
+export { FeaturedIcon, type FeaturedIconProps } from "./components/featured-icon.tsx";

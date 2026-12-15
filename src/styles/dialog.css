@@ -108,7 +108,7 @@
   border: 0;
   border-radius: 50%;
   background: none;
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
   cursor: pointer;
 }
 .nv-dialog__close:hover {

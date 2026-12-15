@@ -18,6 +18,7 @@
   background: var(--nv-surface);
   color: var(--nv-ink);
   font: 400 var(--nv-text-md)/1.4 var(--nv-font-sans);
+  box-shadow: var(--nv-shadow-xs);
   transition:
     border-color var(--nv-dur) var(--nv-ease),
     box-shadow var(--nv-dur) var(--nv-ease);
@@ -30,10 +31,10 @@
   }
 }
 .nv-field::placeholder {
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
 }
 .nv-field:hover:not(:disabled) {
-  border-color: var(--nv-ink-2);
+  border-color: var(--nv-ink-3);
 }
 .nv-field:focus-visible {
   outline: none;
@@ -77,7 +78,7 @@
   width: 1.05rem;
   height: 1.05rem;
   translate: 0 -50%;
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
   pointer-events: none;
 }
 .nv-field-wrap > .nv-field {
@@ -101,7 +102,7 @@
   width: 1rem;
   height: 1rem;
   translate: 0 -50%;
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
   pointer-events: none;
 }
 .nv-select[data-size="sm"] > .nv-field {

@@ -23,7 +23,7 @@
 .nv-lozenge[data-tone="success"] { background: var(--nv-success-soft); color: var(--nv-success); }
 .nv-lozenge[data-tone="warning"] { background: var(--nv-warning-soft); color: var(--nv-warning); }
 .nv-lozenge[data-tone="danger"] { background: var(--nv-danger-soft); color: var(--nv-danger); }
-.nv-lozenge[data-bold][data-tone="neutral"] { background: var(--nv-ink-2); color: var(--nv-bg); }
+.nv-lozenge[data-bold][data-tone="neutral"] { background: var(--nv-ink-3); color: var(--nv-bg); }
 .nv-lozenge[data-bold][data-tone="accent"] { background: var(--nv-accent); color: var(--nv-accent-ink); }
 .nv-lozenge[data-bold][data-tone="info"] { background: var(--nv-info); color: var(--nv-info-ink); }
 .nv-lozenge[data-bold][data-tone="success"] { background: var(--nv-success); color: var(--nv-success-ink); }

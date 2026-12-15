@@ -1,0 +1,64 @@
+.nv-featured-icon {
+  --size: 2.5rem;
+  --tone: var(--nv-accent);
+  --soft: var(--nv-accent-soft);
+  position: relative;
+  display: inline-grid;
+  width: var(--size);
+  height: var(--size);
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--tone);
+}
+.nv-featured-icon[data-size="sm"] { --size: 2rem; }
+.nv-featured-icon[data-size="lg"] { --size: 3rem; }
+.nv-featured-icon[data-size="xl"] { --size: 3.5rem; }
+.nv-featured-icon[data-tone="neutral"] { --tone: var(--nv-ink-2); --soft: var(--nv-surface-2); }
+.nv-featured-icon[data-tone="info"] { --tone: var(--nv-info); --soft: var(--nv-info-soft); }
+.nv-featured-icon[data-tone="success"] { --tone: var(--nv-success); --soft: var(--nv-success-soft); }
+.nv-featured-icon[data-tone="warning"] { --tone: var(--nv-warning); --soft: var(--nv-warning-soft); }
+.nv-featured-icon[data-tone="danger"] { --tone: var(--nv-danger); --soft: var(--nv-danger-soft); }
+.nv-featured-icon > .nv-icon {
+  width: 50%;
+  height: 50%;
+  stroke-width: 1.75;
+}
+/* Halo: a second, fainter ring of the same tone around the circle. */
+.nv-featured-icon[data-appearance="halo"] {
+  box-shadow: 0 0 0 calc(var(--size) * 0.15) color-mix(in srgb, var(--soft) 55%, transparent);
+  margin: calc(var(--size) * 0.15);
+}
+.nv-featured-icon[data-appearance="solid"] {
+  background: var(--tone);
+  color: var(--nv-bg);
+}
+.nv-featured-icon[data-appearance="solid"][data-tone="accent"] { color: var(--nv-accent-ink); }
+/* Outline: two thin rings that fade outward. */
+.nv-featured-icon[data-appearance="outline"] {
+  margin: calc(var(--size) * 0.28);
+  background: none;
+}
+.nv-featured-icon[data-appearance="outline"]::before,
+.nv-featured-icon[data-appearance="outline"]::after {
+  content: "";
+  position: absolute;
+  border: 1.5px solid color-mix(in srgb, var(--tone) 30%, transparent);
+  border-radius: 50%;
+}
+.nv-featured-icon[data-appearance="outline"]::before {
+  inset: calc(var(--size) * -0.1);
+}
+.nv-featured-icon[data-appearance="outline"]::after {
+  inset: calc(var(--size) * -0.28);
+  border-color: color-mix(in srgb, var(--tone) 12%, transparent);
+}
+.nv-featured-icon[data-appearance="tile"] {
+  border-radius: var(--nv-radius-md);
+  background: var(--nv-surface);
+  color: var(--nv-ink-2);
+  box-shadow:
+    inset 0 0 0 1px var(--nv-line-strong),
+    var(--nv-shadow-button);
+}

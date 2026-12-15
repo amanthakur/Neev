@@ -63,7 +63,7 @@
   font: var(--nv-font-body-sm);
 }
 .nv-progress__pct {
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
   font-variant-numeric: tabular-nums;
 }
 .nv-progress__track {
@@ -141,7 +141,7 @@ button.nv-dots__dot::after {
   inset: -0.5rem -0.25rem;
 }
 button.nv-dots__dot:hover:not([data-current]) {
-  background: var(--nv-ink-2);
+  background: var(--nv-ink-3);
 }
 button.nv-dots__dot:focus-visible {
   outline: var(--nv-border-thick) solid var(--nv-accent);
@@ -182,7 +182,7 @@ button.nv-dots__dot:focus-visible {
   padding: 0 var(--nv-space-2xs);
   border: 0;
   background: none;
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
   font: var(--nv-font-body-sm);
   text-align: center;
   text-decoration: none;
@@ -207,7 +207,7 @@ button.nv-dots__dot:focus-visible {
   border: var(--nv-border-thick) solid var(--nv-control-line);
   border-radius: 50%;
   background: var(--nv-bg);
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
   font: var(--nv-weight-semibold) var(--nv-text-sm) / 1 var(--nv-font-sans);
 }
 .nv-tracker__marker .nv-icon {

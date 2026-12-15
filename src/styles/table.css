@@ -14,7 +14,7 @@
 .nv-table caption {
   margin-top: 0.75rem;
   caption-side: bottom;
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
 }
 .nv-table th {
   height: 2.25rem;
@@ -122,7 +122,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
   font-size: var(--nv-text-md);
 }
 .nv-data-table__count {

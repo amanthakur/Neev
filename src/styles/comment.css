@@ -37,18 +37,18 @@ a.nv-comment__author:hover {
   padding: 1px var(--nv-space-xs);
   border-radius: var(--nv-radius-sm);
   background: var(--nv-surface-2);
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
   font-weight: var(--nv-weight-semibold);
 }
 .nv-comment__time,
 .nv-comment__edited {
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
 }
 .nv-comment__restricted {
   display: inline-flex;
   align-items: center;
   gap: var(--nv-space-2xs);
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
 }
 .nv-comment__restricted .nv-icon {
   width: 0.8rem;
@@ -72,7 +72,7 @@ a.nv-comment__author:hover {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
   font: inherit;
   font-weight: var(--nv-weight-semibold);
   cursor: pointer;
@@ -96,7 +96,7 @@ a.nv-comment__author:hover {
 }
 .nv-comment__state {
   margin: 0;
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
   font: var(--nv-font-body-sm);
 }
 .nv-comment__error {

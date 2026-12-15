@@ -4,17 +4,35 @@
   flex-direction: column;
   gap: var(--nv-space-s);
   padding: var(--nv-space-l);
+  border: var(--nv-border-thin) solid var(--nv-line);
   border-radius: var(--nv-radius-lg);
   background: var(--nv-surface);
   color: var(--nv-ink);
-  box-shadow: var(--nv-e1);
+  box-shadow: var(--nv-shadow-xs);
+}
+.nv-stat__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--nv-space-xs);
+}
+.nv-stat__actions {
+  display: flex;
+  margin: -0.25rem -0.5rem -0.25rem 0;
+}
+.nv-stat__footer {
+  display: flex;
+  justify-content: flex-end;
+  margin: var(--nv-space-xs) calc(var(--nv-space-l) * -1) calc(var(--nv-space-l) * -1);
+  padding: var(--nv-space-m) var(--nv-space-l);
+  border-top: var(--nv-border-thin) solid var(--nv-line);
 }
 .nv-stat__top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
 }
 .nv-stat__top > .nv-icon {
   width: 1rem;
@@ -23,7 +41,8 @@
 .nv-stat__label {
   overflow: hidden;
   margin: 0;
-  font: 600 var(--nv-text-md)/1.3 var(--nv-font-sans);
+  color: var(--nv-ink-2);
+  font: 500 var(--nv-text-md)/1.3 var(--nv-font-sans);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -39,7 +58,7 @@
   align-items: center;
   gap: 0.25rem 0.5rem;
   margin: 0;
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
   font-size: var(--nv-text-md);
 }
 .nv-stat__delta {
@@ -47,9 +66,11 @@
   align-items: center;
   gap: 0.15rem;
   padding: 0.15rem 0.5rem;
+  border: var(--nv-border-thin) solid var(--nv-line-strong);
   border-radius: var(--nv-radius-pill);
-  background: var(--nv-surface-2);
-  color: var(--nv-ink);
+  background: var(--nv-surface);
+  color: var(--nv-ink-2);
+  box-shadow: var(--nv-shadow-xs);
   font: 600 var(--nv-text-sm)/1.2 var(--nv-font-sans);
   font-variant-numeric: tabular-nums;
 }
@@ -58,12 +79,11 @@
   height: 0.85rem;
   stroke-width: 2;
 }
+/* The change reads as a quiet pill; only the arrow and number take the colour. */
 .nv-stat__delta[data-tone="good"] {
-  background: var(--nv-success-soft);
   color: var(--nv-success);
 }
 .nv-stat__delta[data-tone="bad"] {
-  background: var(--nv-danger-soft);
   color: var(--nv-danger);
 }
 .nv-stat__spark {

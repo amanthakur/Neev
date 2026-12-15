@@ -63,7 +63,7 @@
 }
 .nv-checkbox > input:hover:not(:disabled),
 .nv-radio > input:hover:not(:disabled) {
-  border-color: var(--nv-ink-2);
+  border-color: var(--nv-ink-3);
 }
 .nv-checkbox > input:checked,
 .nv-checkbox > input:indeterminate {

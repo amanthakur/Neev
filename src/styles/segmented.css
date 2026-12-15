@@ -14,7 +14,7 @@
   border: 0;
   border-radius: var(--nv-radius-pill);
   background: none;
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
   font: 400 var(--nv-text-sm)/1 var(--nv-font-sans);
   cursor: pointer;
   transition:

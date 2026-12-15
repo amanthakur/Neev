@@ -59,7 +59,7 @@
 .nv-menu__item > .nv-icon {
   width: 1.05rem;
   height: 1.05rem;
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
 }
 .nv-menu__item[data-tone="danger"],
 .nv-menu__item[data-tone="danger"] > .nv-icon {
@@ -85,12 +85,12 @@
   stroke-width: 2.25;
 }
 .nv-menu__shortcut {
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
   font: 500 var(--nv-text-sm)/1 var(--nv-font-mono);
 }
 .nv-menu__group-label {
   padding: 0.5rem 0.625rem 0.25rem;
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
   font-size: var(--nv-text-sm);
   font-weight: 600;
 }

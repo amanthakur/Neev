@@ -1,6 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
 import { Icon, type IconName } from "../lib/icons.tsx";
+import { FeaturedIcon } from "./featured-icon.tsx";
 import { Skeleton } from "./feedback.tsx";
 
 export type StatCardProps = Omit<ComponentProps<"div">, "children"> & {
@@ -14,6 +15,12 @@ export type StatCardProps = Omit<ComponentProps<"div">, "children"> & {
   /** Whether a rise is good news. Set "down" for refunds, costs or wait times. */
   goodWhen?: "up" | "down";
   icon?: IconName;
+  /** Shows the icon as a featured icon above the label, instead of small beside it. */
+  featured?: boolean;
+  /** Controls in the top-right corner, like a DropdownMenu of actions. */
+  actions?: ReactNode;
+  /** A row under a divider, like a link to the full report. */
+  footer?: ReactNode;
   /** A few numbers drawn as a small line, oldest first. */
   trend?: number[];
   loading?: boolean;
@@ -33,15 +40,22 @@ function Sparkline({ points }: { points: number[] }) {
 
 /** One number that matters, how it changed, and whether that change is good. The direction is also
  *  said in words, so it never depends on colour or the arrow alone. */
-export function StatCard({ label, value, change, changeLabel = "vs last period", goodWhen = "up", icon, trend, loading = false, className, ...props }: StatCardProps) {
+export function StatCard({ label, value, change, changeLabel = "vs last period", goodWhen = "up", icon, featured, actions, footer, trend, loading = false, className, ...props }: StatCardProps) {
   const dir = change === undefined || change === 0 ? "flat" : change > 0 ? "up" : "down";
   const tone = dir === "flat" ? "neutral" : dir === goodWhen ? "good" : "bad";
   const amount = change === undefined ? "" : `${Math.abs(change).toLocaleString("en", { maximumFractionDigits: 1 })}%`;
   return (
     <div className={cx("nv-stat", className)} aria-busy={loading || undefined} {...props}>
+      {featured && icon && (
+        <div className="nv-stat__head">
+          <FeaturedIcon icon={icon} appearance="tile" size="md" />
+          {actions && <div className="nv-stat__actions">{actions}</div>}
+        </div>
+      )}
       <div className="nv-stat__top">
         <p className="nv-stat__label">{label}</p>
-        {icon && <Icon name={icon} />}
+        {!featured && icon && !actions && <Icon name={icon} />}
+        {!featured && actions && <div className="nv-stat__actions">{actions}</div>}
       </div>
       {loading ? (
         <>
@@ -64,6 +78,7 @@ export function StatCard({ label, value, change, changeLabel = "vs last period",
           {trend && <Sparkline points={trend} />}
         </>
       )}
+      {footer && <div className="nv-stat__footer">{footer}</div>}
     </div>
   );
 }

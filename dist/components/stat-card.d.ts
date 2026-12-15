@@ -11,10 +11,16 @@ export type StatCardProps = Omit<ComponentProps<"div">, "children"> & {
     /** Whether a rise is good news. Set "down" for refunds, costs or wait times. */
     goodWhen?: "up" | "down";
     icon?: IconName;
+    /** Shows the icon as a featured icon above the label, instead of small beside it. */
+    featured?: boolean;
+    /** Controls in the top-right corner, like a DropdownMenu of actions. */
+    actions?: ReactNode;
+    /** A row under a divider, like a link to the full report. */
+    footer?: ReactNode;
     /** A few numbers drawn as a small line, oldest first. */
     trend?: number[];
     loading?: boolean;
 };
 /** One number that matters, how it changed, and whether that change is good. The direction is also
  *  said in words, so it never depends on colour or the arrow alone. */
-export declare function StatCard({ label, value, change, changeLabel, goodWhen, icon, trend, loading, className, ...props }: StatCardProps): import("react").JSX.Element;
+export declare function StatCard({ label, value, change, changeLabel, goodWhen, icon, featured, actions, footer, trend, loading, className, ...props }: StatCardProps): import("react").JSX.Element;
