@@ -22,9 +22,11 @@
     border-color var(--nv-dur) var(--nv-ease),
     box-shadow var(--nv-dur) var(--nv-ease);
 }
-@media (min-width: 768px) {
-  .nv-field {
-    font-size: var(--nv-text-md);
+/* Phones zoom into fields with text under 16px, so touch screens get 16px. */
+@media (pointer: coarse) {
+  .nv-field,
+  .nv-picker__input {
+    font-size: var(--nv-text-lg);
   }
 }
 .nv-field::placeholder {

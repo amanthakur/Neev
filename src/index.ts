@@ -111,3 +111,10 @@ export {
   type Tone,
 } from "./components/primitives.tsx";
 export { breakpoints, useMediaQuery, useBreakpoint, mediaAbove, mediaBelow, type Breakpoint, type Responsive } from "./lib/responsive.ts";
+
+// Forms: dates, times, searchable select, range, inline edit.
+export { Calendar, DatePicker, TimePicker, DateTimePicker, type CalendarProps, type DatePickerProps, type TimePickerProps, type DateTimePickerProps } from "./components/date.tsx";
+export { Combobox, type ComboboxProps, type ComboboxOption } from "./components/combobox.tsx";
+export { Range, type RangeProps } from "./components/range.tsx";
+export { InlineEdit, type InlineEditProps } from "./components/inline-edit.tsx";
+export { formatDate, formatTime, parseTypedDate, parseTypedTime, todayISO, type ISODate } from "./lib/dates.ts";

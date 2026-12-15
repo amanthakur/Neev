@@ -1,0 +1,86 @@
+"use client";
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { useId, useRef, useState } from "react";
+import { cx } from "../lib/cx.js";
+import { useControllable, useIsoLayoutEffect } from "../lib/hooks.js";
+import { Icon } from "../lib/icons.js";
+/** Text people can change where it is, without a separate form: a title, a price, a note.
+ *  Press the text (or Enter on it) to edit; Enter confirms, Escape cancels. */
+export function InlineEdit({ label, showLabel, value, defaultValue = "", onConfirm, onCancel, validate, multiline, placeholder = "Add a value", readView, confirmOnBlur = true, hideActions, startEditing = false, disabled, className, }) {
+    const [saved, setSaved] = useControllable(value, defaultValue);
+    const [editing, setEditing] = useState(startEditing);
+    const [draft, setDraft] = useState(saved);
+    const [error, setError] = useState();
+    const [saving, setSaving] = useState(false);
+    const field = useRef(null);
+    const readButton = useRef(null);
+    const wrap = useRef(null);
+    const labelId = useId();
+    const errorId = useId();
+    const returnFocus = useRef(false);
+    useIsoLayoutEffect(() => {
+        if (editing) {
+            field.current?.focus();
+            field.current?.select();
+        }
+        else if (returnFocus.current) {
+            returnFocus.current = false;
+            readButton.current?.focus();
+        }
+    }, [editing]);
+    const start = () => {
+        if (disabled)
+            return;
+        setDraft(saved);
+        setError(undefined);
+        setEditing(true);
+    };
+    const cancel = (focus = true) => {
+        returnFocus.current = focus;
+        setEditing(false);
+        setError(undefined);
+        onCancel?.();
+    };
+    const confirm = async (focus = true) => {
+        const problem = validate?.(draft);
+        if (problem) {
+            setError(problem);
+            return;
+        }
+        if (draft === saved)
+            return cancel(focus);
+        setSaving(true);
+        const result = await onConfirm?.(draft);
+        setSaving(false);
+        if (typeof result === "string") {
+            setError(result);
+            return;
+        }
+        setSaved(draft);
+        returnFocus.current = focus;
+        setEditing(false);
+    };
+    const shownLabel = showLabel ? (_jsx("span", { id: labelId, className: "nv-label nv-inline-edit__label", children: label })) : null;
+    if (!editing) {
+        return (_jsxs("div", { className: cx("nv-inline-edit", className), "data-disabled": disabled ? "" : undefined, children: [shownLabel, _jsxs("button", { ref: readButton, type: "button", className: "nv-inline-edit__read", onClick: start, disabled: disabled, "data-empty": saved ? undefined : "", children: [_jsxs("span", { className: "nv-inline-edit__value", children: [saved ? (readView ? readView(saved) : saved) : placeholder, _jsxs("span", { className: "nv-sr-only", children: [", edit ", label] })] }), _jsx(Icon, { name: "pen", className: "nv-inline-edit__pen" })] })] }));
+    }
+    const Field = multiline ? "textarea" : "input";
+    return (_jsxs("div", { ref: wrap, className: cx("nv-inline-edit", className), "data-editing": "", onBlur: (e) => {
+            if (!confirmOnBlur || wrap.current?.contains(e.relatedTarget))
+                return;
+            void confirm(false);
+        }, children: [shownLabel, _jsxs("div", { className: "nv-inline-edit__edit", children: [_jsx(Field, { ref: field, className: cx("nv-field", multiline && "nv-textarea"), value: draft, "aria-label": showLabel ? undefined : label, "aria-labelledby": showLabel ? labelId : undefined, "aria-invalid": error ? true : undefined, "aria-describedby": error ? errorId : undefined, disabled: saving, onChange: (e) => {
+                            setDraft(e.target.value);
+                            if (error)
+                                setError(validate?.(e.target.value));
+                        }, onKeyDown: (e) => {
+                            if (e.key === "Escape") {
+                                e.preventDefault();
+                                cancel();
+                            }
+                            else if (e.key === "Enter" && (!multiline || e.metaKey || e.ctrlKey)) {
+                                e.preventDefault();
+                                void confirm();
+                            }
+                        } }), !hideActions && (_jsxs("div", { className: "nv-inline-edit__actions", children: [_jsx("button", { type: "button", className: "nv-inline-edit__action", "aria-label": "Confirm", disabled: saving, onClick: () => void confirm(), children: _jsx(Icon, { name: saving ? "loader" : "check", className: saving ? "nv-spin" : undefined }) }), _jsx("button", { type: "button", className: "nv-inline-edit__action", "aria-label": "Cancel", disabled: saving, onClick: () => cancel(), children: _jsx(Icon, { name: "close" }) })] }))] }), error && (_jsxs("p", { id: errorId, className: "nv-inline-edit__error", role: "alert", children: [_jsx(Icon, { name: "alert-circle" }), error] }))] }));
+}

@@ -588,6 +588,168 @@ export const pages: DocPage[] = [
     notes: ["Put <ThemeScript /> in <head> so the saved theme applies before the first paint. Without any of this, Neev follows the device; add class=\"dark\" or class=\"light\" to any element to force a theme inside it."],
   },
 
+
+  // ---------- Forms, phase 2 ----------
+  {
+    slug: "calendar",
+    title: "Calendar",
+    group: "Forms and inputs",
+    description: "A month of dates to pick from. Use it on its own for scheduling screens, or inside a date picker.",
+    imports: ["Calendar"],
+    props: [
+      {
+        component: "Calendar",
+        rows: [
+          { name: "value / defaultValue / onChange", type: "ISODate", description: "The selected date as \"2026-12-15\". No time zone, so a date stays the same date everywhere." },
+          { name: "defaultMonth", type: "string", description: "The month shown first, \"2026-12\". Defaults to the selected month, or this month." },
+          { name: "min / max", type: "ISODate", description: "The earliest and latest dates people can pick." },
+          { name: "isDisabled", type: "(date) => boolean", description: "Blocks dates like weekends or holidays. Blocked dates are struck through and can't be picked." },
+          { name: "weekStartsOn", type: "0–6", default: "1", description: "0 is Sunday, 1 is Monday." },
+          { name: "locale", type: "string", description: "Month and weekday names, like \"hi-IN\". Defaults to the browser's." },
+          className,
+        ],
+      },
+    ],
+    accessibility: [
+      "It follows the WAI-ARIA date grid pattern. Arrow keys move by day and week, Page Up and Page Down by month, Shift with them by year, Home and End to the ends of the week.",
+      "Each day is named in full, like “Tuesday, 15 December 2026”. Today is marked with aria-current.",
+      "Today is read in the browser only, so a page built on one day and opened on another never mismatches.",
+    ],
+  },
+  {
+    slug: "date-picker",
+    title: "Date picker",
+    group: "Forms and inputs",
+    description: "A date field. People can type a date in their own format or pick one from a calendar. The value is always an ISO date.",
+    imports: ["DatePicker"],
+    props: [
+      {
+        component: "DatePicker",
+        rows: [
+          { name: "value / defaultValue / onChange", type: "ISODate | null", description: "The date, or null when empty." },
+          { name: "name", type: "string", description: "Submits the ISO date with a form." },
+          { name: "min / max / isDisabled", type: "…", description: "As in Calendar. Typed dates outside them are rejected with a message." },
+          { name: "locale / weekStartsOn", type: "…", description: "As in Calendar. The display format follows the locale." },
+          { name: "placeholder", type: "string", description: "Defaults to an example date in the locale's format." },
+          { name: "invalid / required / disabled", type: "boolean", description: "Standard states." },
+          className,
+        ],
+      },
+    ],
+    notes: [
+      "People can type “15/12/2026” (in the locale's order), “2026-12-15”, or “15 Dec 2026”. Enter or leaving the field reads it.",
+      "Arrow Down opens the calendar. Picking a date closes it and returns focus to the field.",
+    ],
+    accessibility: ["Label it with a Label pointing at its id. A date people can't read back shows an error that says the format to use."],
+  },
+  {
+    slug: "time-picker",
+    title: "Time picker",
+    group: "Forms and inputs",
+    description: "A time field with suggested times. People can also type any time, like “930pm”.",
+    imports: ["TimePicker"],
+    props: [
+      {
+        component: "TimePicker",
+        rows: [
+          { name: "value / defaultValue / onChange", type: "string | null", description: "\"HH:MM\" in 24 hours. The display follows the locale: 9:30 PM or 21:30." },
+          { name: "interval", type: "number", default: "30", description: "Minutes between suggestions." },
+          { name: "min / max", type: "string", description: "Earliest and latest times, \"HH:MM\"." },
+          { name: "name / locale / placeholder / invalid / disabled", type: "…", description: "As in Date picker." },
+        ],
+      },
+    ],
+    accessibility: ["It is a combobox with a list of options. Arrow keys move through times, Enter picks, Escape closes the list."],
+  },
+  {
+    slug: "date-time-picker",
+    title: "Date time picker",
+    group: "Forms and inputs",
+    description: "A date and a time side by side, for one moment like a delivery slot or a meeting.",
+    imports: ["DateTimePicker"],
+    props: [
+      {
+        component: "DateTimePicker",
+        rows: [
+          { name: "label", type: "string", description: "Names the pair, like “Delivery”. The fields are read as “Delivery date” and “Delivery time”." },
+          { name: "value / defaultValue / onChange", type: "string | null", description: "\"2026-12-15T14:30\", local time with no zone. Add the zone on your server if you need one." },
+          { name: "min / max / interval / locale / name", type: "…", description: "Passed to the two fields." },
+        ],
+      },
+    ],
+    notes: ["The time field stays off until a date is chosen."],
+  },
+  {
+    slug: "combobox",
+    title: "Combobox",
+    group: "Forms and inputs",
+    description: "A select people can type into, to search long lists, pick several values, or load options from a server.",
+    imports: ["Combobox", "type ComboboxOption"],
+    props: [
+      {
+        component: "Combobox",
+        rows: [
+          { name: "options", type: "ComboboxOption[]", description: "{ value, label, description?, icon?, group?, disabled? }. Options with the same group are listed under that heading." },
+          { name: "value / defaultValue / onChange", type: "string | null, or string[] with multiple", description: "The selected value or values." },
+          { name: "multiple", type: "boolean", default: "false", description: "Picks show as tags in the field. Backspace removes the last one." },
+          { name: "clearable", type: "boolean", default: "false", description: "A button that empties the field. Escape on a closed list also clears." },
+          { name: "onSearch / loading", type: "(query) => void / boolean", description: "Load options from a server as people type. Neev stops filtering when onSearch is set." },
+          { name: "noOptionsMessage", type: "(query) => ReactNode", description: "What to say when nothing matches." },
+          { name: "name", type: "string", description: "Submits one hidden input per value." },
+          { name: "placeholder / invalid / required / disabled", type: "…", description: "Standard." },
+        ],
+      },
+    ],
+    notes: ["For a short list with no search, the native Select is simpler and works best on phones. Use a Combobox from about 10 options, or when people need to pick several."],
+    accessibility: [
+      "It follows the WAI-ARIA combobox pattern with aria-activedescendant, so focus stays in the field while arrow keys move through options.",
+      "The number of results is announced as people type.",
+    ],
+  },
+  {
+    slug: "range",
+    title: "Range",
+    group: "Forms and inputs",
+    description: "A slider for a number where the feel matters more than the exact value: a discount, a budget, a volume.",
+    imports: ["Range"],
+    props: [
+      {
+        component: "Range",
+        extends: "<input>",
+        rows: [
+          { name: "value / defaultValue / onChange", type: "number", description: "The value." },
+          { name: "min / max / step", type: "number", default: "0 / 100 / 1", description: "The scale." },
+          { name: "label", type: "ReactNode", description: "A visible label." },
+          { name: "formatValue", type: "(value) => ReactNode", description: "Shows the value beside the label and reads it to screen readers: “15%”." },
+          { name: "marks", type: "{ value, label }[]", description: "Small labels under the track." },
+        ],
+      },
+    ],
+    notes: ["When people need an exact number, give them a text field too, or instead."],
+  },
+  {
+    slug: "inline-edit",
+    title: "Inline edit",
+    group: "Forms and inputs",
+    description: "Text people change where it is, without opening a form: a title, a price, a note.",
+    imports: ["InlineEdit"],
+    props: [
+      {
+        component: "InlineEdit",
+        rows: [
+          { name: "label", type: "string", description: "Names the field: “Edit {label}”." },
+          { name: "value / defaultValue", type: "string", description: "The saved text." },
+          { name: "onConfirm", type: "(value) => void | string | Promise", description: "Save it. Return a message (or a promise of one) to keep the editor open and show the error." },
+          { name: "validate", type: "(value) => string | undefined", description: "Checks before saving." },
+          { name: "multiline", type: "boolean", default: "false", description: "A text area. Enter adds a line; Ctrl or ⌘ + Enter confirms." },
+          { name: "confirmOnBlur", type: "boolean", default: "true", description: "Leaving the field saves." },
+          { name: "readView", type: "(value) => ReactNode", description: "How the value looks when not editing." },
+          { name: "placeholder / showLabel / hideActions / disabled", type: "…", description: "Display options." },
+        ],
+      },
+    ],
+    accessibility: ["The read view is a button named “{value}, edit {label}”. After saving or cancelling, focus returns to it."],
+  },
   // ---------- AI ----------
   {
     slug: "ai-rules",

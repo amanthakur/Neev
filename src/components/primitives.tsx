@@ -351,8 +351,8 @@ export function Link({ appearance = "default", external, className, children, ta
       {children}
       {external && (
         <>
-          <Icon name="arrow-up-right" />
           <span className="nv-sr-only">, opens in a new tab</span>
+          <Icon name="arrow-up-right" />
         </>
       )}
     </a>

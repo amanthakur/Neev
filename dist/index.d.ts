@@ -31,3 +31,8 @@ export { AssistantChat, type AssistantChatProps, type Conversation, type ModelOp
 export { AiRulePanel, AiRules, type AiRulePanelProps, type AiRuleTone } from "./ai/rules.tsx";
 export { Box, Stack, Inline, Flex, Grid, GridItem, Bleed, Text, Heading, MetricText, Pressable, Link, FocusRing, VisuallyHidden, Portal, Show, Hide, type BoxProps, type StackProps, type InlineProps, type FlexProps, type GridProps, type GridItemProps, type BleedProps, type TextProps, type HeadingProps, type HeadingSize, type MetricTextProps, type PressableProps, type LinkProps, type Space, type NegativeSpace, type Radius, type Surface, type Tone, } from "./components/primitives.tsx";
 export { breakpoints, useMediaQuery, useBreakpoint, mediaAbove, mediaBelow, type Breakpoint, type Responsive } from "./lib/responsive.ts";
+export { Calendar, DatePicker, TimePicker, DateTimePicker, type CalendarProps, type DatePickerProps, type TimePickerProps, type DateTimePickerProps } from "./components/date.tsx";
+export { Combobox, type ComboboxProps, type ComboboxOption } from "./components/combobox.tsx";
+export { Range, type RangeProps } from "./components/range.tsx";
+export { InlineEdit, type InlineEditProps } from "./components/inline-edit.tsx";
+export { formatDate, formatTime, parseTypedDate, parseTypedTime, todayISO, type ISODate } from "./lib/dates.ts";

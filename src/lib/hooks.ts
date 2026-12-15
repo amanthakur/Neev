@@ -100,3 +100,25 @@ export function useOutsidePress(open: boolean, refs: RefObject<HTMLElement | nul
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 }
+
+/** Opens `floating` in the browser's top layer (it needs `popover="manual"`) while `open` is true,
+ *  then places it next to `anchor`. Returns the style to spread on the floating element. */
+export function useFloating(
+  open: boolean,
+  anchor: RefObject<HTMLElement | null>,
+  floating: RefObject<HTMLElement | null>,
+  options?: { side?: Side; align?: Align; offset?: number },
+) {
+  // Show before measuring, so the position uses the real size.
+  useIsoLayoutEffect(() => {
+    const el = floating.current;
+    if (!el) return;
+    if (open) {
+      if (!el.matches(":popover-open")) el.showPopover?.();
+    } else if (el.matches?.(":popover-open")) {
+      el.hidePopover?.();
+    }
+  }, [open]);
+  const pos = usePosition(open, anchor, floating, options);
+  return { top: pos?.top ?? -9999, left: pos?.left ?? -9999, side: pos?.side ?? "bottom" };
+}

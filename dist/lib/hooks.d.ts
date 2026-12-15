@@ -19,3 +19,14 @@ export declare function usePosition(open: boolean, anchor: RefObject<HTMLElement
 } | null;
 /** Calls `onOutside` for a pointer press outside every given element. */
 export declare function useOutsidePress(open: boolean, refs: RefObject<HTMLElement | null>[], onOutside: () => void): void;
+/** Opens `floating` in the browser's top layer (it needs `popover="manual"`) while `open` is true,
+ *  then places it next to `anchor`. Returns the style to spread on the floating element. */
+export declare function useFloating(open: boolean, anchor: RefObject<HTMLElement | null>, floating: RefObject<HTMLElement | null>, options?: {
+    side?: Side;
+    align?: Align;
+    offset?: number;
+}): {
+    top: number;
+    left: number;
+    side: Side;
+};

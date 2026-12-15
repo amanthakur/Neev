@@ -1,4 +1,11 @@
 import type { ComponentType } from "react";
+import calendarDemo from "./calendar";
+import datePicker from "./date-picker";
+import timePicker from "./time-picker";
+import dateTimePicker from "./date-time-picker";
+import combobox from "./combobox";
+import rangeDemo from "./range";
+import inlineEdit from "./inline-edit";
 import box from "./box";
 import stack from "./stack";
 import inlineDemo from "./inline";
@@ -57,5 +64,6 @@ export const demos: Record<string, ComponentType> = {
   "sidebar-layout": sidebarLayout, skeleton, "stat-card": statCard, switch: switchDemo, table, tabs,
   textarea, theme, toast, tooltip, "top-bar": topBar,
   "box": box, "stack": stack, "inline": inlineDemo, "flex": flex, "grid": gridDemo, "bleed": bleed, "text": textDemo, "heading": heading, "metric-text": metricText, "pressable": pressable, "link": linkDemo, "focus-ring": focusRing, "visually-hidden": visuallyHidden, "portal": portal, "responsive": responsive,
+  "calendar": calendarDemo, "date-picker": datePicker, "time-picker": timePicker, "date-time-picker": dateTimePicker, "combobox": combobox, "range": rangeDemo, "inline-edit": inlineEdit,
   "ai-rules": aiRules, "chatbot": chatbot, "assistant-chat": assistantChat, "chat-thread": chatThread, "chat-composer": chatComposer, "use-chat": useChatDemo, "markdown": markdown, "sources": sources, "approval-card": approvalCard, "confidence": confidence, "prompt-suggestions": promptSuggestions, "ai-indicators": aiIndicators,
 };

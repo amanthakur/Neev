@@ -32,3 +32,9 @@ export { AiRulePanel, AiRules } from "./ai/rules.js";
 // Foundations: layout and type primitives, responsive helpers.
 export { Box, Stack, Inline, Flex, Grid, GridItem, Bleed, Text, Heading, MetricText, Pressable, Link, FocusRing, VisuallyHidden, Portal, Show, Hide, } from "./components/primitives.js";
 export { breakpoints, useMediaQuery, useBreakpoint, mediaAbove, mediaBelow } from "./lib/responsive.js";
+// Forms: dates, times, searchable select, range, inline edit.
+export { Calendar, DatePicker, TimePicker, DateTimePicker } from "./components/date.js";
+export { Combobox } from "./components/combobox.js";
+export { Range } from "./components/range.js";
+export { InlineEdit } from "./components/inline-edit.js";
+export { formatDate, formatTime, parseTypedDate, parseTypedTime, todayISO } from "./lib/dates.js";

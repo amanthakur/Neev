@@ -124,7 +124,7 @@ export function Pressable({ background = "transparent", padding, radius: r = "sm
 }
 /** A text link. Links go somewhere; use a Button for actions. */
 export function Link({ appearance = "default", external, className, children, target, rel, ...props }) {
-    return (_jsxs("a", { className: cx("nv-link", className), "data-appearance": appearance, target: external ? "_blank" : target, rel: external ? "noreferrer noopener" : rel, ...props, children: [children, external && (_jsxs(_Fragment, { children: [_jsx(Icon, { name: "arrow-up-right" }), _jsx("span", { className: "nv-sr-only", children: ", opens in a new tab" })] }))] }));
+    return (_jsxs("a", { className: cx("nv-link", className), "data-appearance": appearance, target: external ? "_blank" : target, rel: external ? "noreferrer noopener" : rel, ...props, children: [children, external && (_jsxs(_Fragment, { children: [_jsx("span", { className: "nv-sr-only", children: ", opens in a new tab" }), _jsx(Icon, { name: "arrow-up-right" })] }))] }));
 }
 /* ---------- FocusRing ---------- */
 /** Gives any focusable child Neev's focus ring. `inset` draws it inside, for things that touch the
