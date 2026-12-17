@@ -46,10 +46,10 @@ export function KeybindingHint({ keys, size = "md", className }) {
     const mac = useIsMac();
     const chords = keys.trim().split(/\s+/).map((c) => c.split("+").filter(Boolean));
     const spoken = chords.map((c) => c.map((k) => NAMES[k.toLowerCase()]?.[2] ?? k.toUpperCase()).join(" ")).join(", then ");
-    return (_jsx("kbd", { className: cx("nv-kbd-hint", className), "data-size": size, "aria-label": spoken, children: chords.map((c, i) => (_jsx("span", { className: "nv-kbd-hint__chord", "aria-hidden": "true", children: c.map((k, j) => {
-                const name = NAMES[k.toLowerCase()];
-                return _jsx("kbd", { children: name ? name[mac ? 0 : 1] : k.length === 1 ? k.toUpperCase() : k }, j);
-            }) }, i))) }));
+    return (_jsxs("kbd", { className: cx("nv-kbd-hint", className), "data-size": size, children: [_jsx("span", { className: "nv-sr-only", children: spoken }), chords.map((c, i) => (_jsx("span", { className: "nv-kbd-hint__chord", "aria-hidden": "true", children: c.map((k, j) => {
+                    const name = NAMES[k.toLowerCase()];
+                    return _jsx("kbd", { children: name ? name[mac ? 0 : 1] : k.length === 1 ? k.toUpperCase() : k }, j);
+                }) }, i)))] }));
 }
 /* ---------- Relative time ---------- */
 const STEPS = [

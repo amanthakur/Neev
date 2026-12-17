@@ -80,7 +80,8 @@ export function KeybindingHint({ keys, size = "md", className }: KeybindingHintP
   const chords = keys.trim().split(/\s+/).map((c) => c.split("+").filter(Boolean));
   const spoken = chords.map((c) => c.map((k) => NAMES[k.toLowerCase()]?.[2] ?? k.toUpperCase()).join(" ")).join(", then ");
   return (
-    <kbd className={cx("nv-kbd-hint", className)} data-size={size} aria-label={spoken}>
+    <kbd className={cx("nv-kbd-hint", className)} data-size={size}>
+      <span className="nv-sr-only">{spoken}</span>
       {chords.map((c, i) => (
         <span key={i} className="nv-kbd-hint__chord" aria-hidden="true">
           {c.map((k, j) => {

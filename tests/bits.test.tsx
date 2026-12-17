@@ -22,7 +22,7 @@ describe("CounterLabel", () => {
 describe("KeybindingHint", () => {
   it("names the keys in words", () => {
     render(<KeybindingHint keys="Mod+Shift+K" />);
-    expect(screen.getByLabelText("Command Shift K")).toBeInTheDocument();
+    expect(screen.getByText("Command Shift K")).toHaveClass("nv-sr-only");
   });
 });
 
