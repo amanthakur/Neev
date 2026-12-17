@@ -880,3 +880,33 @@ code {
   color: var(--nv-ink-2);
   font-size: var(--nv-text-sm);
 }
+.demo-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--nv-ink-2);
+}
+.demo-close {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--nv-space-s);
+}
+.demo-close > :first-child {
+  flex: 1;
+}
+.demo-product {
+  display: grid;
+  gap: 0.25rem;
+}
+.demo-product__img {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--nv-radius-lg);
+}
+.demo-product h3 {
+  margin: 0.25rem 0 0;
+  color: var(--nv-ink);
+  font: 600 var(--nv-text-md)/1.3 var(--nv-font-sans);
+}
+.demo-product p {
+  margin: 0;
+  color: var(--nv-ink-2);
+}

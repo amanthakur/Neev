@@ -5,6 +5,25 @@ follow [Semantic Versioning](https://semver.org/). Pin a release with `npm insta
 
 ## Unreleased
 
+### Added: AI-native parts, charts and templates
+
+- **Generative UI in chat.** A message can hold parts (`MessagePart`) that a responder streams with
+  `{ type: "part", part }` and updates by id. Built-in kinds draw themselves: thinking, tool, search, tasks,
+  progress, weather, stock and places. Other kinds go to `renderPart` on AssistantChat, Chatbot, ChatThread and
+  Message. `createMockResponder` takes a `script` of chunks and pauses for demos.
+- AI components: ThinkingTrace, AgentProgress, AgentTaskList, ToolCall, WebSearch, Questionnaire,
+  AttachmentTray (the composer now shows image thumbnails), WorkingIndicator, PromptLibrary, UsageLimit,
+  AgentBuilder, WeatherCard, StockCard and PlacesCard. ChatComposer and AssistantChat take slash `commands`.
+- Components: NumberField, SearchField, ColorPicker, ChipGroup, CloseButton, Meter and Carousel.
+- Charts: AreaChart (stacked), ComboChart, ScatterChart, RadarChart, BarList, FunnelChart and Heatmap.
+- 15 new icons for weather, tools, money and support.
+- Example pages: AI chat, Multi-agent chat, AI image generation, Agent builder, Billing, Team members,
+  Integrations, and Help and support.
+
+### Fixed
+
+- KeybindingHint names its keys through hidden text instead of `aria-label` on `<kbd>`, which isn't allowed.
+
 ### Changed
 
 - **One size scale for every control:** 24, 28, 32, 40 and 48px (`xs` to `xl`), each with its own padding, gap,

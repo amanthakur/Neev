@@ -1,4 +1,33 @@
 import type { ComponentType } from "react";
+import generativeUiDemo from "./generative-ui";
+import thinkingTraceDemo from "./thinking-trace";
+import agentProgressDemo from "./agent-progress";
+import agentTaskListDemo from "./agent-task-list";
+import toolCallDemo from "./tool-call";
+import webSearchDemo from "./web-search";
+import questionnaireDemo from "./questionnaire";
+import attachmentTrayDemo from "./attachment-tray";
+import workingIndicatorDemo from "./working-indicator";
+import promptLibraryDemo from "./prompt-library";
+import usageLimitDemo from "./usage-limit";
+import agentBuilderDemo from "./agent-builder";
+import weatherCardDemo from "./weather-card";
+import stockCardDemo from "./stock-card";
+import placesCardDemo from "./places-card";
+import numberFieldDemo from "./number-field";
+import searchFieldDemo from "./search-field";
+import colorPickerDemo from "./color-picker";
+import chipGroupDemo from "./chip-group";
+import closeButtonDemo from "./close-button";
+import meterDemo from "./meter";
+import carouselDemo from "./carousel";
+import areaChartDemo from "./area-chart";
+import comboChartDemo from "./combo-chart";
+import scatterChartDemo from "./scatter-chart";
+import radarChartDemo from "./radar-chart";
+import barListDemo from "./bar-list";
+import funnelChartDemo from "./funnel-chart";
+import heatmapDemo from "./heatmap";
 import actionListDemo from "./action-list";
 import actionBarDemo from "./action-bar";
 import navListDemo from "./nav-list";
@@ -135,4 +164,5 @@ export const demos: Record<string, ComponentType> = {
   "ai-rules": aiRules, "chatbot": chatbot, "assistant-chat": assistantChat, "chat-thread": chatThread, "chat-composer": chatComposer, "use-chat": useChatDemo, "markdown": markdown, "sources": sources, "approval-card": approvalCard, "confidence": confidence, "prompt-suggestions": promptSuggestions, "ai-indicators": aiIndicators,
   "featured-icon": featuredIconDemo, "command-menu": commandMenuDemo, "file-uploader": fileUploaderDemo, "button-group": buttonGroupDemo, "divider": dividerDemo, "section-header": sectionHeaderDemo, "filter-bar": filterBarDemo, "activity-feed": activityFeedDemo, "notification-list": notificationListDemo, "progress-circle": progressCircleDemo, "gauge": gaugeDemo, "donut-chart": donutChartDemo, "tree-view": treeViewDemo, "code-input": codeInputDemo, "rating": ratingDemo, "context-menu": contextMenuDemo, "badge-group": badgeGroupDemo,
   "action-list": actionListDemo, "action-bar": actionBarDemo, "nav-list": navListDemo, "segmented-control": segmentedControlDemo, "select-panel": selectPanelDemo, "token-input": tokenInputDemo, "underline-nav": underlineNavDemo, "details": detailsDemo, "counter-label": counterLabelDemo, "keybinding-hint": keybindingHintDemo, "relative-time": relativeTimeDemo, "copy-button": copyButtonDemo, "truncate": truncateDemo, "confirmation-dialog": confirmationDialogDemo,
+  "generative-ui": generativeUiDemo, "thinking-trace": thinkingTraceDemo, "agent-progress": agentProgressDemo, "agent-task-list": agentTaskListDemo, "tool-call": toolCallDemo, "web-search": webSearchDemo, "questionnaire": questionnaireDemo, "attachment-tray": attachmentTrayDemo, "working-indicator": workingIndicatorDemo, "prompt-library": promptLibraryDemo, "usage-limit": usageLimitDemo, "agent-builder": agentBuilderDemo, "weather-card": weatherCardDemo, "stock-card": stockCardDemo, "places-card": placesCardDemo, "number-field": numberFieldDemo, "search-field": searchFieldDemo, "color-picker": colorPickerDemo, "chip-group": chipGroupDemo, "close-button": closeButtonDemo, "meter": meterDemo, "carousel": carouselDemo, "area-chart": areaChartDemo, "combo-chart": comboChartDemo, "scatter-chart": scatterChartDemo, "radar-chart": radarChartDemo, "bar-list": barListDemo, "funnel-chart": funnelChartDemo, "heatmap": heatmapDemo,
 };
