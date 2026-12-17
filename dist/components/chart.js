@@ -122,3 +122,5 @@ export function BarChart(props) {
             return { svg, tipX: active !== null ? left + active * band + band / 2 : 0, tipY: PAD.top };
         } }));
 }
+/* Shared with charts-2.tsx. Not part of the public API. */
+export { ChartFrame as _ChartFrame, yAxis as _yAxis, colorOf as _colorOf, num as _num, PAD as _PAD };

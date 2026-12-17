@@ -1,3 +1,4 @@
+import { type ReactNode } from "react";
 export type Series = {
     key: string;
     label: string;
@@ -25,6 +26,30 @@ type Common<T extends Datum> = {
     height?: number;
     className?: string;
 };
+declare const colorOf: (s: Series, i: number) => string;
+declare const num: (v: unknown) => number;
+/** The parts every chart shares: caption, legend, keyboard reading, tooltip and the data table. */
+declare function ChartFrame<T extends Datum>({ data, x, series, title, description, hideCaption, format, height, className, active, setActive, children, }: Common<T> & {
+    height: number;
+    active: number | null;
+    setActive: (i: number | null) => void;
+    children: (width: number) => {
+        svg: ReactNode;
+        tipX: number;
+        tipY: number;
+    } | null;
+}): import("react").JSX.Element;
+declare const PAD: {
+    top: number;
+    right: number;
+    bottom: number;
+};
+/** Round steps (1, 2, 2.5 or 5 times a power of ten), as few as fit the data. */
+declare function yAxis(max: number, target: number, fmt: (v: number) => string): {
+    top: number;
+    values: number[];
+    left: number;
+};
 export type LineChartProps<T extends Datum> = Common<T> & {
     /** Fill the area under the first series. */
     area?: boolean;
@@ -37,4 +62,5 @@ export type BarChartProps<T extends Datum> = Common<T> & {
 };
 /** Compare amounts across categories. Hover, tap or use the arrow keys to read each bar. */
 export declare function BarChart<T extends Datum>(props: BarChartProps<T>): import("react").JSX.Element;
-export {};
+export { ChartFrame as _ChartFrame, yAxis as _yAxis, colorOf as _colorOf, num as _num, PAD as _PAD };
+export type { Common as _Common, Datum as _Datum };

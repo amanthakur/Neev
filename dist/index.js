@@ -70,3 +70,4 @@ export { ThinkingTrace, AgentProgress, AgentTaskList, ToolCall, formatDuration }
 export { WebSearch, Questionnaire, AttachmentTray, WorkingIndicator, PromptLibrary } from "./ai/asking.js";
 export { UsageLimit, AgentBuilder, WeatherCard, StockCard, PlacesCard } from "./ai/cards.js";
 export { CloseButton, SearchField, NumberField, Meter, ChipGroup, ColorPicker, Carousel } from "./components/controls.js";
+export { AreaChart, ComboChart, ScatterChart, RadarChart, BarList, FunnelChart, Heatmap } from "./components/charts-2.js";
