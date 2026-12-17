@@ -25,7 +25,7 @@ export { createMockResponder, textStreamResponder, type MockReply, type TextStre
 export { Markdown, CodeBlock, type MarkdownProps } from "./ai/markdown.tsx";
 export { Citation, SourceList } from "./ai/sources.tsx";
 export { AiMark, AiLabel, AiStatus, Reasoning, AgentSteps, Confidence, ApprovalCard, PromptSuggestions, type ConfidenceLevel, type ApprovalCardProps, type ApprovalState, type PromptSuggestion, } from "./ai/parts.tsx";
-export { ChatThread, ChatComposer, Message, MessageActions, type ChatThreadProps, type ChatComposerProps, type MessageProps } from "./ai/chat.tsx";
+export { ChatThread, ChatComposer, Message, MessageActions, type ChatThreadProps, type ChatComposerProps, type MessageProps, type SlashCommand } from "./ai/chat.tsx";
 export { Chatbot, type ChatbotProps } from "./ai/chatbot.tsx";
 export { AssistantChat, type AssistantChatProps, type Conversation, type ModelOption } from "./ai/assistant.tsx";
 export { AiRulePanel, AiRules, type AiRulePanelProps, type AiRuleTone } from "./ai/rules.tsx";
@@ -62,3 +62,4 @@ export { NavList, type NavListProps, type NavListItem, type NavListGroup } from 
 export { SegmentedControl, SelectPanel, TokenInput, type SegmentedControlProps, type SegmentedOption, type SelectPanelProps, type SelectPanelItem, type TokenInputProps } from "./components/choosers.tsx";
 export { CounterLabel, KeybindingHint, RelativeTime, formatRelative, CopyButton, Truncate, Details, ConfirmationDialog, useConfirm, UnderlineNav, type CounterLabelProps, type KeybindingHintProps, type RelativeTimeProps, type CopyButtonProps, type TruncateProps, type DetailsProps, type ConfirmOptions, type ConfirmationDialogProps, type UnderlineNavProps, type UnderlineNavItem } from "./components/bits.tsx";
 export { ThinkingTrace, AgentProgress, AgentTaskList, ToolCall, formatDuration, type ThinkingTraceProps, type ThinkingStep, type AgentProgressProps, type AgentProgressStep, type AgentTaskListProps, type AgentTask, type ToolCallProps } from "./ai/agent.tsx";
+export { WebSearch, Questionnaire, AttachmentTray, WorkingIndicator, PromptLibrary, type WebSearchProps, type WebSearchQuery, type WebResult, type QuestionnaireProps, type Question, type QuestionOption, type QuestionnaireAnswers, type AttachmentTrayProps, type TrayItem, type WorkingIndicatorProps, type PromptLibraryProps, type SavedPrompt } from "./ai/asking.tsx";

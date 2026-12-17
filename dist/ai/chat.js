@@ -8,6 +8,7 @@ import { Tooltip } from "../components/tooltip.js";
 import { Markdown } from "./markdown.js";
 import { AgentSteps, AiMark, AiStatus, Reasoning } from "./parts.js";
 import { SourceList } from "./sources.js";
+import { AttachmentTray } from "./asking.js";
 /* ---------- Message actions ---------- */
 /** Copy, try again, and optional thumbs up or down. Feedback is never required, and a pick is
  *  acknowledged so people know it counted. */
@@ -77,12 +78,29 @@ export function ChatThread({ messages, activity, assistantName = "Assistant", av
 }
 /** Where people write to the AI. Enter sends, Shift+Enter starts a new line, and Escape stops a reply
  *  that is streaming. The box grows with the text. */
-export function ChatComposer({ onSend, busy = false, onStop, placeholder = "Ask anything", label = "Message", attachments = false, tools, disclaimer = "AI can make mistakes. Check important information.", draft = "", draftKey, disabled, autoFocus, className, }) {
+export function ChatComposer({ onSend, busy = false, onStop, placeholder = "Ask anything", label = "Message", attachments = false, tools, disclaimer = "AI can make mistakes. Check important information.", draft = "", draftKey, disabled, autoFocus, commands, className, }) {
     const id = useId();
     const [text, setText] = useState(draft);
+    const [active, setActive] = useState(0);
+    const [dismissed, setDismissed] = useState("");
+    const slash = commands?.length && /^\/\S*$/.test(text) && dismissed !== text ? text.slice(1).toLowerCase() : null;
+    const matches = slash === null ? [] : (commands ?? []).filter((c) => c.label.toLowerCase().includes(slash) || c.description?.toLowerCase().includes(slash));
+    const menuOpen = matches.length > 0;
+    const pick = (c) => {
+        setText(c.insert);
+        setActive(0);
+        area.current?.focus();
+    };
     const [files, setFiles] = useState([]);
     const area = useRef(null);
     const picker = useRef(null);
+    // Thumbnails for pictures, made when picked and released when removed or sent.
+    const previews = useRef(new Map());
+    const [thumbs, setThumbs] = useState({});
+    useEffect(() => {
+        const map = previews.current;
+        return () => map.forEach((url) => URL.revokeObjectURL(url));
+    }, []);
     useEffect(() => {
         // A new draft from outside, such as a picked suggestion, replaces the text.
         // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -97,11 +115,32 @@ export function ChatComposer({ onSend, busy = false, onStop, placeholder = "Ask 
         if (!canSend)
             return;
         onSend(text, files);
+        previews.current.forEach((url) => URL.revokeObjectURL(url));
+        previews.current.clear();
+        setThumbs({});
         setText("");
         setFiles([]);
         area.current?.focus();
     };
     const onKeyDown = (e) => {
+        if (menuOpen) {
+            const n = matches.length;
+            if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                e.preventDefault();
+                setActive((a) => (a + (e.key === "ArrowDown" ? 1 : -1) + n) % n);
+                return;
+            }
+            if ((e.key === "Enter" && !e.shiftKey) || e.key === "Tab") {
+                e.preventDefault();
+                pick(matches[Math.min(active, n - 1)]);
+                return;
+            }
+            if (e.key === "Escape") {
+                e.preventDefault();
+                setDismissed(text);
+                return;
+            }
+        }
         if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
             e.preventDefault();
             submit();
@@ -110,8 +149,26 @@ export function ChatComposer({ onSend, busy = false, onStop, placeholder = "Ask 
             onStop?.();
         }
     };
-    return (_jsxs("form", { className: cx("nv-composer", className), onSubmit: submit, "aria-label": "Send a message", children: [_jsxs("div", { className: "nv-composer__box", children: [files.length > 0 && (_jsx("ul", { className: "nv-composer__files", "aria-label": "Files to send", children: files.map((f) => (_jsxs("li", { children: [_jsx(Icon, { name: "doc" }), _jsx("span", { children: f.name }), _jsx("button", { type: "button", "aria-label": `Remove ${f.name}`, onClick: () => setFiles((all) => all.filter((x) => x.id !== f.id)), children: _jsx(Icon, { name: "close" }) })] }, f.id))) })), _jsx("label", { htmlFor: id, className: "nv-sr-only", children: label }), _jsx("textarea", { ref: area, id: id, rows: 1, value: text, placeholder: placeholder, disabled: disabled, autoFocus: autoFocus, "aria-describedby": disclaimer ? `${id}-d` : undefined, onChange: (e) => setText(e.target.value), onKeyDown: onKeyDown }), _jsxs("div", { className: "nv-composer__bar", children: [attachments && (_jsxs(_Fragment, { children: [_jsx("input", { ref: picker, type: "file", multiple: true, hidden: true, accept: typeof attachments === "string" ? attachments : undefined, onChange: (e) => {
+    return (_jsxs("form", { className: cx("nv-composer", className), onSubmit: submit, "aria-label": "Send a message", children: [_jsxs("div", { className: "nv-composer__box", children: [_jsx(AttachmentTray, { label: "Files to send", items: files.map((f) => ({ id: f.id, name: f.name, size: f.size, type: f.type, previewUrl: thumbs[f.id] })), onRemove: (fid) => {
+                            const url = previews.current.get(fid);
+                            if (url)
+                                URL.revokeObjectURL(url);
+                            previews.current.delete(fid);
+                            setThumbs(Object.fromEntries(previews.current));
+                            setFiles((all) => all.filter((x) => x.id !== fid));
+                            area.current?.focus();
+                        } }), menuOpen && (_jsx("ul", { id: `${id}-cmds`, role: "listbox", "aria-label": "Commands", className: "nv-composer__cmds", children: matches.map((c, i) => (_jsxs("li", { id: `${id}-cmd-${c.id}`, role: "option", "aria-selected": i === Math.min(active, matches.length - 1), onMouseDown: (e) => {
+                                e.preventDefault();
+                                pick(c);
+                            }, children: [_jsx(Icon, { name: c.icon ?? "zap" }), _jsxs("span", { children: [_jsxs("strong", { children: ["/", c.label] }), c.description && _jsx("span", { children: c.description })] })] }, c.id))) })), _jsx("label", { htmlFor: id, className: "nv-sr-only", children: label }), _jsx("textarea", { ref: area, id: id, rows: 1, value: text, placeholder: placeholder, disabled: disabled, autoFocus: autoFocus, "aria-describedby": disclaimer ? `${id}-d` : undefined, "aria-controls": menuOpen ? `${id}-cmds` : undefined, "aria-autocomplete": commands?.length ? "list" : undefined, "aria-activedescendant": menuOpen ? `${id}-cmd-${matches[Math.min(active, matches.length - 1)].id}` : undefined, onChange: (e) => {
+                            setText(e.target.value);
+                            setActive(0);
+                        }, onKeyDown: onKeyDown }), _jsxs("div", { className: "nv-composer__bar", children: [attachments && (_jsxs(_Fragment, { children: [_jsx("input", { ref: picker, type: "file", multiple: true, hidden: true, accept: typeof attachments === "string" ? attachments : undefined, onChange: (e) => {
                                             const picked = Array.from(e.target.files ?? []).map((file) => ({ id: `${file.name}-${file.size}-${file.lastModified}`, name: file.name, size: file.size, type: file.type, file }));
+                                            for (const p of picked)
+                                                if (p.type.startsWith("image/") && !previews.current.has(p.id) && typeof URL.createObjectURL === "function")
+                                                    previews.current.set(p.id, URL.createObjectURL(p.file));
+                                            setThumbs(Object.fromEntries(previews.current));
                                             setFiles((all) => [...all, ...picked.filter((p) => !all.some((a) => a.id === p.id))]);
                                             e.target.value = "";
                                         } }), _jsx(Tooltip, { content: "Attach files", children: _jsx("button", { type: "button", className: "nv-composer__icon", "aria-label": "Attach files", onClick: () => picker.current?.click(), disabled: disabled, children: _jsx(Icon, { name: "paperclip" }) }) })] })), _jsx("div", { className: "nv-composer__tools", children: tools }), busy ? (_jsx("button", { type: "button", className: "nv-composer__send", "data-stop": "", "aria-label": "Stop answering", onClick: onStop, children: _jsx(Icon, { name: "stop" }) })) : (_jsx("button", { type: "submit", className: "nv-composer__send", "aria-label": "Send", disabled: !canSend, children: _jsx(Icon, { name: "arrow-up" }) }))] })] }), disclaimer && (_jsx("p", { id: `${id}-d`, className: "nv-composer__disclaimer", children: disclaimer }))] }));

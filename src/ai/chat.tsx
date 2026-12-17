@@ -12,12 +12,13 @@ import {
   type ReactNode,
 } from "react";
 import { cx } from "../lib/cx.ts";
-import { Icon } from "../lib/icons.tsx";
+import { Icon, type IconName } from "../lib/icons.tsx";
 import { Button } from "../components/button.tsx";
 import { Tooltip } from "../components/tooltip.tsx";
 import { Markdown } from "./markdown.tsx";
 import { AgentSteps, AiMark, AiStatus, Reasoning } from "./parts.tsx";
 import { SourceList } from "./sources.tsx";
+import { AttachmentTray } from "./asking.tsx";
 import type { Attachment, ChatMessage } from "./types.ts";
 
 /* ---------- Message actions ---------- */
@@ -298,8 +299,21 @@ export function ChatThread({ messages, activity, assistantName = "Assistant", av
 
 /* ---------- Composer ---------- */
 
+/** A command people pick by typing “/” at the start of the message. */
+export type SlashCommand = {
+  id: string;
+  /** What people type after the slash, and see: “summarise”. */
+  label: string;
+  description?: string;
+  icon?: IconName;
+  /** The text that replaces “/command” in the box. */
+  insert: string;
+};
+
 export type ChatComposerProps = {
   onSend: (text: string, attachments: Attachment[]) => void;
+  /** Commands that open when people type “/” at the start. */
+  commands?: SlashCommand[];
   /** While true, the send button becomes Stop. */
   busy?: boolean;
   onStop?: () => void;
@@ -335,13 +349,31 @@ export function ChatComposer({
   draftKey,
   disabled,
   autoFocus,
+  commands,
   className,
 }: ChatComposerProps) {
   const id = useId();
   const [text, setText] = useState(draft);
+  const [active, setActive] = useState(0);
+  const [dismissed, setDismissed] = useState("");
+  const slash = commands?.length && /^\/\S*$/.test(text) && dismissed !== text ? text.slice(1).toLowerCase() : null;
+  const matches = slash === null ? [] : (commands ?? []).filter((c) => c.label.toLowerCase().includes(slash) || c.description?.toLowerCase().includes(slash));
+  const menuOpen = matches.length > 0;
+  const pick = (c: SlashCommand) => {
+    setText(c.insert);
+    setActive(0);
+    area.current?.focus();
+  };
   const [files, setFiles] = useState<Attachment[]>([]);
   const area = useRef<HTMLTextAreaElement>(null);
   const picker = useRef<HTMLInputElement>(null);
+  // Thumbnails for pictures, made when picked and released when removed or sent.
+  const previews = useRef(new Map<string, string>());
+  const [thumbs, setThumbs] = useState<Record<string, string>>({});
+  useEffect(() => {
+    const map = previews.current;
+    return () => map.forEach((url) => URL.revokeObjectURL(url));
+  }, []);
 
   useEffect(() => {
     // A new draft from outside, such as a picked suggestion, replaces the text.
@@ -356,11 +388,32 @@ export function ChatComposer({
     e?.preventDefault();
     if (!canSend) return;
     onSend(text, files);
+    previews.current.forEach((url) => URL.revokeObjectURL(url));
+    previews.current.clear();
+    setThumbs({});
     setText("");
     setFiles([]);
     area.current?.focus();
   };
   const onKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (menuOpen) {
+      const n = matches.length;
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        setActive((a) => (a + (e.key === "ArrowDown" ? 1 : -1) + n) % n);
+        return;
+      }
+      if ((e.key === "Enter" && !e.shiftKey) || e.key === "Tab") {
+        e.preventDefault();
+        pick(matches[Math.min(active, n - 1)]);
+        return;
+      }
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setDismissed(text);
+        return;
+      }
+    }
     if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
       submit();
@@ -372,15 +425,36 @@ export function ChatComposer({
   return (
     <form className={cx("nv-composer", className)} onSubmit={submit} aria-label="Send a message">
       <div className="nv-composer__box">
-        {files.length > 0 && (
-          <ul className="nv-composer__files" aria-label="Files to send">
-            {files.map((f) => (
-              <li key={f.id}>
-                <Icon name="doc" />
-                <span>{f.name}</span>
-                <button type="button" aria-label={`Remove ${f.name}`} onClick={() => setFiles((all) => all.filter((x) => x.id !== f.id))}>
-                  <Icon name="close" />
-                </button>
+        <AttachmentTray
+          label="Files to send"
+          items={files.map((f) => ({ id: f.id, name: f.name, size: f.size, type: f.type, previewUrl: thumbs[f.id] }))}
+          onRemove={(fid) => {
+            const url = previews.current.get(fid);
+            if (url) URL.revokeObjectURL(url);
+            previews.current.delete(fid);
+            setThumbs(Object.fromEntries(previews.current));
+            setFiles((all) => all.filter((x) => x.id !== fid));
+            area.current?.focus();
+          }}
+        />
+        {menuOpen && (
+          <ul id={`${id}-cmds`} role="listbox" aria-label="Commands" className="nv-composer__cmds">
+            {matches.map((c, i) => (
+              <li
+                key={c.id}
+                id={`${id}-cmd-${c.id}`}
+                role="option"
+                aria-selected={i === Math.min(active, matches.length - 1)}
+                onMouseDown={(e) => {
+                  e.preventDefault();
+                  pick(c);
+                }}
+              >
+                <Icon name={c.icon ?? "zap"} />
+                <span>
+                  <strong>/{c.label}</strong>
+                  {c.description && <span>{c.description}</span>}
+                </span>
               </li>
             ))}
           </ul>
@@ -397,7 +471,13 @@ export function ChatComposer({
           disabled={disabled}
           autoFocus={autoFocus}
           aria-describedby={disclaimer ? `${id}-d` : undefined}
-          onChange={(e) => setText(e.target.value)}
+          aria-controls={menuOpen ? `${id}-cmds` : undefined}
+          aria-autocomplete={commands?.length ? "list" : undefined}
+          aria-activedescendant={menuOpen ? `${id}-cmd-${matches[Math.min(active, matches.length - 1)].id}` : undefined}
+          onChange={(e) => {
+            setText(e.target.value);
+            setActive(0);
+          }}
           onKeyDown={onKeyDown}
         />
         <div className="nv-composer__bar">
@@ -411,6 +491,8 @@ export function ChatComposer({
                 accept={typeof attachments === "string" ? attachments : undefined}
                 onChange={(e) => {
                   const picked = Array.from(e.target.files ?? []).map((file) => ({ id: `${file.name}-${file.size}-${file.lastModified}`, name: file.name, size: file.size, type: file.type, file }));
+                  for (const p of picked) if (p.type.startsWith("image/") && !previews.current.has(p.id) && typeof URL.createObjectURL === "function") previews.current.set(p.id, URL.createObjectURL(p.file));
+                  setThumbs(Object.fromEntries(previews.current));
                   setFiles((all) => [...all, ...picked.filter((p) => !all.some((a) => a.id === p.id))]);
                   e.target.value = "";
                 }}

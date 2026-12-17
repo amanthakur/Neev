@@ -1,4 +1,5 @@
 import { type ComponentProps, type ReactNode } from "react";
+import { type IconName } from "../lib/icons.tsx";
 import type { Attachment, ChatMessage } from "./types.ts";
 /** Copy, try again, and optional thumbs up or down. Feedback is never required, and a pick is
  *  acknowledged so people know it counted. */
@@ -43,8 +44,20 @@ export type ChatThreadProps = Omit<ComponentProps<"div">, "children"> & {
  *  alone when you scroll up, and offers a button back to the latest message. Screen readers hear
  *  each reply once, when it is complete, instead of every word as it streams. */
 export declare function ChatThread({ messages, activity, assistantName, avatar, onRetry, onEdit, onFeedback, empty, label, className, ...props }: ChatThreadProps): import("react").JSX.Element;
+/** A command people pick by typing “/” at the start of the message. */
+export type SlashCommand = {
+    id: string;
+    /** What people type after the slash, and see: “summarise”. */
+    label: string;
+    description?: string;
+    icon?: IconName;
+    /** The text that replaces “/command” in the box. */
+    insert: string;
+};
 export type ChatComposerProps = {
     onSend: (text: string, attachments: Attachment[]) => void;
+    /** Commands that open when people type “/” at the start. */
+    commands?: SlashCommand[];
     /** While true, the send button becomes Stop. */
     busy?: boolean;
     onStop?: () => void;
@@ -66,4 +79,4 @@ export type ChatComposerProps = {
 };
 /** Where people write to the AI. Enter sends, Shift+Enter starts a new line, and Escape stops a reply
  *  that is streaming. The box grows with the text. */
-export declare function ChatComposer({ onSend, busy, onStop, placeholder, label, attachments, tools, disclaimer, draft, draftKey, disabled, autoFocus, className, }: ChatComposerProps): import("react").JSX.Element;
+export declare function ChatComposer({ onSend, busy, onStop, placeholder, label, attachments, tools, disclaimer, draft, draftKey, disabled, autoFocus, commands, className, }: ChatComposerProps): import("react").JSX.Element;
