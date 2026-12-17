@@ -66,3 +66,4 @@ export { ActionBar } from "./components/action-bar.js";
 export { NavList } from "./components/nav-list.js";
 export { SegmentedControl, SelectPanel, TokenInput } from "./components/choosers.js";
 export { CounterLabel, KeybindingHint, RelativeTime, formatRelative, CopyButton, Truncate, Details, ConfirmationDialog, useConfirm, UnderlineNav } from "./components/bits.js";
+export { ThinkingTrace, AgentProgress, AgentTaskList, ToolCall, formatDuration } from "./ai/agent.js";
