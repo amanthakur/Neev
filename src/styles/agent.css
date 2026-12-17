@@ -38,6 +38,7 @@
 /* ---------- Thinking trace ---------- */
 .nv-thinking {
   max-width: 42rem;
+  min-width: 0;
 }
 .nv-thinking__head {
   width: auto;
@@ -304,6 +305,7 @@
 /* ---------- Tool call ---------- */
 .nv-tool {
   max-width: 42rem;
+  min-width: 0;
   border: var(--nv-border-thin) solid var(--nv-line);
   border-radius: var(--nv-radius-md);
   background: var(--nv-surface);
@@ -392,6 +394,7 @@
 /* ---------- Web search ---------- */
 .nv-websearch {
   max-width: 42rem;
+  min-width: 0;
 }
 .nv-websearch__head {
   display: inline-flex;

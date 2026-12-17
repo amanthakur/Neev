@@ -27,6 +27,7 @@
   width: 100%;
   box-sizing: border-box;
   max-width: 72rem;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--nv-space-xl, 2rem);
   margin: 0 auto;
   padding: var(--nv-space-l) clamp(1rem, 3vw, 2rem) 4rem;
