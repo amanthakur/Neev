@@ -1,0 +1,142 @@
+/* Layout for the image generation example, built only from Neev tokens. */
+.ig {
+  display: grid;
+  min-height: 100dvh;
+  grid-template-columns: 22rem minmax(0, 1fr);
+  background: var(--nv-bg);
+}
+.ig__panel {
+  position: sticky;
+  top: 0;
+  display: flex;
+  max-height: 100dvh;
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: var(--nv-space-l);
+  overflow-y: auto;
+  padding: var(--nv-space-l);
+  border-right: 1px solid var(--nv-line);
+  background: var(--nv-surface);
+}
+.ig__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nv-space-m);
+}
+.ig__top h1 {
+  margin: 0;
+  color: var(--nv-ink);
+  font: 600 var(--nv-text-xl)/1.2 var(--nv-font-sans);
+}
+.ig__field {
+  display: grid;
+  gap: var(--nv-space-xs);
+}
+.ig__help,
+.ig__error {
+  margin: 0;
+  color: var(--nv-ink-2);
+  font: var(--nv-font-body-sm);
+}
+.ig__error {
+  color: var(--nv-danger);
+}
+.ig__panel > .nv-button {
+  width: 100%;
+}
+.ig__results {
+  display: grid;
+  align-content: start;
+  gap: var(--nv-space-2xl, 3rem);
+  padding: var(--nv-space-l) clamp(1rem, 4vw, 3rem) var(--nv-space-xl);
+}
+.ig__results > .nv-empty {
+  min-height: 60vh;
+}
+.ig__batch {
+  display: grid;
+  gap: var(--nv-space-m);
+}
+.ig__batch header {
+  display: flex;
+  align-items: center;
+  gap: var(--nv-space-s);
+}
+.ig__batch header p {
+  margin: 0;
+  color: var(--nv-ink);
+  font-weight: 500;
+}
+.ig__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: var(--nv-space-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ig__grid[data-shape="wide"] {
+  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+}
+.ig__grid li {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--nv-radius-lg);
+  background: var(--nv-surface-2);
+}
+.ig__grid[data-shape="square"] li {
+  aspect-ratio: 1;
+}
+.ig__grid[data-shape="portrait"] li {
+  aspect-ratio: 3 / 4;
+}
+.ig__grid[data-shape="wide"] li {
+  aspect-ratio: 16 / 9;
+}
+.ig__grid img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ig__pending {
+  display: grid;
+  place-items: center;
+}
+.ig__actions {
+  position: absolute;
+  right: var(--nv-space-s);
+  bottom: var(--nv-space-s);
+  left: var(--nv-space-s);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nv-space-xs);
+  opacity: 0;
+  transition: opacity var(--nv-dur-fast) var(--nv-ease);
+}
+.ig__grid li:hover .ig__actions,
+.ig__grid li:focus-within .ig__actions {
+  opacity: 1;
+}
+@media (hover: none) {
+  .ig__actions {
+    opacity: 1;
+  }
+}
+.ig__note {
+  margin: 0;
+  color: var(--nv-ink-3);
+  font: var(--nv-font-body-sm);
+}
+@media (max-width: 899px) {
+  .ig {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ig__panel {
+    position: static;
+    max-height: none;
+    border-right: 0;
+    border-bottom: 1px solid var(--nv-line);
+  }
+}

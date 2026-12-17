@@ -585,7 +585,8 @@ code {
 }
 
 /* The full-page assistant example. */
-.example-assistant .nv-assistant {
+.example-assistant .nv-assistant,
+.example-ai-chat .nv-assistant {
   height: 100dvh;
 }
 

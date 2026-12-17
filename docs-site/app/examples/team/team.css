@@ -1,0 +1,76 @@
+/* Layout for the team example, built only from Neev tokens. */
+.team__invite,
+.team__list {
+  display: grid;
+  gap: var(--nv-space-m);
+}
+.team__invite {
+  padding: var(--nv-space-l);
+  border: 1px solid var(--nv-line);
+  border-radius: var(--nv-radius-lg);
+  background: var(--nv-surface);
+  box-shadow: var(--nv-shadow-xs);
+}
+.team__invite-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--nv-space-m);
+}
+.team__invite-field {
+  display: grid;
+  min-width: min(100%, 20rem);
+  flex: 1;
+  gap: var(--nv-space-xs);
+}
+.team__invite-form > .nv-button {
+  margin-top: 1.5rem;
+}
+.team__help,
+.team__error {
+  margin: 0;
+  color: var(--nv-ink-2);
+  font: var(--nv-font-body-sm);
+}
+.team__error {
+  color: var(--nv-danger);
+}
+.team__pending {
+  display: grid;
+  gap: var(--nv-space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.team__pending li {
+  display: flex;
+  align-items: center;
+  gap: var(--nv-space-s);
+  color: var(--nv-ink-2);
+}
+.team__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nv-space-m);
+}
+.team__filters > .nv-search {
+  width: min(100%, 20rem);
+}
+.team__person {
+  display: flex;
+  align-items: center;
+  gap: var(--nv-space-s);
+  font-weight: 400;
+}
+.team__person > span {
+  display: grid;
+}
+.team__person strong {
+  color: var(--nv-ink);
+  font-weight: 600;
+}
+.team__person span span {
+  color: var(--nv-ink-3);
+  font: var(--nv-font-body-sm);
+}

@@ -1,0 +1,42 @@
+/* The shared shell for the app examples, built only from Neev tokens. */
+.shell__logo {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  place-items: center;
+  border-radius: var(--nv-radius-md);
+  background: var(--nv-fill);
+  color: var(--nv-fill-ink);
+  font-weight: 700;
+}
+.shell__studio {
+  display: grid;
+  min-width: 0;
+}
+.shell__studio strong {
+  color: var(--nv-ink);
+  font-weight: 700;
+}
+.shell__studio span {
+  color: var(--nv-ink-2);
+  font: var(--nv-font-body-sm);
+}
+.shell__main {
+  display: grid;
+  width: 100%;
+  box-sizing: border-box;
+  max-width: 72rem;
+  gap: var(--nv-space-xl, 2rem);
+  margin: 0 auto;
+  padding: var(--nv-space-l) clamp(1rem, 3vw, 2rem) 4rem;
+}
+.shell__grid {
+  display: grid;
+  gap: var(--nv-space-m);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+}
+.shell__muted {
+  margin: 0;
+  color: var(--nv-ink-2);
+}
