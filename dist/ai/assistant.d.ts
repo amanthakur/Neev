@@ -1,4 +1,5 @@
 import { type ReactNode } from "react";
+import { type RenderPart, type SlashCommand } from "./chat.tsx";
 import { type PromptSuggestion } from "./parts.tsx";
 import type { ChatMessage, Responder } from "./types.ts";
 export type Conversation = {
@@ -29,8 +30,12 @@ export type AssistantChatProps = {
     disclaimer?: ReactNode;
     /** The level of the chat title. Use 2 when the assistant sits inside a page that has its own h1. */
     headingLevel?: 1 | 2;
+    /** Draws part kinds Neev doesn't know. Built-in kinds draw themselves. */
+    renderPart?: RenderPart;
+    /** Commands that open when people type “/”. */
+    commands?: SlashCommand[];
     className?: string;
 };
 /** A full-page AI assistant: conversation history, a model picker, streaming answers with reasoning,
  *  steps and sources, attachments, stop, retry, edit and feedback. Plug in your AI with `respond`. */
-export declare function AssistantChat({ respond, assistantName, greeting, suggestions, limits, models, defaultModel, attachments, storageKey, initialConversations, disclaimer, headingLevel, className, }: AssistantChatProps): import("react").JSX.Element;
+export declare function AssistantChat({ respond, assistantName, greeting, suggestions, limits, models, defaultModel, attachments, storageKey, initialConversations, disclaimer, headingLevel, renderPart, commands, className, }: AssistantChatProps): import("react").JSX.Element;

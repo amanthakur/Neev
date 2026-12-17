@@ -12,6 +12,12 @@ const wait = (ms, signal) => new Promise((resolve, reject) => {
 export function createMockResponder(reply, { speed = 18 } = {}) {
     return async function* mock(messages, { signal }) {
         const r = typeof reply === "function" ? reply(messages) : reply;
+        for (const item of r.script ?? []) {
+            if (typeof item === "object" && "wait" in item)
+                await wait(item.wait, signal);
+            else
+                yield item;
+        }
         for (const line of r.status ?? []) {
             yield { type: "status", text: line };
             await wait(speed * 25, signal);

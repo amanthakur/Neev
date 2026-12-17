@@ -46,6 +46,15 @@ export function useChat({ respond, initialMessages = [], onError, onFinish }) {
                     return { ...m, steps: at < 0 ? [...steps, chunk.step] : steps.map((s, i) => (i === at ? { ...s, ...chunk.step } : s)) };
                 });
             }
+            else if (chunk.type === "part") {
+                patch(reply.id, (m) => {
+                    const parts = m.parts ?? [];
+                    const at = parts.findIndex((x) => x.id === chunk.part.id);
+                    if (at < 0)
+                        return { ...m, parts: [...parts, chunk.part] };
+                    return { ...m, parts: parts.map((x, i) => (i === at ? { ...x, ...chunk.part, data: { ...x.data, ...chunk.part.data } } : x)) };
+                });
+            }
             else if (chunk.type === "sources") {
                 patch(reply.id, (m) => ({ ...m, sources: [...(m.sources ?? []), ...chunk.sources] }));
             }

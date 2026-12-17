@@ -5,7 +5,7 @@ import { cx } from "../lib/cx.ts";
 import { Icon } from "../lib/icons.tsx";
 import { useControllable } from "../lib/hooks.ts";
 import { Tooltip } from "../components/tooltip.tsx";
-import { ChatComposer, ChatThread } from "./chat.tsx";
+import { ChatComposer, ChatThread, type RenderPart } from "./chat.tsx";
 import { AiMark, PromptSuggestions, type PromptSuggestion } from "./parts.tsx";
 import type { Responder } from "./types.ts";
 import { useChat } from "./use-chat.ts";
@@ -29,6 +29,8 @@ export type ChatbotProps = {
   onOpenChange?: (open: boolean) => void;
   /** Hide the floating launcher and open it yourself with `open`. */
   hideLauncher?: boolean;
+  /** Draws part kinds Neev doesn't know. */
+  renderPart?: RenderPart;
   className?: string;
 };
 
@@ -47,6 +49,7 @@ export function Chatbot({
   defaultOpen = false,
   onOpenChange,
   hideLauncher = false,
+  renderPart,
   className,
 }: ChatbotProps) {
   const [isOpen, setOpen] = useControllable(open, defaultOpen, onOpenChange);
@@ -104,6 +107,7 @@ export function Chatbot({
             onRetry={chat.retry}
             onEdit={chat.edit}
             onFeedback={chat.setFeedback}
+            renderPart={renderPart}
             label={`Conversation with ${title}`}
             empty={
               <div className="nv-chatbot__empty">

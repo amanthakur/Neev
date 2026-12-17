@@ -20,6 +20,19 @@ export type AgentStep = {
   detail?: string;
 };
 
+/** A rich block inside an answer, drawn by a component instead of as text. Built-in kinds:
+ *  "thinking" (ThinkingTrace), "tool" (ToolCall), "search" (WebSearch), "tasks" (AgentTaskList),
+ *  "progress" (AgentProgress), "weather" (WeatherCard), "stock" (StockCard), "places" (PlacesCard).
+ *  `data` holds that component's props. Any other kind goes to the thread's renderPart. */
+export type MessagePart = {
+  id: string;
+  kind: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  data?: any;
+  /** Above the answer text (the default for work the AI did) or below it (the default for answer cards). */
+  placement?: "before" | "after";
+};
+
 export type Attachment = { id: string; name: string; size?: number; type?: string; file?: File };
 
 export type ChatMessage = {
@@ -34,6 +47,8 @@ export type ChatMessage = {
   reasoningMs?: number;
   steps?: AgentStep[];
   sources?: Source[];
+  /** Rich blocks: tool calls, searches, answer cards. */
+  parts?: MessagePart[];
   attachments?: Attachment[];
   error?: string;
   feedback?: "up" | "down";
@@ -50,6 +65,8 @@ export type ChatChunk =
   /** Add a step, or update one with the same id. */
   | { type: "step"; step: AgentStep }
   | { type: "sources"; sources: Source[] }
+  /** Add a rich block, or update one with the same id. Its data is merged with what came before. */
+  | { type: "part"; part: MessagePart }
   | { type: "error"; message: string };
 
 /** Connects Neev's chat to your AI. Receive the conversation so far; return the reply as a string,

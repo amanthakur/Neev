@@ -6,7 +6,7 @@ import { useIsoLayoutEffect } from "../lib/hooks.ts";
 import { Icon } from "../lib/icons.tsx";
 import { Select } from "../components/field.tsx";
 import { Tooltip } from "../components/tooltip.tsx";
-import { ChatComposer, ChatThread } from "./chat.tsx";
+import { ChatComposer, ChatThread, type RenderPart, type SlashCommand } from "./chat.tsx";
 import { AiMark, PromptSuggestions, type PromptSuggestion } from "./parts.tsx";
 import type { ChatMessage, Responder } from "./types.ts";
 import { useChat } from "./use-chat.ts";
@@ -32,6 +32,10 @@ export type AssistantChatProps = {
   disclaimer?: ReactNode;
   /** The level of the chat title. Use 2 when the assistant sits inside a page that has its own h1. */
   headingLevel?: 1 | 2;
+  /** Draws part kinds Neev doesn't know. Built-in kinds draw themselves. */
+  renderPart?: RenderPart;
+  /** Commands that open when people type “/”. */
+  commands?: SlashCommand[];
   className?: string;
 };
 
@@ -53,6 +57,8 @@ function Thread({
   attachments,
   disclaimer,
   tools,
+  renderPart,
+  commands,
 }: {
   conversation: Conversation;
   respond: Responder;
@@ -65,6 +71,8 @@ function Thread({
   attachments: boolean | string;
   disclaimer?: ReactNode;
   tools: ReactNode;
+  renderPart?: RenderPart;
+  commands?: SlashCommand[];
 }) {
   const modelRef = useRef(model);
   useIsoLayoutEffect(() => {
@@ -94,6 +102,7 @@ function Thread({
         onRetry={chat.retry}
         onEdit={chat.edit}
         onFeedback={chat.setFeedback}
+        renderPart={renderPart}
         label={conversation.title}
         empty={
           <div className="nv-assistant__empty">
@@ -115,6 +124,7 @@ function Thread({
           placeholder={`Message ${assistantName}`}
           tools={tools}
           disclaimer={disclaimer}
+          commands={commands}
           autoFocus
         />
       </div>
@@ -137,6 +147,8 @@ export function AssistantChat({
   initialConversations,
   disclaimer = "AI can make mistakes. Check important information.",
   headingLevel = 1,
+  renderPart,
+  commands,
   className,
 }: AssistantChatProps) {
   const Heading = headingLevel === 2 ? "h2" : "h1";
@@ -262,6 +274,8 @@ export function AssistantChat({
           attachments={attachments}
           disclaimer={disclaimer}
           tools={tools}
+          renderPart={renderPart}
+          commands={commands}
         />
       </section>
     </div>

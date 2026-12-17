@@ -9,6 +9,40 @@ import { Markdown } from "./markdown.js";
 import { AgentSteps, AiMark, AiStatus, Reasoning } from "./parts.js";
 import { SourceList } from "./sources.js";
 import { AttachmentTray } from "./asking.js";
+import { AgentProgress, AgentTaskList, ThinkingTrace, ToolCall } from "./agent.js";
+import { WebSearch } from "./asking.js";
+import { PlacesCard, StockCard, WeatherCard } from "./cards.js";
+const CARD_KINDS = new Set(["weather", "stock", "places"]);
+function Part({ part, message, render }) {
+    const d = part.data ?? {};
+    const live = message.status === "streaming";
+    switch (part.kind) {
+        case "thinking":
+            return _jsx(ThinkingTrace, { ...d, streaming: live && d.streaming !== false && !message.content });
+        case "tool":
+            return _jsx(ToolCall, { ...d });
+        case "search":
+            return _jsx(WebSearch, { ...d });
+        case "tasks":
+            return _jsx(AgentTaskList, { ...d });
+        case "progress":
+            return _jsx(AgentProgress, { ...d });
+        case "weather":
+            return _jsx(WeatherCard, { ...d });
+        case "stock":
+            return _jsx(StockCard, { ...d });
+        case "places":
+            return _jsx(PlacesCard, { ...d });
+        default:
+            return _jsx(_Fragment, { children: render?.(part, message) ?? null });
+    }
+}
+function Parts({ message, where, render }) {
+    const list = (message.parts ?? []).filter((p) => (p.placement ?? (CARD_KINDS.has(p.kind) ? "after" : "before")) === where);
+    if (!list.length)
+        return null;
+    return (_jsx("div", { className: "nv-msg__parts", "data-where": where, children: list.map((p) => (_jsx(Part, { part: p, message: message, render: render }, p.id))) }));
+}
 /* ---------- Message actions ---------- */
 /** Copy, try again, and optional thumbs up or down. Feedback is never required, and a pick is
  *  acknowledged so people know it counted. */
@@ -22,7 +56,7 @@ export function MessageActions({ message, onRetry, onFeedback, className, }) {
 }
 /** One turn of a conversation. People's messages sit on the right; replies on the left with the AI
  *  mark, their reasoning, steps, sources and actions. */
-export function Message({ message, assistantName = "Assistant", avatar, activity, isLast, onRetry, onEdit, onFeedback, className }) {
+export function Message({ message, assistantName = "Assistant", avatar, activity, isLast, onRetry, onEdit, onFeedback, renderPart, className }) {
     const [editing, setEditing] = useState(false);
     const [draft, setDraft] = useState(message.content);
     const editId = useId();
@@ -37,12 +71,12 @@ export function Message({ message, assistantName = "Assistant", avatar, activity
                                 }, children: _jsx(Icon, { name: "pen" }) }) }) }))] })) }));
     }
     const streaming = message.status === "streaming";
-    return (_jsxs("article", { className: cx("nv-msg", className), "data-role": "assistant", "aria-label": `${assistantName} said`, "aria-busy": streaming || undefined, children: [_jsx("div", { className: "nv-msg__avatar", children: avatar ?? _jsx(AiMark, {}) }), _jsxs("div", { className: "nv-msg__body", children: [_jsx("p", { className: "nv-msg__name", children: assistantName }), message.steps && message.steps.length > 0 && _jsx(AgentSteps, { steps: message.steps }), message.reasoning && (_jsx(Reasoning, { streaming: streaming && !message.content, durationMs: message.reasoningMs, children: message.reasoning })), streaming && !message.content && _jsx(AiStatus, { children: activity ?? "Thinking" }), message.content && (_jsx("div", { className: "nv-msg__answer", "data-streaming": streaming || undefined, children: _jsx(Markdown, { sources: message.sources, children: message.content }) })), message.status === "stopped" && _jsx("p", { className: "nv-msg__note", children: "You stopped this answer." }), message.status === "error" && (_jsxs("div", { className: "nv-msg__error", role: "alert", children: [_jsx(Icon, { name: "alert-circle" }), _jsx("span", { children: message.error || "Something went wrong while answering." }), onRetry && (_jsx(Button, { size: "sm", onClick: onRetry, children: "Try again" }))] })), message.sources && message.sources.length > 0 && !streaming && _jsx(SourceList, { sources: message.sources }), !streaming && message.status !== "error" && message.content && _jsx(MessageActions, { message: message, onRetry: isLast ? onRetry : undefined, onFeedback: onFeedback })] })] }));
+    return (_jsxs("article", { className: cx("nv-msg", className), "data-role": "assistant", "aria-label": `${assistantName} said`, "aria-busy": streaming || undefined, children: [_jsx("div", { className: "nv-msg__avatar", children: avatar ?? _jsx(AiMark, {}) }), _jsxs("div", { className: "nv-msg__body", children: [_jsx("p", { className: "nv-msg__name", children: assistantName }), message.steps && message.steps.length > 0 && _jsx(AgentSteps, { steps: message.steps }), message.reasoning && (_jsx(Reasoning, { streaming: streaming && !message.content, durationMs: message.reasoningMs, children: message.reasoning })), _jsx(Parts, { message: message, where: "before", render: renderPart }), streaming && !message.content && _jsx(AiStatus, { children: activity ?? "Thinking" }), message.content && (_jsx("div", { className: "nv-msg__answer", "data-streaming": streaming || undefined, children: _jsx(Markdown, { sources: message.sources, children: message.content }) })), _jsx(Parts, { message: message, where: "after", render: renderPart }), message.status === "stopped" && _jsx("p", { className: "nv-msg__note", children: "You stopped this answer." }), message.status === "error" && (_jsxs("div", { className: "nv-msg__error", role: "alert", children: [_jsx(Icon, { name: "alert-circle" }), _jsx("span", { children: message.error || "Something went wrong while answering." }), onRetry && (_jsx(Button, { size: "sm", onClick: onRetry, children: "Try again" }))] })), message.sources && message.sources.length > 0 && !streaming && _jsx(SourceList, { sources: message.sources }), !streaming && message.status !== "error" && (message.content || message.parts?.length) && _jsx(MessageActions, { message: message, onRetry: isLast ? onRetry : undefined, onFeedback: onFeedback })] })] }));
 }
 /** The scrolling conversation. It follows a streaming reply while you are at the bottom, leaves you
  *  alone when you scroll up, and offers a button back to the latest message. Screen readers hear
  *  each reply once, when it is complete, instead of every word as it streams. */
-export function ChatThread({ messages, activity, assistantName = "Assistant", avatar, onRetry, onEdit, onFeedback, empty, label = "Conversation", className, ...props }) {
+export function ChatThread({ messages, activity, assistantName = "Assistant", avatar, onRetry, onEdit, onFeedback, renderPart, empty, label = "Conversation", className, ...props }) {
     const scroller = useRef(null);
     const [pinned, setPinned] = useState(true);
     const [announce, setAnnounce] = useState("");
@@ -70,7 +104,7 @@ export function ChatThread({ messages, activity, assistantName = "Assistant", av
                     setPinned(el.scrollHeight - el.scrollTop - el.clientHeight < 48);
                 }, children: _jsx("div", { className: "nv-thread__inner", children: messages.length === 0
                         ? empty
-                        : messages.map((m, i) => (_jsx(Message, { message: m, assistantName: assistantName, avatar: avatar, activity: m.status === "streaming" ? activity : undefined, isLast: i === lastAssistant, onRetry: onRetry, onEdit: onEdit && m.role === "user" ? (text) => onEdit(m.id, text) : undefined, onFeedback: onFeedback && m.role === "assistant" ? (v) => onFeedback(m.id, v) : undefined }, m.id))) }) }), !pinned && (_jsxs("button", { type: "button", className: "nv-thread__jump", onClick: () => {
+                        : messages.map((m, i) => (_jsx(Message, { message: m, assistantName: assistantName, avatar: avatar, activity: m.status === "streaming" ? activity : undefined, isLast: i === lastAssistant, onRetry: onRetry, onEdit: onEdit && m.role === "user" ? (text) => onEdit(m.id, text) : undefined, onFeedback: onFeedback && m.role === "assistant" ? (v) => onFeedback(m.id, v) : undefined, renderPart: renderPart }, m.id))) }) }), !pinned && (_jsxs("button", { type: "button", className: "nv-thread__jump", onClick: () => {
                     const el = scroller.current;
                     el?.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
                     setPinned(true);

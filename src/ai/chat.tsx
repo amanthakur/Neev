@@ -19,7 +19,52 @@ import { Markdown } from "./markdown.tsx";
 import { AgentSteps, AiMark, AiStatus, Reasoning } from "./parts.tsx";
 import { SourceList } from "./sources.tsx";
 import { AttachmentTray } from "./asking.tsx";
-import type { Attachment, ChatMessage } from "./types.ts";
+import type { Attachment, ChatMessage, MessagePart } from "./types.ts";
+import { AgentProgress, AgentTaskList, ThinkingTrace, ToolCall } from "./agent.tsx";
+import { WebSearch } from "./asking.tsx";
+import { PlacesCard, StockCard, WeatherCard } from "./cards.tsx";
+
+/** Draws a part kind Neev doesn't know. Return null to skip it. */
+export type RenderPart = (part: MessagePart, message: ChatMessage) => ReactNode;
+
+const CARD_KINDS = new Set(["weather", "stock", "places"]);
+
+function Part({ part, message, render }: { part: MessagePart; message: ChatMessage; render?: RenderPart }) {
+  const d = part.data ?? {};
+  const live = message.status === "streaming";
+  switch (part.kind) {
+    case "thinking":
+      return <ThinkingTrace {...d} streaming={live && d.streaming !== false && !message.content} />;
+    case "tool":
+      return <ToolCall {...d} />;
+    case "search":
+      return <WebSearch {...d} />;
+    case "tasks":
+      return <AgentTaskList {...d} />;
+    case "progress":
+      return <AgentProgress {...d} />;
+    case "weather":
+      return <WeatherCard {...d} />;
+    case "stock":
+      return <StockCard {...d} />;
+    case "places":
+      return <PlacesCard {...d} />;
+    default:
+      return <>{render?.(part, message) ?? null}</>;
+  }
+}
+
+function Parts({ message, where, render }: { message: ChatMessage; where: "before" | "after"; render?: RenderPart }) {
+  const list = (message.parts ?? []).filter((p) => (p.placement ?? (CARD_KINDS.has(p.kind) ? "after" : "before")) === where);
+  if (!list.length) return null;
+  return (
+    <div className="nv-msg__parts" data-where={where}>
+      {list.map((p) => (
+        <Part key={p.id} part={p} message={message} render={render} />
+      ))}
+    </div>
+  );
+}
 
 /* ---------- Message actions ---------- */
 
@@ -95,12 +140,14 @@ export type MessageProps = {
   onRetry?: () => void;
   onEdit?: (text: string) => void;
   onFeedback?: (value: "up" | "down" | undefined) => void;
+  /** Draws part kinds Neev doesn't know. */
+  renderPart?: RenderPart;
   className?: string;
 };
 
 /** One turn of a conversation. People's messages sit on the right; replies on the left with the AI
  *  mark, their reasoning, steps, sources and actions. */
-export function Message({ message, assistantName = "Assistant", avatar, activity, isLast, onRetry, onEdit, onFeedback, className }: MessageProps) {
+export function Message({ message, assistantName = "Assistant", avatar, activity, isLast, onRetry, onEdit, onFeedback, renderPart, className }: MessageProps) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(message.content);
   const editId = useId();
@@ -177,12 +224,14 @@ export function Message({ message, assistantName = "Assistant", avatar, activity
             {message.reasoning}
           </Reasoning>
         )}
+        <Parts message={message} where="before" render={renderPart} />
         {streaming && !message.content && <AiStatus>{activity ?? "Thinking"}</AiStatus>}
         {message.content && (
           <div className="nv-msg__answer" data-streaming={streaming || undefined}>
             <Markdown sources={message.sources}>{message.content}</Markdown>
           </div>
         )}
+        <Parts message={message} where="after" render={renderPart} />
         {message.status === "stopped" && <p className="nv-msg__note">You stopped this answer.</p>}
         {message.status === "error" && (
           <div className="nv-msg__error" role="alert">
@@ -196,7 +245,7 @@ export function Message({ message, assistantName = "Assistant", avatar, activity
           </div>
         )}
         {message.sources && message.sources.length > 0 && !streaming && <SourceList sources={message.sources} />}
-        {!streaming && message.status !== "error" && message.content && <MessageActions message={message} onRetry={isLast ? onRetry : undefined} onFeedback={onFeedback} />}
+        {!streaming && message.status !== "error" && (message.content || message.parts?.length) && <MessageActions message={message} onRetry={isLast ? onRetry : undefined} onFeedback={onFeedback} />}
       </div>
     </article>
   );
@@ -216,12 +265,14 @@ export type ChatThreadProps = Omit<ComponentProps<"div">, "children"> & {
   empty?: ReactNode;
   /** Names the conversation for screen readers. */
   label?: string;
+  /** Draws part kinds Neev doesn't know. */
+  renderPart?: RenderPart;
 };
 
 /** The scrolling conversation. It follows a streaming reply while you are at the bottom, leaves you
  *  alone when you scroll up, and offers a button back to the latest message. Screen readers hear
  *  each reply once, when it is complete, instead of every word as it streams. */
-export function ChatThread({ messages, activity, assistantName = "Assistant", avatar, onRetry, onEdit, onFeedback, empty, label = "Conversation", className, ...props }: ChatThreadProps) {
+export function ChatThread({ messages, activity, assistantName = "Assistant", avatar, onRetry, onEdit, onFeedback, renderPart, empty, label = "Conversation", className, ...props }: ChatThreadProps) {
   const scroller = useRef<HTMLDivElement>(null);
   const [pinned, setPinned] = useState(true);
   const [announce, setAnnounce] = useState("");
@@ -272,6 +323,7 @@ export function ChatThread({ messages, activity, assistantName = "Assistant", av
                   onRetry={onRetry}
                   onEdit={onEdit && m.role === "user" ? (text) => onEdit(m.id, text) : undefined}
                   onFeedback={onFeedback && m.role === "assistant" ? (v) => onFeedback(m.id, v) : undefined}
+                  renderPart={renderPart}
                 />
               ))}
         </div>

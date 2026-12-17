@@ -18,6 +18,9 @@ export type MockReply = {
   status?: string[];
   steps?: Omit<AgentStep, "status">[];
   sources?: Source[];
+  /** Chunks to play before the answer text, with pauses: rich parts, status lines, steps.
+   *  `{ wait: 600 }` pauses for that many milliseconds. */
+  script?: (ChatChunk | { wait: number })[];
 };
 
 /** A pretend AI for prototypes, demos and tests. It streams a reply word by word, with optional
@@ -28,6 +31,10 @@ export function createMockResponder(
 ): Responder {
   return async function* mock(messages, { signal }): AsyncIterable<ChatChunk> {
     const r = typeof reply === "function" ? reply(messages) : reply;
+    for (const item of r.script ?? []) {
+      if (typeof item === "object" && "wait" in item) await wait(item.wait, signal);
+      else yield item;
+    }
     for (const line of r.status ?? []) {
       yield { type: "status", text: line };
       await wait(speed * 25, signal);

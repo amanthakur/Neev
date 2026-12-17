@@ -1,4 +1,4 @@
-import type { ChatMessage, Responder, Source, AgentStep } from "./types.ts";
+import type { ChatChunk, ChatMessage, Responder, Source, AgentStep } from "./types.ts";
 export type MockReply = {
     /** The answer, in markdown. */
     text: string;
@@ -7,6 +7,11 @@ export type MockReply = {
     status?: string[];
     steps?: Omit<AgentStep, "status">[];
     sources?: Source[];
+    /** Chunks to play before the answer text, with pauses: rich parts, status lines, steps.
+     *  `{ wait: 600 }` pauses for that many milliseconds. */
+    script?: (ChatChunk | {
+        wait: number;
+    })[];
 };
 /** A pretend AI for prototypes, demos and tests. It streams a reply word by word, with optional
  *  reasoning, steps and sources. Pass a function to choose the reply from the conversation. */

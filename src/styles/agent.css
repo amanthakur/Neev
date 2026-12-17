@@ -972,3 +972,13 @@
 .nv-websearch__domain {
   order: -1;
 }
+
+/* ---------- Parts inside a message ---------- */
+.nv-msg__parts {
+  display: grid;
+  gap: var(--nv-space-s);
+  min-width: 0;
+}
+.nv-msg__parts[data-where="after"] {
+  gap: var(--nv-space-m);
+}

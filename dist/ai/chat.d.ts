@@ -1,6 +1,8 @@
 import { type ComponentProps, type ReactNode } from "react";
 import { type IconName } from "../lib/icons.tsx";
-import type { Attachment, ChatMessage } from "./types.ts";
+import type { Attachment, ChatMessage, MessagePart } from "./types.ts";
+/** Draws a part kind Neev doesn't know. Return null to skip it. */
+export type RenderPart = (part: MessagePart, message: ChatMessage) => ReactNode;
 /** Copy, try again, and optional thumbs up or down. Feedback is never required, and a pick is
  *  acknowledged so people know it counted. */
 export declare function MessageActions({ message, onRetry, onFeedback, className, }: {
@@ -22,11 +24,13 @@ export type MessageProps = {
     onRetry?: () => void;
     onEdit?: (text: string) => void;
     onFeedback?: (value: "up" | "down" | undefined) => void;
+    /** Draws part kinds Neev doesn't know. */
+    renderPart?: RenderPart;
     className?: string;
 };
 /** One turn of a conversation. People's messages sit on the right; replies on the left with the AI
  *  mark, their reasoning, steps, sources and actions. */
-export declare function Message({ message, assistantName, avatar, activity, isLast, onRetry, onEdit, onFeedback, className }: MessageProps): import("react").JSX.Element;
+export declare function Message({ message, assistantName, avatar, activity, isLast, onRetry, onEdit, onFeedback, renderPart, className }: MessageProps): import("react").JSX.Element;
 export type ChatThreadProps = Omit<ComponentProps<"div">, "children"> & {
     messages: ChatMessage[];
     activity?: string;
@@ -39,11 +43,13 @@ export type ChatThreadProps = Omit<ComponentProps<"div">, "children"> & {
     empty?: ReactNode;
     /** Names the conversation for screen readers. */
     label?: string;
+    /** Draws part kinds Neev doesn't know. */
+    renderPart?: RenderPart;
 };
 /** The scrolling conversation. It follows a streaming reply while you are at the bottom, leaves you
  *  alone when you scroll up, and offers a button back to the latest message. Screen readers hear
  *  each reply once, when it is complete, instead of every word as it streams. */
-export declare function ChatThread({ messages, activity, assistantName, avatar, onRetry, onEdit, onFeedback, empty, label, className, ...props }: ChatThreadProps): import("react").JSX.Element;
+export declare function ChatThread({ messages, activity, assistantName, avatar, onRetry, onEdit, onFeedback, renderPart, empty, label, className, ...props }: ChatThreadProps): import("react").JSX.Element;
 /** A command people pick by typing “/” at the start of the message. */
 export type SlashCommand = {
     id: string;

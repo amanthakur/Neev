@@ -18,6 +18,17 @@ export type AgentStep = {
     /** A detail line, like "Found 3 contracts" or the error. */
     detail?: string;
 };
+/** A rich block inside an answer, drawn by a component instead of as text. Built-in kinds:
+ *  "thinking" (ThinkingTrace), "tool" (ToolCall), "search" (WebSearch), "tasks" (AgentTaskList),
+ *  "progress" (AgentProgress), "weather" (WeatherCard), "stock" (StockCard), "places" (PlacesCard).
+ *  `data` holds that component's props. Any other kind goes to the thread's renderPart. */
+export type MessagePart = {
+    id: string;
+    kind: string;
+    data?: any;
+    /** Above the answer text (the default for work the AI did) or below it (the default for answer cards). */
+    placement?: "before" | "after";
+};
 export type Attachment = {
     id: string;
     name: string;
@@ -37,6 +48,8 @@ export type ChatMessage = {
     reasoningMs?: number;
     steps?: AgentStep[];
     sources?: Source[];
+    /** Rich blocks: tool calls, searches, answer cards. */
+    parts?: MessagePart[];
     attachments?: Attachment[];
     error?: string;
     feedback?: "up" | "down";
@@ -62,6 +75,11 @@ export type ChatChunk = string | {
 } | {
     type: "sources";
     sources: Source[];
+}
+/** Add a rich block, or update one with the same id. Its data is merged with what came before. */
+ | {
+    type: "part";
+    part: MessagePart;
 } | {
     type: "error";
     message: string;
