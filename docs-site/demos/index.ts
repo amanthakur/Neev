@@ -1,4 +1,13 @@
 import type { ComponentType } from "react";
+import sankeyChartDemo from "./sankey-chart";
+import radialBarChartDemo from "./radial-bar-chart";
+import stageBarsDemo from "./stage-bars";
+import settingsModalDemo from "./settings-modal";
+import eventCalendarDemo from "./event-calendar";
+import dataGridDemo from "./data-grid";
+import socialButtonDemo from "./social-button";
+import composerPanelDemo from "./composer-panel";
+import modelPickerDemo from "./model-picker";
 import generativeUiDemo from "./generative-ui";
 import thinkingTraceDemo from "./thinking-trace";
 import agentProgressDemo from "./agent-progress";
@@ -165,4 +174,5 @@ export const demos: Record<string, ComponentType> = {
   "featured-icon": featuredIconDemo, "command-menu": commandMenuDemo, "file-uploader": fileUploaderDemo, "button-group": buttonGroupDemo, "divider": dividerDemo, "section-header": sectionHeaderDemo, "filter-bar": filterBarDemo, "activity-feed": activityFeedDemo, "notification-list": notificationListDemo, "progress-circle": progressCircleDemo, "gauge": gaugeDemo, "donut-chart": donutChartDemo, "tree-view": treeViewDemo, "code-input": codeInputDemo, "rating": ratingDemo, "context-menu": contextMenuDemo, "badge-group": badgeGroupDemo,
   "action-list": actionListDemo, "action-bar": actionBarDemo, "nav-list": navListDemo, "segmented-control": segmentedControlDemo, "select-panel": selectPanelDemo, "token-input": tokenInputDemo, "underline-nav": underlineNavDemo, "details": detailsDemo, "counter-label": counterLabelDemo, "keybinding-hint": keybindingHintDemo, "relative-time": relativeTimeDemo, "copy-button": copyButtonDemo, "truncate": truncateDemo, "confirmation-dialog": confirmationDialogDemo,
   "generative-ui": generativeUiDemo, "thinking-trace": thinkingTraceDemo, "agent-progress": agentProgressDemo, "agent-task-list": agentTaskListDemo, "tool-call": toolCallDemo, "web-search": webSearchDemo, "questionnaire": questionnaireDemo, "attachment-tray": attachmentTrayDemo, "working-indicator": workingIndicatorDemo, "prompt-library": promptLibraryDemo, "usage-limit": usageLimitDemo, "agent-builder": agentBuilderDemo, "weather-card": weatherCardDemo, "stock-card": stockCardDemo, "places-card": placesCardDemo, "number-field": numberFieldDemo, "search-field": searchFieldDemo, "color-picker": colorPickerDemo, "chip-group": chipGroupDemo, "close-button": closeButtonDemo, "meter": meterDemo, "carousel": carouselDemo, "area-chart": areaChartDemo, "combo-chart": comboChartDemo, "scatter-chart": scatterChartDemo, "radar-chart": radarChartDemo, "bar-list": barListDemo, "funnel-chart": funnelChartDemo, "heatmap": heatmapDemo,
+  "sankey-chart": sankeyChartDemo, "radial-bar-chart": radialBarChartDemo, "stage-bars": stageBarsDemo, "settings-modal": settingsModalDemo, "event-calendar": eventCalendarDemo, "data-grid": dataGridDemo, "social-button": socialButtonDemo, "composer-panel": composerPanelDemo, "model-picker": modelPickerDemo,
 };

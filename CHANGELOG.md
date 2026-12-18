@@ -5,6 +5,20 @@ follow [Semantic Versioning](https://semver.org/). Pin a release with `npm insta
 
 ## Unreleased
 
+### Added: the rest of the Board UI comparison
+
+- **Charts:** SankeyChart (flows between stages, with every flow in a table), RadialBarChart (a half circle split
+  into parts or filled against a limit) and StageBars (one bar split by stage). Each takes `hideCaption`.
+- **Blocks:** SettingsModal (sections as vertical tabs; list and section take turns on phones), EventCalendar
+  (month grid, dots on phones, the chosen day's events below), DataGrid (edit cells in place, with validation),
+  SocialButton (takes the provider's own mark; Neev ships no logos).
+- **AI:** ComposerPanel (joined to the top of the composer), ComposerTool (toggles like Web search) and
+  ModelPicker (models described by what they're good at). `ModelOption` gains `description`, `badge` and
+  `disabled`.
+- **Templates:** AI profile (memories to edit or forget, instructions, tone), chat starter (the smallest complete
+  chat), project board (board, calendar and editable list views), finance and marketing dashboards, and workspace
+  settings (company, team and notifications, on tabs or in a modal).
+
 ### Added: AI-native parts, charts and templates
 
 - **Generative UI in chat.** A message can hold parts (`MessagePart`) that a responder streams with
