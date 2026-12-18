@@ -9899,6 +9899,105 @@ button.nv-watch__row:focus-visible {
   }
 }
 
+/* notification-matrix.css */
+/* ---------- Notification matrix ---------- */
+.nv-notify-matrix {
+  display: grid;
+  gap: var(--nv-space-s);
+  font: var(--nv-font-body);
+}
+.nv-notify-matrix__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nv-space-s);
+}
+.nv-notify-matrix__count {
+  flex: 1;
+  margin: 0;
+  color: var(--nv-ink-2);
+}
+.nv-notify-matrix__count strong {
+  color: var(--nv-ink);
+}
+.nv-notify-matrix__scroll {
+  position: relative;
+  overflow-x: auto;
+  border: 1px solid var(--nv-line);
+  border-radius: var(--nv-radius-lg);
+  background: var(--nv-surface);
+}
+.nv-notify-matrix table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.nv-notify-matrix thead th {
+  padding: var(--nv-space-s) var(--nv-space-m);
+  border-bottom: 1px solid var(--nv-line);
+  color: var(--nv-ink-2);
+  font: 600 var(--nv-text-sm)/1.4 var(--nv-font-sans);
+  text-align: start;
+}
+.nv-notify-matrix__channel {
+  width: 5.5rem;
+}
+th.nv-notify-matrix__channel {
+  text-align: center;
+}
+.nv-notify-matrix__channel .nv-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-right: 0.25rem;
+  vertical-align: -2px;
+}
+.nv-notify-matrix__group {
+  padding: var(--nv-space-m) var(--nv-space-m) var(--nv-space-xs);
+  color: var(--nv-ink-3);
+  font: 600 var(--nv-text-xs)/1.4 var(--nv-font-sans);
+  text-align: start;
+}
+.nv-notify-matrix tbody + tbody .nv-notify-matrix__group {
+  border-top: 1px solid var(--nv-line);
+}
+.nv-notify-matrix__event {
+  display: grid;
+  padding: var(--nv-space-xs) var(--nv-space-m);
+  color: var(--nv-ink);
+  font-weight: 500;
+  text-align: start;
+}
+.nv-notify-matrix__desc {
+  color: var(--nv-ink-2);
+  font-weight: 400;
+  font-size: var(--nv-text-sm);
+}
+.nv-notify-matrix__cell {
+  position: relative;
+  padding: var(--nv-space-xs);
+  text-align: center;
+  white-space: nowrap;
+}
+.nv-notify-matrix__lock {
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-left: 0.25rem;
+  color: var(--nv-ink-3);
+  vertical-align: middle;
+}
+@media (max-width: 479px) {
+  .nv-notify-matrix thead th,
+  .nv-notify-matrix__event,
+  .nv-notify-matrix__group {
+    padding-inline: var(--nv-space-s);
+  }
+  .nv-notify-matrix__channel {
+    width: 3.75rem;
+  }
+  .nv-notify-matrix__channel .nv-icon {
+    display: none;
+  }
+}
+
 /* overlays.css */
 /* ---------- Message actions (shared) ---------- */
 .nv-message-action {

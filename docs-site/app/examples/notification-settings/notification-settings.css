@@ -1,0 +1,46 @@
+/* Layout for the example notification settings, built only from Neev tokens. */
+.ns-section {
+  display: grid;
+  gap: var(--nv-space-s);
+}
+.ns-row {
+  display: grid;
+  gap: var(--nv-space-xs) var(--nv-space-xl);
+  padding: var(--nv-space-m) 0;
+  border-bottom: 1px solid var(--nv-line);
+}
+@media (min-width: 900px) {
+  .ns-row {
+    grid-template-columns: minmax(0, 15rem) minmax(0, 28rem);
+  }
+}
+.ns-row__label {
+  color: var(--nv-ink);
+  font-weight: 600;
+}
+.ns-row__label p {
+  margin: 0.125rem 0 0;
+  color: var(--nv-ink-2);
+  font-weight: 400;
+}
+.ns-row__control {
+  align-self: center;
+}
+.ns-value {
+  margin: 0;
+  color: var(--nv-ink);
+}
+.ns-value a {
+  margin-left: var(--nv-space-s);
+  color: var(--nv-accent);
+}
+.ns-stack {
+  display: grid;
+  gap: var(--nv-space-s);
+}
+.ns-times {
+  display: flex;
+  align-items: center;
+  gap: var(--nv-space-s);
+  color: var(--nv-ink-2);
+}

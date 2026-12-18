@@ -17,12 +17,25 @@ import {
   TopBar,
   TopBarActions,
   TopBarTitle,
+  UnderlineNav,
 } from "neev";
 import "./app-shell.css";
 
-type Page = "billing" | "team" | "integrations" | "support" | "finance" | "marketing" | "projects" | "ai-profile" | "workspace";
+type Page = "billing" | "team" | "integrations" | "support" | "finance" | "marketing" | "projects" | "ai-profile" | "workspace" | "notifications" | "account";
+
+// The settings pages share one menu across the top, like tabs that are links.
+const SETTINGS: { page: Page; href: string; label: string }[] = [
+  { page: "billing", href: "../billing/", label: "Billing" },
+  { page: "team", href: "../team/", label: "People" },
+  { page: "workspace", href: "../workspace-settings/", label: "Company" },
+  { page: "integrations", href: "../integrations/", label: "Integrations" },
+  { page: "notifications", href: "../notification-settings/", label: "Notifications" },
+  { page: "account", href: "../account/", label: "Account" },
+  { page: "support", href: "../support/", label: "Support" },
+];
 
 export function AppShell({ page, title, description, actions, children }: { page: Page; title: string; description?: string; actions?: ReactNode; children: ReactNode }) {
+  const inSettings = SETTINGS.some((x) => x.page === page);
   return (
     <SidebarLayout>
       <Sidebar label="Workspace">
@@ -42,10 +55,7 @@ export function AppShell({ page, title, description, actions, children }: { page
           <SidebarItem href="../ai-chat/" icon="spark">Ask Neev</SidebarItem>
           <SidebarItem href="../ai-profile/" icon="bot" active={page === "ai-profile"}>What Neev remembers</SidebarItem>
           <SidebarGroupLabel>Workspace</SidebarGroupLabel>
-          <SidebarItem href="../team/" icon="users" active={page === "team"}>Team</SidebarItem>
-          <SidebarItem href="../billing/" icon="credit" active={page === "billing"}>Billing</SidebarItem>
-          <SidebarItem href="../integrations/" icon="plug" active={page === "integrations"}>Integrations</SidebarItem>
-          <SidebarItem href="../workspace-settings/" icon="settings" active={page === "workspace"}>Workspace settings</SidebarItem>
+          <SidebarItem href="../billing/" icon="settings" active={inSettings && page !== "support"}>Settings</SidebarItem>
           <SidebarItem href="../support/" icon="life-buoy" active={page === "support"}>Help and support</SidebarItem>
         </SidebarNav>
         <SidebarFooter>
@@ -58,7 +68,10 @@ export function AppShell({ page, title, description, actions, children }: { page
           <TopBarTitle description={description}>{title}</TopBarTitle>
           {actions && <TopBarActions>{actions}</TopBarActions>}
         </TopBar>
-        <main className="shell__main">{children}</main>
+        <main className="shell__main">
+          {inSettings && <UnderlineNav label="Settings" items={SETTINGS.map((x) => ({ label: x.label, href: x.href, current: x.page === page }))} />}
+          {children}
+        </main>
       </SidebarInset>
       <Toaster />
     </SidebarLayout>

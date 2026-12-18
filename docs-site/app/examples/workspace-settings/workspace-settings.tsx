@@ -164,21 +164,17 @@ function Notifications({ bare }: { bare?: boolean }) {
 export function WorkspaceSettings() {
   const [modal, setModal] = useState(false);
   return (
-    <AppShell page="workspace" title="Workspace settings" description="Neev Handblock Studio" actions={<Button icon="settings" onClick={() => setModal(true)}>Open as a modal</Button>}>
+    <AppShell page="workspace" title="Company" description="Neev Handblock Studio" actions={<Button icon="settings" onClick={() => setModal(true)}>Open as a modal</Button>}>
       <Tabs defaultValue="company" variant="line">
-        <TabsList aria-label="Settings sections">
+        <TabsList aria-label="Company settings">
           <TabsTrigger value="company">Company</TabsTrigger>
-          <TabsTrigger value="team">Team</TabsTrigger>
-          <TabsTrigger value="notifications">Notifications</TabsTrigger>
+          <TabsTrigger value="team">Team access</TabsTrigger>
         </TabsList>
         <TabsPanel value="company">
           <Company />
         </TabsPanel>
         <TabsPanel value="team">
           <Team />
-        </TabsPanel>
-        <TabsPanel value="notifications">
-          <Notifications />
         </TabsPanel>
       </Tabs>
       <SettingsModal
