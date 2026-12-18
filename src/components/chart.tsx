@@ -362,5 +362,5 @@ export function BarChart<T extends Datum>(props: BarChartProps<T>) {
 }
 
 /* Shared with charts-2.tsx. Not part of the public API. */
-export { ChartFrame as _ChartFrame, yAxis as _yAxis, colorOf as _colorOf, num as _num, PAD as _PAD };
+export { ChartFrame as _ChartFrame, yAxis as _yAxis, colorOf as _colorOf, num as _num, PAD as _PAD, useWidth as _useWidth };
 export type { Common as _Common, Datum as _Datum };

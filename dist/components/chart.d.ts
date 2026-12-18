@@ -28,6 +28,7 @@ type Common<T extends Datum> = {
 };
 declare const colorOf: (s: Series, i: number) => string;
 declare const num: (v: unknown) => number;
+declare function useWidth(): readonly [import("react").RefObject<HTMLDivElement | null>, number];
 /** The parts every chart shares: caption, legend, keyboard reading, tooltip and the data table. */
 declare function ChartFrame<T extends Datum>({ data, x, series, title, description, hideCaption, format, height, className, active, setActive, children, }: Common<T> & {
     height: number;
@@ -62,5 +63,5 @@ export type BarChartProps<T extends Datum> = Common<T> & {
 };
 /** Compare amounts across categories. Hover, tap or use the arrow keys to read each bar. */
 export declare function BarChart<T extends Datum>(props: BarChartProps<T>): import("react").JSX.Element;
-export { ChartFrame as _ChartFrame, yAxis as _yAxis, colorOf as _colorOf, num as _num, PAD as _PAD };
+export { ChartFrame as _ChartFrame, yAxis as _yAxis, colorOf as _colorOf, num as _num, PAD as _PAD, useWidth as _useWidth };
 export type { Common as _Common, Datum as _Datum };

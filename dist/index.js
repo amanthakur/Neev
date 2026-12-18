@@ -71,3 +71,4 @@ export { WebSearch, Questionnaire, AttachmentTray, WorkingIndicator, PromptLibra
 export { UsageLimit, AgentBuilder, WeatherCard, StockCard, PlacesCard } from "./ai/cards.js";
 export { CloseButton, SearchField, NumberField, Meter, ChipGroup, ColorPicker, Carousel } from "./components/controls.js";
 export { AreaChart, ComboChart, ScatterChart, RadarChart, BarList, FunnelChart, Heatmap } from "./components/charts-2.js";
+export { SankeyChart, RadialBarChart, StageBars } from "./components/charts-3.js";
