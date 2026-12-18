@@ -1,6 +1,6 @@
 "use client";
 import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useState, useSyncExternalStore } from "react";
 import { cx } from "../lib/cx.js";
 import { Icon } from "../lib/icons.js";
 import { Button } from "../components/button.js";
@@ -81,12 +81,15 @@ function useVoices() {
 }
 /** An agent's identity: face, name, role, language, voice and how it tells you a reply is ready.
  *  Fills the height of its parent, so it fits a side panel, a drawer or a dialog. */
+const noSubscribe = () => () => { };
+const hasSpeech = () => "speechSynthesis" in window;
+const noSpeech = () => false;
 export function AgentCreator({ agent, onChange, onClose, title = "Agent", languages = LANGUAGES, bare, className }) {
     const id = useId();
     const voices = useVoices();
     const [playing, setPlaying] = useState(false);
     const set = (key, value) => onChange({ ...agent, [key]: value });
-    const canSpeak = typeof window !== "undefined" && "speechSynthesis" in window;
+    const canSpeak = useSyncExternalStore(noSubscribe, hasSpeech, noSpeech);
     const stop = () => {
         speechSynthesis.cancel();
         setPlaying(false);

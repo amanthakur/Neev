@@ -63,8 +63,6 @@ export type AgentCreatorProps = {
     bare?: boolean;
     className?: string;
 };
-/** An agent's identity: face, name, role, language, voice and how it tells you a reply is ready.
- *  Fills the height of its parent, so it fits a side panel, a drawer or a dialog. */
 export declare function AgentCreator({ agent, onChange, onClose, title, languages, bare, className }: AgentCreatorProps): import("react").JSX.Element;
 export type ContextSegment = {
     label: string;
