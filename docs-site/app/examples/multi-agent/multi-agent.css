@@ -2,14 +2,16 @@
 .ma {
   display: grid;
   height: 100dvh;
-  grid-template-columns: 15rem minmax(0, 1fr) 20rem;
+  grid-template-columns: 16rem minmax(0, 1fr) 20rem;
   background: var(--nv-bg);
 }
-.ma__agents {
+.ma__side {
   display: flex;
+  min-width: 0;
   flex-direction: column;
   gap: var(--nv-space-s);
-  padding: var(--nv-space-m);
+  overflow: auto;
+  padding: var(--nv-space-m) var(--nv-space-s);
   border-right: 1px solid var(--nv-line);
   background: var(--nv-surface-2);
 }
@@ -17,8 +19,11 @@
   display: flex;
   align-items: center;
   gap: var(--nv-space-s);
-  margin-bottom: var(--nv-space-m);
+  padding: 0 var(--nv-space-xs);
   color: var(--nv-ink);
+}
+.ma__brand strong {
+  flex: 1;
 }
 .ma__logo {
   display: grid;
@@ -30,125 +35,188 @@
   color: var(--nv-fill-ink);
   font-weight: 700;
 }
-.ma__h {
-  margin: 0;
-  padding: 0 var(--nv-space-s);
-  color: var(--nv-ink-3);
-  font: 600 var(--nv-text-sm)/1.4 var(--nv-font-sans);
-}
-.ma__agents ul {
+.ma__convos {
   display: grid;
   gap: 2px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.ma__agents li {
+.ma__convo {
   display: flex;
+  width: 100%;
+  min-height: 2.25rem;
   align-items: center;
   gap: var(--nv-space-s);
-  padding: var(--nv-space-s);
+  padding: var(--nv-space-xs) var(--nv-space-s);
+  border: 0;
   border-radius: var(--nv-radius-md);
+  background: none;
+  color: var(--nv-ink-2);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
 }
-.ma__agents li[data-busy] {
+.ma__convo:hover {
+  background: var(--nv-hover);
+  color: var(--nv-ink);
+}
+.ma__convo[aria-current] {
   background: var(--nv-surface);
-  box-shadow: var(--nv-shadow-xs);
-}
-.ma__agents li > span {
-  display: grid;
-  min-width: 0;
-}
-.ma__agents li strong {
+  box-shadow: var(--nv-shadow-xs), inset 0 0 0 1px var(--nv-line);
   color: var(--nv-ink);
   font-weight: 600;
 }
-.ma__agents li span span {
+.ma__convo:focus-visible {
+  outline: var(--nv-border-thick) solid var(--nv-accent);
+  outline-offset: -2px;
+}
+.ma__convo-title {
+  min-width: 0;
+  flex: 1;
   overflow: hidden;
-  color: var(--nv-ink-3);
-  font: var(--nv-font-body-sm);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.ma__agents li[data-busy] span span {
-  color: var(--nv-accent);
+.ma__hint {
+  margin: 0;
+  padding: 0 var(--nv-space-s);
+  color: var(--nv-ink-3);
+  font-size: var(--nv-text-xs);
 }
 .ma__theme {
   margin-top: auto;
+  padding: 0 var(--nv-space-xs);
 }
 .ma__main {
-  display: flex;
+  display: grid;
   min-width: 0;
-  flex-direction: column;
+  min-height: 0;
+  grid-template-rows: auto minmax(0, 1fr) auto;
 }
 .ma__head {
-  padding: var(--nv-space-m) var(--nv-space-l);
+  display: flex;
+  align-items: center;
+  gap: var(--nv-space-m);
+  padding: var(--nv-space-s) var(--nv-space-l);
   border-bottom: 1px solid var(--nv-line);
+}
+.ma__phone-pick {
+  display: none;
+}
+.ma__head-text {
+  min-width: 0;
+  flex: 1;
 }
 .ma__head h1 {
   margin: 0;
   color: var(--nv-ink);
-  font: 600 var(--nv-text-lg)/1.3 var(--nv-font-sans);
+  font: 600 var(--nv-text-md)/1.4 var(--nv-font-sans);
 }
 .ma__head p {
-  margin: 0.125rem 0 0;
+  overflow: hidden;
+  margin: 0;
   color: var(--nv-ink-2);
-  font: var(--nv-font-body-sm);
+  font-size: var(--nv-text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .ma__thread {
   display: grid;
-  flex: 1;
   align-content: start;
   gap: var(--nv-space-l);
-  overflow-y: auto;
-  padding: var(--nv-space-l) max(var(--nv-space-l), calc((100% - 46rem) / 2));
+  overflow: auto;
+  padding: var(--nv-space-l) max(var(--nv-space-l), calc((100% - 44rem) / 2));
 }
 .ma__empty {
   display: grid;
-  min-height: 40vh;
-  place-items: center;
+  justify-items: center;
+  gap: var(--nv-space-m);
+  margin-top: 15vh;
   color: var(--nv-ink-2);
   text-align: center;
 }
 .ma__composer {
   display: grid;
   gap: var(--nv-space-s);
-  padding: 0 max(var(--nv-space-l), calc((100% - 46rem) / 2)) var(--nv-space-m);
+  width: 100%;
+  max-width: 44rem;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 0 var(--nv-space-l) var(--nv-space-m);
 }
-.ma__side {
+.ma__working {
+  display: flex;
+  align-items: center;
+  gap: var(--nv-space-s);
+}
+.ma__working .nv-thinking {
+  flex: 1;
+}
+.ma__run {
   display: grid;
   align-content: start;
   gap: var(--nv-space-m);
-  overflow-y: auto;
+  overflow: auto;
   padding: var(--nv-space-m);
   border-left: 1px solid var(--nv-line);
 }
-.ma__muted {
-  margin: 0;
-  color: var(--nv-ink-3);
+.ma__editor {
+  display: grid;
+  gap: var(--nv-space-l);
 }
-@media (max-width: 1099px) {
+.ma__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nv-space-xs);
+}
+.ma__pills button {
+  display: inline-flex;
+  height: var(--nv-control-h);
+  align-items: center;
+  gap: var(--nv-space-xs);
+  padding: 0 var(--nv-space-s) 0 var(--nv-space-xs);
+  border: 1px solid var(--nv-line);
+  border-radius: var(--nv-radius-pill);
+  background: var(--nv-surface);
+  color: var(--nv-ink-2);
+  font: inherit;
+  cursor: pointer;
+}
+.ma__pills button[aria-pressed="true"] {
+  border-color: var(--nv-accent);
+  background: var(--nv-accent-soft);
+  color: var(--nv-ink);
+  font-weight: 600;
+}
+.ma__pills button:focus-visible {
+  outline: var(--nv-border-thick) solid var(--nv-accent);
+  outline-offset: 2px;
+}
+@media (max-width: 1199px) {
   .ma {
-    grid-template-columns: minmax(0, 1fr);
-    height: auto;
-    min-height: 100dvh;
+    grid-template-columns: 15rem minmax(0, 1fr);
   }
-  .ma__agents,
-  .ma__side {
-    border: 0;
-    border-bottom: 1px solid var(--nv-line);
+  .ma__run {
+    display: none;
   }
-  .ma__agents ul {
-    display: flex;
-    flex-wrap: wrap;
+}
+@media (max-width: 767px) {
+  .ma {
+    grid-template-columns: 1fr;
   }
-  .ma__theme {
-    margin-top: 0;
+  .ma__side,
+  .ma__head-text,
+  .ma__head > .nv-agent-avatar-group {
+    display: none;
   }
-  .ma__side {
-    order: 3;
-    border-top: 1px solid var(--nv-line);
+  .ma__phone-pick {
+    display: block;
+    min-width: 0;
+    flex: 1;
   }
-  .ma__thread {
-    min-height: 50vh;
+  .ma__head,
+  .ma__composer {
+    padding-inline: var(--nv-space-m);
   }
 }

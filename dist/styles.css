@@ -6255,6 +6255,17 @@ a.nv-comment__author:hover {
     background-position: -50% 0;
   }
 }
+.nv-agent-creator[data-bare] {
+  grid-template-rows: minmax(0, 1fr);
+  border: 0;
+  background: none;
+}
+.nv-agent-creator[data-bare] .nv-agent-creator__body {
+  padding: 0;
+}
+.nv-agent-creator__head[hidden] {
+  display: none;
+}
 
 /* dialog.css */
 .nv-dialog {

@@ -157,6 +157,8 @@ export type AgentCreatorProps = {
   title?: string;
   /** Language options as [code, name]. */
   languages?: [string, string][];
+  /** Drop the header and edge, for a drawer or dialog that has its own title. */
+  bare?: boolean;
   className?: string;
 };
 
@@ -185,7 +187,7 @@ function useVoices() {
 
 /** An agent's identity: face, name, role, language, voice and how it tells you a reply is ready.
  *  Fills the height of its parent, so it fits a side panel, a drawer or a dialog. */
-export function AgentCreator({ agent, onChange, onClose, title = "Agent", languages = LANGUAGES, className }: AgentCreatorProps) {
+export function AgentCreator({ agent, onChange, onClose, title = "Agent", languages = LANGUAGES, bare, className }: AgentCreatorProps) {
   const id = useId();
   const voices = useVoices();
   const [playing, setPlaying] = useState(false);
@@ -225,8 +227,8 @@ export function AgentCreator({ agent, onChange, onClose, title = "Agent", langua
   );
 
   return (
-    <section className={cx("nv-agent-creator", className)} aria-labelledby={`${id}-title`}>
-      <header className="nv-agent-creator__head">
+    <section className={cx("nv-agent-creator", className)} aria-labelledby={bare ? undefined : `${id}-title`} aria-label={bare ? title : undefined} data-bare={bare || undefined}>
+      <header className="nv-agent-creator__head" hidden={bare}>
         <h2 id={`${id}-title`}>{title}</h2>
         {onClose && <Button size="icon-sm" variant="ghost" icon="close" aria-label="Close" onClick={onClose} />}
       </header>
