@@ -12,7 +12,7 @@ import type { ChatMessage, Responder } from "./types.ts";
 import { useChat } from "./use-chat.ts";
 
 export type Conversation = { id: string; title: string; messages: ChatMessage[]; updatedAt: number };
-export type ModelOption = { id: string; label: string };
+export type ModelOption = { id: string; label: string; /** What it is good at. */ description?: string; badge?: string; disabled?: boolean };
 
 export type AssistantChatProps = {
   /** Your AI. It also receives the chosen model as `options.model`. */
