@@ -5,6 +5,19 @@ follow [Semantic Versioning](https://semver.org/). Pin a release with `npm insta
 
 ## Unreleased
 
+### Added: agents, stocks and settings
+
+- **Agents:** AgentAvatar and AgentAvatarGroup (9 drawn shapes, 6 faces, 6 colours, thinking and speaking states),
+  AgentCreator (look, name, role, language, a voice sample from the browser, speaking speed), AgentLimitsCard
+  (memory used by part, plus plan limits and when they reset) and AgentThinking (four motions with a timer).
+  AgentProgress can now collapse, shows "N steps left", and a step can carry `progress`. New `useStepRunner` hook.
+  New agent colour tokens: `--nv-agent-indigo` and friends.
+- **Stocks:** StockCompareCard, Watchlist and MarketSummary, also as chat parts (`compare`, `watchlist`, `market`).
+- **Settings:** NotificationMatrix (updates by channel, with always-on cells and Reset to defaults).
+- **Examples:** the multi-agent chat is rebuilt (pinned, renamed and deleted chats with undo, an agent editor,
+  progress and limits beside the chat). New stocks chat, notification settings and account pages. Every settings
+  page shares one menu along the top.
+
 ### Added: the rest of the Board UI comparison
 
 - **Charts:** SankeyChart (flows between stages, with every flow in a table), RadialBarChart (a half circle split

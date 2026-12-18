@@ -33,6 +33,8 @@ function MiniSpark({ values, up }: { values: number[]; up: boolean }) {
 
 /* ---------- Compare ---------- */
 
+const listNames = (n: string[]) => (n.length < 3 ? n.join(" and ") : `${n.slice(0, -1).join(", ")} and ${n[n.length - 1]}`);
+
 export type StockCompareCardProps = {
   /** Two to four shares. Values are prices over the same dates; the card compares % change. */
   series: { symbol: string; name: string; values: number[]; color?: string }[];
@@ -60,7 +62,7 @@ export function StockCompareCard({ series, period, from, to, source, className }
     <article className={cx("nv-answer", "nv-compare", className)} aria-labelledby={`${id}-t`}>
       <header>
         <p id={`${id}-t`} className="nv-compare__title">
-          {series.map((s) => s.name).join(" and ")}, {period}
+          {listNames(series.map((s) => s.name))}, {period}
         </p>
         <p className="nv-compare__lead">
           {series[best]?.name} did best, {pctText(ends[best] ?? 0)}.
