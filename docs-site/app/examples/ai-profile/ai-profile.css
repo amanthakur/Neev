@@ -1,0 +1,97 @@
+/* Layout for the example AI profile, built only from Neev tokens. */
+.aip {
+  display: grid;
+  align-items: start;
+  gap: var(--nv-space-xl);
+}
+@media (min-width: 1024px) {
+  .aip {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+  }
+}
+.aip__main,
+.aip__side {
+  display: grid;
+  min-width: 0;
+  gap: var(--nv-space-m);
+}
+.aip__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--nv-line);
+  border-radius: var(--nv-radius-lg);
+  background: var(--nv-surface);
+  list-style: none;
+}
+.aip__list[data-off] {
+  opacity: 0.6;
+}
+.aip__memory {
+  display: grid;
+  gap: var(--nv-space-xs) var(--nv-space-m);
+  padding: var(--nv-space-m);
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.aip__memory + .aip__memory {
+  border-top: 1px solid var(--nv-line);
+}
+.aip__text {
+  margin: 0;
+  color: var(--nv-ink);
+}
+.aip__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nv-space-xs) var(--nv-space-s);
+  margin: 0;
+  color: var(--nv-ink-3);
+  font: var(--nv-font-body-sm);
+  grid-column: 1;
+}
+.aip__actions {
+  display: flex;
+  gap: 2px;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: start;
+}
+.aip__edit {
+  display: grid;
+  gap: var(--nv-space-xs);
+  grid-column: 1 / -1;
+}
+.aip__edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--nv-space-xs);
+}
+.aip__none {
+  margin: 0;
+  color: var(--nv-ink-2);
+}
+.aip__switches {
+  display: grid;
+  gap: var(--nv-space-m);
+}
+.aip__switches > .nv-button {
+  justify-self: start;
+}
+.aip__field {
+  display: grid;
+  gap: var(--nv-space-xs);
+}
+.aip__label {
+  color: var(--nv-ink);
+  font-weight: 600;
+}
+.aip__switch {
+  display: grid;
+  gap: 0.125rem;
+}
+.aip__switch p {
+  margin: 0;
+  color: var(--nv-ink-2);
+  font: var(--nv-font-body-sm);
+}

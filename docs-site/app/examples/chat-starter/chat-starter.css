@@ -1,0 +1,57 @@
+/* Layout for the example chat starter, built only from Neev tokens. */
+.starter {
+  display: grid;
+  height: 100dvh;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: var(--nv-bg);
+}
+.starter__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--nv-space-s);
+  padding: var(--nv-space-s) var(--nv-space-m);
+}
+.starter__bar strong {
+  color: var(--nv-ink);
+  font-size: var(--nv-text-lg);
+}
+.starter__spacer {
+  flex: 1;
+}
+.starter__main {
+  display: grid;
+  overflow: auto;
+  padding: 0 var(--nv-space-m);
+}
+.starter__main > * {
+  width: 100%;
+  max-width: 46rem;
+  margin-inline: auto;
+}
+.starter__hello {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--nv-space-l);
+  text-align: center;
+}
+.starter__hello h1 {
+  margin: 0;
+  color: var(--nv-ink);
+  font: 700 var(--nv-text-2xl)/1.2 var(--nv-font-mono);
+  letter-spacing: -0.02em;
+}
+.starter__foot {
+  width: 100%;
+  max-width: 46rem;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: var(--nv-space-s) var(--nv-space-m) var(--nv-space-m);
+}
+.starter__foot kbd {
+  padding: 0 0.25rem;
+  border: 1px solid var(--nv-line-strong);
+  border-radius: var(--nv-radius-xs);
+  font: inherit;
+  font-size: var(--nv-text-xs);
+}

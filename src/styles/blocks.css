@@ -48,8 +48,8 @@
   outline: var(--nv-border-thick) solid var(--nv-accent);
   outline-offset: -2px;
 }
-.nv-settings-modal__more,
-.nv-settings-modal__back {
+.nv-settings-modal .nv-settings-modal__more,
+.nv-settings-modal .nv-settings-modal__back {
   display: none;
 }
 .nv-settings-modal__panel {
@@ -77,8 +77,8 @@
     padding: 0;
     border: 0;
   }
-  .nv-settings-modal__more,
-  .nv-settings-modal__back {
+  .nv-settings-modal .nv-settings-modal__more,
+  .nv-settings-modal .nv-settings-modal__back {
     display: inline-flex;
   }
   .nv-settings-modal[data-view="list"] .nv-settings-modal__panel,

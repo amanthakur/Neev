@@ -1,0 +1,58 @@
+/* Layout for the example workspace settings, built only from Neev tokens. */
+.ws-form {
+  display: grid;
+  gap: var(--nv-space-s);
+  padding-top: var(--nv-space-l);
+}
+.ws-row {
+  display: grid;
+  gap: var(--nv-space-xs) var(--nv-space-xl);
+  padding: var(--nv-space-m) 0;
+  border-bottom: 1px solid var(--nv-line);
+}
+@media (min-width: 900px) {
+  .ws-row {
+    grid-template-columns: minmax(0, 15rem) minmax(0, 30rem);
+  }
+}
+.ws-row__label {
+  color: var(--nv-ink);
+  font-weight: 600;
+}
+.ws-row__label p {
+  margin: 0.125rem 0 0;
+  color: var(--nv-ink-2);
+  font-weight: 400;
+}
+.ws-stack {
+  display: grid;
+  gap: var(--nv-space-s);
+}
+.ws-narrow {
+  max-width: 22rem;
+}
+.ws-center {
+  text-align: center;
+}
+.ws-event {
+  display: grid;
+  font-weight: 600;
+  text-align: start;
+}
+.ws-event span {
+  color: var(--nv-ink-2);
+  font-weight: 400;
+  font-size: var(--nv-text-sm);
+}
+.nv-settings-modal .ws-form {
+  padding-top: 0;
+}
+.ws-lead {
+  margin: 0;
+  color: var(--nv-ink-2);
+}
+.ws-save {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: var(--nv-space-s);
+}

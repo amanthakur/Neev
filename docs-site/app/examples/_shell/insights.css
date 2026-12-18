@@ -1,0 +1,27 @@
+/* Shared layout for the finance and marketing examples, built only from Neev tokens. */
+.ins__stats {
+  display: grid;
+  gap: var(--nv-space-m);
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+}
+.ins__row {
+  display: grid;
+  gap: var(--nv-space-m);
+}
+@media (min-width: 1100px) {
+  .ins__row {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+  .ins__row--even {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.ins__num {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+.ins__num[data-sign="in"] {
+  color: var(--nv-success);
+  font-weight: 600;
+}

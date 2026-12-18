@@ -6,9 +6,9 @@ import { _useWidth as useWidth } from "./chart.tsx";
 
 const tone = (i: number) => `var(--nv-chart-${(i % 5) + 1})`;
 
-function Caption({ id, title, description }: { id: string; title: string; description?: string }) {
+function Caption({ id, title, description, hidden }: { id: string; title: string; description?: string; hidden?: boolean }) {
   return (
-    <figcaption className="nv-chart__caption">
+    <figcaption className={hidden ? "nv-sr-only" : "nv-chart__caption"}>
       <span id={`${id}-t`} className="nv-chart__title">
         {title}
       </span>
@@ -27,6 +27,8 @@ export type SankeyNode = { id: string; label: string; color?: string };
 export type SankeyLink = { source: string; target: string; value: number };
 
 export type SankeyChartProps = {
+  /** Hide the title and description visually when a card header already shows them. */
+  hideCaption?: boolean;
   nodes: SankeyNode[];
   /** Flows from one node to another. Nodes are placed in columns by how far they are from a start. */
   links: SankeyLink[];
@@ -42,7 +44,7 @@ type Placed = SankeyNode & { col: number; value: number; x: number; y: number; h
 
 /** How an amount splits and flows between stages: traffic to sign-ups, money in to money out.
  *  Every flow is also listed in a table for screen readers. */
-export function SankeyChart({ nodes, links, title, description, format = (v) => v.toLocaleString(), height = 320, className }: SankeyChartProps) {
+export function SankeyChart({ hideCaption, nodes, links, title, description, format = (v) => v.toLocaleString(), height = 320, className }: SankeyChartProps) {
   const id = useId();
   const [ref, width] = useWidth();
   const [hover, setHover] = useState<number | null>(null);
@@ -93,7 +95,7 @@ export function SankeyChart({ nodes, links, title, description, format = (v) => 
 
   return (
     <figure className={cx("nv-sankey", className)} aria-labelledby={`${id}-t`} aria-describedby={description ? `${id}-d` : undefined}>
-      <Caption id={id} title={title} description={description} />
+      <Caption id={id} title={title} description={description} hidden={hideCaption} />
       <div ref={ref} className="nv-sankey__plot" style={{ height }}>
         {width > 0 && (
           <svg width={width} height={height} aria-hidden="true">
@@ -152,6 +154,8 @@ export function SankeyChart({ nodes, links, title, description, format = (v) => 
 /* ---------- Radial bar ---------- */
 
 export type RadialBarChartProps = {
+  /** Hide the title and description visually when a card header already shows them. */
+  hideCaption?: boolean;
   /** Up to five parts, laid along a half circle in order. */
   data: { label: string; value: number; color?: string }[];
   title: string;
@@ -168,7 +172,7 @@ export type RadialBarChartProps = {
 
 /** A half-circle meter split into parts: devices, plans, budget used. The legend gives every
  *  value, so nothing depends on colour or the arc. */
-export function RadialBarChart({ data, title, description, max, centre, centreLabel, format = (v) => v.toLocaleString(), className }: RadialBarChartProps) {
+export function RadialBarChart({ hideCaption, data, title, description, max, centre, centreLabel, format = (v) => v.toLocaleString(), className }: RadialBarChartProps) {
   const id = useId();
   const total = data.reduce((t, d) => t + d.value, 0);
   const full = Math.max(max ?? total, total, 1);
@@ -179,7 +183,7 @@ export function RadialBarChart({ data, title, description, max, centre, centreLa
   const starts = lengths.map((_, i) => lengths.slice(0, i).reduce((a, b) => a + b, 0));
   return (
     <figure className={cx("nv-radial", className)} aria-labelledby={`${id}-t`} aria-describedby={description ? `${id}-d` : undefined}>
-      <Caption id={id} title={title} description={description} />
+      <Caption id={id} title={title} description={description} hidden={hideCaption} />
       <div className="nv-radial__chart">
         <svg viewBox="0 0 200 110" aria-hidden="true">
           <path d={`M20 100 A${r} ${r} 0 0 1 180 100`} className="nv-radial__track" />
@@ -220,6 +224,8 @@ export function RadialBarChart({ data, title, description, max, centre, centreLa
 /* ---------- Stage bars ---------- */
 
 export type StageBarsProps = {
+  /** Hide the title and description visually when a card header already shows them. */
+  hideCaption?: boolean;
   /** The stages in order, like Lead, Qualified, Proposal, Won. */
   stages: { label: string; value: number; color?: string }[];
   title: string;
@@ -232,12 +238,12 @@ export type StageBarsProps = {
 
 /** One bar split by stage, with each stage's count and share below. For a pipeline, a queue or a
  *  status mix where the parts add up to a whole. */
-export function StageBars({ stages, title, description, format = (v) => v.toLocaleString(), unit, className }: StageBarsProps) {
+export function StageBars({ hideCaption, stages, title, description, format = (v) => v.toLocaleString(), unit, className }: StageBarsProps) {
   const id = useId();
   const total = stages.reduce((t, s) => t + s.value, 0) || 1;
   return (
     <figure className={cx("nv-stage-bars", className)} aria-labelledby={`${id}-t`} aria-describedby={description ? `${id}-d` : undefined}>
-      <Caption id={id} title={title} description={description} />
+      <Caption id={id} title={title} description={description} hidden={hideCaption} />
       <p className="nv-stage-bars__total">
         <strong>{format(stages.reduce((t, s) => t + s.value, 0))}</strong>
         {unit && ` ${unit}`}
