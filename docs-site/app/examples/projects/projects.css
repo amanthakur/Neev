@@ -3,6 +3,8 @@
   max-width: 22rem;
 }
 .pb__board {
+  /* Keeps hidden screen-reader text inside the scroll area, so the page itself never scrolls sideways. */
+  position: relative;
   display: grid;
   align-items: start;
   gap: var(--nv-space-m);
