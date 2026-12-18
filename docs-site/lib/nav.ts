@@ -43,6 +43,7 @@ export const nav = [
       { href: "/examples/projects/", label: "Project board" },
       { href: "/examples/ai-chat/", label: "AI chat" },
       { href: "/examples/chat-starter/", label: "Chat starter" },
+      { href: "/examples/stocks-chat/", label: "Stocks chat" },
       { href: "/examples/ai-profile/", label: "AI profile" },
       { href: "/examples/multi-agent/", label: "Multi-agent chat" },
       { href: "/examples/image-generation/", label: "AI image generation" },

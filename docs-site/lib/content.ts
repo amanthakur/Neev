@@ -2209,7 +2209,7 @@ export const pages: DocPage[] = [
     props: [
       { component: "MessagePart", rows: [
         { name: "id", type: "string", description: "Required. Send a part again with the same id to update it; its data is merged." },
-        { name: "kind", type: "string", description: "Required. Built in: thinking, tool, search, tasks, progress, weather, stock, places. Anything else goes to renderPart." },
+        { name: "kind", type: "string", description: "Required. Built in: thinking, tool, search, tasks, progress, weather, stock, compare, watchlist, market, places. Anything else goes to renderPart." },
         { name: "data", type: "object", description: "The props of the component for that kind, like ToolCall's props for \"tool\"." },
         { name: "placement", type: '"before" | "after"', description: "Above or below the answer text. Work the AI did goes before; answer cards go after." },
       ] },

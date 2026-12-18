@@ -74,3 +74,4 @@ export { AreaChart, ComboChart, ScatterChart, RadarChart, BarList, FunnelChart, 
 export { SankeyChart, RadialBarChart, StageBars } from "./components/charts-3.js";
 export { SettingsModal, EventCalendar, DataGrid, SocialButton, ComposerPanel, ModelPicker, ComposerTool } from "./components/blocks.js";
 export { AgentAvatar, AgentAvatarGroup, AgentCreator, AgentLimitsCard, AgentThinking, formatTokens, AGENT_SHAPES, AGENT_EXPRESSIONS, AGENT_COLORS } from "./ai/crew.js";
+export { StockCompareCard, Watchlist, MarketSummary, TickerMark } from "./ai/markets.js";

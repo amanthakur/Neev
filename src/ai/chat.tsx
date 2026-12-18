@@ -23,11 +23,12 @@ import type { Attachment, ChatMessage, MessagePart } from "./types.ts";
 import { AgentProgress, AgentTaskList, ThinkingTrace, ToolCall } from "./agent.tsx";
 import { WebSearch } from "./asking.tsx";
 import { PlacesCard, StockCard, WeatherCard } from "./cards.tsx";
+import { MarketSummary, StockCompareCard, Watchlist } from "./markets.tsx";
 
 /** Draws a part kind Neev doesn't know. Return null to skip it. */
 export type RenderPart = (part: MessagePart, message: ChatMessage) => ReactNode;
 
-const CARD_KINDS = new Set(["weather", "stock", "places"]);
+const CARD_KINDS = new Set(["weather", "stock", "places", "compare", "watchlist", "market"]);
 
 function Part({ part, message, render }: { part: MessagePart; message: ChatMessage; render?: RenderPart }) {
   const d = part.data ?? {};
@@ -49,6 +50,12 @@ function Part({ part, message, render }: { part: MessagePart; message: ChatMessa
       return <StockCard {...d} />;
     case "places":
       return <PlacesCard {...d} />;
+    case "compare":
+      return <StockCompareCard {...d} />;
+    case "watchlist":
+      return <Watchlist {...d} />;
+    case "market":
+      return <MarketSummary {...d} />;
     default:
       return <>{render?.(part, message) ?? null}</>;
   }

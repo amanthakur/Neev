@@ -12,7 +12,8 @@ import { AttachmentTray } from "./asking.js";
 import { AgentProgress, AgentTaskList, ThinkingTrace, ToolCall } from "./agent.js";
 import { WebSearch } from "./asking.js";
 import { PlacesCard, StockCard, WeatherCard } from "./cards.js";
-const CARD_KINDS = new Set(["weather", "stock", "places"]);
+import { MarketSummary, StockCompareCard, Watchlist } from "./markets.js";
+const CARD_KINDS = new Set(["weather", "stock", "places", "compare", "watchlist", "market"]);
 function Part({ part, message, render }) {
     const d = part.data ?? {};
     const live = message.status === "streaming";
@@ -33,6 +34,12 @@ function Part({ part, message, render }) {
             return _jsx(StockCard, { ...d });
         case "places":
             return _jsx(PlacesCard, { ...d });
+        case "compare":
+            return _jsx(StockCompareCard, { ...d });
+        case "watchlist":
+            return _jsx(Watchlist, { ...d });
+        case "market":
+            return _jsx(MarketSummary, { ...d });
         default:
             return _jsx(_Fragment, { children: render?.(part, message) ?? null });
     }
