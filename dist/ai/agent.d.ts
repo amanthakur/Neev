@@ -29,6 +29,8 @@ export type AgentProgressStep = {
     status: "pending" | "running" | "done" | "error" | "skipped";
     /** A result or a reason: "Found 14 orders", "Skipped: no refunds this month". */
     detail?: ReactNode;
+    /** How far the running step has got, from 0 to 1. Shows a ring instead of a spinner. */
+    progress?: number;
 };
 export type AgentProgressProps = {
     /** The job, in a sentence: "Preparing the December sales report". */
@@ -40,11 +42,34 @@ export type AgentProgressProps = {
     onStop?: () => void;
     /** Buttons for when it finishes, like Open report. */
     actions?: ReactNode;
+    /** Lets people fold the steps away. Progress keeps going while folded. */
+    collapsible?: boolean;
+    defaultCollapsed?: boolean;
     className?: string;
 };
 /** A plan an agent works through, step by step, with how far it has got and a way to stop it.
  *  For a quick list of what happened while answering, AgentSteps is lighter. */
-export declare function AgentProgress({ title, steps, startedAt, onStop, actions, className }: AgentProgressProps): import("react").JSX.Element;
+export declare function AgentProgress({ title, steps, startedAt, onStop, actions, collapsible, defaultCollapsed, className }: AgentProgressProps): import("react").JSX.Element;
+export type StepRunnerOptions = {
+    /** Time each step takes, in milliseconds. */
+    stepDuration?: number;
+    /** How long the finished state shows before onFinished, in milliseconds. */
+    completionDelay?: number;
+    onFinished?: () => void;
+    /** Start straight away. Otherwise call start(). */
+    autoStart?: boolean;
+};
+/** Plays a list of steps on a timer and returns them ready for AgentProgress, with a ring on the
+ *  running step. For demos, onboarding and mock-ups; a real agent should report its own steps. */
+export declare function useStepRunner(labels: string[], { stepDuration, completionDelay, onFinished, autoStart }?: StepRunnerOptions): {
+    steps: AgentProgressStep[];
+    startedAt: number | undefined;
+    running: boolean;
+    done: boolean;
+    /** Seconds left, rounded up. */
+    secondsLeft: number;
+    start: () => void;
+};
 export type AgentTask = {
     id: string;
     label: string;

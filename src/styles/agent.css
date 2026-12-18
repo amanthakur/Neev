@@ -985,3 +985,33 @@
 .nv-msg__parts[data-where="after"] {
   gap: var(--nv-space-m);
 }
+
+/* Progress upgrades: tools, a determinate ring on the running step. */
+.nv-agent-progress__tools {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--nv-space-xs);
+}
+.nv-agent-progress__now {
+  color: var(--nv-ink);
+}
+.nv-agent-progress__icon[data-ring] {
+  background: none;
+}
+.nv-agent-progress__ring {
+  width: 1.25rem;
+  height: 1.25rem;
+  rotate: -90deg;
+}
+.nv-agent-progress__ring circle {
+  fill: none;
+  stroke-width: 2.5;
+}
+.nv-agent-progress__ring-track {
+  stroke: var(--nv-accent-soft);
+}
+.nv-agent-progress__ring-fill {
+  stroke: var(--nv-accent);
+  stroke-linecap: round;
+}

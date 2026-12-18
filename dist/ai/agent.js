@@ -1,6 +1,6 @@
 "use client";
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { cx } from "../lib/cx.js";
 import { Icon } from "../lib/icons.js";
 import { Button } from "../components/button.js";
@@ -37,6 +37,10 @@ export function ThinkingTrace({ steps, streaming = false, startedAt, durationMs,
         : `Thought${seconds !== undefined ? ` for ${formatDuration(seconds)}` : ""}, in ${steps.length} step${steps.length === 1 ? "" : "s"}`;
     return (_jsxs("div", { className: cx("nv-thinking", className), "data-streaming": streaming || undefined, children: [_jsxs("button", { type: "button", className: "nv-thinking__head", "aria-expanded": isOpen, "aria-controls": id, onClick: () => setOpen(!isOpen), children: [_jsx(Icon, { name: "spark", className: "nv-thinking__mark" }), _jsx("span", { className: "nv-thinking__title", children: head }), " ", !isOpen && current && _jsx("span", { className: "nv-thinking__now", children: current.title }), _jsx(Icon, { name: "chevron-down", className: "nv-thinking__chev" })] }), _jsx("span", { className: "nv-sr-only", role: "status", children: streaming && current ? current.title : "" }), isOpen && (_jsx("ol", { id: id, className: "nv-thinking__steps", children: steps.map((s) => (_jsxs("li", { "data-status": s.status, children: [_jsx("span", { className: "nv-thinking__dot", "aria-hidden": "true" }), _jsxs("div", { children: [_jsx("p", { className: "nv-thinking__step", children: s.title }), s.detail && _jsx("div", { className: "nv-thinking__detail", children: s.detail })] })] }, s.id))) }))] }));
 }
+function Ring({ value }) {
+    const c = 2 * Math.PI * 8;
+    return (_jsxs("svg", { viewBox: "0 0 20 20", className: "nv-agent-progress__ring", "aria-hidden": "true", children: [_jsx("circle", { cx: "10", cy: "10", r: "8", className: "nv-agent-progress__ring-track" }), _jsx("circle", { cx: "10", cy: "10", r: "8", className: "nv-agent-progress__ring-fill", strokeDasharray: `${Math.max(0, Math.min(1, value)) * c} ${c}` })] }));
+}
 const PROGRESS_ICON = {
     pending: "clock",
     running: "loader",
@@ -53,13 +57,65 @@ const PROGRESS_WORD = {
 };
 /** A plan an agent works through, step by step, with how far it has got and a way to stop it.
  *  For a quick list of what happened while answering, AgentSteps is lighter. */
-export function AgentProgress({ title, steps, startedAt, onStop, actions, className }) {
+export function AgentProgress({ title, steps, startedAt, onStop, actions, collapsible, defaultCollapsed, className }) {
+    const listId = useId();
+    const [collapsed, setCollapsed] = useState(!!defaultCollapsed);
     const finished = steps.filter((s) => s.status === "done" || s.status === "skipped").length;
+    const left = steps.length - finished;
+    const current = steps.find((s) => s.status === "running");
     const running = steps.some((s) => s.status === "running");
     const failed = steps.find((s) => s.status === "error");
     const seconds = useElapsed(startedAt, running);
     const state = failed ? "Stopped at an error" : running ? "Working" : finished === steps.length ? "Done" : "Waiting";
-    return (_jsxs("section", { className: cx("nv-agent-progress", className), "aria-label": title, "data-state": failed ? "error" : running ? "running" : "idle", children: [_jsxs("header", { className: "nv-agent-progress__head", children: [_jsxs("div", { children: [_jsx("h3", { className: "nv-agent-progress__title", children: title }), _jsxs("p", { className: "nv-agent-progress__meta", children: [state, ", ", finished, " of ", steps.length, " steps", seconds !== undefined && `, ${formatDuration(seconds)}`] })] }), running && onStop && (_jsx(Button, { size: "sm", icon: "stop", onClick: onStop, children: "Stop" }))] }), _jsx(ProgressBar, { label: `${title}: ${finished} of ${steps.length} steps`, value: steps.length ? finished / steps.length : 0, appearance: failed ? "danger" : finished === steps.length ? "success" : "default" }), _jsx("ol", { className: "nv-agent-progress__steps", children: steps.map((s) => (_jsxs("li", { "data-status": s.status, "aria-current": s.status === "running" ? "step" : undefined, children: [_jsx("span", { className: "nv-agent-progress__icon", children: _jsx(Icon, { name: PROGRESS_ICON[s.status], className: s.status === "running" ? "nv-spin" : undefined }) }), _jsxs("div", { className: "nv-agent-progress__text", children: [_jsxs("span", { className: "nv-agent-progress__label", children: [s.label, _jsxs("span", { className: "nv-sr-only", children: [", ", PROGRESS_WORD[s.status]] })] }), s.detail && _jsx("span", { className: "nv-agent-progress__detail", children: s.detail })] })] }, s.id))) }), actions && !running && _jsx("footer", { className: "nv-agent-progress__foot", children: actions })] }));
+    return (_jsxs("section", { className: cx("nv-agent-progress", className), "aria-label": title, "data-state": failed ? "error" : running ? "running" : "idle", children: [_jsxs("header", { className: "nv-agent-progress__head", children: [_jsxs("div", { children: [_jsx("h3", { className: "nv-agent-progress__title", children: title }), _jsxs("p", { className: "nv-agent-progress__meta", children: [running || (left > 0 && !failed) ? `${left} ${left === 1 ? "step" : "steps"} left` : `${state}, ${finished} of ${steps.length} steps`, seconds !== undefined && `, ${formatDuration(seconds)}`, collapsed && current && _jsxs("span", { className: "nv-agent-progress__now", children: [". Now: ", current.label] })] })] }), _jsxs("div", { className: "nv-agent-progress__tools", children: [running && onStop && (_jsx(Button, { size: "sm", icon: "stop", onClick: onStop, children: "Stop" })), collapsible && (_jsx(Button, { size: "icon-sm", variant: "ghost", icon: collapsed ? "chevron-down" : "chevron-up", "aria-label": collapsed ? "Show steps" : "Hide steps", "aria-expanded": !collapsed, "aria-controls": listId, onClick: () => setCollapsed(!collapsed) }))] })] }), _jsx(ProgressBar, { label: `${title}: ${finished} of ${steps.length} steps`, value: steps.length ? finished / steps.length : 0, appearance: failed ? "danger" : finished === steps.length ? "success" : "default" }), _jsx("ol", { id: listId, className: "nv-agent-progress__steps", hidden: collapsed, children: steps.map((s) => (_jsxs("li", { "data-status": s.status, "aria-current": s.status === "running" ? "step" : undefined, children: [_jsx("span", { className: "nv-agent-progress__icon", "data-ring": s.status === "running" && s.progress !== undefined ? "" : undefined, children: s.status === "running" && s.progress !== undefined ? _jsx(Ring, { value: s.progress }) : _jsx(Icon, { name: PROGRESS_ICON[s.status], className: s.status === "running" ? "nv-spin" : undefined }) }), _jsxs("div", { className: "nv-agent-progress__text", children: [_jsxs("span", { className: "nv-agent-progress__label", children: [s.label, _jsxs("span", { className: "nv-sr-only", children: [", ", PROGRESS_WORD[s.status]] })] }), s.detail && _jsx("span", { className: "nv-agent-progress__detail", children: s.detail })] })] }, s.id))) }), actions && !running && _jsx("footer", { className: "nv-agent-progress__foot", children: actions })] }));
+}
+/** Plays a list of steps on a timer and returns them ready for AgentProgress, with a ring on the
+ *  running step. For demos, onboarding and mock-ups; a real agent should report its own steps. */
+export function useStepRunner(labels, { stepDuration = 2400, completionDelay = 1000, onFinished, autoStart = true } = {}) {
+    const [startedAt, setStartedAt] = useState(() => (autoStart ? Date.now() : undefined));
+    const [now, setNow] = useState(() => Date.now());
+    const finished = useRef(false);
+    const done = useRef(onFinished);
+    useEffect(() => {
+        done.current = onFinished;
+    }, [onFinished]);
+    const total = labels.length * stepDuration;
+    const elapsed = startedAt === undefined ? 0 : now - startedAt;
+    const complete = startedAt !== undefined && elapsed >= total;
+    useEffect(() => {
+        if (startedAt === undefined || complete)
+            return;
+        const t = setInterval(() => setNow(Date.now()), 100);
+        return () => clearInterval(t);
+    }, [startedAt, complete]);
+    useEffect(() => {
+        if (!complete || finished.current)
+            return;
+        finished.current = true;
+        const t = setTimeout(() => done.current?.(), completionDelay);
+        return () => clearTimeout(t);
+    }, [complete, completionDelay]);
+    const index = Math.floor(elapsed / stepDuration);
+    const steps = labels.map((label, i) => ({
+        id: String(i),
+        label,
+        status: startedAt === undefined ? "pending" : i < index || complete ? "done" : i === index ? "running" : "pending",
+        progress: i === index && !complete ? (elapsed % stepDuration) / stepDuration : undefined,
+    }));
+    return {
+        steps,
+        startedAt,
+        running: startedAt !== undefined && !complete,
+        done: complete,
+        /** Seconds left, rounded up. */
+        secondsLeft: startedAt === undefined ? Math.ceil(total / 1000) : Math.max(0, Math.ceil((total - elapsed) / 1000)),
+        start: () => {
+            finished.current = false;
+            const t = Date.now();
+            setNow(t);
+            setStartedAt(t);
+        },
+    };
 }
 /** The to-do list an agent writes for itself and ticks off as it works. Updates as tasks change. */
 export function AgentTaskList({ tasks, title = "Tasks", defaultOpen = true, className }) {

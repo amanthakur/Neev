@@ -41,7 +41,7 @@ describe("AgentProgress", () => {
       />,
     );
     const region = screen.getByRole("region", { name: "Preparing the December report" });
-    expect(region).toHaveTextContent("Working, 1 of 3 steps");
+    expect(region).toHaveTextContent("2 steps left");
     expect(within(region).getByText(/Work out refunds/).closest("li")).toHaveAttribute("aria-current", "step");
     await userEvent.click(within(region).getByRole("button", { name: "Stop" }));
     expect(stop).toHaveBeenCalled();

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
 import { Icon, type IconName } from "../lib/icons.tsx";
 import { Button } from "../components/button.tsx";
@@ -95,6 +95,8 @@ export type AgentProgressStep = {
   status: "pending" | "running" | "done" | "error" | "skipped";
   /** A result or a reason: "Found 14 orders", "Skipped: no refunds this month". */
   detail?: ReactNode;
+  /** How far the running step has got, from 0 to 1. Shows a ring instead of a spinner. */
+  progress?: number;
 };
 
 export type AgentProgressProps = {
@@ -107,8 +109,21 @@ export type AgentProgressProps = {
   onStop?: () => void;
   /** Buttons for when it finishes, like Open report. */
   actions?: ReactNode;
+  /** Lets people fold the steps away. Progress keeps going while folded. */
+  collapsible?: boolean;
+  defaultCollapsed?: boolean;
   className?: string;
 };
+
+function Ring({ value }: { value: number }) {
+  const c = 2 * Math.PI * 8;
+  return (
+    <svg viewBox="0 0 20 20" className="nv-agent-progress__ring" aria-hidden="true">
+      <circle cx="10" cy="10" r="8" className="nv-agent-progress__ring-track" />
+      <circle cx="10" cy="10" r="8" className="nv-agent-progress__ring-fill" strokeDasharray={`${Math.max(0, Math.min(1, value)) * c} ${c}`} />
+    </svg>
+  );
+}
 
 const PROGRESS_ICON: Record<AgentProgressStep["status"], IconName> = {
   pending: "clock",
@@ -127,8 +142,12 @@ const PROGRESS_WORD: Record<AgentProgressStep["status"], string> = {
 
 /** A plan an agent works through, step by step, with how far it has got and a way to stop it.
  *  For a quick list of what happened while answering, AgentSteps is lighter. */
-export function AgentProgress({ title, steps, startedAt, onStop, actions, className }: AgentProgressProps) {
+export function AgentProgress({ title, steps, startedAt, onStop, actions, collapsible, defaultCollapsed, className }: AgentProgressProps) {
+  const listId = useId();
+  const [collapsed, setCollapsed] = useState(!!defaultCollapsed);
   const finished = steps.filter((s) => s.status === "done" || s.status === "skipped").length;
+  const left = steps.length - finished;
+  const current = steps.find((s) => s.status === "running");
   const running = steps.some((s) => s.status === "running");
   const failed = steps.find((s) => s.status === "error");
   const seconds = useElapsed(startedAt, running);
@@ -139,22 +158,36 @@ export function AgentProgress({ title, steps, startedAt, onStop, actions, classN
         <div>
           <h3 className="nv-agent-progress__title">{title}</h3>
           <p className="nv-agent-progress__meta">
-            {state}, {finished} of {steps.length} steps
+            {running || (left > 0 && !failed) ? `${left} ${left === 1 ? "step" : "steps"} left` : `${state}, ${finished} of ${steps.length} steps`}
             {seconds !== undefined && `, ${formatDuration(seconds)}`}
+            {collapsed && current && <span className="nv-agent-progress__now">. Now: {current.label}</span>}
           </p>
         </div>
-        {running && onStop && (
-          <Button size="sm" icon="stop" onClick={onStop}>
-            Stop
-          </Button>
-        )}
+        <div className="nv-agent-progress__tools">
+          {running && onStop && (
+            <Button size="sm" icon="stop" onClick={onStop}>
+              Stop
+            </Button>
+          )}
+          {collapsible && (
+            <Button
+              size="icon-sm"
+              variant="ghost"
+              icon={collapsed ? "chevron-down" : "chevron-up"}
+              aria-label={collapsed ? "Show steps" : "Hide steps"}
+              aria-expanded={!collapsed}
+              aria-controls={listId}
+              onClick={() => setCollapsed(!collapsed)}
+            />
+          )}
+        </div>
       </header>
       <ProgressBar label={`${title}: ${finished} of ${steps.length} steps`} value={steps.length ? finished / steps.length : 0} appearance={failed ? "danger" : finished === steps.length ? "success" : "default"} />
-      <ol className="nv-agent-progress__steps">
+      <ol id={listId} className="nv-agent-progress__steps" hidden={collapsed}>
         {steps.map((s) => (
           <li key={s.id} data-status={s.status} aria-current={s.status === "running" ? "step" : undefined}>
-            <span className="nv-agent-progress__icon">
-              <Icon name={PROGRESS_ICON[s.status]} className={s.status === "running" ? "nv-spin" : undefined} />
+            <span className="nv-agent-progress__icon" data-ring={s.status === "running" && s.progress !== undefined ? "" : undefined}>
+              {s.status === "running" && s.progress !== undefined ? <Ring value={s.progress} /> : <Icon name={PROGRESS_ICON[s.status]} className={s.status === "running" ? "nv-spin" : undefined} />}
             </span>
             <div className="nv-agent-progress__text">
               <span className="nv-agent-progress__label">
@@ -169,6 +202,67 @@ export function AgentProgress({ title, steps, startedAt, onStop, actions, classN
       {actions && !running && <footer className="nv-agent-progress__foot">{actions}</footer>}
     </section>
   );
+}
+
+/* ---------- Step runner ---------- */
+
+export type StepRunnerOptions = {
+  /** Time each step takes, in milliseconds. */
+  stepDuration?: number;
+  /** How long the finished state shows before onFinished, in milliseconds. */
+  completionDelay?: number;
+  onFinished?: () => void;
+  /** Start straight away. Otherwise call start(). */
+  autoStart?: boolean;
+};
+
+/** Plays a list of steps on a timer and returns them ready for AgentProgress, with a ring on the
+ *  running step. For demos, onboarding and mock-ups; a real agent should report its own steps. */
+export function useStepRunner(labels: string[], { stepDuration = 2400, completionDelay = 1000, onFinished, autoStart = true }: StepRunnerOptions = {}) {
+  const [startedAt, setStartedAt] = useState<number | undefined>(() => (autoStart ? Date.now() : undefined));
+  const [now, setNow] = useState(() => Date.now());
+  const finished = useRef(false);
+  const done = useRef(onFinished);
+  useEffect(() => {
+    done.current = onFinished;
+  }, [onFinished]);
+  const total = labels.length * stepDuration;
+  const elapsed = startedAt === undefined ? 0 : now - startedAt;
+  const complete = startedAt !== undefined && elapsed >= total;
+
+  useEffect(() => {
+    if (startedAt === undefined || complete) return;
+    const t = setInterval(() => setNow(Date.now()), 100);
+    return () => clearInterval(t);
+  }, [startedAt, complete]);
+  useEffect(() => {
+    if (!complete || finished.current) return;
+    finished.current = true;
+    const t = setTimeout(() => done.current?.(), completionDelay);
+    return () => clearTimeout(t);
+  }, [complete, completionDelay]);
+
+  const index = Math.floor(elapsed / stepDuration);
+  const steps: AgentProgressStep[] = labels.map((label, i) => ({
+    id: String(i),
+    label,
+    status: startedAt === undefined ? "pending" : i < index || complete ? "done" : i === index ? "running" : "pending",
+    progress: i === index && !complete ? (elapsed % stepDuration) / stepDuration : undefined,
+  }));
+  return {
+    steps,
+    startedAt,
+    running: startedAt !== undefined && !complete,
+    done: complete,
+    /** Seconds left, rounded up. */
+    secondsLeft: startedAt === undefined ? Math.ceil(total / 1000) : Math.max(0, Math.ceil((total - elapsed) / 1000)),
+    start: () => {
+      finished.current = false;
+      const t = Date.now();
+      setNow(t);
+      setStartedAt(t);
+    },
+  };
 }
 
 /* ---------- Agent task list ---------- */

@@ -156,6 +156,16 @@ const sans = "var(--nv-font-sans)";
 const mono = "var(--nv-font-mono)";
 
 export const shared = {
+  // Agent avatar paper colours and the ink of their faces. The same in light and dark: the
+  // avatar is an object in the scene, like a photo, not part of the page's chrome.
+  "agent-indigo": "#7c6cf0",
+  "agent-rose": "#ee7aa8",
+  "agent-sky": "#4fa8e8",
+  "agent-jade": "#3cb38a",
+  "agent-amber": "#f0a73a",
+  "agent-slate": "#8a94a6",
+  "agent-face": "#1d1a2b",
+  "agent-shine": "#ffffff",
   "font-sans": '"Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
   "font-mono": '"Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
   "font-note": '"Newsreader", Georgia, "Times New Roman", serif',
