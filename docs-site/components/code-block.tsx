@@ -7,6 +7,8 @@ export async function CodeBlock({ code, lang = "tsx", title }: { code: string; l
     lang,
     themes: { light: "github-light", dark: "github-dark-default" },
     defaultColor: false,
+    // Darker orange, red and green in the light theme, so every token reaches 4.5:1 on the code background.
+    colorReplacements: { "github-light": { "#e36209": "#a94800", "#d73a49": "#c02a3b", "#22863a": "#1b7330" } },
   });
   return (
     <div className="code">

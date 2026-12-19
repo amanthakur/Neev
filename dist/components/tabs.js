@@ -16,7 +16,10 @@ const safe = (v) => v.replace(/[^\w-]/g, "_");
 export function Tabs({ value, defaultValue, onValueChange, variant = "pill", className, ...props }) {
     const [current, setValue] = useControllable(value, defaultValue, onValueChange);
     const base = useId();
-    return (_jsx(TabsCtx.Provider, { value: { value: current, setValue, base, variant }, children: _jsx("div", { className: cx("nv-tabs", className), ...props }) }));
+    // How many panels are on the page. Tabs only point at a panel (aria-controls) when one exists,
+    // so tabs used as a plain filter, with no panels, don't point at nothing.
+    const [panels, setPanels] = useState(0);
+    return (_jsx(TabsCtx.Provider, { value: { value: current, setValue, base, variant, panels, setPanels }, children: _jsx("div", { className: cx("nv-tabs", className), ...props }) }));
 }
 /** Holds the tabs. Give it an aria-label when no visible heading names it. The selection indicator
  *  slides to the chosen tab. */
@@ -58,12 +61,20 @@ export function TabsTrigger({ value, icon, className, children, ...props }) {
     const ctx = useTabs();
     const selected = ctx.value === value;
     const id = `${ctx.base}-${safe(value)}`;
-    return (_jsxs("button", { type: "button", role: "tab", id: `${id}-tab`, "aria-selected": selected, "aria-controls": `${id}-panel`, tabIndex: selected ? 0 : -1, className: cx("nv-tabs__tab", className), onClick: () => ctx.setValue(value), ...props, children: [icon && _jsx(Icon, { name: icon }), children] }));
+    return (_jsxs("button", { type: "button", role: "tab", id: `${id}-tab`, "aria-selected": selected, "aria-controls": selected && ctx.panels > 0 ? `${id}-panel` : undefined, tabIndex: selected ? 0 : -1, className: cx("nv-tabs__tab", className), onClick: () => ctx.setValue(value), ...props, children: [icon && _jsx(Icon, { name: icon }), children] }));
 }
 /** The content for one tab. Only the open panel is rendered. */
 export function TabsPanel({ value, className, ...props }) {
     const ctx = useTabs();
-    if (ctx.value !== value)
+    const { setPanels } = ctx;
+    const open = ctx.value === value;
+    useIsoLayoutEffect(() => {
+        if (!open)
+            return;
+        setPanels((n) => n + 1);
+        return () => setPanels((n) => n - 1);
+    }, [open, setPanels]);
+    if (!open)
         return null;
     const id = `${ctx.base}-${safe(value)}`;
     return _jsx("div", { role: "tabpanel", id: `${id}-panel`, "aria-labelledby": `${id}-tab`, tabIndex: 0, className: cx("nv-tabs__panel", className), ...props });

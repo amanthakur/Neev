@@ -13,7 +13,7 @@ export default function PressableDemo() {
   return (
     <Stack gap="2xs" className="demo-stack">
       {ORDERS.map(([id, name, total]) => (
-        <Pressable key={id} padding="m" onClick={() => setOpen(id)} aria-label={`Open order ${id} from ${name}`} style={{ width: "100%" }}>
+        <Pressable key={id} padding="m" onClick={() => setOpen(id)} style={{ width: "100%" }}>
           <Inline justify="between" grow>
             <Text weight="medium">{name}</Text>
             <Text tone="muted" tabular>{total}</Text>

@@ -758,6 +758,9 @@
   background: color-mix(in srgb, var(--nv-accent) 12%, transparent);
   box-shadow: inset 3px 0 0 var(--nv-accent);
 }
+.nv-code__line[data-marked] .nv-code__num {
+  color: var(--nv-ink-2);
+}
 .nv-code__num {
   width: 2.5ch;
   flex: none;

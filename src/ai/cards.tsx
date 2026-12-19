@@ -358,7 +358,7 @@ export function StockCard({ symbol, name, series, defaultRange, currency = "INR"
             {change >= 0 ? "Up" : "Down"} {money(Math.abs(change))} ({Math.abs(pct).toFixed(2)}%) over {range}
           </p>
         </div>
-        <SegmentedControl size="xs" label="Range" options={ranges.map((r) => ({ value: r, label: r }))} value={range} onValueChange={setRange} />
+        <SegmentedControl size="sm" label="Range" options={ranges.map((r) => ({ value: r, label: r }))} value={range} onValueChange={setRange} />
       </header>
       <Spark data={data} tone={tone} label={`${symbol} over ${range}: from ${money(first)} to ${money(last)}, low ${money(Math.min(...data))}, high ${money(Math.max(...data))}.`} />
       {stats && stats.length > 0 && (

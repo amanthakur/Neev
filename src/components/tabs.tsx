@@ -5,7 +5,7 @@ import { cx } from "../lib/cx.ts";
 import { useControllable, useIsoLayoutEffect } from "../lib/hooks.ts";
 import { Icon, type IconName } from "../lib/icons.tsx";
 
-type TabsState = { value: string; setValue: (v: string) => void; base: string; variant: "pill" | "line" };
+type TabsState = { value: string; setValue: (v: string) => void; base: string; variant: "pill" | "line"; panels: number; setPanels: (fn: (n: number) => number) => void };
 const TabsCtx = createContext<TabsState | null>(null);
 const useTabs = () => {
   const ctx = useContext(TabsCtx);
@@ -26,8 +26,11 @@ export type TabsProps = Omit<ComponentProps<"div">, "defaultValue" | "onChange">
 export function Tabs({ value, defaultValue, onValueChange, variant = "pill", className, ...props }: TabsProps) {
   const [current, setValue] = useControllable(value, defaultValue, onValueChange);
   const base = useId();
+  // How many panels are on the page. Tabs only point at a panel (aria-controls) when one exists,
+  // so tabs used as a plain filter, with no panels, don't point at nothing.
+  const [panels, setPanels] = useState(0);
   return (
-    <TabsCtx.Provider value={{ value: current, setValue, base, variant }}>
+    <TabsCtx.Provider value={{ value: current, setValue, base, variant, panels, setPanels }}>
       <div className={cx("nv-tabs", className)} {...props} />
     </TabsCtx.Provider>
   );
@@ -94,7 +97,7 @@ export function TabsTrigger({ value, icon, className, children, ...props }: Comp
       role="tab"
       id={`${id}-tab`}
       aria-selected={selected}
-      aria-controls={`${id}-panel`}
+      aria-controls={selected && ctx.panels > 0 ? `${id}-panel` : undefined}
       tabIndex={selected ? 0 : -1}
       className={cx("nv-tabs__tab", className)}
       onClick={() => ctx.setValue(value)}
@@ -109,7 +112,14 @@ export function TabsTrigger({ value, icon, className, children, ...props }: Comp
 /** The content for one tab. Only the open panel is rendered. */
 export function TabsPanel({ value, className, ...props }: ComponentProps<"div"> & { value: string }) {
   const ctx = useTabs();
-  if (ctx.value !== value) return null;
+  const { setPanels } = ctx;
+  const open = ctx.value === value;
+  useIsoLayoutEffect(() => {
+    if (!open) return;
+    setPanels((n) => n + 1);
+    return () => setPanels((n) => n - 1);
+  }, [open, setPanels]);
+  if (!open) return null;
   const id = `${ctx.base}-${safe(value)}`;
   return <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab`} tabIndex={0} className={cx("nv-tabs__panel", className)} {...props} />;
 }

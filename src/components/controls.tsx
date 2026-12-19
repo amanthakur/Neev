@@ -424,7 +424,7 @@ export function Carousel({ children, label, perView = 1, className }: CarouselPr
         <Button size="icon-sm" icon="chevron-left" aria-label="Previous slide" disabled={index === 0} onClick={() => go(index - 1)} />
         <Button size="icon-sm" icon="chevron-right" aria-label="Next slide" disabled={index >= pages - 1} onClick={() => go(index + 1)} />
       </div>
-      <div ref={track} className="nv-carousel__track">
+      <div ref={track} className="nv-carousel__track" tabIndex={0} role="group" aria-label="Slides, scroll sideways">
         {slides.map((s, i) => (
           <div key={i} className="nv-carousel__slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`}>
             {s}
