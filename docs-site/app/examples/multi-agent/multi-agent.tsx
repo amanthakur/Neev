@@ -26,6 +26,7 @@ import {
   SearchField,
   Select,
   ThemeToggle,
+  Toaster,
   toast,
   type AgentProfile,
   type AgentProgressStep,
@@ -81,6 +82,34 @@ const load = (): { convos: Convo[]; roster: Record<string, AgentProfile> } | nul
     return null;
   }
 };
+
+// The file format for Export and Import. Swap load(), the save effect and these two for your own
+// API to keep chats on a server instead of in one browser.
+type ExportFile = { app: "neev-multi-agent"; version: 1; exported: string; convos: Convo[]; roster: Record<string, AgentProfile> };
+const isAgent = (a: unknown): a is AgentId => typeof a === "string" && a in ROSTER;
+function readExport(text: string): ExportFile | string {
+  let data: unknown;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    return "That file isn't readable. Choose a .json file made with Export chats.";
+  }
+  const d = data as Partial<ExportFile>;
+  if (!d || d.app !== "neev-multi-agent" || !Array.isArray(d.convos)) return "That file isn't a chats export from this example.";
+  const convos = d.convos.filter(
+    (c): c is Convo =>
+      !!c &&
+      typeof c.id === "string" &&
+      typeof c.title === "string" &&
+      Array.isArray(c.members) &&
+      c.members.length > 0 &&
+      c.members.every(isAgent) &&
+      Array.isArray(c.turns) &&
+      c.turns.every((t) => t && typeof t.id === "string" && (t.role === "user" || t.role === "assistant") && typeof t.content === "string"),
+  );
+  if (!convos.length) return "That file has no chats this example can open.";
+  return { app: "neev-multi-agent", version: 1, exported: String(d.exported ?? ""), convos, roster: d.roster && typeof d.roster === "object" ? d.roster : {} };
+}
 
 const tasks = (a: AgentTask["status"], b: AgentTask["status"], c: AgentTask["status"], r: Record<string, AgentProfile>): AgentTask[] => [
   { id: "t1", label: "Collect what sold best this year", status: a, owner: r.research.name },
@@ -184,6 +213,45 @@ export function MultiAgent() {
     else runDirect(convo.id, convo.members[0], ask);
   };
 
+  const fileInput = useRef<HTMLInputElement>(null);
+  const exportChats = () => {
+    const file: ExportFile = { app: "neev-multi-agent", version: 1, exported: new Date().toISOString(), convos, roster };
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(file, null, 2)], { type: "application/json" }));
+    const d = new Date();
+    a.download = `neev-chats-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast.success(`Exported ${convos.length} chat${convos.length === 1 ? "" : "s"}`);
+  };
+  const importChats = async (file?: File) => {
+    if (!file) return;
+    const result = readExport(await file.text());
+    if (typeof result === "string") return void toast.error(result);
+    const before = convos;
+    const taken = new Set(convos.map((c) => c.id));
+    // Skip chats that are already here unchanged, so importing the same file twice adds nothing.
+    const same = (a: Convo, b: Convo) => a.title === b.title && JSON.stringify(a.turns.map((t) => t.content)) === JSON.stringify(b.turns.map((t) => t.content));
+    const fresh = result.convos.filter((c) => !convos.some((x) => same(x, c)));
+    if (!fresh.length) return void toast("Those chats are already here");
+    const incoming = fresh.map((c) => ({
+      ...c,
+      id: taken.has(c.id) ? `${c.id}-${Date.now().toString(36)}` : c.id,
+      turns: c.turns.map((t) => (t.status === "streaming" ? { ...t, status: "stopped" as const } : t)),
+    }));
+    setConvos([...incoming, ...convos]);
+    setCurrentId(incoming[0].id);
+    setRun(IDLE);
+    const skipped = result.convos.length - incoming.length;
+    toast.success(`Added ${incoming.length} chat${incoming.length === 1 ? "" : "s"} from ${file.name}${skipped ? `. ${skipped} were already here` : ""}`, { action: { label: "Undo", onClick: () => setConvos(before) } });
+  };
+  const clearAll = () => {
+    const before = convos;
+    stop();
+    setConvos([]);
+    toast(`Cleared ${before.length} chat${before.length === 1 ? "" : "s"}`, { action: { label: "Undo", onClick: () => setConvos(before) } });
+  };
+
   const newChat = (members: AgentId[]) => {
     const id = `c-${Date.now()}`;
     setConvos((all) => [{ id, title: members.length > 1 ? "New group chat" : `Chat with ${roster[members[0]].name}`, members, turns: [], updated: Date.now() }, ...all]);
@@ -225,6 +293,33 @@ export function MultiAgent() {
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
+          <DropdownMenu>
+            <DropdownMenuTrigger size="icon-sm" variant="ghost" icon="more" aria-label="More chat actions" />
+            <DropdownMenuContent label="More chat actions" align="end">
+              <DropdownMenuItem icon="download" onSelect={exportChats} disabled={!convos.length}>
+                Export chats
+              </DropdownMenuItem>
+              <DropdownMenuItem icon="upload" onSelect={() => fileInput.current?.click()}>
+                Import chats…
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem icon="trash" tone="danger" onSelect={clearAll} disabled={!convos.length}>
+                Clear all chats
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+          <input
+            ref={fileInput}
+            type="file"
+            accept="application/json,.json"
+            className="nv-sr-only"
+            tabIndex={-1}
+            aria-hidden="true"
+            onChange={(e) => {
+              void importChats(e.target.files?.[0]);
+              e.target.value = "";
+            }}
+          />
         </div>
         <SearchField value={query} onChange={setQuery} label="Search chats" placeholder="Search chats" size="sm" />
         <ul className="ma__convos">
@@ -259,7 +354,9 @@ export function MultiAgent() {
             </li>
           ))}
         </ul>
-        <p className="ma__hint">Right-click a chat, or press Shift+F10, to pin, rename or delete it.</p>
+        <p className="ma__hint">
+          Right-click a chat, or press Shift+F10, to pin, rename or delete it. Chats are saved in this browser; use More chat actions to export them.
+        </p>
         <div className="ma__theme">
           <ThemeToggle />
         </div>
@@ -312,7 +409,10 @@ export function MultiAgent() {
         </main>
       ) : (
         <main className="ma__main ma__empty">
-          <p>No chats. Start one with the + button.</p>
+          <p>No chats yet. Start one with the + button, or import chats you exported before.</p>
+          <Button size="sm" icon="upload" onClick={() => fileInput.current?.click()}>
+            Import chats
+          </Button>
         </main>
       )}
 
@@ -343,6 +443,7 @@ export function MultiAgent() {
           </div>
         )}
       </Drawer>
+      <Toaster />
     </div>
   );
 }
