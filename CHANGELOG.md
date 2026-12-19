@@ -5,6 +5,20 @@ follow [Semantic Versioning](https://semver.org/). Pin a release with `npm insta
 
 ## Unreleased
 
+### Finished: testing, voice, account and chats
+
+- **Accessibility:** no axe issues on any of the 207 docs and example pages, in light and dark. Code colours,
+  the success colour (`--nv-success` is now `#177545`), progress dots and the stock range control were fixed.
+  The carousel track is focusable, and tabs only point at panels that exist.
+- **Tested in WebKit** (the engine family behind Safari) at phone and desktop widths, with keyboard-only walks
+  of the new pages.
+- **AgentCreator voice:** says when voices are loading, missing or don't match the language; lists the agent's
+  language first and reads the sample in it. New `onPreview` prop to use your own voice service.
+- **Account example:** change and crop a photo, add a real passkey with the browser's prompt, schedule account
+  deletion with typed confirmation and a way to cancel, live password strength, email change that waits for
+  confirmation, recovery codes you can download or renew. Saved in the browser, with a reset.
+- **Multi-agent example:** export chats to a file, import them back, clear all with undo. Its toasts now show.
+
 ### Added: agents, stocks and settings
 
 - **Agents:** AgentAvatar and AgentAvatarGroup (9 drawn shapes, 6 faces, 6 colours, thinking and speaking states),
