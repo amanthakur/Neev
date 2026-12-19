@@ -159,6 +159,9 @@ export type AgentCreatorProps = {
   languages?: [string, string][];
   /** Drop the header and edge, for a drawer or dialog that has its own title. */
   bare?: boolean;
+  /** Play the sample with your own voice service instead of the browser's voices.
+   *  Resolve when it finishes; stop playing when the signal aborts. */
+  onPreview?: (request: { agent: AgentProfile; text: string; lang: string; signal: AbortSignal }) => Promise<void> | void;
   className?: string;
 };
 
@@ -173,17 +176,47 @@ const LANGUAGES: [string, string][] = [
 ];
 const SPEEDS = ["0.75", "1", "1.25", "1.5"];
 
-function useVoices() {
-  const [voices, setVoices] = useState<string[]>([]);
+type VoiceInfo = { name: string; lang: string };
+type VoiceStatus = "unsupported" | "loading" | "ready" | "none";
+
+/** The browser's voices. Some browsers fill the list late, and some have none at all. */
+function useVoices(): { voices: VoiceInfo[]; status: VoiceStatus } {
+  const [state, setState] = useState<{ voices: VoiceInfo[]; status: VoiceStatus }>({ voices: [], status: "loading" });
   useEffect(() => {
-    if (typeof speechSynthesis === "undefined") return;
-    const read = () => setVoices([...new Set(speechSynthesis.getVoices().map((v) => v.name))].slice(0, 30));
+    if (typeof speechSynthesis === "undefined") {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setState({ voices: [], status: "unsupported" });
+      return;
+    }
+    const read = () => {
+      const seen = new Set<string>();
+      const voices = speechSynthesis
+        .getVoices()
+        .filter((v) => !seen.has(v.name) && seen.add(v.name))
+        .map((v) => ({ name: v.name, lang: v.lang }));
+      if (voices.length) setState({ voices, status: "ready" });
+    };
     read();
     speechSynthesis.addEventListener("voiceschanged", read);
-    return () => speechSynthesis.removeEventListener("voiceschanged", read);
+    // Give the browser a moment to load its voices before saying there are none.
+    const t = setTimeout(() => setState((s) => (s.voices.length ? s : { voices: [], status: "none" })), 2000);
+    return () => {
+      clearTimeout(t);
+      speechSynthesis.removeEventListener("voiceschanged", read);
+    };
   }, []);
-  return voices;
+  return state;
 }
+
+const SAMPLES: Record<string, (name: string) => string> = {
+  en: (n) => `Hi, I'm ${n}. Ask me anything and I'll get started.`,
+  hi: (n) => `नमस्ते, मैं ${n} हूँ। बताइए, मैं क्या करूँ?`,
+  es: (n) => `Hola, soy ${n}. Dime qué necesitas y empiezo.`,
+  fr: (n) => `Bonjour, je suis ${n}. Dites-moi ce dont vous avez besoin.`,
+  de: (n) => `Hallo, ich bin ${n}. Sag mir, was du brauchst.`,
+  ja: (n) => `こんにちは、${n}です。何をしましょうか。`,
+};
+const matches = (v: VoiceInfo, code: string) => v.lang.toLowerCase().split(/[-_]/)[0] === code;
 
 /** An agent's identity: face, name, role, language, voice and how it tells you a reply is ready.
  *  Fills the height of its parent, so it fits a side panel, a drawer or a dialog. */
@@ -191,29 +224,76 @@ const noSubscribe = () => () => {};
 const hasSpeech = () => "speechSynthesis" in window;
 const noSpeech = () => false;
 
-export function AgentCreator({ agent, onChange, onClose, title = "Agent", languages = LANGUAGES, bare, className }: AgentCreatorProps) {
+export function AgentCreator({ agent, onChange, onClose, title = "Agent", languages = LANGUAGES, bare, onPreview, className }: AgentCreatorProps) {
   const id = useId();
-  const voices = useVoices();
+  const { voices, status } = useVoices();
   const [playing, setPlaying] = useState(false);
+  const [abort, setAbort] = useState<AbortController | null>(null);
   const set = <K extends keyof AgentProfile>(key: K, value: AgentProfile[K]) => onChange({ ...agent, [key]: value });
-  const canSpeak = useSyncExternalStore(noSubscribe, hasSpeech, noSpeech);
+  const browserSpeech = useSyncExternalStore(noSubscribe, hasSpeech, noSpeech);
+
+  const lang = agent.language === "auto" ? "en" : agent.language;
+  const langName = languages.find(([c]) => c === lang)?.[1] ?? lang;
+  const fitting = voices.filter((v) => matches(v, lang));
+  const others = voices.filter((v) => !matches(v, lang));
+  const chosen = voices.find((v) => v.name === agent.voice);
+  const usesBrowser = !onPreview;
+  const canPlay = agent.voice !== "off" && (onPreview ? true : browserSpeech && status === "ready");
+  const text = (SAMPLES[lang] ?? SAMPLES.en)(agent.name || "your agent");
+
+  // Stop speaking if the panel closes mid-sample.
+  useEffect(() => () => {
+    if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
+  }, []);
 
   const stop = () => {
-    speechSynthesis.cancel();
+    abort?.abort();
+    if (usesBrowser && typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
     setPlaying(false);
   };
-  const preview = () => {
-    if (!canSpeak || agent.voice === "off") return;
+  const preview = async () => {
+    if (!canPlay) return;
+    if (onPreview) {
+      const ctrl = new AbortController();
+      setAbort(ctrl);
+      setPlaying(true);
+      try {
+        await onPreview({ agent, text, lang, signal: ctrl.signal });
+      } finally {
+        setPlaying(false);
+      }
+      return;
+    }
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(`Hi, I'm ${agent.name || "your agent"}. ${agent.label}.`);
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang;
     u.rate = agent.speed;
-    const v = speechSynthesis.getVoices().find((x) => x.name === agent.voice);
+    const all = speechSynthesis.getVoices();
+    // The chosen voice, or else the first one for the agent's language.
+    const v = all.find((x) => x.name === agent.voice) ?? all.find((x) => matches({ name: x.name, lang: x.lang }, lang));
     if (v) u.voice = v;
     u.onend = () => setPlaying(false);
     u.onerror = () => setPlaying(false);
     setPlaying(true);
     speechSynthesis.speak(u);
   };
+
+  const voiceHelp =
+    agent.voice === "off"
+      ? "Replies are shown as text only."
+      : onPreview
+        ? undefined
+        : !browserSpeech || status === "unsupported"
+          ? "This browser can't read text aloud. Replies are shown as text."
+          : status === "loading"
+            ? "Loading the voices on this device…"
+            : status === "none"
+              ? "This device has no voices installed. Add one in its speech settings, or choose No voice."
+              : chosen && !matches(chosen, lang)
+                ? `${chosen.name} isn't a ${langName} voice, so it may sound wrong.`
+                : !fitting.length
+                  ? `This device has no ${langName} voice, so the sample uses another one.`
+                  : undefined;
 
   const swatches = <T extends string>(key: "shape" | "expression" | "color", options: readonly T[], label: string, render: (o: T) => ReactNode) => (
     <fieldset className="nv-agent-creator__pick" data-kind={key}>
@@ -223,7 +303,7 @@ export function AgentCreator({ agent, onChange, onClose, title = "Agent", langua
           <label key={o} className="nv-agent-creator__option" title={o[0].toUpperCase() + o.slice(1)}>
             <input type="radio" name={`${id}-${key}`} value={o} checked={agent[key] === o} onChange={() => set(key, o as never)} className="nv-sr-only" />
             {render(o)}
-            <span className="nv-sr-only">{o}</span>
+            <span className="nv-sr-only">{o[0].toUpperCase() + o.slice(1)}</span>
           </label>
         ))}
       </div>
@@ -272,19 +352,37 @@ export function AgentCreator({ agent, onChange, onClose, title = "Agent", langua
           <div className="nv-agent-creator__field">
             <label htmlFor={`${id}-voice`}>Voice</label>
             <div className="nv-agent-creator__voice">
-              <Select id={`${id}-voice`} value={agent.voice} onChange={(e) => set("voice", e.target.value)}>
-                <option value="system">Device default</option>
-                {voices.map((v) => (
-                  <option key={v} value={v}>
-                    {v}
-                  </option>
-                ))}
+              <Select id={`${id}-voice`} value={agent.voice} onChange={(e) => set("voice", e.target.value)} aria-describedby={voiceHelp ? `${id}-voice-help` : undefined}>
+                <option value="system">{fitting.length ? `Best ${langName} voice` : "Device default"}</option>
+                {usesBrowser && fitting.length > 0 && (
+                  <optgroup label={`${langName} voices`}>
+                    {fitting.map((v) => (
+                      <option key={v.name} value={v.name}>
+                        {v.name}
+                      </option>
+                    ))}
+                  </optgroup>
+                )}
+                {usesBrowser && others.length > 0 && (
+                  <optgroup label="Other voices">
+                    {others.map((v) => (
+                      <option key={v.name} value={v.name}>
+                        {v.name}
+                      </option>
+                    ))}
+                  </optgroup>
+                )}
                 <option value="off">No voice</option>
               </Select>
-              <Button icon={playing ? "stop" : "play"} disabled={!canSpeak || agent.voice === "off"} onClick={playing ? stop : preview}>
+              <Button icon={playing ? "stop" : "play"} disabled={!playing && !canPlay} onClick={playing ? stop : preview}>
                 {playing ? "Stop" : "Play sample"}
               </Button>
             </div>
+            {voiceHelp && (
+              <p id={`${id}-voice-help`} className="nv-agent-creator__help" role="status">
+                {voiceHelp}
+              </p>
+            )}
           </div>
           <div className="nv-agent-creator__field">
             <span aria-hidden="true">Speaking speed</span>

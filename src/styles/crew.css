@@ -564,3 +564,8 @@
 .nv-agent-creator__head[hidden] {
   display: none;
 }
+.nv-agent-creator__help {
+  margin: 0;
+  color: var(--nv-ink-2);
+  font: var(--nv-font-body-sm);
+}

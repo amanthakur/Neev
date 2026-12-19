@@ -33,11 +33,35 @@ describe("AgentCreator", () => {
     await userEvent.type(screen.getByRole("textbox", { name: "Name" }), "Ira");
     expect(screen.getByRole("img", { name: "Ira" })).toBeInTheDocument();
     const shapes = screen.getByRole("group", { name: "Shape" });
-    await userEvent.click(within(shapes).getByRole("radio", { name: "petal" }));
-    expect(within(shapes).getByRole("radio", { name: "petal" })).toBeChecked();
+    await userEvent.click(within(shapes).getByRole("radio", { name: "Petal" }));
+    expect(within(shapes).getByRole("radio", { name: "Petal" })).toBeChecked();
     await userEvent.click(screen.getByRole("button", { name: "1.5×" }));
     expect(screen.getByRole("button", { name: "1.5×" })).toHaveAttribute("aria-pressed", "true");
     expect(await axeViolations(container)).toEqual([]);
+  });
+
+  it("says plainly when the browser can't speak", () => {
+    render(<Creator />);
+    expect(screen.getByText("This browser can't read text aloud. Replies are shown as text.")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Play sample" })).toBeDisabled();
+  });
+
+  it("plays the sample through your own voice service, in the agent's language, and stops it", async () => {
+    let signal: AbortSignal | undefined;
+    const onPreview = vi.fn((r: { text: string; lang: string; signal: AbortSignal }) => {
+      signal = r.signal;
+      return new Promise<void>((done) => r.signal.addEventListener("abort", () => done()));
+    });
+    function WithService() {
+      const [a, setA] = useState({ ...PROFILE, language: "hi" });
+      return <AgentCreator agent={a} onChange={setA} onPreview={onPreview} />;
+    }
+    render(<WithService />);
+    await userEvent.click(screen.getByRole("button", { name: "Play sample" }));
+    expect(onPreview).toHaveBeenCalledWith(expect.objectContaining({ lang: "hi", text: expect.stringContaining("Tara") }));
+    await userEvent.click(screen.getByRole("button", { name: "Stop" }));
+    expect(signal?.aborted).toBe(true);
+    expect(await screen.findByRole("button", { name: "Play sample" })).toBeEnabled();
   });
 });
 

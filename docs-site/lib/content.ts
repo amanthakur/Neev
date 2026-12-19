@@ -2296,8 +2296,13 @@ export const pages: DocPage[] = [
       { name: "title", type: "string", default: "Agent", description: "" },
       { name: "languages", type: "[code, label][]", description: "Replaces the built-in list." },
       { name: "bare", type: "boolean", description: "No header or border, for use inside a drawer or dialog." },
+      { name: "onPreview", type: "({ agent, text, lang, signal }) => Promise<void>", description: "Play the sample with your own voice service. Resolve when it ends; stop when the signal aborts." },
       className] }],
-    notes: ["Play sample uses the browser's own speech voices, so the list differs between browsers and some have none."],
+    notes: [
+      "Without onPreview, Play sample uses the voices on the person's device. Voices for the agent's language are listed first, and the sample is read in that language.",
+      "When a device has no voices, or none for the language, a line under Voice says so and what to do. The button is never silently dead.",
+      "For the same voice on every device, pass onPreview and play audio from your own text-to-speech service.",
+    ],
     accessibility: ["Shape, face and colour are radio groups you can move through with the arrow keys.", "Play sample turns into Stop while it speaks."],
   },
   {

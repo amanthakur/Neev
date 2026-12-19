@@ -67,40 +67,97 @@ const LANGUAGES = [
     ["ja", "Japanese"],
 ];
 const SPEEDS = ["0.75", "1", "1.25", "1.5"];
+/** The browser's voices. Some browsers fill the list late, and some have none at all. */
 function useVoices() {
-    const [voices, setVoices] = useState([]);
+    const [state, setState] = useState({ voices: [], status: "loading" });
     useEffect(() => {
-        if (typeof speechSynthesis === "undefined")
+        if (typeof speechSynthesis === "undefined") {
+            // eslint-disable-next-line react-hooks/set-state-in-effect
+            setState({ voices: [], status: "unsupported" });
             return;
-        const read = () => setVoices([...new Set(speechSynthesis.getVoices().map((v) => v.name))].slice(0, 30));
+        }
+        const read = () => {
+            const seen = new Set();
+            const voices = speechSynthesis
+                .getVoices()
+                .filter((v) => !seen.has(v.name) && seen.add(v.name))
+                .map((v) => ({ name: v.name, lang: v.lang }));
+            if (voices.length)
+                setState({ voices, status: "ready" });
+        };
         read();
         speechSynthesis.addEventListener("voiceschanged", read);
-        return () => speechSynthesis.removeEventListener("voiceschanged", read);
+        // Give the browser a moment to load its voices before saying there are none.
+        const t = setTimeout(() => setState((s) => (s.voices.length ? s : { voices: [], status: "none" })), 2000);
+        return () => {
+            clearTimeout(t);
+            speechSynthesis.removeEventListener("voiceschanged", read);
+        };
     }, []);
-    return voices;
+    return state;
 }
+const SAMPLES = {
+    en: (n) => `Hi, I'm ${n}. Ask me anything and I'll get started.`,
+    hi: (n) => `नमस्ते, मैं ${n} हूँ। बताइए, मैं क्या करूँ?`,
+    es: (n) => `Hola, soy ${n}. Dime qué necesitas y empiezo.`,
+    fr: (n) => `Bonjour, je suis ${n}. Dites-moi ce dont vous avez besoin.`,
+    de: (n) => `Hallo, ich bin ${n}. Sag mir, was du brauchst.`,
+    ja: (n) => `こんにちは、${n}です。何をしましょうか。`,
+};
+const matches = (v, code) => v.lang.toLowerCase().split(/[-_]/)[0] === code;
 /** An agent's identity: face, name, role, language, voice and how it tells you a reply is ready.
  *  Fills the height of its parent, so it fits a side panel, a drawer or a dialog. */
 const noSubscribe = () => () => { };
 const hasSpeech = () => "speechSynthesis" in window;
 const noSpeech = () => false;
-export function AgentCreator({ agent, onChange, onClose, title = "Agent", languages = LANGUAGES, bare, className }) {
+export function AgentCreator({ agent, onChange, onClose, title = "Agent", languages = LANGUAGES, bare, onPreview, className }) {
     const id = useId();
-    const voices = useVoices();
+    const { voices, status } = useVoices();
     const [playing, setPlaying] = useState(false);
+    const [abort, setAbort] = useState(null);
     const set = (key, value) => onChange({ ...agent, [key]: value });
-    const canSpeak = useSyncExternalStore(noSubscribe, hasSpeech, noSpeech);
+    const browserSpeech = useSyncExternalStore(noSubscribe, hasSpeech, noSpeech);
+    const lang = agent.language === "auto" ? "en" : agent.language;
+    const langName = languages.find(([c]) => c === lang)?.[1] ?? lang;
+    const fitting = voices.filter((v) => matches(v, lang));
+    const others = voices.filter((v) => !matches(v, lang));
+    const chosen = voices.find((v) => v.name === agent.voice);
+    const usesBrowser = !onPreview;
+    const canPlay = agent.voice !== "off" && (onPreview ? true : browserSpeech && status === "ready");
+    const text = (SAMPLES[lang] ?? SAMPLES.en)(agent.name || "your agent");
+    // Stop speaking if the panel closes mid-sample.
+    useEffect(() => () => {
+        if (typeof speechSynthesis !== "undefined")
+            speechSynthesis.cancel();
+    }, []);
     const stop = () => {
-        speechSynthesis.cancel();
+        abort?.abort();
+        if (usesBrowser && typeof speechSynthesis !== "undefined")
+            speechSynthesis.cancel();
         setPlaying(false);
     };
-    const preview = () => {
-        if (!canSpeak || agent.voice === "off")
+    const preview = async () => {
+        if (!canPlay)
             return;
+        if (onPreview) {
+            const ctrl = new AbortController();
+            setAbort(ctrl);
+            setPlaying(true);
+            try {
+                await onPreview({ agent, text, lang, signal: ctrl.signal });
+            }
+            finally {
+                setPlaying(false);
+            }
+            return;
+        }
         speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(`Hi, I'm ${agent.name || "your agent"}. ${agent.label}.`);
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = lang;
         u.rate = agent.speed;
-        const v = speechSynthesis.getVoices().find((x) => x.name === agent.voice);
+        const all = speechSynthesis.getVoices();
+        // The chosen voice, or else the first one for the agent's language.
+        const v = all.find((x) => x.name === agent.voice) ?? all.find((x) => matches({ name: x.name, lang: x.lang }, lang));
         if (v)
             u.voice = v;
         u.onend = () => setPlaying(false);
@@ -108,8 +165,23 @@ export function AgentCreator({ agent, onChange, onClose, title = "Agent", langua
         setPlaying(true);
         speechSynthesis.speak(u);
     };
-    const swatches = (key, options, label, render) => (_jsxs("fieldset", { className: "nv-agent-creator__pick", "data-kind": key, children: [_jsx("legend", { children: label }), _jsx("div", { className: "nv-agent-creator__options", children: options.map((o) => (_jsxs("label", { className: "nv-agent-creator__option", title: o[0].toUpperCase() + o.slice(1), children: [_jsx("input", { type: "radio", name: `${id}-${key}`, value: o, checked: agent[key] === o, onChange: () => set(key, o), className: "nv-sr-only" }), render(o), _jsx("span", { className: "nv-sr-only", children: o })] }, o))) })] }));
-    return (_jsxs("section", { className: cx("nv-agent-creator", className), "aria-labelledby": bare ? undefined : `${id}-title`, "aria-label": bare ? title : undefined, "data-bare": bare || undefined, children: [_jsxs("header", { className: "nv-agent-creator__head", hidden: bare, children: [_jsx("h2", { id: `${id}-title`, children: title }), onClose && _jsx(Button, { size: "icon-sm", variant: "ghost", icon: "close", "aria-label": "Close", onClick: onClose })] }), _jsxs("div", { className: "nv-agent-creator__body", children: [_jsxs("div", { className: "nv-agent-creator__hero", children: [_jsx(AgentAvatar, { name: agent.name || "New agent", shape: agent.shape, expression: agent.expression, color: agent.color, size: "xl", state: playing ? "speaking" : "idle" }), _jsx("p", { className: "nv-agent-creator__name", children: agent.name || "New agent" }), agent.label && _jsx("p", { className: "nv-agent-creator__label", children: agent.label })] }), swatches("shape", AGENT_SHAPES, "Shape", (o) => _jsx(AgentAvatar, { name: o, shape: o, expression: agent.expression, color: agent.color, size: "sm", decorative: true })), swatches("expression", AGENT_EXPRESSIONS, "Expression", (o) => _jsx(AgentAvatar, { name: o, shape: agent.shape, expression: o, color: agent.color, size: "sm", decorative: true })), swatches("color", AGENT_COLORS, "Colour", (o) => _jsx("span", { className: "nv-agent-creator__dot", "data-color": o, "aria-hidden": "true" })), _jsxs("div", { className: "nv-agent-creator__fields", children: [_jsxs("label", { className: "nv-agent-creator__field", children: [_jsx("span", { children: "Name" }), _jsx(Input, { value: agent.name, onChange: (e) => set("name", e.target.value), maxLength: 40 })] }), _jsxs("label", { className: "nv-agent-creator__field", children: [_jsx("span", { children: "Role" }), _jsx(Input, { value: agent.label, onChange: (e) => set("label", e.target.value), placeholder: "Cloud engineer", maxLength: 40 })] }), _jsxs("label", { className: "nv-agent-creator__field", children: [_jsx("span", { children: "What it helps with" }), _jsx(Textarea, { rows: 3, value: agent.description, onChange: (e) => set("description", e.target.value), maxLength: 280 })] }), _jsxs("label", { className: "nv-agent-creator__field", children: [_jsx("span", { children: "Language" }), _jsx(Select, { value: agent.language, onChange: (e) => set("language", e.target.value), children: languages.map(([code, name]) => (_jsx("option", { value: code, children: name }, code))) })] }), _jsxs("div", { className: "nv-agent-creator__field", children: [_jsx("label", { htmlFor: `${id}-voice`, children: "Voice" }), _jsxs("div", { className: "nv-agent-creator__voice", children: [_jsxs(Select, { id: `${id}-voice`, value: agent.voice, onChange: (e) => set("voice", e.target.value), children: [_jsx("option", { value: "system", children: "Device default" }), voices.map((v) => (_jsx("option", { value: v, children: v }, v))), _jsx("option", { value: "off", children: "No voice" })] }), _jsx(Button, { icon: playing ? "stop" : "play", disabled: !canSpeak || agent.voice === "off", onClick: playing ? stop : preview, children: playing ? "Stop" : "Play sample" })] })] }), _jsxs("div", { className: "nv-agent-creator__field", children: [_jsx("span", { "aria-hidden": "true", children: "Speaking speed" }), _jsx(SegmentedControl, { label: "Speaking speed", fullWidth: true, value: String(agent.speed), onValueChange: (v) => set("speed", Number(v)), options: SPEEDS.map((v) => ({ value: v, label: `${v}×` })) })] }), _jsx(Switch, { label: "Tell me when a reply is ready", checked: agent.notify, onCheckedChange: (v) => set("notify", v) })] })] })] }));
+    const voiceHelp = agent.voice === "off"
+        ? "Replies are shown as text only."
+        : onPreview
+            ? undefined
+            : !browserSpeech || status === "unsupported"
+                ? "This browser can't read text aloud. Replies are shown as text."
+                : status === "loading"
+                    ? "Loading the voices on this device…"
+                    : status === "none"
+                        ? "This device has no voices installed. Add one in its speech settings, or choose No voice."
+                        : chosen && !matches(chosen, lang)
+                            ? `${chosen.name} isn't a ${langName} voice, so it may sound wrong.`
+                            : !fitting.length
+                                ? `This device has no ${langName} voice, so the sample uses another one.`
+                                : undefined;
+    const swatches = (key, options, label, render) => (_jsxs("fieldset", { className: "nv-agent-creator__pick", "data-kind": key, children: [_jsx("legend", { children: label }), _jsx("div", { className: "nv-agent-creator__options", children: options.map((o) => (_jsxs("label", { className: "nv-agent-creator__option", title: o[0].toUpperCase() + o.slice(1), children: [_jsx("input", { type: "radio", name: `${id}-${key}`, value: o, checked: agent[key] === o, onChange: () => set(key, o), className: "nv-sr-only" }), render(o), _jsx("span", { className: "nv-sr-only", children: o[0].toUpperCase() + o.slice(1) })] }, o))) })] }));
+    return (_jsxs("section", { className: cx("nv-agent-creator", className), "aria-labelledby": bare ? undefined : `${id}-title`, "aria-label": bare ? title : undefined, "data-bare": bare || undefined, children: [_jsxs("header", { className: "nv-agent-creator__head", hidden: bare, children: [_jsx("h2", { id: `${id}-title`, children: title }), onClose && _jsx(Button, { size: "icon-sm", variant: "ghost", icon: "close", "aria-label": "Close", onClick: onClose })] }), _jsxs("div", { className: "nv-agent-creator__body", children: [_jsxs("div", { className: "nv-agent-creator__hero", children: [_jsx(AgentAvatar, { name: agent.name || "New agent", shape: agent.shape, expression: agent.expression, color: agent.color, size: "xl", state: playing ? "speaking" : "idle" }), _jsx("p", { className: "nv-agent-creator__name", children: agent.name || "New agent" }), agent.label && _jsx("p", { className: "nv-agent-creator__label", children: agent.label })] }), swatches("shape", AGENT_SHAPES, "Shape", (o) => _jsx(AgentAvatar, { name: o, shape: o, expression: agent.expression, color: agent.color, size: "sm", decorative: true })), swatches("expression", AGENT_EXPRESSIONS, "Expression", (o) => _jsx(AgentAvatar, { name: o, shape: agent.shape, expression: o, color: agent.color, size: "sm", decorative: true })), swatches("color", AGENT_COLORS, "Colour", (o) => _jsx("span", { className: "nv-agent-creator__dot", "data-color": o, "aria-hidden": "true" })), _jsxs("div", { className: "nv-agent-creator__fields", children: [_jsxs("label", { className: "nv-agent-creator__field", children: [_jsx("span", { children: "Name" }), _jsx(Input, { value: agent.name, onChange: (e) => set("name", e.target.value), maxLength: 40 })] }), _jsxs("label", { className: "nv-agent-creator__field", children: [_jsx("span", { children: "Role" }), _jsx(Input, { value: agent.label, onChange: (e) => set("label", e.target.value), placeholder: "Cloud engineer", maxLength: 40 })] }), _jsxs("label", { className: "nv-agent-creator__field", children: [_jsx("span", { children: "What it helps with" }), _jsx(Textarea, { rows: 3, value: agent.description, onChange: (e) => set("description", e.target.value), maxLength: 280 })] }), _jsxs("label", { className: "nv-agent-creator__field", children: [_jsx("span", { children: "Language" }), _jsx(Select, { value: agent.language, onChange: (e) => set("language", e.target.value), children: languages.map(([code, name]) => (_jsx("option", { value: code, children: name }, code))) })] }), _jsxs("div", { className: "nv-agent-creator__field", children: [_jsx("label", { htmlFor: `${id}-voice`, children: "Voice" }), _jsxs("div", { className: "nv-agent-creator__voice", children: [_jsxs(Select, { id: `${id}-voice`, value: agent.voice, onChange: (e) => set("voice", e.target.value), "aria-describedby": voiceHelp ? `${id}-voice-help` : undefined, children: [_jsx("option", { value: "system", children: fitting.length ? `Best ${langName} voice` : "Device default" }), usesBrowser && fitting.length > 0 && (_jsx("optgroup", { label: `${langName} voices`, children: fitting.map((v) => (_jsx("option", { value: v.name, children: v.name }, v.name))) })), usesBrowser && others.length > 0 && (_jsx("optgroup", { label: "Other voices", children: others.map((v) => (_jsx("option", { value: v.name, children: v.name }, v.name))) })), _jsx("option", { value: "off", children: "No voice" })] }), _jsx(Button, { icon: playing ? "stop" : "play", disabled: !playing && !canPlay, onClick: playing ? stop : preview, children: playing ? "Stop" : "Play sample" })] }), voiceHelp && (_jsx("p", { id: `${id}-voice-help`, className: "nv-agent-creator__help", role: "status", children: voiceHelp }))] }), _jsxs("div", { className: "nv-agent-creator__field", children: [_jsx("span", { "aria-hidden": "true", children: "Speaking speed" }), _jsx(SegmentedControl, { label: "Speaking speed", fullWidth: true, value: String(agent.speed), onValueChange: (v) => set("speed", Number(v)), options: SPEEDS.map((v) => ({ value: v, label: `${v}×` })) })] }), _jsx(Switch, { label: "Tell me when a reply is ready", checked: agent.notify, onCheckedChange: (v) => set("notify", v) })] })] })] }));
 }
 export const formatTokens = (n) => n >= 1_000_000 ? `${+(n / 1_000_000).toFixed(n % 1_000_000 ? 1 : 0)}M` : n >= 1000 ? `${+(n / 1000).toFixed(n % 1000 && n < 100_000 ? 1 : 0)}k` : String(n);
 const tint = (i) => `color-mix(in srgb, var(--nv-accent) ${100 - i * 13}%, var(--nv-surface))`;

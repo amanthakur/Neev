@@ -61,9 +61,17 @@ export type AgentCreatorProps = {
     languages?: [string, string][];
     /** Drop the header and edge, for a drawer or dialog that has its own title. */
     bare?: boolean;
+    /** Play the sample with your own voice service instead of the browser's voices.
+     *  Resolve when it finishes; stop playing when the signal aborts. */
+    onPreview?: (request: {
+        agent: AgentProfile;
+        text: string;
+        lang: string;
+        signal: AbortSignal;
+    }) => Promise<void> | void;
     className?: string;
 };
-export declare function AgentCreator({ agent, onChange, onClose, title, languages, bare, className }: AgentCreatorProps): import("react").JSX.Element;
+export declare function AgentCreator({ agent, onChange, onClose, title, languages, bare, onPreview, className }: AgentCreatorProps): import("react").JSX.Element;
 export type ContextSegment = {
     label: string;
     tokens: number;
