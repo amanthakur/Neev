@@ -5,6 +5,17 @@ follow [Semantic Versioning](https://semver.org/). Pin a release with `npm insta
 
 ## Unreleased
 
+### Added: sign-in parts and four sign-in examples
+
+- `PasswordInput` (Show/Hide, the right autocomplete), `PasswordStrength` with `scorePassword`, and `ResendCode`
+  (wait, then send a new code).
+- Four examples, each with every step: sign in, sign up, a code by email, forgot password, a new password and done.
+  Every step has its own address, so Back and links work.
+  - **Ask Neev** (AI): a story panel in the AI gradient beside the sign-in card.
+  - **Neev Labs** (AI, developers): providers first, and a diagram of agents in three slides.
+  - **Sign up to continue** (AI, passwordless): appears over the app only when someone tries to send.
+  - **Neev Books** (a simple business app): the same flow with a teal panel that shows invoicing at work.
+
 ### Added: brand roles, the colour wheel and 546 palette colours
 
 - **Brand roles:** `--nv-primary` (purple), `--nv-secondary` (indigo) and `--nv-tertiary` (pink), each with `on-`,

@@ -66,7 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 | --- | --- |
 | Foundations | Tokens for colour, type (7 headings, 3 body sizes, metrics, code), spacing (2–80px and negatives), five control sizes (24–48px), radius, borders, elevation surfaces, shadows, layers, motion and breakpoints, with a guideline page for each |
 | Primitives | Box, Stack, Inline, Flex, Grid and GridItem, Bleed, Text, Heading, MetricText, Pressable, Link, FocusRing, VisuallyHidden, Portal, Show and Hide, useBreakpoint, useMediaQuery |
-| Forms and inputs | Button (5 sizes), ButtonGroup, SegmentedControl, CopyButton, Input, Textarea, Select, Combobox (search, groups, multi-select), Checkbox, RadioGroup, Switch, Range, Calendar, DatePicker, TimePicker, DateTimePicker, InlineEdit, CodeInput, Rating, FileUploader, FilterBar, SelectPanel, TokenInput, FormLayout and Field, ThemeToggle, NumberField, SearchField, ColorPicker, ChipGroup, CloseButton, SocialButton, NotificationMatrix |
+| Forms and inputs | Button (5 sizes), ButtonGroup, SegmentedControl, CopyButton, Input, Textarea, Select, Combobox (search, groups, multi-select), Checkbox, RadioGroup, Switch, Range, Calendar, DatePicker, TimePicker, DateTimePicker, InlineEdit, CodeInput, Rating, FileUploader, FilterBar, SelectPanel, TokenInput, FormLayout and Field, ThemeToggle, NumberField, SearchField, ColorPicker, ChipGroup, CloseButton, SocialButton, NotificationMatrix, PasswordInput, PasswordStrength, ResendCode |
 | Images and icons | Avatar, AvatarGroup, Image, Tile, ObjectIcon, FeaturedIcon, Icon (85 icons) |
 | Labels | Badge (dot, avatar, removable), BadgeGroup, CounterLabel, KeybindingHint, Lozenge, Tag and TagGroup, DateLabel |
 | Layout | SidebarLayout, TopBar, Page, PageHeader, SectionHeader, Panel, Card, Divider, Details (accordion), ActionBar, Carousel |
@@ -88,7 +88,9 @@ The dashboard's source is in
 [`docs-site/app/examples/dashboard`](docs-site/app/examples/dashboard): copy the folder into your app to start from it.
 
 More examples: a [multi-agent chat](https://amanthakur.github.io/Neev/examples/multi-agent/), a
-[stocks chat](https://amanthakur.github.io/Neev/examples/stocks-chat/), and settings pages for
+[stocks chat](https://amanthakur.github.io/Neev/examples/stocks-chat/), and sign-in examples for
+[AI products](https://amanthakur.github.io/Neev/examples/ask-neev/) and
+[simple apps](https://amanthakur.github.io/Neev/examples/neev-books/), and settings pages for
 [notifications](https://amanthakur.github.io/Neev/examples/notification-settings/) and your
 [account](https://amanthakur.github.io/Neev/examples/account/). All data in them is made up.
 
