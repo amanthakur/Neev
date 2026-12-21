@@ -2893,6 +2893,38 @@ export const pages: DocPage[] = [
     notes: ["Follow each provider's brand rules for the mark, its colours and the wording. Some require their own button."],
   },
   {
+    slug: "password-input",
+    title: "Password input",
+    group: "Forms and inputs",
+    description: "A password field with a Show button, a live strength meter for new passwords, and a wait-then-resend link for codes.",
+    imports: ["PasswordInput", "PasswordStrength", "ResendCode", "scorePassword"],
+    props: [
+      { component: "PasswordInput", extends: "input", rows: [
+        { name: "autoComplete", type: '"current-password" | "new-password"', default: '"current-password"', description: "Tells password managers whether to fill or to suggest." },
+        { name: "icon", type: "IconName", description: "An icon at the start, such as lock." },
+        { name: "size", type: "xs | sm | md | lg | xl", description: "" },
+        className] },
+      { component: "PasswordStrength", rows: [
+        { name: "value", type: "string", description: "Required. The password being typed." },
+        { name: "avoid", type: "string[]", description: "Words it shouldn't contain, like the person's name and email." },
+        { name: "minLength", type: "number", default: "12", description: "" },
+        { name: "id", type: "string", description: "Point the field's aria-describedby here." },
+        className] },
+      { component: "ResendCode", rows: [
+        { name: "onResend", type: "() => void | Promise<void>", description: "Required. Send a new code." },
+        { name: "seconds", type: "number", default: "30", description: "How long to wait before another code can be sent." },
+        { name: "destination", type: "string", default: '"you"', description: "Where the code went, said after it's sent." },
+        className] },
+    ],
+    notes: [
+      "Never prefill a password field. Use current-password when signing in and new-password when choosing one, so password managers do the right thing.",
+      "scorePassword guides people as they type. Your server should still reject passwords found in known leaks.",
+      "Pair ResendCode with CodeInput, which already asks the device to fill codes from texts and emails.",
+      "See all four sign-in examples: Ask Neev, Neev Labs, Sign up to continue and Neev Books.",
+    ],
+    accessibility: ["The Show button is named \"Show password\" or \"Hide password\" and points at its field.", "The strength is a meter with its level in words, never colour alone.", "ResendCode announces when a new code is sent; the countdown itself isn't read out every second."],
+  },
+  {
     slug: "composer-panel",
     title: "Composer panel and tools",
     group: "AI",

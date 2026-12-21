@@ -76,3 +76,4 @@ export { SettingsModal, EventCalendar, DataGrid, SocialButton, ComposerPanel, Mo
 export { AgentAvatar, AgentAvatarGroup, AgentCreator, AgentLimitsCard, AgentThinking, formatTokens, AGENT_SHAPES, AGENT_EXPRESSIONS, AGENT_COLORS } from "./ai/crew.js";
 export { StockCompareCard, Watchlist, MarketSummary, TickerMark } from "./ai/markets.js";
 export { NotificationMatrix } from "./components/notification-matrix.js";
+export { PasswordInput, PasswordStrength, ResendCode, scorePassword } from "./components/auth.js";
