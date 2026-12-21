@@ -69,6 +69,13 @@ const PAIRS: [string, string, number][] = [
   ["ink", "overlay-hover", 4.5],
   ["ink", "raised-hover", 4.5],
   ["accent", "surface-overlay", 4.5],
+  ...(["primary", "secondary", "tertiary"] as const).flatMap((r): [string, string, number][] => [
+    [`on-${r}`, r, 4.5],
+    [`on-${r}`, `${r}-hover`, 4.5],
+    [`on-${r}-container`, `${r}-container`, 4.5],
+    [r, "bg", 4.5],
+    [r, "surface", 4.5],
+  ]),
 ];
 
 describe("tokens", () => {

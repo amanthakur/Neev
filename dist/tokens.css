@@ -681,6 +681,21 @@
     --nv-bp-md: 900px;
     --nv-bp-lg: 1200px;
     --nv-bp-xl: 1440px;
+    --nv-primary: #7a3fb8;
+    --nv-on-primary: #ffffff;
+    --nv-primary-hover: #6d35a6;
+    --nv-primary-container: #efe6ff;
+    --nv-on-primary-container: #4a1f75;
+    --nv-secondary: #4752b6;
+    --nv-on-secondary: #ffffff;
+    --nv-secondary-hover: #3e48a5;
+    --nv-secondary-container: #e5eaff;
+    --nv-on-secondary-container: #293077;
+    --nv-tertiary: #9a2d69;
+    --nv-on-tertiary: #ffffff;
+    --nv-tertiary-hover: #8b255d;
+    --nv-tertiary-container: #ffe2ee;
+    --nv-on-tertiary-container: #631541;
     --nv-bg: #fafafa;
     --nv-surface: #ffffff;
     --nv-surface-2: #f3f3f3;
@@ -750,6 +765,21 @@
   .dark,
   [data-theme="dark"] {
     color-scheme: dark;
+    --nv-primary: #d0afff;
+    --nv-on-primary: #1c0433;
+    --nv-primary-hover: #d9bfff;
+    --nv-primary-container: #552584;
+    --nv-on-primary-container: #efe6ff;
+    --nv-secondary: #aebdff;
+    --nv-on-secondary: #0b0d34;
+    --nv-secondary-hover: #bdcaff;
+    --nv-secondary-container: #2f3786;
+    --nv-on-secondary-container: #e5eaff;
+    --nv-tertiary: #fca3cd;
+    --nv-on-tertiary: #2a0218;
+    --nv-tertiary-hover: #feb5d6;
+    --nv-tertiary-container: #6f1949;
+    --nv-on-tertiary-container: #ffe2ee;
     --nv-bg: #141414;
     --nv-surface: #1e1e1e;
     --nv-surface-2: #2a2a2a;
@@ -820,6 +850,21 @@
   @media (prefers-color-scheme: dark) {
     :root:not(.light):not([data-theme="light"]) {
       color-scheme: dark;
+      --nv-primary: #d0afff;
+      --nv-on-primary: #1c0433;
+      --nv-primary-hover: #d9bfff;
+      --nv-primary-container: #552584;
+      --nv-on-primary-container: #efe6ff;
+      --nv-secondary: #aebdff;
+      --nv-on-secondary: #0b0d34;
+      --nv-secondary-hover: #bdcaff;
+      --nv-secondary-container: #2f3786;
+      --nv-on-secondary-container: #e5eaff;
+      --nv-tertiary: #fca3cd;
+      --nv-on-tertiary: #2a0218;
+      --nv-tertiary-hover: #feb5d6;
+      --nv-tertiary-container: #6f1949;
+      --nv-on-tertiary-container: #ffe2ee;
       --nv-bg: #141414;
       --nv-surface: #1e1e1e;
       --nv-surface-2: #2a2a2a;

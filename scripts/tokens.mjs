@@ -1,8 +1,35 @@
 // Neev's design tokens. scripts/build.mjs turns this file into dist/tokens.css; the tests check the
 // contrast of every pair that is used for text, controls or charts. Names follow the portfolio's
 // design system (https://www.amanux.online/design-system/), with an --nv- prefix.
+import { palette as p } from "./palette.mjs";
+
+// Brand roles. Primary is Neev's purple, secondary its indigo, tertiary the pink at the end of the
+// AI gradient. Each role has a strong colour, text on it, a soft container, text in the container,
+// and a hover. Light mode uses dark shades; dark mode uses light shades on deep containers.
+const ROLES = { primary: "purple", secondary: "indigo", tertiary: "pink" };
+const roles = (mode) =>
+  Object.fromEntries(
+    Object.entries(ROLES).flatMap(([role, f]) =>
+      mode === "light"
+        ? [
+            [role, p[f][700]],
+            [`on-${role}`, "#ffffff"],
+            [`${role}-hover`, p[f][750]],
+            [`${role}-container`, p[f][100]],
+            [`on-${role}-container`, p[f][900]],
+          ]
+        : [
+            [role, p[f][300]],
+            [`on-${role}`, p[f][975]],
+            [`${role}-hover`, p[f][250]],
+            [`${role}-container`, p[f][850]],
+            [`on-${role}-container`, p[f][100]],
+          ],
+    ),
+  );
 
 export const light = {
+  ...roles("light"),
   bg: "#fafafa", // the page
   surface: "#ffffff", // cards, panels, menus
   "surface-2": "#f3f3f3", // tracks, quiet fills
@@ -82,6 +109,7 @@ export const light = {
 };
 
 export const dark = {
+  ...roles("dark"),
   bg: "#141414",
   surface: "#1e1e1e",
   "surface-2": "#2a2a2a",
