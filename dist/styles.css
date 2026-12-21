@@ -13148,6 +13148,382 @@ button.nv-dots__dot:focus-visible {
   }
 }
 
+/* voice.css */
+/* ---------- Voice orb: the agent's presence. Its motion says who is talking. ---------- */
+.nv-orb {
+  --orb: 12.5rem;
+  display: inline-grid;
+  justify-items: center;
+  gap: var(--nv-space-s);
+}
+.nv-orb[data-size="sm"] {
+  --orb: 4rem;
+}
+.nv-orb[data-size="md"] {
+  --orb: 7.5rem;
+}
+.nv-orb[data-size="xl"] {
+  --orb: 17.5rem;
+}
+.nv-orb__body {
+  --lvl: 0;
+  position: relative;
+  width: var(--orb);
+  height: var(--orb);
+  border-radius: 50%;
+  isolation: isolate;
+}
+.nv-orb__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in oklab, var(--nv-ai-from) 50%, transparent);
+  opacity: 0.35;
+  transform: scale(calc(1 + var(--lvl) * 0.22));
+}
+.nv-orb__blob {
+  position: absolute;
+  inset: 14%;
+  border-radius: 46% 54% 52% 48% / 48% 46% 54% 52%;
+  filter: blur(calc(var(--orb) * 0.025));
+  transform: scale(calc(1 + var(--lvl) * 0.16));
+}
+.nv-orb__blob--a {
+  background: radial-gradient(circle at 35% 35%, var(--nv-ai-from), transparent 70%);
+}
+.nv-orb__blob--b {
+  inset: 18%;
+  background: radial-gradient(circle at 65% 40%, var(--nv-ai-to), transparent 70%);
+}
+.nv-orb__blob--c {
+  inset: 20%;
+  background: radial-gradient(circle at 50% 70%, var(--nv-indigo-400), transparent 70%);
+}
+.nv-orb__shine {
+  position: absolute;
+  inset: 22% 30% 52% 26%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 255 255 / 0.55), transparent 70%);
+  filter: blur(calc(var(--orb) * 0.02));
+}
+.nv-orb__label {
+  margin: 0;
+  color: var(--nv-ink-2);
+  font: 500 var(--nv-text-md) / 1.2 var(--nv-font-sans);
+}
+.nv-orb[data-state="muted"] .nv-orb__body,
+.nv-orb[data-state="off"] .nv-orb__body {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+.nv-orb[data-state="off"] .nv-orb__body {
+  opacity: 0.35;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nv-orb:not([data-reduced]) .nv-orb__blob--a {
+    animation: nv-orb-morph 9s ease-in-out infinite;
+  }
+  .nv-orb:not([data-reduced]) .nv-orb__blob--b {
+    animation: nv-orb-morph 11s ease-in-out infinite reverse;
+  }
+  .nv-orb:not([data-reduced]) .nv-orb__blob--c {
+    animation: nv-orb-morph 13s ease-in-out infinite;
+  }
+  .nv-orb:not([data-reduced])[data-state="idle"] .nv-orb__body {
+    animation: nv-orb-breathe 5s ease-in-out infinite;
+  }
+  .nv-orb:not([data-reduced])[data-state="listening"] .nv-orb__ring {
+    opacity: calc(0.25 + var(--lvl) * 0.75);
+  }
+  .nv-orb:not([data-reduced])[data-state="listening"] .nv-orb__blob {
+    animation-duration: 4s;
+  }
+  .nv-orb:not([data-reduced])[data-state="thinking"] .nv-orb__ring {
+    border-color: transparent;
+    background: conic-gradient(from 0deg, transparent 0 65%, var(--nv-ai-from), var(--nv-ai-to)) border-box;
+    mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+    opacity: 0.9;
+    animation: nv-orb-spin 1.6s linear infinite;
+  }
+  .nv-orb:not([data-reduced])[data-state="thinking"] .nv-orb__blob {
+    animation-duration: 3s;
+    scale: 0.92;
+  }
+  .nv-orb:not([data-reduced])[data-state="speaking"] .nv-orb__blob {
+    transform: scale(calc(1 + var(--lvl) * 0.3));
+  }
+}
+@keyframes nv-orb-morph {
+  0%,
+  100% {
+    border-radius: 46% 54% 52% 48% / 48% 46% 54% 52%;
+    rotate: 0deg;
+  }
+  33% {
+    border-radius: 56% 44% 42% 58% / 52% 58% 42% 48%;
+  }
+  66% {
+    border-radius: 42% 58% 56% 44% / 44% 50% 50% 56%;
+    rotate: 120deg;
+  }
+}
+@keyframes nv-orb-breathe {
+  50% {
+    scale: 1.035;
+  }
+}
+@keyframes nv-orb-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+/* Reduced motion: a calm ring whose thickness shows the state, and the state in words. */
+.nv-orb[data-reduced][data-state="listening"] .nv-orb__ring,
+.nv-orb[data-reduced][data-state="speaking"] .nv-orb__ring {
+  border-width: 4px;
+  opacity: 0.8;
+  transform: none;
+}
+.nv-orb[data-reduced] .nv-orb__blob {
+  transform: none;
+}
+
+/* ---------- Waveform ---------- */
+.nv-wave {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  height: 2rem;
+  color: var(--nv-accent);
+}
+.nv-wave--live {
+  display: block;
+  width: 100%;
+}
+.nv-wave__bar {
+  flex: 1;
+  min-width: 1px;
+  border-radius: var(--nv-radius-pill);
+  background: color-mix(in oklab, currentColor 35%, transparent);
+}
+.nv-wave__bar[data-played] {
+  background: currentColor;
+}
+.nv-wave--seek {
+  cursor: pointer;
+  touch-action: none;
+  border-radius: var(--nv-radius-sm);
+}
+.nv-wave--seek:focus-visible {
+  outline: var(--nv-border-thick) solid var(--nv-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Audio message ---------- */
+.nv-audio {
+  display: grid;
+  gap: var(--nv-space-2xs);
+  width: min(100%, 22rem);
+  padding: var(--nv-space-xs) var(--nv-space-s);
+  border-radius: var(--nv-radius-xl);
+  background: var(--nv-surface-2);
+  color: var(--nv-ink);
+}
+.nv-audio[data-from="you"] {
+  background: var(--nv-bubble);
+  color: var(--nv-bubble-ink);
+}
+.nv-audio[data-from="you"] .nv-wave {
+  color: var(--nv-bubble-ink);
+}
+.nv-audio__row {
+  display: flex;
+  align-items: center;
+  gap: var(--nv-space-xs);
+  min-width: 0;
+}
+.nv-audio .nv-wave {
+  gap: 1.5px;
+}
+.nv-audio__play {
+  display: grid;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--nv-accent);
+  color: var(--nv-accent-ink);
+  cursor: pointer;
+}
+.nv-audio[data-from="you"] .nv-audio__play {
+  background: var(--nv-bubble-ink);
+  color: var(--nv-bubble);
+}
+.nv-audio__play:focus-visible,
+.nv-audio__speed:focus-visible,
+.nv-audio__more:focus-visible {
+  outline: var(--nv-border-thick) solid var(--nv-accent);
+  outline-offset: 2px;
+}
+.nv-audio__time {
+  flex: none;
+  min-width: 2.5rem;
+  font: 500 var(--nv-text-sm) / 1 var(--nv-font-sans);
+  font-variant-numeric: tabular-nums;
+}
+.nv-audio__speed {
+  flex: none;
+  min-width: 2.25rem;
+  min-height: 1.5rem;
+  padding: 0 var(--nv-space-2xs);
+  border: 1px solid currentColor;
+  border-radius: var(--nv-radius-pill);
+  background: transparent;
+  color: inherit;
+  font: 600 var(--nv-text-xs) / 1 var(--nv-font-sans);
+  cursor: pointer;
+  opacity: 0.85;
+}
+.nv-audio__more {
+  justify-self: start;
+  min-height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 500 var(--nv-text-sm) / 1 var(--nv-font-sans);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.nv-audio__text {
+  margin: 0;
+  font-size: var(--nv-text-md);
+}
+.nv-audio__text[hidden] {
+  display: none;
+}
+
+/* ---------- Voice recorder ---------- */
+.nv-recorder {
+  display: grid;
+  gap: var(--nv-space-m);
+  padding: var(--nv-space-l);
+  border: 1px solid var(--nv-line);
+  border-radius: var(--nv-radius-lg);
+  background: var(--nv-surface);
+}
+.nv-recorder__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nv-space-s);
+}
+.nv-recorder__status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nv-space-xs);
+  color: var(--nv-ink-2);
+  font-size: var(--nv-text-sm);
+}
+.nv-recorder[data-state="recording"] .nv-recorder__status {
+  color: var(--nv-danger);
+  font-weight: 600;
+}
+.nv-recorder__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--nv-danger);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nv-recorder__dot {
+    animation: nv-rec-blink 1.2s ease-in-out infinite;
+  }
+}
+@keyframes nv-rec-blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+.nv-recorder__live {
+  display: flex;
+  align-items: center;
+  gap: var(--nv-space-m);
+  min-height: 2.5rem;
+}
+.nv-recorder__live .nv-wave {
+  height: 2.5rem;
+}
+.nv-recorder__time {
+  flex: none;
+  font: 600 var(--nv-text-lg) / 1 var(--nv-font-sans);
+  font-variant-numeric: tabular-nums;
+}
+.nv-recorder__time span {
+  color: var(--nv-ink-3);
+  font-size: var(--nv-text-sm);
+  font-weight: 400;
+}
+.nv-recorder__error {
+  margin: 0;
+  color: var(--nv-danger);
+  font-size: var(--nv-text-md);
+}
+.nv-recorder__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nv-space-s);
+}
+
+/* ---------- Push to talk ---------- */
+.nv-ptt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nv-space-s);
+  min-height: 3rem;
+  padding: 0 var(--nv-space-l);
+  border: 1px solid var(--nv-line-strong);
+  border-radius: var(--nv-radius-pill);
+  background: var(--nv-surface);
+  color: var(--nv-ink);
+  font: 600 var(--nv-text-md) / 1 var(--nv-font-sans);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  transition: background-color var(--nv-motion-press), transform var(--nv-motion-press);
+}
+.nv-ptt:hover {
+  background: var(--nv-hover);
+}
+.nv-ptt[data-active] {
+  border-color: transparent;
+  background: var(--nv-accent);
+  color: var(--nv-accent-ink);
+  transform: scale(1.03);
+}
+.nv-ptt:focus-visible {
+  outline: var(--nv-border-thick) solid var(--nv-accent);
+  outline-offset: 3px;
+}
+.nv-ptt:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nv-ptt,
+  .nv-ptt[data-active] {
+    transform: none;
+    transition: none;
+  }
+}
+
 }
 
 /* Outside the layer on purpose: an app's global a { color } or a { text-decoration } rule must not

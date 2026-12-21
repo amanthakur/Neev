@@ -78,6 +78,11 @@ declare const PATHS: {
     readonly logout: "<path d=\"M10 4.5H6.5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2H10M14.5 8l4 4-4 4M18.5 12H9\"/>";
     readonly "x-circle": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6\"/>";
     readonly mic: "<rect x=\"9\" y=\"3.5\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5\"/>";
+    readonly "mic-off": "<path d=\"M15 9.5V6.5a3 3 0 0 0-5.6-1.5M9 9v2.5a3 3 0 0 0 4.7 2.5M5.5 11.5a6.5 6.5 0 0 0 10.6 5M18.5 11.5a6.5 6.5 0 0 1-.6 2.7M12 18v2.5M4 4l16 16\"/>";
+    readonly "phone-off": "<path d=\"M4 15.5c4.6-4 11.4-4 16 0l-1.6 2.6-3.4-1.2.2-2.6a9.5 9.5 0 0 0-6.4 0l.2 2.6-3.4 1.2z\"/>";
+    readonly speaker: "<path d=\"M4.5 9.5h3l4.5-4v13l-4.5-4h-3zM16 9a4.2 4.2 0 0 1 0 6M18.5 6.5a7.8 7.8 0 0 1 0 11\"/>";
+    readonly keyboard: "<rect x=\"3\" y=\"6.5\" width=\"18\" height=\"11\" rx=\"2.5\"/><path d=\"M7 10h.01M10.3 10h.01M13.7 10h.01M17 10h.01M8 14h8\"/>";
+    readonly edit: "<path d=\"M14.5 5.5l4 4M4.5 19.5l1-4.5L15.5 5a2 2 0 0 1 3 3l-10 10z\"/>";
     readonly send: "<path d=\"M20.5 3.5L10 14M20.5 3.5l-6.5 17-4-6.5-6.5-4z\"/>";
     readonly zap: "<path d=\"M13 3.5L5 13.5h6l-1 7 8-10h-6z\"/>";
     readonly book: "<path d=\"M5 18.5V5.5a2 2 0 0 1 2-2h12v15H7a2 2 0 0 0-2 2 2 2 0 0 0 2 2h12\"/>";

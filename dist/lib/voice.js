@@ -1,7 +1,7 @@
 "use client";
 // Voice hooks: the microphone, recording, speech to text and text to speech. They use only the
 // browser; nothing is uploaded. Each one says plainly when a browser can't do something.
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 /** Turns a getUserMedia error into a sentence that says what to do. */
 export function micErrorMessage(e) {
     const name = e instanceof DOMException ? e.name : "";
@@ -95,6 +95,8 @@ export function readLevel(analyser, buffer) {
     // RMS, lifted so ordinary speech reaches the middle of the range.
     return Math.min(1, Math.sqrt(sum / data.length) * 3.2);
 }
+/* ---------- Recorder ---------- */
+const noSubscribe = () => () => { };
 const pickType = () => {
     if (typeof MediaRecorder === "undefined")
         return "";
@@ -112,7 +114,8 @@ export function useRecorder({ maxSeconds = 300, onStop, ...micOptions } = {}) {
     useEffect(() => {
         onStopRef.current = onStop;
     });
-    const supported = typeof window !== "undefined" && typeof MediaRecorder !== "undefined";
+    // Read after the page loads, so the server's HTML and the browser's first render agree.
+    const supported = useSyncExternalStore(noSubscribe, () => typeof MediaRecorder !== "undefined", () => true);
     const now = () => clock.current.total + (clock.current.since ? (performance.now() - clock.current.since) / 1000 : 0);
     const tick = useCallback(() => setElapsed(now()), []);
     const stop = useCallback(() => {

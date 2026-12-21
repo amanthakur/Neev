@@ -80,3 +80,4 @@ export { StockCompareCard, Watchlist, MarketSummary, TickerMark } from "./ai/mar
 export { NotificationMatrix } from "./components/notification-matrix.js";
 export { PasswordInput, PasswordStrength, ResendCode, scorePassword } from "./components/auth.js";
 export { Sheet } from "./components/sheet.js";
+export { VoiceOrb, Waveform, AudioMessage, VoiceRecorder, PushToTalk } from "./ai/voice.js";

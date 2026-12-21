@@ -1263,3 +1263,7 @@ code {
   background: var(--nv-surface);
   text-align: center;
 }
+.demo-center {
+  justify-items: center;
+  text-align: center;
+}

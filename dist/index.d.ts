@@ -75,3 +75,4 @@ export { StockCompareCard, Watchlist, MarketSummary, TickerMark, type StockCompa
 export { NotificationMatrix, type NotificationMatrixProps, type NotificationGroup, type NotificationEvent, type NotificationChannel, type NotificationValue } from "./components/notification-matrix.tsx";
 export { PasswordInput, PasswordStrength, ResendCode, scorePassword, type PasswordInputProps, type PasswordStrengthProps, type ResendCodeProps, type PasswordScore } from "./components/auth.tsx";
 export { Sheet, type SheetProps, type SheetDetent } from "./components/sheet.tsx";
+export { VoiceOrb, Waveform, AudioMessage, VoiceRecorder, PushToTalk, type VoiceState, type VoiceOrbProps, type WaveformProps, type AudioMessageProps, type VoiceRecorderProps, type PushToTalkProps } from "./ai/voice.tsx";
