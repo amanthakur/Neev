@@ -11,6 +11,7 @@ import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, wri
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { dark, light, shared } from "./tokens.mjs";
+import { palette } from "./palette.mjs";
 
 const check = process.argv.includes("--check");
 const out = check ? mkdtempSync(path.join(tmpdir(), "neev-")) : "dist";
@@ -19,8 +20,16 @@ if (!check) rmSync(out, { recursive: true, force: true });
 execFileSync("node", ["node_modules/typescript/bin/tsc", "-p", "tsconfig.build.json", "--outDir", out], { stdio: "inherit" });
 
 const vars = (o, indent = "    ") => Object.entries(o).map(([k, v]) => `${indent}--nv-${k}: ${v};`).join("\n");
-const tokens = `/* Neev tokens. Generated from scripts/tokens.mjs. Do not edit by hand. */
+const paletteVars = Object.entries(palette)
+  .map(([name, shades]) => Object.entries(shades).map(([k, v]) => `    --nv-${name}-${k}: ${v};`).join("\n"))
+  .join("\n");
+const tokens = `/* Neev tokens. Generated from scripts/tokens.mjs and scripts/palette.mjs. Do not edit by hand. */
 @layer neev {
+  /* The full palette, A to Z, 50 (lightest) to 950 (darkest). The same in both themes: for
+     meaning (text, surfaces, status), use the tokens below, which change with the theme. */
+  :root {
+${paletteVars}
+  }
   :root,
   .light,
   [data-theme="light"] {
@@ -98,7 +107,7 @@ a.nv-sidebar__item {
 `;
 
 writeFileSync(path.join(out, "tokens.css"), tokens);
-writeFileSync(path.join(out, "tokens.json"), JSON.stringify({ light, dark, shared }, null, 2) + "\n");
+writeFileSync(path.join(out, "tokens.json"), JSON.stringify({ light, dark, shared, palette }, null, 2) + "\n");
 writeFileSync(path.join(out, "styles.css"), styles);
 cpSync("src/fonts", path.join(out, "fonts"), { recursive: true });
 
