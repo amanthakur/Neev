@@ -50,6 +50,10 @@ export type AuthFlowProps = {
   legal?: ReactNode;
   /** "Remember me" on the sign-in form. */
   remember?: boolean;
+  /** An id for the step's heading, so a dialog can be named by it. */
+  headingId?: string;
+  /** Extra buttons under the sign-in step, like "Not now". */
+  extra?: ReactNode;
 };
 
 const VIEWS: AuthView[] = ["sign-in", "sign-up", "code", "forgot", "reset", "done"];
@@ -73,6 +77,8 @@ export function AuthFlow({
   onDone,
   legal,
   remember = true,
+  headingId,
+  extra,
 }: AuthFlowProps) {
   const [view, setViewState] = useState<AuthView>("sign-in");
   const [email, setEmail] = useState("");
@@ -101,9 +107,10 @@ export function AuthFlow({
     addEventListener("hashchange", onHash);
     return () => removeEventListener("hashchange", onHash);
   }, []);
-  // Move focus to the new step's heading, so screen readers start there.
+  // Move focus to the new step's heading, so screen readers start there. On the code step the
+  // code boxes take focus instead, so people can type or paste the code straight away.
   useEffect(() => {
-    if (moved.current) heading.current?.focus();
+    if (moved.current && view !== "code") heading.current?.focus();
   }, [view]);
 
   const go = (v: AuthView) => {
@@ -204,7 +211,7 @@ export function AuthFlow({
   const head = ({ title, lead, icon }: { title: string; lead?: ReactNode; icon?: ReactNode }) => (
     <header className="au-head">
       {icon ?? (mark && <span className="au-brand">{mark}</span>)}
-      <h1 ref={heading} tabIndex={-1}>
+      <h1 ref={heading} tabIndex={-1} id={headingId}>
         {title}
       </h1>
       {lead && <p>{lead}</p>}
@@ -262,6 +269,7 @@ export function AuthFlow({
           {!providersFirst && providers.length > 0 && <Divider>or</Divider>}
           {!providersFirst && providerButtons}
           {legal && <p className="au-legal">{legal}</p>}
+          {extra}
         </>
       )}
 
@@ -292,8 +300,17 @@ export function AuthFlow({
             </Field>
             <PasswordStrength id="au-strength" value={newPw} avoid={[email.split("@")[0]]} />
             <div>
-              <Checkbox name="terms" label="I agree to the terms and the privacy policy" />
-              {errors.terms && <p className="au-error">{errors.terms}</p>}
+              <Checkbox
+                name="terms"
+                label="I agree to the terms and the privacy policy"
+                aria-invalid={errors.terms ? true : undefined}
+                aria-describedby={errors.terms ? "au-terms-error" : undefined}
+              />
+              {errors.terms && (
+                <p className="au-error" id="au-terms-error">
+                  {errors.terms}
+                </p>
+              )}
             </div>
             <Button type="submit" variant="primary" size="lg" className="au-wide" loading={busy === "sign-up"}>
               Create account

@@ -1,0 +1,160 @@
+/* Sign up to continue: the app, and a passwordless sign up that floats over it with a soft glow. */
+.su {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  min-height: 100dvh;
+  background: var(--nv-bg);
+}
+.su__rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--nv-space-xs);
+  padding: var(--nv-space-m) var(--nv-space-xs);
+  border-right: 1px solid var(--nv-line);
+  background: var(--nv-side-bg);
+}
+.su__rail .nv-theme-toggle {
+  flex-direction: column;
+}
+.su__logo {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  margin-bottom: var(--nv-space-s);
+  border-radius: var(--nv-radius-lg);
+  background: var(--nv-fill);
+  color: var(--nv-fill-ink);
+  font: 700 var(--nv-text-lg) / 1 var(--nv-font-sans);
+}
+.su__grow {
+  flex: 1;
+}
+.su__main {
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  justify-items: center;
+  gap: var(--nv-space-m);
+  padding: var(--nv-space-2xl) var(--nv-space-l) var(--nv-space-xl);
+}
+.su__hello {
+  align-self: center;
+  max-width: 32rem;
+  text-align: center;
+}
+.su__hello h1 {
+  margin: 0 0 var(--nv-space-xs);
+  color: var(--nv-ink);
+  font: var(--nv-font-heading-xl);
+}
+.su__hello p {
+  margin: 0;
+  color: var(--nv-ink-2);
+}
+.su__thread {
+  display: grid;
+  align-content: start;
+  gap: var(--nv-space-l);
+  width: min(100%, 40rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.su__thread li {
+  display: grid;
+  gap: var(--nv-space-s);
+}
+.su__you {
+  justify-self: end;
+  max-width: 80%;
+  margin: 0;
+  padding: var(--nv-space-s) var(--nv-space-m);
+  border-radius: var(--nv-radius-xl);
+  background: var(--nv-bubble);
+  color: var(--nv-bubble-ink);
+}
+.su__reply {
+  display: flex;
+  gap: var(--nv-space-xs);
+  margin: 0;
+  color: var(--nv-ink);
+}
+.su__reply .nv-icon {
+  flex: none;
+  margin-top: 0.2rem;
+  color: var(--nv-accent);
+}
+.su__composer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--nv-space-s);
+  width: min(100%, 40rem);
+  padding: var(--nv-space-s);
+  border: 1px solid var(--nv-line-strong);
+  border-radius: var(--nv-radius-xl);
+  background: var(--nv-surface);
+  box-shadow: var(--nv-e2);
+}
+.su__composer .nv-textarea {
+  min-height: 3rem;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.su__nudge {
+  margin: 0;
+  color: var(--nv-ink-2);
+  font-size: var(--nv-text-md);
+}
+
+/* The sign up floats on a frosted layer, so its text reads on any app behind it. */
+.su__dialog {
+  width: min(calc(100% - 2rem), 24rem);
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  padding: var(--nv-space-xl) var(--nv-space-s);
+  border: 0;
+  background: transparent;
+  color: var(--nv-ink);
+}
+.su__dialog[open] {
+  display: grid;
+  justify-items: center;
+  gap: var(--nv-space-l);
+}
+.su__dialog::backdrop {
+  background:
+    radial-gradient(40% 55% at 50% -5%, color-mix(in oklab, var(--nv-ai-from) 30%, transparent), transparent 70%),
+    radial-gradient(18% 70% at 50% 0%, color-mix(in oklab, var(--nv-ai-to) 18%, transparent), transparent 80%),
+    color-mix(in oklab, var(--nv-bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+}
+.su__dialog .au-demo {
+  text-align: center;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .su__dialog::backdrop {
+    background: var(--nv-bg);
+    backdrop-filter: none;
+  }
+}
+@media (max-width: 560px) {
+  .su {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  .su__rail {
+    flex-direction: row;
+    overflow-x: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--nv-line);
+  }
+  .su__logo {
+    margin: 0 var(--nv-space-s) 0 0;
+  }
+  .su__rail .nv-theme-toggle {
+    flex-direction: row;
+  }
+}

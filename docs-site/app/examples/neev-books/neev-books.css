@@ -1,0 +1,171 @@
+/* Neev Books: the form on the left, a teal panel on the right that shows the app at work.
+   Teal comes from the palette and is mixed into the surface, so it follows the theme. */
+.nb {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: var(--nv-space-s);
+  min-height: 100dvh;
+  padding: var(--nv-space-s);
+  box-sizing: border-box;
+  background: var(--nv-surface);
+}
+.nb__form {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--nv-space-xl);
+  padding: var(--nv-space-l) var(--nv-space-xl);
+}
+.nb__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--nv-space-s);
+  color: var(--nv-ink);
+  font: var(--nv-font-heading-sm);
+}
+.nb__theme {
+  margin-left: auto;
+}
+.nb-mark {
+  display: inline-grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border-radius: var(--nv-radius-lg);
+  background: var(--nv-teal-700);
+  color: #fff;
+}
+.nb__main {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  padding-left: clamp(0rem, 6vw, 5rem);
+}
+.nb__panel {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  gap: var(--nv-space-2xl);
+  padding: var(--nv-space-2xl) var(--nv-space-xl);
+  border-radius: var(--nv-radius-2xl);
+  background:
+    radial-gradient(circle, color-mix(in oklab, var(--nv-teal-500) 22%, transparent) 1px, transparent 1.4px) 0 0 / 14px 14px,
+    color-mix(in oklab, var(--nv-teal-500) 9%, var(--nv-surface));
+}
+.nb__stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--nv-space-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nb__stats li {
+  display: flex;
+  align-items: center;
+  gap: var(--nv-space-s);
+  padding: var(--nv-space-xs) var(--nv-space-m) var(--nv-space-xs) var(--nv-space-xs);
+  border-radius: var(--nv-radius-lg);
+  background: var(--nv-surface);
+  box-shadow: var(--nv-e1);
+  color: var(--nv-ink-2);
+  font-size: var(--nv-text-md);
+}
+.nb__stats strong {
+  color: var(--nv-ink);
+}
+.nb__stat-icon {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: var(--nv-radius-md);
+  background: color-mix(in oklab, var(--nv-teal-500) 16%, var(--nv-surface));
+  color: var(--nv-ink);
+}
+.nb__invoice {
+  display: grid;
+  align-self: center;
+  gap: var(--nv-space-m);
+  width: min(100%, 22rem);
+  margin: 0;
+  padding: var(--nv-space-l);
+  border-radius: var(--nv-radius-xl);
+  background: var(--nv-surface);
+  box-shadow: var(--nv-e3);
+  rotate: -1.5deg;
+}
+.nb__invoice-head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--nv-space-s);
+}
+.nb__invoice p {
+  margin: 0;
+}
+.nb__client {
+  color: var(--nv-ink);
+  font: var(--nv-font-heading-sm);
+}
+.nb__muted {
+  color: var(--nv-ink-2);
+  font-size: var(--nv-text-sm);
+}
+.nb__invoice dl {
+  display: grid;
+  gap: var(--nv-space-xs);
+  margin: 0;
+}
+.nb__invoice dl > div {
+  display: flex;
+  justify-content: space-between;
+  color: var(--nv-ink-2);
+}
+.nb__invoice dd {
+  margin: 0;
+  color: var(--nv-ink);
+  font-variant-numeric: tabular-nums;
+}
+.nb__total {
+  padding-top: var(--nv-space-xs);
+  border-top: 1px solid var(--nv-line);
+  font-weight: 600;
+}
+.nb__total dt {
+  color: var(--nv-ink);
+}
+.nb__journey {
+  display: grid;
+  gap: var(--nv-space-s);
+  width: min(100%, 34rem);
+  padding: var(--nv-space-m) var(--nv-space-l);
+  border-radius: var(--nv-radius-xl);
+  background: var(--nv-surface);
+  box-shadow: var(--nv-e1);
+}
+.nb__journey > p {
+  margin: 0;
+  color: var(--nv-ink-2);
+  font-size: var(--nv-text-sm);
+}
+@media (max-width: 960px) {
+  .nb {
+    grid-template-columns: 1fr;
+  }
+  .nb__panel {
+    display: none;
+  }
+  .nb__main {
+    justify-items: center;
+    padding-left: 0;
+  }
+  .nb__form {
+    padding: var(--nv-space-m);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nb__invoice {
+    rotate: none;
+  }
+}
