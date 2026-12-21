@@ -5,6 +5,19 @@ follow [Semantic Versioning](https://semver.org/). Pin a release with `npm insta
 
 ## Unreleased
 
+### Added: voice
+
+- Hooks: `useMicrophone` (asks only when called, plain errors, mute, device list, live level), `useRecorder`
+  (record, pause, resume, stop, discard, time limit), `useSpeechToText` (live words, and `onSpeechStart` so a
+  speaking agent can be interrupted), `useTextToSpeech` (word-by-word progress, cancel), `getPeaks`, `readLevel`,
+  `formatClock`.
+- Components: `VoiceOrb` (the agent's presence: breathes, listens, thinks, speaks), `Waveform` (live level, or a
+  scrubber for playback), `AudioMessage` (voice note with speed and transcript), `VoiceRecorder`, `PushToTalk`
+  (hold, or tap to toggle).
+- Icons: mic-off, phone-off, speaker, keyboard, edit.
+- Example **Talk to Neev**: a voice call you can interrupt, live captions, hands-free or hold to talk, typing
+  instead, voice notes with live transcripts, and a recordings library kept in the browser.
+
 ### Added: Motion lab, springs, FLIP and Sheet
 
 - `useSpring`: a spring you can interrupt. It keeps a throw's speed, stops when grabbed, and jumps with reduced motion.
