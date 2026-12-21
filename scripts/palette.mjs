@@ -1,11 +1,14 @@
-// Neev's full palette: 22 colour families, A to Z, with 11 shades each (50 to 950).
+// Neev's full palette: 26 colour families, A to Z, with 21 shades each (25 to 975): 546 colours.
 // scripts/build.mjs turns it into --nv-<family>-<shade> variables and puts it in tokens.json.
 //
 // Every scale is made in OKLCH, so lightness steps look even and the same shade number looks
 // equally strong in every family. Where Neev already uses a colour (the accent purple, the danger
 // red…), that exact colour is pinned to the nearest shade, so the meaning tokens sit on the palette.
 
-export const SHADES = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+// The 11 core shades are made first; the 10 in-between shades (25, 150, 250 … 850, 975) are blended
+// from their neighbours in OKLCH, so every core value stays exactly as it was.
+export const CORE = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+export const SHADES = [25, 50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950, 975];
 
 // OKLCH lightness for each shade, and how much of a family's chroma each shade carries.
 const L = [0.975, 0.94, 0.885, 0.81, 0.71, 0.625, 0.55, 0.475, 0.405, 0.345, 0.26];
@@ -15,8 +18,10 @@ const C = [0.1, 0.24, 0.46, 0.7, 0.9, 1, 1, 0.94, 0.84, 0.72, 0.56];
 // light (yellow, lime, amber), as the eye expects them.
 const FAMILIES = {
   amber: { h: 75, c: 0.17, lift: 0.06, pin: ["#b47b00", "#9a5b00"] },
+  azure: { h: 245, c: 0.15 },
   blue: { h: 255, c: 0.17, pin: ["#2f62a3"] },
   brown: { h: 55, c: 0.075 },
+  chartreuse: { h: 114, c: 0.2, lift: 0.09 },
   cyan: { h: 215, c: 0.13 },
   emerald: { h: 165, c: 0.15, pin: ["#2f8f6f"] },
   fuchsia: { h: 320, c: 0.25 },
@@ -24,6 +29,7 @@ const FAMILIES = {
   green: { h: 152, c: 0.16, pin: ["#177545"] },
   indigo: { h: 275, c: 0.19, pin: ["#4752b6"] },
   lime: { h: 128, c: 0.19, lift: 0.07 },
+  magenta: { h: 338, c: 0.24 },
   mint: { h: 178, c: 0.11 },
   olive: { h: 110, c: 0.07, lift: 0.02 },
   orange: { h: 52, c: 0.18 },
@@ -34,6 +40,7 @@ const FAMILIES = {
   sky: { h: 235, c: 0.14 },
   slate: { h: 260, c: 0.03 },
   teal: { h: 190, c: 0.12 },
+  vermilion: { h: 38, c: 0.2 },
   violet: { h: 290, c: 0.21, pin: ["#6440ad"] },
   yellow: { h: 95, c: 0.18, lift: 0.1 },
 };
@@ -111,7 +118,37 @@ function scale({ h, c, lift = 0, pin = [], fixed = false }) {
     taken.add(i);
     out[i] = hex;
   }
-  return Object.fromEntries(SHADES.map((s, i) => [s, out[i]]));
+  return expand(out);
 }
+
+/** From the 11 core shades to all 21: halfway blends between neighbours, plus an extra-light 25
+ *  and an extra-dark 975 beyond the ends. */
+function expand(core) {
+  const k = core.map(hexToOklch);
+  const mix = (a, b, t) => {
+    // Hue of a near-grey is meaningless, so take the other one's.
+    const ha = a.c < 0.01 ? b.h : a.h;
+    const hb = b.c < 0.01 ? a.h : b.h;
+    let d = hb - ha;
+    if (d > 180) d -= 360;
+    if (d < -180) d += 360;
+    return fit(a.l + (b.l - a.l) * t, a.c + (b.c - a.c) * t, (ha + d * t + 360) % 360);
+  };
+  const out = { 25: fit(Math.min(0.992, k[0].l + 0.012), k[0].c * 0.5, k[0].h) };
+  CORE.forEach((s, i) => {
+    out[s] = core[i];
+    if (i < CORE.length - 1) out[(s + CORE[i + 1]) / 2] = mix(k[i], k[i + 1], 0.5);
+  });
+  out[975] = fit(k[10].l - 0.07, k[10].c * 0.8, k[10].h);
+  return Object.fromEntries(SHADES.map((s) => [s, out[s]]));
+}
+
+/** The colour wheel: three primaries, three secondaries mixed from them, and six tertiaries
+ *  between those. Each points at the palette family that plays that part. */
+export const WHEEL = {
+  primary: { red: "red", yellow: "yellow", blue: "blue" },
+  secondary: { orange: "orange", green: "green", violet: "violet" },
+  tertiary: { "red-orange": "vermilion", "yellow-orange": "amber", "yellow-green": "chartreuse", "blue-green": "teal", "blue-violet": "indigo", "red-violet": "magenta" },
+};
 
 export const palette = Object.fromEntries(Object.entries(FAMILIES).map(([name, f]) => [name, scale(f)]));
