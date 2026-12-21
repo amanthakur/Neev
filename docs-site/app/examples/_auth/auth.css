@@ -1,0 +1,123 @@
+/* The sign-in flow shared by the four auth examples. Built only from Neev tokens. */
+.au {
+  display: grid;
+  width: min(100%, 24rem);
+  gap: var(--nv-space-l);
+}
+.au[data-align="center"] .au-head {
+  justify-items: center;
+  text-align: center;
+}
+.au-head {
+  display: grid;
+  gap: var(--nv-space-xs);
+}
+.au-head h1 {
+  margin: var(--nv-space-xs) 0 0;
+  color: var(--nv-ink);
+  font: var(--nv-font-heading-lg);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.au-head h1:focus {
+  outline: none;
+}
+.au-head p {
+  margin: 0;
+  color: var(--nv-ink-2);
+  font: var(--nv-font-body);
+}
+.au-brand {
+  display: inline-grid;
+}
+.au-form {
+  display: grid;
+  gap: var(--nv-space-m);
+}
+.au-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nv-space-xs) var(--nv-space-m);
+}
+.au-wide {
+  width: 100%;
+}
+.au-providers {
+  display: grid;
+  gap: var(--nv-space-s);
+}
+.au-mark {
+  display: inline-grid;
+  width: 1.25rem;
+  height: 1.25rem;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--nv-fill);
+  color: var(--nv-fill-ink);
+  font: 700 var(--nv-text-sm) / 1 var(--nv-font-sans);
+}
+.au-link {
+  min-height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--nv-accent);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.au-link:hover {
+  text-decoration: underline;
+}
+.au-link:focus-visible {
+  outline: var(--nv-border-thick) solid var(--nv-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.au-center {
+  justify-self: center;
+  font-size: var(--nv-text-md);
+}
+.au-error {
+  margin: var(--nv-space-2xs) 0 0;
+  color: var(--nv-danger);
+  font-size: var(--nv-text-sm);
+  font-weight: 500;
+}
+.au-muted,
+.au-legal {
+  margin: 0;
+  color: var(--nv-ink-2);
+  font-size: var(--nv-text-sm);
+}
+.au-legal a {
+  color: var(--nv-ink);
+  font-weight: 500;
+}
+.au-back {
+  justify-self: start;
+}
+.au[data-align="center"] .au-back,
+.au[data-align="center"] .au-legal,
+.au[data-align="center"] .au-muted,
+.au[data-align="center"] .nv-resend {
+  justify-self: center;
+  text-align: center;
+}
+/* A note that this is an example, at the foot of each page. */
+.au-demo {
+  margin: 0;
+  color: var(--nv-ink-3);
+  font-size: var(--nv-text-sm);
+}
+.au-demo code {
+  font: var(--nv-font-code);
+}
+.au-mark[data-len] {
+  width: auto;
+  padding: 0 0.25rem;
+  font-size: 0.625rem;
+  letter-spacing: 0.02em;
+}
