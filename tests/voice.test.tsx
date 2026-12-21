@@ -111,7 +111,6 @@ describe("useSpeechToText", () => {
       onerror = null;
       onend = null;
       constructor() {
-        // eslint-disable-next-line @typescript-eslint/no-this-alias
         inst = this as never;
       }
       start() {}
