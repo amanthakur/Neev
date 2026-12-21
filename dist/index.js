@@ -3,6 +3,7 @@ export { cx } from "./lib/cx.js";
 export { Icon, iconNames } from "./lib/icons.js";
 export { ThemeProvider, ThemeScript, useTheme } from "./lib/theme.js";
 export { useReducedMotion } from "./lib/hooks.js";
+export { useSpring, flip, useFlipList } from "./lib/motion.js";
 export { Button } from "./components/button.js";
 export { Label, Input, Textarea, Select } from "./components/field.js";
 export { Checkbox, RadioGroup, Radio, Switch } from "./components/choice.js";
@@ -77,3 +78,4 @@ export { AgentAvatar, AgentAvatarGroup, AgentCreator, AgentLimitsCard, AgentThin
 export { StockCompareCard, Watchlist, MarketSummary, TickerMark } from "./ai/markets.js";
 export { NotificationMatrix } from "./components/notification-matrix.js";
 export { PasswordInput, PasswordStrength, ResendCode, scorePassword } from "./components/auth.js";
+export { Sheet } from "./components/sheet.js";

@@ -12286,6 +12286,113 @@ button.nv-dots__dot:focus-visible {
   text-overflow: ellipsis;
 }
 
+/* sheet.css */
+.nv-sheet {
+  position: fixed;
+  inset: auto 0 0;
+  width: min(100%, 40rem);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+  pointer-events: none;
+}
+.nv-sheet[open] {
+  display: flex;
+  align-items: flex-end;
+}
+.nv-sheet::backdrop {
+  background: var(--nv-scrim);
+}
+.nv-sheet__panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-radius: var(--nv-radius-2xl) var(--nv-radius-2xl) 0 0;
+  background: var(--nv-surface-overlay);
+  box-shadow: var(--nv-e3);
+  color: var(--nv-ink);
+  pointer-events: auto;
+  will-change: transform;
+}
+.nv-sheet__head {
+  position: relative;
+  display: flex;
+  align-items: start;
+  gap: var(--nv-space-s);
+  padding: var(--nv-space-l) var(--nv-space-l) var(--nv-space-s);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.nv-sheet__head:active {
+  cursor: grabbing;
+}
+.nv-sheet__grabber {
+  position: absolute;
+  top: 0.25rem;
+  left: 50%;
+  display: grid;
+  width: 3rem;
+  height: 1.5rem;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--nv-radius-pill);
+  background: none;
+  translate: -50% 0;
+  cursor: grab;
+}
+.nv-sheet__grabber span {
+  width: 2.25rem;
+  height: 0.3125rem;
+  border-radius: var(--nv-radius-pill);
+  background: var(--nv-control-line);
+}
+.nv-sheet__grabber:focus-visible {
+  outline: var(--nv-border-thick) solid var(--nv-accent);
+}
+.nv-sheet__titles {
+  flex: 1;
+  min-width: 0;
+}
+.nv-sheet__titles h2 {
+  margin: 0;
+  font: var(--nv-font-heading-sm);
+}
+.nv-sheet__titles p {
+  margin: var(--nv-space-3xs) 0 0;
+  color: var(--nv-ink-2);
+  font-size: var(--nv-text-md);
+}
+.nv-sheet__close {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 0;
+  border-radius: var(--nv-radius-pill);
+  background: var(--nv-surface-2);
+  color: var(--nv-ink-2);
+  cursor: pointer;
+}
+.nv-sheet__close:hover {
+  color: var(--nv-ink);
+}
+.nv-sheet__close:focus-visible {
+  outline: var(--nv-border-thick) solid var(--nv-accent);
+  outline-offset: 2px;
+}
+.nv-sheet__body {
+  flex: 1;
+  overflow: auto;
+  padding: var(--nv-space-xs) var(--nv-space-l) var(--nv-space-xl);
+}
+
 /* size.css */
 /* ---------- Control sizes ----------
    Every control reads its height, padding, gap, icon and text size from --nv-c-*. A control

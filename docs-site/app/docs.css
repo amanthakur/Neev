@@ -1231,3 +1231,35 @@ code {
   font-size: var(--nv-text-sm);
   font-weight: 500;
 }
+.demo-track {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 4rem;
+  border-radius: var(--nv-radius-pill);
+  background: var(--nv-surface-2);
+}
+.demo-puck {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--nv-accent);
+  box-shadow: var(--nv-e2);
+  cursor: grab;
+  touch-action: none;
+}
+.demo-flip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--nv-space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.demo-flip li {
+  padding: var(--nv-space-s);
+  border: 1px solid var(--nv-line);
+  border-radius: var(--nv-radius-md);
+  background: var(--nv-surface);
+  text-align: center;
+}

@@ -3,6 +3,7 @@ export { cx } from "./lib/cx.ts";
 export { Icon, iconNames, type IconName } from "./lib/icons.tsx";
 export { ThemeProvider, ThemeScript, useTheme, type Theme } from "./lib/theme.tsx";
 export { useReducedMotion } from "./lib/hooks.ts";
+export { useSpring, flip, useFlipList, type SpringOptions, type SpringController, type FlipOptions } from "./lib/motion.ts";
 
 export { Button, type ButtonProps, type ButtonLinkProps, type ButtonVariant, type ButtonSize } from "./components/button.tsx";
 export { Label, Input, Textarea, Select, type InputProps, type SelectProps, type ControlSize } from "./components/field.tsx";
@@ -160,3 +161,4 @@ export { AgentAvatar, AgentAvatarGroup, AgentCreator, AgentLimitsCard, AgentThin
 export { StockCompareCard, Watchlist, MarketSummary, TickerMark, type StockCompareCardProps, type WatchlistProps, type WatchItem, type MarketSummaryProps } from "./ai/markets.tsx";
 export { NotificationMatrix, type NotificationMatrixProps, type NotificationGroup, type NotificationEvent, type NotificationChannel, type NotificationValue } from "./components/notification-matrix.tsx";
 export { PasswordInput, PasswordStrength, ResendCode, scorePassword, type PasswordInputProps, type PasswordStrengthProps, type ResendCodeProps, type PasswordScore } from "./components/auth.tsx";
+export { Sheet, type SheetProps, type SheetDetent } from "./components/sheet.tsx";

@@ -2925,6 +2925,53 @@ export const pages: DocPage[] = [
     accessibility: ["The Show button is named \"Show password\" or \"Hide password\" and points at its field.", "The strength is a meter with its level in words, never colour alone.", "ResendCode announces when a new code is sent; the countdown itself isn't read out every second."],
   },
   {
+    slug: "sheet",
+    title: "Sheet",
+    group: "Overlays",
+    description: "A panel that rises from the bottom. Drag it between medium and large, throw it down to close, or grab it mid-flight.",
+    imports: ["Sheet"],
+    props: [{ component: "Sheet", rows: [
+      { name: "open / onOpenChange", type: "boolean / (open) => void", description: "Required." },
+      { name: "title", type: "ReactNode", description: "Required. Names the sheet." },
+      { name: "description", type: "ReactNode", description: "" },
+      { name: "detents", type: '("medium" | "large")[]', default: '["medium", "large"]', description: "The heights it can rest at." },
+      { name: "defaultDetent", type: '"medium" | "large"', description: "Where it opens. The first detent if not set." },
+      { name: "onDetentChange", type: "(detent) => void", description: "Called when it settles at a new height." },
+      className] }],
+    notes: [
+      "Use a sheet for a short task that keeps the page in view, like filters or a quick edit. Open one sheet at a time.",
+      "It follows the finger: let go and it keeps your speed, then a spring settles it at the nearest height. Throw it down to close it.",
+      "With reduced motion it moves straight to each height, with no spring.",
+    ],
+    accessibility: ["Built on <dialog>: focus stays inside, Escape closes, the page behind is hidden from screen readers.", "The grabber is a button: press it to switch between medium and large. There's always a Close button too."],
+  },
+  {
+    slug: "motion-hooks",
+    title: "Spring and FLIP",
+    group: "Primitives",
+    description: "useSpring for drags and throws you can interrupt, and flip or useFlipList to move things smoothly to their new place.",
+    imports: ["useSpring", "flip", "useFlipList"],
+    props: [
+      { component: "useSpring(initial, options)", rows: [
+        { name: "stiffness", type: "number", default: "380", description: "How strongly it pulls to the target." },
+        { name: "damping", type: "number", default: "36", description: "How fast it calms. About 2 × √stiffness stops without a bounce." },
+        { name: "onUpdate", type: "(value) => void", description: "Called every frame. Write styles here; it never re-renders." },
+        { name: "onRest", type: "(value) => void", description: "" },
+        { name: "returns", type: "{ to(target, velocity?), set, stop, get, velocity, isMoving }", description: "to keeps the current speed, so changing target mid-flight feels continuous." },
+      ] },
+      { component: "flip(element, from, options)", rows: [
+        { name: "from", type: "DOMRect", description: "Required. Measure it before the change with getBoundingClientRect." },
+        { name: "duration / easing", type: "number / string", default: "400 / travel curve", description: "" },
+        { name: "scale", type: "boolean", default: "true", description: "Also animate size, for a card growing into a page." },
+      ] },
+      { component: "useFlipList(options)", rows: [
+        { name: "returns", type: "ref", description: "Put it on the list. Children with data-flip-key glide to new places after any re-render." },
+      ] },
+    ],
+    notes: ["All three do nothing, or jump straight to the end, when people ask for reduced motion.", "See them working together in the Motion lab on the Motion page."],
+    accessibility: ["Movement never carries meaning on its own: the list's new order, and the sheet's height, are also in the page."],
+  },
+  {
     slug: "composer-panel",
     title: "Composer panel and tools",
     group: "AI",
