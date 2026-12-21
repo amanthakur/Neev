@@ -4,6 +4,7 @@ export { Icon, iconNames } from "./lib/icons.js";
 export { ThemeProvider, ThemeScript, useTheme } from "./lib/theme.js";
 export { useReducedMotion } from "./lib/hooks.js";
 export { useSpring, flip, useFlipList } from "./lib/motion.js";
+export { useMicrophone, useRecorder, useSpeechToText, useTextToSpeech, readLevel, getPeaks, formatClock, micErrorMessage } from "./lib/voice.js";
 export { Button } from "./components/button.js";
 export { Label, Input, Textarea, Select } from "./components/field.js";
 export { Checkbox, RadioGroup, Radio, Switch } from "./components/choice.js";

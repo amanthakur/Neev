@@ -4,6 +4,7 @@ export { Icon, iconNames, type IconName } from "./lib/icons.tsx";
 export { ThemeProvider, ThemeScript, useTheme, type Theme } from "./lib/theme.tsx";
 export { useReducedMotion } from "./lib/hooks.ts";
 export { useSpring, flip, useFlipList, type SpringOptions, type SpringController, type FlipOptions } from "./lib/motion.ts";
+export { useMicrophone, useRecorder, useSpeechToText, useTextToSpeech, readLevel, getPeaks, formatClock, micErrorMessage, type Microphone, type MicStatus, type MicrophoneOptions, type Recorder, type RecorderState, type RecorderOptions, type Recording, type SpeechToText, type SpeechToTextOptions, type TextToSpeech, type TextToSpeechOptions } from "./lib/voice.ts";
 
 export { Button, type ButtonProps, type ButtonLinkProps, type ButtonVariant, type ButtonSize } from "./components/button.tsx";
 export { Label, Input, Textarea, Select, type InputProps, type SelectProps, type ControlSize } from "./components/field.tsx";
