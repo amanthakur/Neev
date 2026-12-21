@@ -4,7 +4,7 @@ import { PageHeader, Section } from "@/components/prose";
 import { DoDont } from "@/components/spec";
 import { PaletteExplorer } from "@/components/palette";
 
-export const metadata: Metadata = { title: "Colour", description: "How Neev uses colour: neutral surfaces, one accent, status tones, and the full palette A to Z." };
+export const metadata: Metadata = { title: "Colour", description: "How Neev uses colour: neutral surfaces, brand roles, status tones, and a palette of 546 colours, A to Z and by the colour wheel." };
 
 const TONES: [string, string, string, string][] = [
   ["Accent", "accent", "accent-soft", "What you can act on, and what is selected, focused or new."],
@@ -51,10 +51,50 @@ export default function Colour() {
         </p>
       </Section>
 
+      <Section title="Primary, secondary and tertiary" id="brand">
+        <p>
+          Three brand roles carry Neev’s colour into an interface. Primary is the purple, for the main action and what is selected. Secondary is indigo,
+          for things beside it, like a filter that is on. Tertiary is pink, for highlights and contrast, like a badge or a chart callout. Each role
+          changes with the theme and comes with matched text colours, all at 4.5:1 or more.
+        </p>
+        <div className="f-roles">
+          {(["primary", "secondary", "tertiary"] as const).map((r) => (
+            <div key={r} className="f-role">
+              <div className="f-role__main" style={{ background: `var(--nv-${r})`, color: `var(--nv-on-${r})` }}>
+                <strong>{r[0].toUpperCase() + r.slice(1)}</strong>
+                <span>Text on {r}</span>
+              </div>
+              <div className="f-role__container" style={{ background: `var(--nv-${r}-container)`, color: `var(--nv-on-${r}-container)` }}>
+                <span>Text in the {r} container</span>
+                <span className="f-role__button" style={{ background: `var(--nv-${r})`, color: `var(--nv-on-${r})` }} aria-hidden="true">
+                  Sample button
+                </span>
+              </div>
+              <div className="f-role__tokens">
+                <code>--nv-{r}</code>
+                <code>--nv-on-{r}</code>
+                <code>--nv-{r}-hover</code>
+                <code>--nv-{r}-container</code>
+                <code>--nv-on-{r}-container</code>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p>
+          In light mode the roles use the 700 shade of purple, indigo and pink, with 100 containers. In dark mode they use the 300 shade on 850 containers,
+          so they stay bright without glaring. Switch the theme at the bottom of the sidebar to compare.
+        </p>
+      </Section>
+
       <Section title="Palette" id="palette">
         <p>
-          Every colour in Neev comes from this palette: 22 families from Amber to Yellow, each with 11 shades from 50 (lightest) to 950 (darkest). The
-          shades are made in OKLCH, so each step looks evenly lighter or darker, and a 600 in one family is about as strong as a 600 in any other.
+          Every colour in Neev comes from this palette: 26 families from Amber to Yellow, each with 21 shades from 25 (lightest) to 975 (darkest), 546
+          colours in all. The shades are made in OKLCH, so each step looks evenly lighter or darker, and a 600 in one family is about as strong as a 600
+          in any other. The 11 main shades are every hundred plus 50 and 950; the in-between shades are for fine steps like hover and pressed states.
+        </p>
+        <p>
+          Switch the order to <strong>Colour wheel</strong> to see the families as primary colours (red, yellow, blue), secondary colours mixed from them
+          (orange, green, violet) and the six tertiary colours between those.
         </p>
         <p>
           Click a swatch to copy it. The text on each swatch is white or black, whichever is easier to read, and a dot marks the shades Neev’s own
@@ -65,7 +105,7 @@ export default function Colour() {
         <ul>
           <li>For interface parts, use the meaning tokens above, like <code>--nv-accent</code> or <code>--nv-danger</code>. They change with the theme; palette colours don’t.</li>
           <li>Use the palette for things that need many distinct colours: tags, avatars, calendar categories, illustrations, and charts with more than five series.</li>
-          <li>For text on a palette colour: every 700 and darker carries white text at 4.5:1, and so does 600 in all but amber, emerald, green, lime and yellow. Every 400 and lighter carries black text. The details under the grid show the exact ratio.</li>
+          <li>For text on a palette colour: every 700 and darker carries white text at 4.5:1, and so does 600 in all but amber, chartreuse, emerald, green, lime and yellow. Every 450 and lighter carries black text. The details under the grid show the exact ratio.</li>
           <li>For a tag or label, pair a 100 background with 700 or 800 text from the same family. Every family passes 4.5:1 that way.</li>
         </ul>
         <DoDont

@@ -42,7 +42,7 @@ const FAMILIES = {
   teal: { h: 190, c: 0.12 },
   vermilion: { h: 38, c: 0.2 },
   violet: { h: 290, c: 0.21, pin: ["#6440ad"] },
-  yellow: { h: 95, c: 0.18, lift: 0.1 },
+  yellow: { h: 95, c: 0.18, lift: 0.14 },
 };
 
 // ---- OKLCH <-> sRGB ----

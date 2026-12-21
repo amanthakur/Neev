@@ -7,8 +7,20 @@ import tokens from "neev/tokens.json";
 import { SearchField, SegmentedControl, toast } from "neev";
 
 const palette = tokens.palette as Record<string, Record<string, string>>;
+const wheel = tokens.wheel as Record<"primary" | "secondary" | "tertiary", Record<string, string>>;
 const FAMILIES = Object.keys(palette);
-const SHADES = Object.keys(palette[FAMILIES[0]]);
+const ALL_SHADES = Object.keys(palette[FAMILIES[0]]);
+const CORE_SHADES = ALL_SHADES.filter((s) => +s % 100 === 0 || s === "50" || s === "950");
+// Families in wheel order, with the wheel name each one plays.
+const WHEEL_ROWS = (["primary", "secondary", "tertiary"] as const).map((g) => ({
+  group: g,
+  rows: Object.entries(wheel[g]).map(([part, family]) => ({ part, family })),
+}));
+// Around the wheel: red, red-orange, orange, yellow-orange, yellow, yellow-green, green, blue-green,
+// blue, blue-violet, violet, red-violet.
+const AROUND = ["red", "red-orange", "orange", "yellow-orange", "yellow", "yellow-green", "green", "blue-green", "blue", "blue-violet", "violet", "red-violet"];
+const familyOf = (part: string) => wheel.primary[part] ?? wheel.secondary[part] ?? wheel.tertiary[part];
+const groupOf = (part: string) => (part in wheel.primary ? "primary" : part in wheel.secondary ? "secondary" : "tertiary");
 const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
 // ---- colour maths: contrast (WCAG 2) and OKLCH, for the readouts ----
@@ -51,6 +63,9 @@ const value = (f: string, s: string, fmt: Format) => (fmt === "var" ? `var(--nv-
 export function PaletteExplorer() {
   const [query, setQuery] = useState("");
   const [format, setFormat] = useState<Format>("var");
+  const [view, setView] = useState<"az" | "wheel">("az");
+  const [dense, setDense] = useState<"11" | "21">("11");
+  const SHADES = dense === "21" ? ALL_SHADES : CORE_SHADES;
   const [picked, setPicked] = useState<[string, string]>(["purple", "700"]);
   const [focus, setFocus] = useState<[number, number]>([FAMILIES.indexOf("purple"), SHADES.indexOf("700")]);
   const grid = useRef<HTMLTableElement>(null);
@@ -58,8 +73,19 @@ export function PaletteExplorer() {
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
     // "grey" finds gray too.
-    return q ? FAMILIES.filter((f) => f.includes(q) || (q.startsWith("grey") && f === "gray") || palette[f][SHADES[0]] === q) : FAMILIES;
+    return q ? FAMILIES.filter((f) => f.includes(q) || (q.startsWith("grey") && f === "gray") || Object.values(palette[f]).includes(q.startsWith("#") ? q : `#${q}`)) : FAMILIES;
   }, [query]);
+  // The rows to draw: one list for A to Z, or three groups for the wheel.
+  const groups: { title?: string; rows: { family: string; label: string }[] }[] =
+    view === "az"
+      ? [{ rows: shown.map((f) => ({ family: f, label: title(f) })) }]
+      : WHEEL_ROWS.map(({ group, rows }) => ({
+          title: `${title(group)} colours`,
+          rows: rows
+            .filter(({ family }) => shown.includes(family))
+            .map(({ part, family }) => ({ family, label: part === family ? title(family) : `${title(part.replace("-", "‑"))}` })),
+        })).filter((g) => g.rows.length);
+  const flat = groups.flatMap((g) => g.rows);
   const byLetter = new Map<string, string>();
   for (const f of shown) if (!byLetter.has(f[0].toUpperCase())) byLetter.set(f[0].toUpperCase(), f);
 
@@ -76,7 +102,7 @@ export function PaletteExplorer() {
 
   // One tab stop for the whole grid; arrow keys, Home and End move between swatches.
   const move = (e: KeyboardEvent, r: number, c: number) => {
-    const rows = shown.length;
+    const rows = flat.length;
     const next: Record<string, [number, number]> = {
       ArrowRight: [r, Math.min(c + 1, SHADES.length - 1)],
       ArrowLeft: [r, Math.max(c - 1, 0)],
@@ -91,7 +117,8 @@ export function PaletteExplorer() {
     setFocus(n);
     grid.current?.querySelector<HTMLButtonElement>(`[data-cell="${n[0]}-${n[1]}"]`)?.focus();
   };
-  const activeRow = Math.min(focus[0], Math.max(shown.length - 1, 0));
+  const activeRow = Math.min(focus[0], Math.max(flat.length - 1, 0));
+  const activeCol = Math.min(focus[1], SHADES.length - 1);
 
   const [pf, ps] = picked;
   const hex = palette[pf][ps];
@@ -103,6 +130,27 @@ export function PaletteExplorer() {
     <div className="pal">
       <div className="pal__bar">
         <SearchField label="Find a colour" placeholder="Find a colour, like green" value={query} onChange={setQuery} size="sm" />
+        <div className="pal__switches">
+        <SegmentedControl
+          label="Order"
+          size="sm"
+          value={view}
+          onValueChange={(v) => setView(v as "az" | "wheel")}
+          options={[
+            { value: "az", label: "A to Z" },
+            { value: "wheel", label: "Colour wheel" },
+          ]}
+        />
+        <SegmentedControl
+          label="Shades"
+          size="sm"
+          value={dense}
+          onValueChange={(v) => setDense(v as "11" | "21")}
+          options={[
+            { value: "11", label: "11 shades" },
+            { value: "21", label: "All 21" },
+          ]}
+        />
         <SegmentedControl
           label="Copy as"
           size="sm"
@@ -114,8 +162,11 @@ export function PaletteExplorer() {
             { value: "oklch", label: "OKLCH" },
           ]}
         />
+        </div>
       </div>
 
+      {view === "wheel" && <Wheel onPick={(f) => document.getElementById(`pal-${f}`)?.scrollIntoView({ block: "center" })} />}
+      {view === "az" && (
       <nav className="pal__az" aria-label="Colours A to Z">
         {LETTERS.map((l) => {
           const f = byLetter.get(l);
@@ -130,11 +181,12 @@ export function PaletteExplorer() {
           );
         })}
       </nav>
+      )}
 
       <div className="pal__scroll">
-        <table className="pal__grid" ref={grid}>
+        <table className="pal__grid" ref={grid} data-dense={dense === "21" || undefined}>
           <caption className="nv-sr-only">
-            Neev palette: {shown.length} colour families, 11 shades each. Use the arrow keys to move, and Enter to copy.
+            Neev palette{view === "wheel" ? " by the colour wheel" : ""}: {flat.length} colour families, {SHADES.length} shades each. Use the arrow keys to move, and Enter to copy.
           </caption>
           <thead>
             <tr>
@@ -148,42 +200,61 @@ export function PaletteExplorer() {
               ))}
             </tr>
           </thead>
-          <tbody>
-            {shown.map((f, r) => (
-              <tr key={f} id={`pal-${f}`}>
-                <th scope="row">{title(f)}</th>
-                {SHADES.map((s, c) => {
-                  const h = palette[f][s];
-                  const ink = contrast(h, WHITE) >= contrast(h, BLACK) ? WHITE : BLACK;
-                  const used = USES[h.toLowerCase()];
-                  const isPicked = f === pf && s === ps;
+          {groups.map((g, gi) => {
+            const offset = groups.slice(0, gi).reduce((n, x) => n + x.rows.length, 0);
+            return (
+              <tbody key={g.title ?? "all"}>
+                {g.title && (
+                  <tr className="pal__group">
+                    <th scope="colgroup" colSpan={SHADES.length + 1}>
+                      {g.title}
+                    </th>
+                  </tr>
+                )}
+                {g.rows.map(({ family: f, label }, i) => {
+                  const r = offset + i;
                   return (
-                    <td key={s}>
-                      <button
-                        type="button"
-                        className="pal__swatch"
-                        data-cell={`${r}-${c}`}
-                        tabIndex={r === activeRow && c === focus[1] ? 0 : -1}
-                        style={{ background: h, color: ink }}
-                        aria-label={`${title(f)} ${s}, ${h}${used ? ", used by Neev" : ""}`}
-                        aria-pressed={isPicked}
-                        onFocus={() => setFocus([r, c])}
-                        onKeyDown={(e) => move(e, r, c)}
-                        onClick={() => copy(f, s)}
-                      >
-                        <span className="pal__hex" aria-hidden="true">
-                          {h.slice(1)}
-                        </span>
-                        {used && <span className="pal__used" aria-hidden="true" />}
-                      </button>
-                    </td>
+                    <tr key={f} id={`pal-${f}`}>
+                      <th scope="row">
+                        {label}
+                        {label !== title(f) && <span className="pal__fam">{title(f)}</span>}
+                      </th>
+                      {SHADES.map((sh, c) => {
+                        const h = palette[f][sh];
+                        const ink = contrast(h, WHITE) >= contrast(h, BLACK) ? WHITE : BLACK;
+                        const used = USES[h.toLowerCase()];
+                        const isPicked = f === pf && sh === ps;
+                        return (
+                          <td key={sh}>
+                            <button
+                              type="button"
+                              className="pal__swatch"
+                              data-cell={`${r}-${c}`}
+                              tabIndex={r === activeRow && c === activeCol ? 0 : -1}
+                              style={{ background: h, color: ink }}
+                              title={`${title(f)} ${sh}, ${h}`}
+                              aria-label={`${title(f)} ${sh}, ${h}${used ? ", used by Neev" : ""}`}
+                              aria-pressed={isPicked}
+                              onFocus={() => setFocus([r, c])}
+                              onKeyDown={(e) => move(e, r, c)}
+                              onClick={() => copy(f, sh)}
+                            >
+                              <span className="pal__hex" aria-hidden="true">
+                                {h.slice(1)}
+                              </span>
+                              {used && <span className="pal__used" aria-hidden="true" />}
+                            </button>
+                          </td>
+                        );
+                      })}
+                    </tr>
                   );
                 })}
-              </tr>
-            ))}
-          </tbody>
+              </tbody>
+            );
+          })}
         </table>
-        {!shown.length && <p className="pal__empty">No colour is called “{query}”. Try red, blue or grey.</p>}
+        {!flat.length && <p className="pal__empty">No colour is called “{query}”. Try red, blue or grey.</p>}
       </div>
 
       <div className="pal__detail" aria-live="polite">
@@ -228,5 +299,48 @@ function Verdict({ ratio }: { ratio: number }) {
     <span className="pal__verdict" data-tone={tone}>
       {label}
     </span>
+  );
+}
+
+/** The twelve-part colour wheel. Primaries sit on the outer edge, secondaries a step in, tertiaries
+ *  innermost, so the three groups read at a glance. Each part jumps to its row. */
+function Wheel({ onPick }: { onPick: (family: string) => void }) {
+  const R = { primary: [92, 62], secondary: [86, 62], tertiary: [80, 62] } as const;
+  const arc = (i: number, ro: number, ri: number) => {
+    const a0 = ((i - 0.5) / 12) * 2 * Math.PI - Math.PI / 2;
+    const a1 = ((i + 0.5) / 12) * 2 * Math.PI - Math.PI / 2;
+    const p = (r: number, a: number) => `${(100 + r * Math.cos(a)).toFixed(2)} ${(100 + r * Math.sin(a)).toFixed(2)}`;
+    return `M${p(ro, a0)} A${ro} ${ro} 0 0 1 ${p(ro, a1)} L${p(ri, a1)} A${ri} ${ri} 0 0 0 ${p(ri, a0)} Z`;
+  };
+  return (
+    <div className="pal__wheel">
+      <svg viewBox="0 0 200 200" width="200" height="200" role="group" aria-label="Colour wheel">
+        {AROUND.map((part, i) => {
+          const g = groupOf(part);
+          const f = familyOf(part);
+          return (
+            <a key={part} href={`#pal-${f}`} onClick={(e) => (e.preventDefault(), onPick(f))} aria-label={`${title(part)}, ${g}: ${title(f)}`}>
+              <path d={arc(i, R[g][0], R[g][1])} fill={palette[f]["450"]} stroke="var(--nv-bg)" strokeWidth="1.5" />
+            </a>
+          );
+        })}
+      </svg>
+      <dl className="pal__legend">
+        {(["primary", "secondary", "tertiary"] as const).map((g) => (
+          <div key={g}>
+            <dt>{title(g)}</dt>
+            <dd>
+              {Object.entries(wheel[g]).map(([part, f]) => (
+                <span key={part}>
+                  <i style={{ background: palette[f]["450"] }} aria-hidden="true" />
+                  {title(part)}
+                  {part !== f && <small> ({f})</small>}
+                </span>
+              ))}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   );
 }

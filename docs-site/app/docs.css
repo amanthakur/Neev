@@ -1112,3 +1112,122 @@ code {
     transform: none;
   }
 }
+.pal__switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nv-space-xs);
+}
+.pal__grid[data-dense] {
+  min-width: 62rem;
+  border-spacing: 2px;
+}
+.pal__grid[data-dense] .pal__swatch {
+  height: 2.5rem;
+  border-radius: 6px;
+}
+.pal__grid[data-dense] .pal__hex {
+  display: none;
+}
+.pal__grid[data-dense] .pal__used {
+  top: 0.25rem;
+  right: 0.25rem;
+}
+.pal__group th {
+  padding: var(--nv-space-m) 0 var(--nv-space-2xs);
+  color: var(--nv-ink);
+  font: 600 var(--nv-text-sm) / 1.2 var(--nv-font-sans);
+  text-align: left;
+}
+.pal__fam {
+  display: block;
+  color: var(--nv-ink-3);
+  font-size: var(--nv-text-xs);
+  font-weight: 400;
+}
+.pal__wheel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nv-space-l) var(--nv-space-xl);
+}
+.pal__wheel svg {
+  flex: none;
+}
+.pal__wheel a:focus-visible path {
+  stroke: var(--nv-accent);
+  stroke-width: 3;
+}
+.pal__legend {
+  flex: 1 1 18rem;
+  display: grid;
+  gap: var(--nv-space-s);
+  margin: 0;
+}
+.pal__legend dt {
+  color: var(--nv-ink);
+  font-weight: 600;
+}
+.pal__legend dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nv-space-2xs) var(--nv-space-m);
+  margin: 0;
+  color: var(--nv-ink-2);
+  font-size: var(--nv-text-sm);
+}
+.pal__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nv-space-2xs);
+}
+.pal__legend i {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+}
+.pal__legend small {
+  color: var(--nv-ink-3);
+  font-size: inherit;
+}
+/* Brand role cards: drawn with the role tokens themselves, so they follow the theme. */
+.f-roles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--nv-space-m);
+}
+.f-role {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--nv-line);
+  border-radius: var(--nv-radius-md);
+  background: var(--nv-surface);
+}
+.f-role__main,
+.f-role__container {
+  display: grid;
+  gap: var(--nv-space-2xs);
+  padding: var(--nv-space-m) var(--nv-space-l);
+}
+.f-role__main strong {
+  font-size: var(--nv-text-md);
+}
+.f-role__main span,
+.f-role__container span {
+  font-size: var(--nv-text-sm);
+}
+.f-role__tokens {
+  display: grid;
+  gap: 2px;
+  padding: var(--nv-space-s) var(--nv-space-l) var(--nv-space-m);
+  color: var(--nv-ink-2);
+  font: var(--nv-font-code);
+  font-size: var(--nv-text-xs);
+}
+.f-role__button {
+  justify-self: start;
+  margin-top: var(--nv-space-xs);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--nv-radius-sm);
+  font-size: var(--nv-text-sm);
+  font-weight: 500;
+}

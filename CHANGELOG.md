@@ -5,6 +5,15 @@ follow [Semantic Versioning](https://semver.org/). Pin a release with `npm insta
 
 ## Unreleased
 
+### Added: brand roles, the colour wheel and 546 palette colours
+
+- **Brand roles:** `--nv-primary` (purple), `--nv-secondary` (indigo) and `--nv-tertiary` (pink), each with `on-`,
+  `-hover`, `-container` and `on-…-container` tokens for light and dark. Every pair is tested at 4.5:1 or more.
+- **Palette:** 26 families with 21 shades each (25 to 975), 546 colours. New families: azure, chartreuse,
+  magenta and vermilion. The 11 main shades kept their values (yellow's middle shades are brighter).
+- **Colour wheel:** `tokens.json` has `wheel`, naming the family for each primary, secondary and tertiary colour.
+  The Colour page can order the palette by the wheel and show all 21 shades.
+
 ### Added: the full palette
 
 - 22 colour families from Amber to Yellow, 11 shades each (50 to 950), made in OKLCH so the steps are even.
