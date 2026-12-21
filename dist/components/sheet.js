@@ -50,7 +50,6 @@ export function Sheet({ open, onOpenChange, title, description, detents = ["medi
             d.showModal();
             spring.set(closedOffset());
             const start = defaultDetent ?? detents[0];
-            // eslint-disable-next-line react-hooks/set-state-in-effect
             setDetent(start);
             spring.to(offsetFor(start));
         }
