@@ -5,6 +5,15 @@ follow [Semantic Versioning](https://semver.org/). Pin a release with `npm insta
 
 ## Unreleased
 
+### Added: Motion lab, springs, FLIP and Sheet
+
+- `useSpring`: a spring you can interrupt. It keeps a throw's speed, stops when grabbed, and jumps with reduced motion.
+- `flip` and `useFlipList`: move things smoothly to their new place after a change.
+- `Sheet`: a bottom sheet with medium and large heights, a grabber, Escape, and drag, throw or grab mid-flight.
+- The Motion page has a **Motion lab**: a curve playground with slow motion, a menu that grows from its button,
+  a sheet you can throw, a card that becomes its page, an AI answer's choreography with Stop, and a motion budget.
+  One switch previews the reduced-motion version of all six.
+
 ### Added: sign-in parts and four sign-in examples
 
 - `PasswordInput` (Show/Hide, the right autocomplete), `PasswordStrength` with `scorePassword`, and `ResendCode`

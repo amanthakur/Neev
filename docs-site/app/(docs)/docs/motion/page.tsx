@@ -3,6 +3,7 @@ import { CodeBlock } from "@/components/code-block";
 import { PageHeader, Section } from "@/components/prose";
 import { DoDont, SpecTable } from "@/components/spec";
 import { MotionDemo } from "./demo";
+import { MotionLab } from "./lab";
 
 export const metadata: Metadata = { title: "Motion", description: "Durations, easing curves and when Neev moves things." };
 
@@ -65,6 +66,14 @@ export default function Motion() {
   animation: slide-in var(--nv-motion-enter);
 }`}
         />
+      </Section>
+
+      <Section title="Motion lab" id="lab">
+        <p>
+          Six live examples, each teaching one rule by letting you feel it. They use Neev’s own tokens and the <code>useSpring</code>, <code>flip</code> and{" "}
+          <code>Sheet</code> pieces, so everything here can go straight into a product. Nothing moves until you touch it.
+        </p>
+        <MotionLab />
       </Section>
 
       <Section title="Reduced motion" id="reduced">
