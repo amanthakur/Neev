@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader, Section } from "@/components/prose";
 import { DoDont } from "@/components/spec";
+import { PaletteExplorer } from "@/components/palette";
 
-export const metadata: Metadata = { title: "Colour", description: "How Neev uses colour: neutral surfaces, one accent, and status tones." };
+export const metadata: Metadata = { title: "Colour", description: "How Neev uses colour: neutral surfaces, one accent, status tones, and the full palette A to Z." };
 
 const TONES: [string, string, string, string][] = [
   ["Accent", "accent", "accent-soft", "What you can act on, and what is selected, focused or new."],
@@ -48,6 +49,29 @@ export default function Colour() {
           Each tone also has an <code>-ink</code> token for text on the strong colour, used by bold lozenges and banners. Every value and contrast ratio is on
           the <Link href="/docs/tokens/">Tokens</Link> page.
         </p>
+      </Section>
+
+      <Section title="Palette" id="palette">
+        <p>
+          Every colour in Neev comes from this palette: 22 families from Amber to Yellow, each with 11 shades from 50 (lightest) to 950 (darkest). The
+          shades are made in OKLCH, so each step looks evenly lighter or darker, and a 600 in one family is about as strong as a 600 in any other.
+        </p>
+        <p>
+          Click a swatch to copy it. The text on each swatch is white or black, whichever is easier to read, and a dot marks the shades Neev’s own
+          tokens use.
+        </p>
+        <PaletteExplorer />
+        <h3>When to use the palette</h3>
+        <ul>
+          <li>For interface parts, use the meaning tokens above, like <code>--nv-accent</code> or <code>--nv-danger</code>. They change with the theme; palette colours don’t.</li>
+          <li>Use the palette for things that need many distinct colours: tags, avatars, calendar categories, illustrations, and charts with more than five series.</li>
+          <li>For text on a palette colour: every 700 and darker carries white text at 4.5:1, and so does 600 in all but amber, emerald, green, lime and yellow. Every 400 and lighter carries black text. The details under the grid show the exact ratio.</li>
+          <li>For a tag or label, pair a 100 background with 700 or 800 text from the same family. Every family passes 4.5:1 that way.</li>
+        </ul>
+        <DoDont
+          doThis={<p>Use <code>var(--nv-teal-100)</code> and <code>var(--nv-teal-800)</code> together for a “Design” tag, so the family stays the same.</p>}
+          notThis={<p>Don’t use <code>--nv-red-600</code> for a button that deletes. Use <code>--nv-danger</code>, which knows about dark mode and contrast.</p>}
+        />
       </Section>
 
       <Section title="Light and dark" id="themes">

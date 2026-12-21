@@ -5,6 +5,14 @@ follow [Semantic Versioning](https://semver.org/). Pin a release with `npm insta
 
 ## Unreleased
 
+### Added: the full palette
+
+- 22 colour families from Amber to Yellow, 11 shades each (50 to 950), made in OKLCH so the steps are even.
+  Neev's own colours sit exactly on it (the accent is `purple-700`, danger is `red-700`, warning is `amber-700`).
+  Use them as `var(--nv-blue-600)`, or read them from `tokens.json` under `palette`.
+- A Palette section on the Colour page: copy any shade as a variable, hex or OKLCH, search, jump A to Z, move with
+  the arrow keys, and see each shade's contrast with white and black text and which Neev tokens use it.
+
 ### Finished: testing, voice, account and chats
 
 - **Accessibility:** no axe issues on any of the 207 docs and example pages, in light and dark. Code colours,
