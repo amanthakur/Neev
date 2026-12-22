@@ -15,9 +15,9 @@ import { ProgressBar } from "../components/progress.tsx";
 
 /* ---------- Agent avatar ---------- */
 
-export const AGENT_SHAPES = ["pebble", "petal", "bloom", "square", "spark", "cloud", "leaf", "gem", "moon", "round", "pointed", "cusped", "stepped"] as const;
+export const AGENT_SHAPES = ["round", "pointed", "cusped", "stepped", "pebble", "petal", "bloom", "square", "spark", "cloud", "leaf", "gem", "moon"] as const;
 export const AGENT_EXPRESSIONS = ["calm", "happy", "curious", "focused", "sleepy", "surprised"] as const;
-export const AGENT_COLORS = ["indigo", "rose", "sky", "jade", "amber", "slate"] as const;
+export const AGENT_COLORS = ["own", "indigo", "rose", "sky", "jade", "amber", "slate"] as const;
 export type AgentShape = (typeof AGENT_SHAPES)[number];
 export type AgentExpression = (typeof AGENT_EXPRESSIONS)[number];
 export type AgentColor = (typeof AGENT_COLORS)[number];
@@ -62,8 +62,10 @@ const SIZES = { xs: 24, sm: 32, md: 48, lg: 72, xl: 112 };
 
 export type AgentAvatarProps = {
   name: string;
+  /** One of Neev's four characters, or a soft paper shape. */
   shape?: AgentShape;
   expression?: AgentExpression;
+  /** "own" keeps the character's own colours. */
   color?: AgentColor;
   size?: keyof typeof SIZES;
   /** thinking looks up and sways; speaking moves the mouth. Both stay still with reduced motion. */
@@ -73,9 +75,9 @@ export type AgentAvatarProps = {
   className?: string;
 };
 
-/** A drawn face for an AI agent: a soft paper shape or one of Neev's four characters, with eyes that blink.
+/** A drawn face for an AI agent: one of Neev's four characters, or a soft paper shape, with eyes that blink.
  *  Give each agent its own shape and colour, so people tell them apart without reading. */
-export function AgentAvatar({ name, shape = "pebble", expression = "calm", color = "indigo", size = "md", state = "idle", decorative, className }: AgentAvatarProps) {
+export function AgentAvatar({ name, shape = "round", expression = "calm", color = "own", size = "md", state = "idle", decorative, className }: AgentAvatarProps) {
   const id = useId();
   const face = FACE[expression];
   // A stable offset per name, so a row of agents doesn't blink in step.
@@ -91,7 +93,7 @@ export function AgentAvatar({ name, shape = "pebble", expression = "calm", color
       aria-hidden={decorative || undefined}
     >
       {isCharacter(shape) ? (
-        <NeevCharacter kind={shape} mood={MOOD[expression]} look={expression === "curious" ? "right" : "ahead"} state={state} size={SIZES[size]} color="var(--paper)" />
+        <NeevCharacter kind={shape} mood={MOOD[expression]} look={expression === "curious" ? "right" : "ahead"} state={state} size={SIZES[size]} color={color === "own" ? undefined : "var(--paper)"} />
       ) : (
       <svg viewBox="0 0 100 100">
         <defs>
@@ -168,6 +170,8 @@ export type AgentCreatorProps = {
   title?: string;
   /** Language options as [code, name]. */
   languages?: [string, string][];
+  /** The faces to choose from. Neev's four characters by default. */
+  shapes?: readonly AgentShape[];
   /** Drop the header and edge, for a drawer or dialog that has its own title. */
   bare?: boolean;
   /** Play the sample with your own voice service instead of the browser's voices.
@@ -235,7 +239,7 @@ const noSubscribe = () => () => {};
 const hasSpeech = () => "speechSynthesis" in window;
 const noSpeech = () => false;
 
-export function AgentCreator({ agent, onChange, onClose, title = "Agent", languages = LANGUAGES, bare, onPreview, className }: AgentCreatorProps) {
+export function AgentCreator({ agent, onChange, onClose, title = "Agent", languages = LANGUAGES, shapes = NEEV_CHARACTERS, bare, onPreview, className }: AgentCreatorProps) {
   const id = useId();
   const { voices, status } = useVoices();
   const [playing, setPlaying] = useState(false);
@@ -333,9 +337,9 @@ export function AgentCreator({ agent, onChange, onClose, title = "Agent", langua
           <p className="nv-agent-creator__name">{agent.name || "New agent"}</p>
           {agent.label && <p className="nv-agent-creator__label">{agent.label}</p>}
         </div>
-        {swatches("shape", AGENT_SHAPES, "Shape", (o) => <AgentAvatar name={o} shape={o} expression={agent.expression} color={agent.color} size="sm" decorative />)}
+        {swatches("shape", shapes.includes(agent.shape) ? shapes : [agent.shape, ...shapes], "Character", (o) => <AgentAvatar name={o} shape={o} expression={agent.expression} color={agent.color} size="sm" decorative />)}
         {swatches("expression", AGENT_EXPRESSIONS, "Expression", (o) => <AgentAvatar name={o} shape={agent.shape} expression={o} color={agent.color} size="sm" decorative />)}
-        {swatches("color", AGENT_COLORS, "Colour", (o) => <span className="nv-agent-creator__dot" data-color={o} aria-hidden="true" />)}
+        {swatches("color", AGENT_COLORS, "Colour", (o) => <span className="nv-agent-creator__dot" data-color={o} data-kind={agent.shape} aria-hidden="true" />)}
 
         <div className="nv-agent-creator__fields">
           <label className="nv-agent-creator__field">

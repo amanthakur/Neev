@@ -27,14 +27,22 @@ function Creator() {
 }
 
 describe("AgentCreator", () => {
+  it("offers Neev's characters, and keeps a paper shape the agent already has", () => {
+    const names = () => within(screen.getByRole("group", { name: "Character" })).getAllByRole("radio").map((r) => (r as HTMLInputElement).value);
+    const { rerender } = render(<AgentCreator agent={{ ...PROFILE, shape: "round" }} onChange={() => {}} />);
+    expect(names()).toEqual(["round", "pointed", "cusped", "stepped"]);
+    rerender(<AgentCreator agent={{ ...PROFILE, shape: "pebble" }} onChange={() => {}} />);
+    expect(names()).toEqual(["pebble", "round", "pointed", "cusped", "stepped"]);
+  });
+
   it("edits the profile and picks a shape by radio", async () => {
     const { container } = render(<Creator />);
     await userEvent.clear(screen.getByRole("textbox", { name: "Name" }));
     await userEvent.type(screen.getByRole("textbox", { name: "Name" }), "Ira");
     expect(screen.getByRole("img", { name: "Ira" })).toBeInTheDocument();
-    const shapes = screen.getByRole("group", { name: "Shape" });
-    await userEvent.click(within(shapes).getByRole("radio", { name: "Petal" }));
-    expect(within(shapes).getByRole("radio", { name: "Petal" })).toBeChecked();
+    const shapes = screen.getByRole("group", { name: "Character" });
+    await userEvent.click(within(shapes).getByRole("radio", { name: "Cusped" }));
+    expect(within(shapes).getByRole("radio", { name: "Cusped" })).toBeChecked();
     await userEvent.click(screen.getByRole("button", { name: "1.5×" }));
     expect(screen.getByRole("button", { name: "1.5×" })).toHaveAttribute("aria-pressed", "true");
     expect(await axeViolations(container)).toEqual([]);

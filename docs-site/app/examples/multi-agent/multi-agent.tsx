@@ -38,12 +38,12 @@ import "./multi-agent.css";
 
 const base = { language: "auto", voice: "system", speed: 1, notify: true };
 const ROSTER: Record<string, AgentProfile> = {
-  research: { ...base, name: "Ira", label: "Researcher", description: "Finds facts and numbers in orders, reviews and the web.", shape: "round", expression: "curious", color: "sky" },
-  writer: { ...base, name: "Kavi", label: "Writer", description: "Drafts newsletters, product copy and replies.", shape: "cusped", expression: "happy", color: "rose" },
-  review: { ...base, name: "Tara", label: "Reviewer", description: "Checks facts, tone and spelling before anything goes out.", shape: "stepped", expression: "focused", color: "jade" },
-  analyst: { ...base, name: "Mehul", label: "Analyst", description: "Works out prices, margins and forecasts.", shape: "round", expression: "calm", color: "indigo" },
-  translator: { ...base, name: "Noor", label: "Translator", description: "Translates between English, Hindi and Marathi.", shape: "pointed", expression: "calm", color: "amber" },
-  designer: { ...base, name: "Zia", label: "Designer", description: "Suggests layouts, photos and colours for campaigns.", shape: "cusped", expression: "surprised", color: "slate" },
+  research: { ...base, name: "Ira", label: "Researcher", description: "Finds facts and numbers in orders, reviews and the web.", shape: "round", expression: "curious", color: "own" },
+  writer: { ...base, name: "Kavi", label: "Writer", description: "Drafts newsletters, product copy and replies.", shape: "cusped", expression: "happy", color: "own" },
+  review: { ...base, name: "Tara", label: "Reviewer", description: "Checks facts, tone and spelling before anything goes out.", shape: "stepped", expression: "focused", color: "own" },
+  analyst: { ...base, name: "Mehul", label: "Analyst", description: "Works out prices, margins and forecasts.", shape: "pointed", expression: "calm", color: "own" },
+  translator: { ...base, name: "Noor", label: "Translator", description: "Translates between English, Hindi and Marathi.", shape: "round", expression: "happy", color: "indigo" },
+  designer: { ...base, name: "Zia", label: "Designer", description: "Suggests layouts, photos and colours for campaigns.", shape: "stepped", expression: "surprised", color: "amber" },
 };
 type AgentId = keyof typeof ROSTER;
 
@@ -75,10 +75,16 @@ const SEED: Convo[] = [
   },
 ];
 const KEY = "neev-example-multi-agent";
+/** Goes up when the agents get new faces, so a browser that saved the old ones shows the new. */
+const FACES = 2;
 const load = (): { convos: Convo[]; roster: Record<string, AgentProfile> } | null => {
   try {
     const raw = localStorage.getItem(KEY);
-    return raw ? JSON.parse(raw) : null;
+    if (!raw) return null;
+    const saved = JSON.parse(raw) as { convos: Convo[]; roster: Record<string, AgentProfile>; faces?: number };
+    if (saved.faces === FACES) return saved;
+    const roster = Object.fromEntries(Object.entries(ROSTER).map(([id, { shape, expression, color, ...rest }]) => [id, { ...rest, ...saved.roster?.[id], shape, expression, color }]));
+    return { ...saved, roster };
   } catch {
     return null;
   }
@@ -150,7 +156,7 @@ export function MultiAgent() {
   useEffect(() => {
     if (!loaded) return;
     try {
-      localStorage.setItem(KEY, JSON.stringify({ convos, roster }));
+      localStorage.setItem(KEY, JSON.stringify({ convos, roster, faces: FACES }));
     } catch {
       // Private mode or full storage: keep working without saving.
     }
@@ -385,7 +391,7 @@ export function MultiAgent() {
           <div className="ma__thread" role="log" aria-label="Conversation" aria-live="off">
             {convo.turns.length === 0 ? (
               <div className="ma__empty">
-                <AgentAvatarGroup agents={convo.members.map((m) => roster[m])} size="md" />
+                <AgentAvatarGroup agents={convo.members.map((m) => roster[m])} size="lg" />
                 <p>{convo.members.length > 1 ? "Ask the crew for something. In this example they always write the year-end newsletter." : `Ask ${roster[convo.members[0]].name} anything.`}</p>
               </div>
             ) : (

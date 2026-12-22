@@ -111,7 +111,7 @@
 }
 .nv-agent-avatar-group > .nv-agent-avatar + .nv-agent-avatar,
 .nv-agent-avatar-group__more {
-  margin-left: calc(var(--size, 32px) * -0.28);
+  margin-left: calc(var(--size, 32px) * -0.2);
 }
 .nv-agent-avatar-group > .nv-agent-avatar {
   border-radius: 50%;
@@ -205,6 +205,14 @@
   background: var(--nv-surface);
   cursor: pointer;
 }
+/* Seven colours, always on one row. */
+.nv-agent-creator__pick[data-kind="color"] .nv-agent-creator__options {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 2.75rem));
+}
+.nv-agent-creator__pick[data-kind="color"] .nv-agent-creator__option {
+  width: 100%;
+}
 .nv-agent-creator__option:hover {
   background: var(--nv-hover);
 }
@@ -221,6 +229,18 @@
   height: 1.5rem;
   border-radius: 50%;
   background: var(--paper);
+}
+.nv-agent-creator__dot[data-color="own"] {
+  --paper: var(--nv-fill);
+}
+.nv-agent-creator__dot[data-color="own"][data-kind="pointed"] {
+  --paper: #ee802f;
+}
+.nv-agent-creator__dot[data-color="own"][data-kind="cusped"] {
+  --paper: #e54167;
+}
+.nv-agent-creator__dot[data-color="own"][data-kind="stepped"] {
+  --paper: #00837e;
 }
 .nv-agent-creator__dot[data-color="indigo"] {
   --paper: var(--nv-agent-indigo);
@@ -434,7 +454,9 @@
 .nv-agent-creator[data-bare] {
   grid-template-rows: minmax(0, 1fr);
   border: 0;
+  border-radius: 0;
   background: none;
+  box-shadow: none;
 }
 .nv-agent-creator[data-bare] .nv-agent-creator__body {
   padding: 0;

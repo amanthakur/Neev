@@ -5,6 +5,13 @@ follow [Semantic Versioning](https://semver.org/). Pin a release with `npm insta
 
 ## Unreleased
 
+### Changed: agents are Neev characters
+
+- `AgentAvatar` is Neev's round character in its own colours unless you say otherwise. `color="own"` is new.
+- `AgentCreator` offers Neev's four characters. Pass `shapes={AGENT_SHAPES}` to offer the paper shapes too; an agent that
+  already has one keeps it.
+- **Multi-agent chat:** every agent is a Neev character, also in browsers that had saved the old faces.
+
 ### Added: 400 more icons
 
 - **`neev/icons`** has 400 new icons in 17 groups, drawn on the same grid and line: arrows, layout, files, editing, AI,

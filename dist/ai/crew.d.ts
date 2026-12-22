@@ -1,6 +1,6 @@
-export declare const AGENT_SHAPES: readonly ["pebble", "petal", "bloom", "square", "spark", "cloud", "leaf", "gem", "moon", "round", "pointed", "cusped", "stepped"];
+export declare const AGENT_SHAPES: readonly ["round", "pointed", "cusped", "stepped", "pebble", "petal", "bloom", "square", "spark", "cloud", "leaf", "gem", "moon"];
 export declare const AGENT_EXPRESSIONS: readonly ["calm", "happy", "curious", "focused", "sleepy", "surprised"];
-export declare const AGENT_COLORS: readonly ["indigo", "rose", "sky", "jade", "amber", "slate"];
+export declare const AGENT_COLORS: readonly ["own", "indigo", "rose", "sky", "jade", "amber", "slate"];
 export type AgentShape = (typeof AGENT_SHAPES)[number];
 export type AgentExpression = (typeof AGENT_EXPRESSIONS)[number];
 export type AgentColor = (typeof AGENT_COLORS)[number];
@@ -13,8 +13,10 @@ declare const SIZES: {
 };
 export type AgentAvatarProps = {
     name: string;
+    /** One of Neev's four characters, or a soft paper shape. */
     shape?: AgentShape;
     expression?: AgentExpression;
+    /** "own" keeps the character's own colours. */
     color?: AgentColor;
     size?: keyof typeof SIZES;
     /** thinking looks up and sways; speaking moves the mouth. Both stay still with reduced motion. */
@@ -23,7 +25,7 @@ export type AgentAvatarProps = {
     decorative?: boolean;
     className?: string;
 };
-/** A drawn face for an AI agent: a soft paper shape or one of Neev's four characters, with eyes that blink.
+/** A drawn face for an AI agent: one of Neev's four characters, or a soft paper shape, with eyes that blink.
  *  Give each agent its own shape and colour, so people tell them apart without reading. */
 export declare function AgentAvatar({ name, shape, expression, color, size, state, decorative, className }: AgentAvatarProps): import("react").JSX.Element;
 export type AgentAvatarGroupProps = {
@@ -59,6 +61,8 @@ export type AgentCreatorProps = {
     title?: string;
     /** Language options as [code, name]. */
     languages?: [string, string][];
+    /** The faces to choose from. Neev's four characters by default. */
+    shapes?: readonly AgentShape[];
     /** Drop the header and edge, for a drawer or dialog that has its own title. */
     bare?: boolean;
     /** Play the sample with your own voice service instead of the browser's voices.
@@ -71,7 +75,7 @@ export type AgentCreatorProps = {
     }) => Promise<void> | void;
     className?: string;
 };
-export declare function AgentCreator({ agent, onChange, onClose, title, languages, bare, onPreview, className }: AgentCreatorProps): import("react").JSX.Element;
+export declare function AgentCreator({ agent, onChange, onClose, title, languages, shapes, bare, onPreview, className }: AgentCreatorProps): import("react").JSX.Element;
 export type ContextSegment = {
     label: string;
     tokens: number;
