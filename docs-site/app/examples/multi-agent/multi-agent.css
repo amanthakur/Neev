@@ -30,6 +30,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
+  grid-template-columns: minmax(0, 1fr);
 }
 .ma__convo {
   display: flex;
