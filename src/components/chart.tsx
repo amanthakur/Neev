@@ -1,8 +1,9 @@
 "use client";
 
-import { useId, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { useId, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { curve } from "../lib/curve.ts";
 import { cx } from "../lib/cx.ts";
+import { useEntrance } from "../lib/press.tsx";
 import { useIsoLayoutEffect } from "../lib/hooks.ts";
 
 export type Series = {
@@ -78,6 +79,7 @@ function ChartFrame<T extends Datum>({
 }) {
   const id = useId();
   const [ref, width] = useWidth();
+  const entering = useEntrance();
   const drawn = width > 0 ? children(width) : null;
   const point = active !== null ? data[active] : undefined;
   const reading = point ? `${String(point[x])}: ${series.filter((s) => has(point[s.key])).map((s) => `${s.label} ${format(num(point[s.key]))}`).join(", ")}` : "";
@@ -93,7 +95,7 @@ function ChartFrame<T extends Datum>({
   };
 
   return (
-    <figure className={cx("nv-chart", className)} aria-labelledby={`${id}-t`} aria-describedby={description ? `${id}-d` : undefined}>
+    <figure className={cx("nv-chart", className)} data-enter={entering || undefined} aria-labelledby={`${id}-t`} aria-describedby={description ? `${id}-d` : undefined}>
       <figcaption className={hideCaption ? "nv-sr-only" : "nv-chart__caption"}>
         <span id={`${id}-t`} className="nv-chart__title">
           {title}
@@ -249,6 +251,7 @@ export function LineChart<T extends Datum>(props: LineChartProps<T>) {
               ) : null;
             })}
             {active !== null && <line className="nv-chart__cursor" x1={X(active)} x2={X(active)} y1={PAD.top} y2={PAD.top + h} />}
+            <g className="nv-chart__lines">
             {series.map((s, si) => ({ s, si })).reverse().map(({ s, si }) => {
               // A missing value ends the line there: this month stops at today.
               const at = data.map((_, i) => i).filter((i) => has(data[i][s.key]));
@@ -264,6 +267,7 @@ export function LineChart<T extends Datum>(props: LineChartProps<T>) {
                 </g>
               );
             })}
+            </g>
           </svg>
         );
         return { svg, tipX: active !== null ? X(active) : 0, tipY: PAD.top };
@@ -331,7 +335,7 @@ export function BarChart<T extends Datum>(props: BarChartProps<T>) {
                       {String(d[props.x])}
                     </text>
                     {series.map((s, si) => (
-                      <rect key={s.key} className="nv-chart__bar" x={left} y={y0 + si * bar} width={Math.max(0, V(num(d[s.key])))} height={Math.max(1, single ? bar : bar - 2)} rx={Math.max(0, Math.min(5, bar / 2))} fill={fillOf(d, s, si)} />
+                      <rect key={s.key} className="nv-chart__bar" style={{ "--i": i, "--nv-bar-from": "left", "--nv-bar-start": "0 1" } as CSSProperties} x={left} y={y0 + si * bar} width={Math.max(0, V(num(d[s.key])))} height={Math.max(1, single ? bar : bar - 2)} rx={Math.max(0, Math.min(5, bar / 2))} fill={fillOf(d, s, si)} />
                     ))}
                     {single && (
                       <text className="nv-chart__value" x={width} y={padTop + i * band + band / 2} dy="0.32em" textAnchor="end">
@@ -379,7 +383,7 @@ export function BarChart<T extends Datum>(props: BarChartProps<T>) {
                   <rect className="nv-chart__hover" x={left + i * band} y={PAD.top} width={band} height={h} />
                   {series.map((s, si) => {
                     const v = num(d[s.key]);
-                    return <rect key={s.key} className="nv-chart__bar" x={x0 + si * bar + 1} y={Y(v)} width={Math.max(1, bar - 2)} height={Math.max(0, Y(0) - Y(v))} rx={Math.max(0, Math.min(5, bar / 3))} fill={fillOf(d, s, si)} />;
+                    return <rect key={s.key} className="nv-chart__bar" style={{ "--i": i } as CSSProperties} x={x0 + si * bar + 1} y={Y(v)} width={Math.max(1, bar - 2)} height={Math.max(0, Y(0) - Y(v))} rx={Math.max(0, Math.min(5, bar / 3))} fill={fillOf(d, s, si)} />;
                   })}
                   {(i % every === 0 || i === n - 1) && (
                     <text className="nv-chart__x" x={left + i * band + band / 2} y={height - 8} textAnchor="middle">

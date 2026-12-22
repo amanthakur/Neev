@@ -732,8 +732,13 @@
     --nv-ease-arrive: cubic-bezier(0.23, 1, 0.32, 1);
     --nv-ease-travel: cubic-bezier(0.77, 0, 0.175, 1);
     --nv-ease-exit: cubic-bezier(0.5, 0, 0.75, 0);
+    --nv-spring: linear(0, 0.041, 0.145, 0.288, 0.448, 0.607, 0.754, 0.881, 0.982, 1.058, 1.109, 1.137, 1.147, 1.144, 1.129, 1.109, 1.086, 1.062, 1.04, 1.021, 1.005, 0.993, 0.985, 0.98, 0.978, 0.979, 1);
+    --nv-spring-strong: linear(0, 0.042, 0.154, 0.313, 0.497, 0.685, 0.863, 1.017, 1.139, 1.227, 1.278, 1.297, 1.288, 1.258, 1.212, 1.158, 1.102, 1.048, 1.001, 0.963, 0.936, 0.919, 0.912, 0.913, 0.922, 0.935, 1);
+    --nv-spring-soft: linear(0, 0.039, 0.134, 0.256, 0.388, 0.515, 0.631, 0.731, 0.814, 0.879, 0.93, 0.967, 0.992, 1.009, 1.019, 1.024, 1.025, 1.024, 1.022, 1.019, 1.016, 1.012, 1.009, 1.007, 1.005, 1.003, 1);
+    --nv-dur-press: 70ms;
+    --nv-dur-spring: 480ms;
     --nv-motion-hover: 50ms cubic-bezier(0.16, 1, 0.3, 1);
-    --nv-motion-press: 150ms cubic-bezier(0.16, 1, 0.3, 1);
+    --nv-motion-press: 70ms ease-out;
     --nv-motion-enter: 250ms cubic-bezier(0.23, 1, 0.32, 1);
     --nv-motion-exit: 120ms cubic-bezier(0.5, 0, 0.75, 0);
     --nv-motion-move: 400ms cubic-bezier(0.77, 0, 0.175, 1);
@@ -3932,9 +3937,6 @@ td[data-today] .nv-event-cal__day {
   height: var(--nv-c-icon);
   stroke-width: 1.7;
 }
-.nv-button:active:not(:disabled) {
-  transform: scale(0.97);
-}
 .nv-button:disabled {
   cursor: not-allowed;
   opacity: 0.5;
@@ -5016,9 +5018,6 @@ td[data-today] .nv-event-cal__day {
 .nv-composer__send:not(:disabled):hover {
   background: var(--nv-fill-hover);
 }
-.nv-composer__send:not(:disabled):active {
-  transform: scale(0.94);
-}
 .nv-composer__send:disabled {
   background: var(--nv-surface-2);
   color: var(--nv-ink-3);
@@ -5053,9 +5052,6 @@ td[data-today] .nv-event-cal__day {
   font: 550 var(--nv-text-md)/1 var(--nv-font-sans);
   cursor: pointer;
   transition: transform 160ms var(--nv-ease-arrive);
-}
-.nv-chatbot__launcher:active {
-  transform: scale(0.97);
 }
 .nv-chatbot__launcher > .nv-icon {
   width: 1.15rem;
@@ -7064,9 +7060,6 @@ a.nv-comment__author:hover {
 .nv-button-group > .nv-button:last-child {
   border-radius: 0 var(--nv-radius-md) var(--nv-radius-md) 0;
 }
-.nv-button-group > .nv-button:active:not(:disabled) {
-  transform: none;
-}
 .nv-button-group > .nv-button:focus-visible {
   z-index: 1;
 }
@@ -7849,7 +7842,7 @@ li[data-unread] .nv-notifications__item-title {
 .nv-tree__chev .nv-icon {
   width: 0.85rem;
   height: 0.85rem;
-  transition: rotate var(--nv-motion-press);
+  transition: rotate var(--nv-dur-fast) var(--nv-ease);
 }
 .nv-tree__item[aria-expanded="true"] > .nv-tree__row .nv-tree__chev .nv-icon {
   rotate: 90deg;
@@ -8150,7 +8143,7 @@ li[data-unread] .nv-notifications__item-title {
 }
 :is(a, button).nv-avatar {
   cursor: pointer;
-  transition: transform var(--nv-motion-press);
+  transition: transform var(--nv-dur-fast) var(--nv-ease);
 }
 :is(a, button).nv-avatar:hover {
   transform: translateY(-1px);
@@ -9895,9 +9888,6 @@ button.nv-watch__row:focus-visible {
 .nv-menu-item:hover:not(:disabled) {
   background: var(--nv-hover);
 }
-.nv-menu-item:active:not(:disabled) {
-  background: var(--nv-selected);
-}
 .nv-menu-item[data-selected] {
   background: var(--nv-selected);
   color: var(--nv-ink);
@@ -10182,7 +10172,7 @@ button.nv-watch__row:focus-visible {
 .nv-table-tree__toggle .nv-icon {
   width: 0.9rem;
   height: 0.9rem;
-  transition: rotate var(--nv-motion-press);
+  transition: rotate var(--nv-dur-fast) var(--nv-ease);
 }
 [aria-expanded="true"] > .nv-table-tree__cell .nv-table-tree__toggle .nv-icon {
   rotate: 90deg;
@@ -10205,7 +10195,7 @@ button.nv-watch__row:focus-visible {
   background: var(--nv-surface-raised);
   box-shadow: var(--nv-shadow-raised);
   font: var(--nv-font-body);
-  transition: box-shadow var(--nv-motion-press), scale var(--nv-motion-press);
+  transition: box-shadow var(--nv-dur-fast) var(--nv-ease), scale var(--nv-dur-fast) var(--nv-ease);
 }
 .nv-sortable__item[data-grabbed] {
   position: relative;
@@ -11278,7 +11268,7 @@ button.nv-picker__button:hover,
   background: var(--nv-surface);
   box-shadow: var(--nv-e1);
   appearance: none;
-  transition: transform var(--nv-motion-press);
+  transition: transform var(--nv-dur-fast) var(--nv-ease);
 }
 .nv-range__input::-moz-range-thumb {
   width: 0.75rem;
@@ -12196,7 +12186,7 @@ button.nv-dots__dot:focus-visible {
 }
 .nv-rating__choice {
   cursor: pointer;
-  transition: transform var(--nv-motion-press);
+  transition: transform var(--nv-dur-fast) var(--nv-ease);
 }
 .nv-rating__choice:hover {
   transform: scale(1.12);
@@ -12265,7 +12255,7 @@ button.nv-dots__dot:focus-visible {
   width: 0.85rem;
   height: 0.85rem;
   flex: none;
-  transition: translate var(--nv-motion-press);
+  transition: translate var(--nv-dur-fast) var(--nv-ease);
 }
 :is(a, button).nv-badge-group {
   border-style: solid;
@@ -12670,9 +12660,6 @@ button.nv-dots__dot:focus-visible {
 }
 .nv-tabs__tab:hover {
   color: var(--nv-ink);
-}
-.nv-tabs__tab:active {
-  transform: scale(0.97);
 }
 .nv-tabs__tab[aria-selected="true"] {
   color: var(--nv-ink);
@@ -13157,7 +13144,7 @@ button.nv-dots__dot:focus-visible {
   cursor: pointer;
   touch-action: none;
   user-select: none;
-  transition: background-color var(--nv-motion-press), transform var(--nv-motion-press);
+  transition: background-color var(--nv-dur-fast) var(--nv-ease), transform var(--nv-dur-fast) var(--nv-ease);
 }
 .nv-ptt:hover {
   background: var(--nv-hover);
@@ -13558,6 +13545,298 @@ button.nv-dots__dot:focus-visible {
   margin: 0;
   color: var(--nv-ink-2);
   font: var(--nv-font-body-lg);
+}
+
+/* z-motion.css */
+/* Motion that answers a press. This file comes last, so it can speak for every control at once.
+   Everything here uses scale, translate and rotate on their own, so it never fights a component's
+   own transform. Reduced motion is at the end. */
+
+/* ---------- Press: sinks fast, springs back ---------- */
+:is(.nv-button, .nv-social-button, .nv-chip, .nv-composer-tool, .nv-composer__send, .nv-composer__icon, .nv-toast__action, .nv-toast__close, .nv-thread__jump, .nv-chatbot__launcher, .nv-chatbot__icon, .nv-ptt, .nv-code__copy, .nv-audio__play, .nv-audio__speed, .nv-tabs__tab, .nv-pagination__item, .nv-calendar__day, .nv-calendar__nav, .nv-dialog__close, .nv-drawer__close, .nv-sheet__close, .nv-panel__close, .nv-banner__close, .nv-section-message__close, .nv-picker__clear, .nv-search__clear, .nv-tag__remove, .nv-badge__remove, .nv-ai-skill__remove, .nv-tray__remove, .nv-color__preset, .nv-color__trigger, .nv-comment__action, .nv-dots__dot, .nv-uploader__btn, .nv-table-tree__toggle, .nv-sidebar-trigger, .nv-sidebar-drawer__close, .nv-sidebar__item, .nv-nav-list__item, .nv-action-list__item, .nv-menu__item, .nv-menu-item, .nv-listbox__option, .nv-needs__item, .nv-notifications__item, .nv-watch__row, .nv-underline-nav__item, .nv-settings-modal__tab, .nv-assistant__icon, .nv-assistant__new, .nv-assistant__history li button, .nv-msg-actions button, .nv-prompts button, .nv-prompts-lib__group button, .nv-pressable, .nv-tile, .nv-data-table__sort, .nv-breadcrumbs__fold, .nv-filter-bar__clear, .nv-agent-creator__option, .nv-audio__more, .nv-banner__action, .nv-carousel__dots button, .nv-combobox__tag button, .nv-command__item, .nv-composer__cmds li, .nv-event-cal__agenda button, .nv-event-cal__day, .nv-filter-bar__chip button, .nv-inline-edit__action, .nv-limits__group button, .nv-message-action, .nv-notifications__all, .nv-password__toggle, .nv-places__list button, .nv-places__pin, .nv-quiz__option, .nv-resend__button, .nv-token-input__token button, .nv-uploader__icon, .nv-uploader__pick, a.nv-tracker__link, button.nv-tracker__link, a.nv-avatar, button.nv-avatar, a.nv-badge-group, button.nv-badge-group, .nv-picker__button) {
+  transition:
+    background-color var(--nv-dur-fast) var(--nv-ease),
+    border-color var(--nv-dur-fast) var(--nv-ease),
+    color var(--nv-dur-fast) var(--nv-ease),
+    box-shadow var(--nv-dur-fast) var(--nv-ease),
+    opacity var(--nv-dur-fast) var(--nv-ease),
+    scale var(--nv-dur-spring) var(--nv-spring),
+    transform var(--nv-dur-fast) var(--nv-ease);
+}
+:is(.nv-button, .nv-social-button, .nv-chip, .nv-composer-tool, .nv-composer__send, .nv-composer__icon, .nv-toast__action, .nv-toast__close, .nv-thread__jump, .nv-chatbot__launcher, .nv-chatbot__icon, .nv-ptt, .nv-code__copy, .nv-audio__play, .nv-audio__speed, .nv-tabs__tab, .nv-pagination__item, .nv-calendar__day, .nv-calendar__nav, .nv-dialog__close, .nv-drawer__close, .nv-sheet__close, .nv-panel__close, .nv-banner__close, .nv-section-message__close, .nv-picker__clear, .nv-search__clear, .nv-tag__remove, .nv-badge__remove, .nv-ai-skill__remove, .nv-tray__remove, .nv-color__preset, .nv-color__trigger, .nv-comment__action, .nv-dots__dot, .nv-uploader__btn, .nv-table-tree__toggle, .nv-sidebar-trigger, .nv-sidebar-drawer__close, .nv-sidebar__item, .nv-nav-list__item, .nv-action-list__item, .nv-menu__item, .nv-menu-item, .nv-listbox__option, .nv-needs__item, .nv-notifications__item, .nv-watch__row, .nv-underline-nav__item, .nv-settings-modal__tab, .nv-assistant__icon, .nv-assistant__new, .nv-assistant__history li button, .nv-msg-actions button, .nv-prompts button, .nv-prompts-lib__group button, .nv-pressable, .nv-tile, .nv-data-table__sort, .nv-breadcrumbs__fold, .nv-filter-bar__clear, .nv-agent-creator__option, .nv-audio__more, .nv-banner__action, .nv-carousel__dots button, .nv-combobox__tag button, .nv-command__item, .nv-composer__cmds li, .nv-event-cal__agenda button, .nv-event-cal__day, .nv-filter-bar__chip button, .nv-inline-edit__action, .nv-limits__group button, .nv-message-action, .nv-notifications__all, .nv-password__toggle, .nv-places__list button, .nv-places__pin, .nv-quiz__option, .nv-resend__button, .nv-token-input__token button, .nv-uploader__icon, .nv-uploader__pick, a.nv-tracker__link, button.nv-tracker__link, a.nv-avatar, button.nv-avatar, a.nv-badge-group, button.nv-badge-group, .nv-picker__button):is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) {
+  scale: var(--nv-press, 0.97);
+  transition-duration: var(--nv-dur-fast), var(--nv-dur-fast), var(--nv-dur-fast), var(--nv-dur-fast), var(--nv-dur-fast), var(--nv-dur-press), var(--nv-dur-fast);
+  transition-timing-function: ease-out;
+}
+.nv-dots__dot {
+  transition: background-color var(--nv-dur-fast) var(--nv-ease), width var(--nv-dur) var(--nv-ease), scale var(--nv-dur-spring) var(--nv-spring);
+}
+/* A row of joined buttons is one object, so what is inside moves and the edges stay together. */
+.nv-button-group > .nv-button:is(:active, [data-pressed]) {
+  scale: 1;
+}
+:is(.nv-segmented > button, .nv-button-group > .nv-button, .nv-number > button) > * {
+  transition: scale var(--nv-dur-spring) var(--nv-spring);
+}
+:is(.nv-segmented > button, .nv-button-group > .nv-button, .nv-number > button):is(:active, [data-pressed]):not(:disabled) > * {
+  scale: 0.92;
+  transition: scale var(--nv-dur-press) ease-out;
+}
+/* A native select can only answer as a whole. */
+.nv-select {
+  transition: scale var(--nv-dur-spring) var(--nv-spring);
+}
+.nv-select:active:not(:has(:disabled)) {
+  scale: 0.985;
+  transition: scale var(--nv-dur-press) ease-out;
+}
+/* A card people can press sinks from where it had risen. */
+.nv-card[data-interactive] {
+  transition:
+    box-shadow var(--nv-dur) var(--nv-ease),
+    translate var(--nv-dur-spring) var(--nv-spring),
+    scale var(--nv-dur-spring) var(--nv-spring);
+}
+.nv-card[data-interactive]:active:not(:has(:is(button, input, select):active)) {
+  translate: 0 0;
+  scale: 0.985;
+  transition-duration: var(--nv-dur-press);
+  transition-timing-function: ease-out;
+}
+/* Lines of text that open something sink a little, from where their words start. */
+:is(.nv-reasoning > button, .nv-thinking__head, .nv-tool__head, .nv-websearch__head, .nv-sources__fold, .nv-tasks__head, .nv-limits__head, .nv-details__summary, .nv-tree__row, .nv-inline-edit__read, .nv-sortable__handle, .nv-places__go) {
+  transform-origin: left center;
+  transition:
+    background-color var(--nv-dur-fast) var(--nv-ease),
+    color var(--nv-dur-fast) var(--nv-ease),
+    scale var(--nv-dur-spring) var(--nv-spring);
+}
+:is(.nv-reasoning > button, .nv-thinking__head, .nv-tool__head, .nv-websearch__head, .nv-sources__fold, .nv-tasks__head, .nv-limits__head, .nv-details__summary, .nv-inline-edit__read, .nv-sortable__handle, .nv-places__go):is(:active, [data-pressed]):not(:disabled),
+.nv-tree__item[data-pressed] > .nv-tree__row,
+.nv-tree__row:active {
+  scale: var(--nv-press, 0.98);
+  transition-duration: var(--nv-dur-fast), var(--nv-dur-fast), var(--nv-dur-press);
+  transition-timing-function: ease-out;
+}
+/* Links inside text dim: moving them would shake the sentence. */
+:is(.nv-link, .nv-breadcrumbs__link, .nv-cite, .nv-source__title, .nv-tag__link, .nv-limits__link, .nv-inline-message):is(:active, [data-pressed]) {
+  opacity: 0.6;
+}
+/* The arrow of anything that opens springs round. */
+:is([class*="__chev"].nv-icon, [class*="__chev"] > .nv-icon, .nv-sources__fold > .nv-icon) {
+  transition: rotate var(--nv-dur-spring) var(--nv-spring);
+}
+
+/* ---------- Icons act out what they do ---------- */
+[data-acted] > .nv-icon,
+[data-acted] > span > .nv-icon {
+  animation: nv-act-pop 480ms var(--nv-spring-strong);
+}
+[data-acted] > .nv-icon[data-icon="bell"] { transform-origin: 50% 15%; animation: nv-act-ring 640ms ease-out; }
+[data-acted] > .nv-icon[data-icon="refresh"] { animation: nv-act-turn 640ms var(--nv-spring); }
+[data-acted] > .nv-icon[data-icon="settings"] { animation: nv-act-half 560ms var(--nv-spring); }
+[data-acted] > .nv-icon[data-icon="undo"] { animation: nv-act-back 520ms var(--nv-spring); }
+[data-acted] > .nv-icon:is([data-icon="plus"], [data-icon="close"]) { animation: nv-act-quarter 460ms var(--nv-spring); }
+[data-acted] > .nv-icon:is([data-icon="arrow-up"], [data-icon="send"]) { animation: nv-act-send 420ms var(--nv-ease-arrive); }
+[data-acted] > .nv-icon[data-icon="download"] { animation: nv-act-drop 460ms var(--nv-spring); }
+[data-acted] > .nv-icon[data-icon="trash"] { transform-origin: 50% 90%; animation: nv-act-ring 480ms ease-out; }
+[data-acted] > .nv-icon:is([data-icon="arrow-right"], [data-icon="chevron-right"], [data-icon="arrow-up-right"]) { animation: nv-act-nudge 420ms var(--nv-spring); --x: 4px; }
+[data-acted] > .nv-icon[data-icon="chevron-left"] { animation: nv-act-nudge 420ms var(--nv-spring); --x: -4px; }
+[data-acted] > .nv-icon:is([data-icon="chevron-down"], [data-icon="chevron-up"], [data-icon="chevrons-up-down"], [data-icon="loader"]) { animation-name: none; }
+[data-acted][aria-expanded] > .nv-icon[data-icon^="chevron"] { animation-name: none; }
+[data-acted] > .nv-icon.nv-spin { animation: nv-spin 0.8s linear infinite; }
+/* A tick is written, not switched on. */
+[data-acted] > .nv-icon[data-icon="check"] { animation: none; }
+[data-acted] > .nv-icon[data-icon="check"] path,
+.nv-copy[data-state="done"] > .nv-icon path,
+.nv-button__done > .nv-icon path,
+.nv-step-mark[data-live] .nv-icon path,
+.nv-work > .nv-icon path {
+  stroke-dasharray: 24;
+  animation: nv-draw 320ms 60ms var(--nv-ease-arrive) backwards;
+}
+@keyframes nv-draw { from { stroke-dashoffset: 24; } }
+@keyframes nv-act-pop { from { scale: 0.72; } }
+@keyframes nv-act-ring { 20% { rotate: 14deg; } 42% { rotate: -11deg; } 64% { rotate: 7deg; } 84% { rotate: -3deg; } }
+@keyframes nv-act-turn { from { rotate: -360deg; } }
+@keyframes nv-act-half { from { rotate: -90deg; } }
+@keyframes nv-act-back { from { rotate: 60deg; } }
+@keyframes nv-act-quarter { from { rotate: -90deg; } }
+@keyframes nv-act-drop { from { translate: 0 -5px; } }
+@keyframes nv-act-nudge { from { translate: var(--x) 0; } }
+@keyframes nv-act-send {
+  0% { translate: 0 0; opacity: 1; }
+  45% { translate: 0 -120%; opacity: 0; }
+  46% { translate: 0 120%; opacity: 0; }
+  100% { translate: 0 0; opacity: 1; }
+}
+/* What flies stays inside its button. */
+.nv-composer__send,
+.nv-button:has(> .nv-icon:is([data-icon="arrow-up"], [data-icon="send"])) {
+  overflow: clip;
+}
+
+/* ---------- A button that says it worked ---------- */
+.nv-button:has(> .nv-button__live) {
+  position: relative;
+}
+.nv-button__was {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nv-c-gap);
+  visibility: hidden;
+}
+.nv-button__live {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.nv-button__done {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nv-c-gap);
+  animation: nv-rise-in 260ms var(--nv-ease-arrive);
+}
+@keyframes nv-rise-in { from { opacity: 0; translate: 0 60%; } }
+
+/* ---------- Choosing ---------- */
+.nv-switch { transition: background-color var(--nv-dur) var(--nv-ease); }
+.nv-switch__thumb {
+  border-radius: var(--nv-radius-pill);
+  transition: translate var(--nv-dur-spring) var(--nv-spring), width var(--nv-dur) var(--nv-ease);
+}
+/* The thumb stretches toward where it will go. */
+.nv-switch:is(:active, [data-pressed]):not(:disabled) .nv-switch__thumb { width: 1.5rem; }
+.nv-switch[aria-checked="true"]:is(:active, [data-pressed]):not(:disabled) .nv-switch__thumb { translate: 1rem 0; }
+.nv-switch[data-size="sm"]:is(:active, [data-pressed]):not(:disabled) .nv-switch__thumb { width: 1.25rem; }
+.nv-switch[data-size="sm"][aria-checked="true"]:is(:active, [data-pressed]):not(:disabled) .nv-switch__thumb { translate: 0.75rem 0; }
+
+:is(.nv-checkbox, .nv-radio) > input {
+  transition:
+    background-color var(--nv-dur-fast) var(--nv-ease),
+    border-color var(--nv-dur-fast) var(--nv-ease),
+    box-shadow var(--nv-dur) var(--nv-ease),
+    scale var(--nv-dur-spring) var(--nv-spring);
+}
+:is(.nv-checkbox, .nv-radio) > input:active:not(:disabled) {
+  scale: 0.84;
+  transition-duration: var(--nv-dur-fast), var(--nv-dur-fast), var(--nv-dur-fast), var(--nv-dur-press);
+}
+.nv-checkbox > .nv-icon { transition: opacity 60ms linear; }
+.nv-checkbox > .nv-icon path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  transition: stroke-dashoffset 220ms var(--nv-ease-arrive);
+}
+.nv-checkbox > input:checked:not(:indeterminate) ~ .nv-checkbox__check path,
+.nv-checkbox > input:indeterminate ~ .nv-checkbox__dash path {
+  stroke-dashoffset: 0;
+}
+/* The dot grows from the middle: a ring of the surface colour closes in or opens up. */
+.nv-radio > input { background: var(--nv-accent); box-shadow: inset 0 0 0 0.625rem var(--nv-surface); }
+.nv-radio > input:checked { background: var(--nv-accent); box-shadow: inset 0 0 0 0.3125rem var(--nv-surface); }
+.nv-rating__star { transition: scale var(--nv-dur-spring) var(--nv-spring-strong); }
+.nv-rating__choice:active { scale: 0.78; transition: scale var(--nv-dur-press) ease-out; }
+
+/* The chosen segment slides, almost without a bounce: it can travel far, and must not leave its track.
+   Until the browser has measured it, the button itself is marked. */
+.nv-segmented { position: relative; isolation: isolate; }
+.nv-segmented[data-slide]::before {
+  position: absolute;
+  z-index: -1;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  width: var(--nv-slide-w);
+  border-radius: var(--nv-radius-sm);
+  background: var(--nv-seg-on);
+  box-shadow: 0 0 0 1px rgb(18 18 20 / 0.06), 0 1px 3px rgb(18 18 20 / 0.1);
+  content: "";
+  translate: var(--nv-slide-x) 0;
+  transition: translate var(--nv-dur-spring) var(--nv-spring-soft), width var(--nv-dur-spring) var(--nv-spring-soft);
+}
+.nv-segmented[data-slide] > button:is([aria-pressed="true"], [aria-checked="true"]) { background: none; box-shadow: none; }
+.nv-tabs__indicator { transition: translate var(--nv-dur-spring) var(--nv-spring-soft), width var(--nv-dur-spring) var(--nv-spring-soft); }
+
+/* ---------- Saying no: a short shake, once ---------- */
+:is(.nv-field, .nv-token-input)[aria-invalid="true"],
+.nv-code-input[data-invalid] { animation: nv-shake 380ms var(--nv-ease); }
+@keyframes nv-shake { 18% { translate: -5px 0; } 40% { translate: 4px 0; } 62% { translate: -3px 0; } 82% { translate: 1px 0; } }
+
+/* ---------- Opening and closing ---------- */
+.nv-menu {
+  transition:
+    opacity var(--nv-dur-exit) var(--nv-ease),
+    scale var(--nv-dur-spring) var(--nv-spring),
+    overlay var(--nv-dur-exit) allow-discrete,
+    display var(--nv-dur-exit) allow-discrete;
+}
+.nv-menu:not(:popover-open) { opacity: 0; scale: 0.96; transition-duration: var(--nv-dur-exit); }
+@starting-style { .nv-menu:popover-open { opacity: 0; scale: 0.88; } }
+.nv-popup { transform-origin: var(--nv-arrow-x, 1.5rem) top; animation: nv-popup-spring var(--nv-dur-spring) var(--nv-spring); }
+.nv-popup[data-side="top"] { transform-origin: var(--nv-arrow-x, 1.5rem) bottom; }
+@keyframes nv-popup-spring { 0% { opacity: 0; scale: 0.9; } 25% { opacity: 1; } }
+.nv-dialog {
+  transition:
+    opacity var(--nv-dur-fast) var(--nv-ease),
+    translate var(--nv-dur-fast) var(--nv-ease),
+    scale var(--nv-dur-fast) var(--nv-ease),
+    overlay var(--nv-dur-fast) allow-discrete,
+    display var(--nv-dur-fast) allow-discrete;
+}
+.nv-dialog[open] {
+  transition:
+    opacity var(--nv-dur-fast) var(--nv-ease),
+    translate var(--nv-dur-spring) var(--nv-spring-soft),
+    scale var(--nv-dur-spring) var(--nv-spring-soft),
+    overlay var(--nv-dur) allow-discrete,
+    display var(--nv-dur) allow-discrete;
+}
+@starting-style { .nv-dialog[open] { opacity: 0; translate: 0 14px; scale: 0.93; } }
+.nv-drawer[open], .nv-sidebar-drawer[open] { transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1); }
+.nv-toast { animation: nv-toast-in var(--nv-dur-spring) var(--nv-spring-soft); }
+@supports selector(::details-content) {
+  .nv-details { interpolate-size: allow-keywords; }
+  .nv-details::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height 320ms var(--nv-ease-arrive), content-visibility 320ms allow-discrete;
+  }
+  .nv-details[open]::details-content { height: auto; }
+}
+
+/* ---------- Things a press brings in ---------- */
+.nv-msg[data-enter] { animation: nv-msg-in 420ms var(--nv-spring-soft); }
+@keyframes nv-msg-in { from { opacity: 0; translate: 0 14px; } }
+.nv-msg[data-enter][data-role="user"] .nv-msg__bubble { transform-origin: bottom right; animation: nv-bubble-in var(--nv-dur-spring) var(--nv-spring); }
+@keyframes nv-bubble-in { from { scale: 0.9; } }
+.nv-approval__result { animation: nv-rise-in 300ms var(--nv-ease-arrive); }
+.nv-chart[data-enter] .nv-chart__lines { animation: nv-wipe 760ms var(--nv-ease-arrive); }
+@keyframes nv-wipe { from { clip-path: inset(-10px 100% -10px -10px); } to { clip-path: inset(-10px -10px -10px -10px); } }
+.nv-chart[data-enter] .nv-chart__bar { transform-box: fill-box; transform-origin: var(--nv-bar-from, bottom); animation: nv-bar-up 520ms calc(var(--i, 0) * 28ms) var(--nv-spring-soft) backwards; }
+@keyframes nv-bar-up { from { scale: var(--nv-bar-start, 1 0); } }
+.nv-roll > span[aria-hidden] { display: inline-block; white-space: nowrap; overflow: clip; overflow-clip-margin: 0.1em; font-variant-numeric: tabular-nums; }
+.nv-roll > .nv-sr-only { user-select: none; }
+.nv-roll__c { display: inline-block; white-space: pre; }
+.nv-roll__c[data-new] { animation: nv-roll-up 460ms var(--nv-spring-soft) backwards; }
+.nv-roll[data-dir="down"] .nv-roll__c[data-new] { animation-name: nv-roll-down; }
+@keyframes nv-roll-up { from { opacity: 0; translate: 0 70%; } }
+@keyframes nv-roll-down { from { opacity: 0; translate: 0 -70%; } }
+
+/* ---------- Less motion: a press dims instead of moving ---------- */
+@media (prefers-reduced-motion: reduce) {
+  :is(button, a, summary, [role="menuitem"], [role="option"])[class*="nv-"]:is(:active, [data-pressed]),
+  .nv-segmented > button:is(:active, [data-pressed]),
+  .nv-card[data-interactive]:active {
+    scale: 1 !important;
+    opacity: 0.7;
+  }
+  .nv-tree__row, .nv-segmented > button:is(:active, [data-pressed]) > *, .nv-rating__choice:active, .nv-select:active, :is(.nv-checkbox, .nv-radio) > input:active { scale: 1 !important; }
+  .nv-switch__thumb { width: 1.25rem !important; }
+  .nv-switch[data-size="sm"] .nv-switch__thumb { width: 1rem !important; }
+  .nv-icon, .nv-icon path { animation-duration: 0.01ms !important; animation-delay: 0s !important; }
 }
 
 }

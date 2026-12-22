@@ -46,7 +46,7 @@
 }
 :is(a, button).nv-avatar {
   cursor: pointer;
-  transition: transform var(--nv-motion-press);
+  transition: transform var(--nv-dur-fast) var(--nv-ease);
 }
 :is(a, button).nv-avatar:hover {
   transform: translateY(-1px);

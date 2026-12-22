@@ -67,7 +67,7 @@
 }
 .nv-rating__choice {
   cursor: pointer;
-  transition: transform var(--nv-motion-press);
+  transition: transform var(--nv-dur-fast) var(--nv-ease);
 }
 .nv-rating__choice:hover {
   transform: scale(1.12);
@@ -136,7 +136,7 @@
   width: 0.85rem;
   height: 0.85rem;
   flex: none;
-  transition: translate var(--nv-motion-press);
+  transition: translate var(--nv-dur-fast) var(--nv-ease);
 }
 :is(a, button).nv-badge-group {
   border-style: solid;

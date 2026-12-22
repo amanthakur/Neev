@@ -8,6 +8,7 @@ type ThemeState = {
 /** Put this in <head> (or at the top of <body>) so the saved theme applies before the first paint. */
 export declare function ThemeScript(): import("react").JSX.Element;
 /** Remembers light, dark or "follow the device" per browser, by setting a class on <html>.
+ *  It also turns on the press motion for every control.
  *  Without a provider, Neev follows the device, and you can still set class="dark" yourself. */
 export declare function ThemeProvider({ children, defaultTheme }: {
     children: ReactNode;

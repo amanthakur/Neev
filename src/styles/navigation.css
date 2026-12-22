@@ -157,9 +157,6 @@
 .nv-menu-item:hover:not(:disabled) {
   background: var(--nv-hover);
 }
-.nv-menu-item:active:not(:disabled) {
-  background: var(--nv-selected);
-}
 .nv-menu-item[data-selected] {
   background: var(--nv-selected);
   color: var(--nv-ink);
@@ -444,7 +441,7 @@
 .nv-table-tree__toggle .nv-icon {
   width: 0.9rem;
   height: 0.9rem;
-  transition: rotate var(--nv-motion-press);
+  transition: rotate var(--nv-dur-fast) var(--nv-ease);
 }
 [aria-expanded="true"] > .nv-table-tree__cell .nv-table-tree__toggle .nv-icon {
   rotate: 90deg;
@@ -467,7 +464,7 @@
   background: var(--nv-surface-raised);
   box-shadow: var(--nv-shadow-raised);
   font: var(--nv-font-body);
-  transition: box-shadow var(--nv-motion-press), scale var(--nv-motion-press);
+  transition: box-shadow var(--nv-dur-fast) var(--nv-ease), scale var(--nv-dur-fast) var(--nv-ease);
 }
 .nv-sortable__item[data-grabbed] {
   position: relative;

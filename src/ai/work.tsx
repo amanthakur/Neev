@@ -24,8 +24,10 @@ export type StepState = "pending" | "running" | "done" | "error" | "skipped" | "
 /** The mark in front of a step, the same everywhere agents report: a tick for done, a dot with a soft
  *  ring for now, a small circle for later. Say the state in words too, for screen readers. */
 export function StepMark({ status, progress, className }: { status: StepState; /** How far the running step has got, from 0 to 1. */ progress?: number; className?: string }) {
+  // A step that finishes while people watch draws its tick. One that was already done just shows it.
+  const [first] = useState(status);
   return (
-    <span className={cx("nv-step-mark", className)} data-status={status} aria-hidden="true">
+    <span className={cx("nv-step-mark", className)} data-live={status !== first || undefined} data-status={status} aria-hidden="true">
       {status === "done" && <Icon name="check" />}
       {status === "error" && <Icon name="alert-circle" />}
       {status === "skipped" && <Icon name="minus" />}

@@ -23,6 +23,7 @@ import {
   ThemeToggle,
   Toaster,
   toast,
+  useDone,
   type UploadItem,
 } from "neev";
 import "./settings.css";
@@ -41,6 +42,7 @@ function Row({ label, help, htmlFor, children }: { label: string; help?: string;
 
 function Profile() {
   const [files, setFiles] = useState<UploadItem[]>([{ id: "f0", name: "meera-portrait.jpg", size: 482_000, status: "done" }]);
+  const [saved, markSaved] = useDone();
   const next = useRef(1);
   const add = (list: File[]) => {
     const added = list.map((f) => ({ id: `f${next.current++}`, name: f.name, size: f.size, progress: 0.2, status: "uploading" as const }));
@@ -49,7 +51,7 @@ function Profile() {
   };
   const save = (e: FormEvent) => {
     e.preventDefault();
-    toast.success("Profile saved");
+    markSaved();
   };
   return (
     <form onSubmit={save} className="set-form">
@@ -59,7 +61,7 @@ function Profile() {
         actions={
           <>
             <Button type="reset">Cancel</Button>
-            <Button type="submit" variant="primary">Save changes</Button>
+            <Button type="submit" variant="primary" done={saved && "Saved"}>Save changes</Button>
           </>
         }
       />
@@ -90,7 +92,7 @@ function Profile() {
       </Row>
       <div className="set-actions">
         <Button type="reset">Cancel</Button>
-        <Button type="submit" variant="primary">Save changes</Button>
+        <Button type="submit" variant="primary" done={saved && "Saved"}>Save changes</Button>
       </div>
     </form>
   );

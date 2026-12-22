@@ -14,7 +14,9 @@ export function WorkMark({ progress, className }) {
 /** The mark in front of a step, the same everywhere agents report: a tick for done, a dot with a soft
  *  ring for now, a small circle for later. Say the state in words too, for screen readers. */
 export function StepMark({ status, progress, className }) {
-    return (_jsxs("span", { className: cx("nv-step-mark", className), "data-status": status, "aria-hidden": "true", children: [status === "done" && _jsx(Icon, { name: "check" }), status === "error" && _jsx(Icon, { name: "alert-circle" }), status === "skipped" && _jsx(Icon, { name: "minus" }), status === "running" && progress !== undefined ? (_jsxs("svg", { viewBox: "0 0 20 20", className: "nv-step-mark__ring", children: [_jsx("circle", { cx: "10", cy: "10", r: "7" }), _jsx("circle", { cx: "10", cy: "10", r: "7", pathLength: 100, strokeDasharray: `${Math.max(0, Math.min(1, progress)) * 100} 100` })] })) : ((status === "running" || status === "waiting" || status === "pending") && _jsx("i", {}))] }));
+    // A step that finishes while people watch draws its tick. One that was already done just shows it.
+    const [first] = useState(status);
+    return (_jsxs("span", { className: cx("nv-step-mark", className), "data-live": status !== first || undefined, "data-status": status, "aria-hidden": "true", children: [status === "done" && _jsx(Icon, { name: "check" }), status === "error" && _jsx(Icon, { name: "alert-circle" }), status === "skipped" && _jsx(Icon, { name: "minus" }), status === "running" && progress !== undefined ? (_jsxs("svg", { viewBox: "0 0 20 20", className: "nv-step-mark__ring", children: [_jsx("circle", { cx: "10", cy: "10", r: "7" }), _jsx("circle", { cx: "10", cy: "10", r: "7", pathLength: 100, strokeDasharray: `${Math.max(0, Math.min(1, progress)) * 100} 100` })] })) : ((status === "running" || status === "waiting" || status === "pending") && _jsx("i", {}))] }));
 }
 /** Says what the AI is doing now. A stroke travels over the arch while it works, and becomes a tick when it is done. */
 export function WorkIndicator({ children, progress, startedAt, done = false, className }) {

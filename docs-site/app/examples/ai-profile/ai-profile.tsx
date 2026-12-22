@@ -19,6 +19,7 @@ import {
   Textarea,
   UsageLimit,
   toast,
+  useDone,
   useConfirm,
 } from "neev";
 import { AppShell } from "../_shell/app-shell";
@@ -41,6 +42,7 @@ export function AiProfile() {
   const [editing, setEditing] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
   const [useMemory, setUseMemory] = useState(true);
+  const [saved, markSaved] = useDone();
   const [pastChats, setPastChats] = useState(true);
   const [tone, setTone] = useState("plain");
   const [confirm, dialog] = useConfirm();
@@ -174,7 +176,7 @@ export function AiProfile() {
               <Field label="Instructions for every chat" description="Up to 500 characters.">
                 <Textarea rows={4} maxLength={500} defaultValue="Answer with numbers first. Say when you’re not sure. Never send a message to a customer without asking me." />
               </Field>
-              <Button variant="primary" onClick={() => toast("Instructions saved")}>
+              <Button variant="primary" done={saved && "Saved"} onClick={markSaved}>
                 Save instructions
               </Button>
             </CardBody>

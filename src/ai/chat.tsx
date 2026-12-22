@@ -12,6 +12,7 @@ import {
   type ReactNode,
 } from "react";
 import { cx } from "../lib/cx.ts";
+import { useEntrance } from "../lib/press.tsx";
 import { Icon, type IconName } from "../lib/icons.tsx";
 import { Button } from "../components/button.tsx";
 import { Tooltip } from "../components/tooltip.tsx";
@@ -158,10 +159,11 @@ export function Message({ message, assistantName = "Assistant", avatar, activity
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(message.content);
   const editId = useId();
+  const entering = useEntrance();
 
   if (message.role === "user") {
     return (
-      <article className={cx("nv-msg", className)} data-role="user" aria-label="You said">
+      <article className={cx("nv-msg", className)} data-enter={entering || undefined} data-role="user" aria-label="You said">
         {editing ? (
           <form
             className="nv-msg__edit"
@@ -221,7 +223,7 @@ export function Message({ message, assistantName = "Assistant", avatar, activity
 
   const streaming = message.status === "streaming";
   return (
-    <article className={cx("nv-msg", className)} data-role="assistant" aria-label={`${assistantName} said`} aria-busy={streaming || undefined}>
+    <article className={cx("nv-msg", className)} data-enter={entering || undefined} data-role="assistant" aria-label={`${assistantName} said`} aria-busy={streaming || undefined}>
       {avatar && <div className="nv-msg__avatar">{avatar}</div>}
       <div className="nv-msg__body">
         {avatar && <p className="nv-msg__name">{assistantName}</p>}

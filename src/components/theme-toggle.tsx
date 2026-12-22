@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ComponentProps } from "react";
 import { cx } from "../lib/cx.ts";
+import { useSlide } from "../lib/motion.ts";
 import { Icon, type IconName } from "../lib/icons.tsx";
 import { useTheme, type Theme } from "../lib/theme.tsx";
 
@@ -18,8 +19,9 @@ export function ThemeToggle({ showLabels = false, className, ...props }: Compone
   // The saved theme is only known in the browser, so nothing shows as pressed until then.
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => setReady(true), []);
+  const ref = useSlide<HTMLDivElement>(`${ready}${theme}`);
   return (
-    <div role="group" aria-label="Theme" className={cx("nv-segmented", className)} {...props}>
+    <div ref={ref} role="group" aria-label="Theme" className={cx("nv-segmented", className)} {...props}>
       {OPTIONS.map((o) => (
         <button
           key={o.value}

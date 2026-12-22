@@ -2,6 +2,7 @@
 
 import { useId, useState, type ComponentProps, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { useHeightMotion } from "../lib/motion.ts";
 import { Icon, type IconName } from "../lib/icons.tsx";
 import { Button } from "../components/button.tsx";
 import { Tooltip } from "../components/tooltip.tsx";
@@ -63,8 +64,9 @@ export function Reasoning({ children, durationMs, streaming = false, className }
   const isOpen = open ?? streaming;
   const seconds = durationMs ? Math.max(1, Math.round(durationMs / 1000)) : undefined;
   const id = useId();
+  const fold = useHeightMotion<HTMLDivElement>(isOpen);
   return (
-    <div className={cx("nv-reasoning", className)} data-open={isOpen || undefined}>
+    <div ref={fold} className={cx("nv-reasoning", className)} data-open={isOpen || undefined}>
       <button type="button" aria-expanded={isOpen} aria-controls={id} onClick={() => setOpen(!isOpen)}>
         {streaming && <WorkMark />}
         {streaming ? "Thinking" : seconds ? `Thought for ${seconds} second${seconds === 1 ? "" : "s"}` : "Reasoning"}
@@ -181,8 +183,9 @@ export function ApprovalCard({
   ...props
 }: ApprovalCardProps) {
   const id = useId();
+  const fold = useHeightMotion<HTMLElement>(state);
   return (
-    <section className={cx("nv-approval", className)} data-state={state} aria-labelledby={id} {...props}>
+    <section ref={fold} className={cx("nv-approval", className)} data-state={state} aria-labelledby={id} {...props}>
       <div className="nv-approval__head">
         <h3 id={id}>{title}</h3>
         {state === "pending" && <span className="nv-sr-only">Waiting for you</span>}

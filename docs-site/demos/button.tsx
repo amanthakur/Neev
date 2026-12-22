@@ -1,8 +1,9 @@
 "use client";
 
-import { Button } from "neev";
+import { Button, useDone } from "neev";
 
 export default function ButtonDemo() {
+  const [saved, markSaved] = useDone();
   return (
     <div className="demo-stack">
       <div className="demo-row">
@@ -11,6 +12,7 @@ export default function ButtonDemo() {
         <Button variant="ghost">Cancel</Button>
         <Button variant="danger" icon="trash">Delete</Button>
         <Button variant="link">View history</Button>
+        <Button done={saved && "Saved"} onClick={markSaved}>Save changes</Button>
         <Button variant="primary" loading>Saving</Button>
       </div>
       <div className="demo-row">

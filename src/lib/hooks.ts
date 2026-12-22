@@ -122,3 +122,17 @@ export function useFloating(
   const pos = usePosition(open, anchor, floating, options);
   return { top: pos?.top ?? -9999, left: pos?.left ?? -9999, side: pos?.side ?? "bottom" };
 }
+
+/** For a button that says it worked: `const [saved, markSaved] = useDone()`, then
+ *  `<Button done={saved && "Saved"}>`. It goes back on its own. */
+export function useDone(ms = 1600) {
+  const [done, setDone] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const mark = useCallback(() => {
+    setDone(true);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setDone(false), ms);
+  }, [ms]);
+  return [done, mark] as const;
+}

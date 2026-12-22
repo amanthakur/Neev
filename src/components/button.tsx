@@ -17,6 +17,8 @@ type Common = {
   iconEnd?: IconName;
   /** Shows a spinner, disables the button and tells screen readers it is busy. */
   loading?: boolean;
+  /** Says it worked, in place of the label for a second or two, like “Saved”. Keep it as short as the label. See useDone. */
+  done?: ReactNode;
   children?: ReactNode;
 };
 
@@ -25,14 +27,31 @@ export type ButtonLinkProps = Common & ComponentProps<"a"> & { href: string };
 
 /** A button, or a link styled as one when you pass `href`. Icon-only buttons need an aria-label. */
 export function Button(props: ButtonProps | ButtonLinkProps) {
-  const { variant = "secondary", size, icon, iconEnd, loading = false, className, children, ...rest } = props;
-  const inner = (
+  const { variant = "secondary", size, icon, iconEnd, loading = false, done, className, children, ...rest } = props;
+  const label = (
     <>
       {loading ? <Icon name="loader" className="nv-spin" /> : icon && <Icon name={icon} />}
       {children}
       {iconEnd && <Icon name={iconEnd} />}
     </>
   );
+  // The label keeps its place under the answer, so nothing beside the button moves.
+  const inner =
+    done === undefined ? (
+      label
+    ) : (
+      <>
+        {done ? <span className="nv-button__was">{label}</span> : label}
+        <span className="nv-button__live" aria-live="polite">
+          {done && (
+            <span className="nv-button__done">
+              <Icon name="check" />
+              {done}
+            </span>
+          )}
+        </span>
+      </>
+    );
   const classes = cx("nv-button", className);
   if (rest.href !== undefined) {
     const anchor = rest as ComponentProps<"a">;

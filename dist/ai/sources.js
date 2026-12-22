@@ -2,6 +2,7 @@
 import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
 import { useId, useState } from "react";
 import { cx } from "../lib/cx.js";
+import { useHeightMotion } from "../lib/motion.js";
 import { Icon } from "../lib/icons.js";
 import { Tooltip } from "../components/tooltip.js";
 /** A numbered citation inside an answer. It links to the source, and names it on hover and focus. */
@@ -23,7 +24,8 @@ function Highlighted({ text, mark }) {
 export function SourceList({ sources, label = "Sources", folded, className, ...props }) {
     const id = useId();
     const [open, setOpen] = useState(!folded);
+    const fold = useHeightMotion(open);
     if (!sources.length)
         return null;
-    return (_jsxs("section", { className: cx("nv-sources", className), "aria-labelledby": id, ...props, children: [folded ? (_jsxs("button", { type: "button", id: id, className: "nv-sources__fold", "aria-expanded": open, "aria-controls": `${id}-l`, onClick: () => setOpen(!open), children: [sources.length, " ", sources.length === 1 ? "source" : "sources", _jsx(Icon, { name: "chevron-right" })] })) : (_jsx("p", { id: id, className: "nv-sources__label", children: label })), _jsx("ol", { id: `${id}-l`, hidden: !open, children: sources.map((s, i) => (_jsxs("li", { className: "nv-source", children: [_jsx("span", { className: "nv-source__no", "aria-hidden": "true", children: i + 1 }), _jsxs("div", { children: [s.url ? (_jsx("a", { className: "nv-source__title", href: s.url, target: "_blank", rel: "noreferrer", children: s.title })) : (_jsx("strong", { className: "nv-source__title", children: s.title })), s.meta && _jsx("span", { className: "nv-source__meta", children: s.meta }), s.excerpt && (_jsx("blockquote", { children: _jsx(Highlighted, { text: s.excerpt, mark: s.highlight }) }))] })] }, s.id))) })] }));
+    return (_jsxs("section", { ref: fold, className: cx("nv-sources", className), "aria-labelledby": id, ...props, children: [folded ? (_jsxs("button", { type: "button", id: id, className: "nv-sources__fold", "aria-expanded": open, "aria-controls": `${id}-l`, onClick: () => setOpen(!open), children: [sources.length, " ", sources.length === 1 ? "source" : "sources", _jsx(Icon, { name: "chevron-right" })] })) : (_jsx("p", { id: id, className: "nv-sources__label", children: label })), _jsx("ol", { id: `${id}-l`, hidden: !open, children: sources.map((s, i) => (_jsxs("li", { className: "nv-source", children: [_jsx("span", { className: "nv-source__no", "aria-hidden": "true", children: i + 1 }), _jsxs("div", { children: [s.url ? (_jsx("a", { className: "nv-source__title", href: s.url, target: "_blank", rel: "noreferrer", children: s.title })) : (_jsx("strong", { className: "nv-source__title", children: s.title })), s.meta && _jsx("span", { className: "nv-source__meta", children: s.meta }), s.excerpt && (_jsx("blockquote", { children: _jsx(Highlighted, { text: s.excerpt, mark: s.highlight }) }))] })] }, s.id))) })] }));
 }

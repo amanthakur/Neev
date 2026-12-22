@@ -454,7 +454,7 @@ button.nv-picker__button:hover,
   background: var(--nv-surface);
   box-shadow: var(--nv-e1);
   appearance: none;
-  transition: transform var(--nv-motion-press);
+  transition: transform var(--nv-dur-fast) var(--nv-ease);
 }
 .nv-range__input::-moz-range-thumb {
   width: 0.75rem;

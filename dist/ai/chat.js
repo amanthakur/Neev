@@ -2,6 +2,7 @@
 import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
 import { useEffect, useId, useLayoutEffect, useRef, useState, } from "react";
 import { cx } from "../lib/cx.js";
+import { useEntrance } from "../lib/press.js";
 import { Icon } from "../lib/icons.js";
 import { Button } from "../components/button.js";
 import { Tooltip } from "../components/tooltip.js";
@@ -67,8 +68,9 @@ export function Message({ message, assistantName = "Assistant", avatar, activity
     const [editing, setEditing] = useState(false);
     const [draft, setDraft] = useState(message.content);
     const editId = useId();
+    const entering = useEntrance();
     if (message.role === "user") {
-        return (_jsx("article", { className: cx("nv-msg", className), "data-role": "user", "aria-label": "You said", children: editing ? (_jsxs("form", { className: "nv-msg__edit", onSubmit: (e) => {
+        return (_jsx("article", { className: cx("nv-msg", className), "data-enter": entering || undefined, "data-role": "user", "aria-label": "You said", children: editing ? (_jsxs("form", { className: "nv-msg__edit", onSubmit: (e) => {
                     e.preventDefault();
                     setEditing(false);
                     onEdit?.(draft);
@@ -78,7 +80,7 @@ export function Message({ message, assistantName = "Assistant", avatar, activity
                                 }, children: _jsx(Icon, { name: "pen" }) }) }) }))] })) }));
     }
     const streaming = message.status === "streaming";
-    return (_jsxs("article", { className: cx("nv-msg", className), "data-role": "assistant", "aria-label": `${assistantName} said`, "aria-busy": streaming || undefined, children: [avatar && _jsx("div", { className: "nv-msg__avatar", children: avatar }), _jsxs("div", { className: "nv-msg__body", children: [avatar && _jsx("p", { className: "nv-msg__name", children: assistantName }), message.steps && message.steps.length > 0 && _jsx(AgentSteps, { steps: message.steps }), message.reasoning && (_jsx(Reasoning, { streaming: streaming && !message.content, durationMs: message.reasoningMs, children: message.reasoning })), _jsx(Parts, { message: message, where: "before", render: renderPart }), streaming && !message.content && _jsx(AiStatus, { children: activity ?? "Thinking" }), message.content && (_jsx("div", { className: "nv-msg__answer", "data-streaming": streaming || undefined, children: _jsx(Markdown, { sources: message.sources, children: message.content }) })), _jsx(Parts, { message: message, where: "after", render: renderPart }), message.status === "stopped" && _jsx("p", { className: "nv-msg__note", children: "You stopped this answer." }), message.status === "error" && (_jsxs("div", { className: "nv-msg__error", role: "alert", children: [_jsx(Icon, { name: "alert-circle" }), _jsx("span", { children: message.error || "Something went wrong while answering." }), onRetry && (_jsx(Button, { size: "sm", onClick: onRetry, children: "Try again" }))] })), message.sources && message.sources.length > 0 && !streaming && _jsx(SourceList, { folded: true, sources: message.sources }), !streaming && message.status !== "error" && (message.content || message.parts?.length) && _jsx(MessageActions, { message: message, onRetry: isLast ? onRetry : undefined, onFeedback: onFeedback })] })] }));
+    return (_jsxs("article", { className: cx("nv-msg", className), "data-enter": entering || undefined, "data-role": "assistant", "aria-label": `${assistantName} said`, "aria-busy": streaming || undefined, children: [avatar && _jsx("div", { className: "nv-msg__avatar", children: avatar }), _jsxs("div", { className: "nv-msg__body", children: [avatar && _jsx("p", { className: "nv-msg__name", children: assistantName }), message.steps && message.steps.length > 0 && _jsx(AgentSteps, { steps: message.steps }), message.reasoning && (_jsx(Reasoning, { streaming: streaming && !message.content, durationMs: message.reasoningMs, children: message.reasoning })), _jsx(Parts, { message: message, where: "before", render: renderPart }), streaming && !message.content && _jsx(AiStatus, { children: activity ?? "Thinking" }), message.content && (_jsx("div", { className: "nv-msg__answer", "data-streaming": streaming || undefined, children: _jsx(Markdown, { sources: message.sources, children: message.content }) })), _jsx(Parts, { message: message, where: "after", render: renderPart }), message.status === "stopped" && _jsx("p", { className: "nv-msg__note", children: "You stopped this answer." }), message.status === "error" && (_jsxs("div", { className: "nv-msg__error", role: "alert", children: [_jsx(Icon, { name: "alert-circle" }), _jsx("span", { children: message.error || "Something went wrong while answering." }), onRetry && (_jsx(Button, { size: "sm", onClick: onRetry, children: "Try again" }))] })), message.sources && message.sources.length > 0 && !streaming && _jsx(SourceList, { folded: true, sources: message.sources }), !streaming && message.status !== "error" && (message.content || message.parts?.length) && _jsx(MessageActions, { message: message, onRetry: isLast ? onRetry : undefined, onFeedback: onFeedback })] })] }));
 }
 /** The scrolling conversation. It follows a streaming reply while you are at the bottom, leaves you
  *  alone when you scroll up, and offers a button back to the latest message. Screen readers hear

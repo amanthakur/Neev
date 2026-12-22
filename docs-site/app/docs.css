@@ -214,6 +214,11 @@ code {
   color: var(--nv-ink-3);
   box-shadow: var(--nv-e1);
   cursor: pointer;
+  transition: scale var(--nv-dur-spring) var(--nv-spring);
+}
+.copy:is(:active, [data-pressed]) {
+  scale: var(--nv-press, 0.88);
+  transition: scale var(--nv-dur-press) ease-out;
 }
 .copy:hover {
   color: var(--nv-ink);

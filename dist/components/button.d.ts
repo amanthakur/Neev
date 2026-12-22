@@ -14,6 +14,8 @@ type Common = {
     iconEnd?: IconName;
     /** Shows a spinner, disables the button and tells screen readers it is busy. */
     loading?: boolean;
+    /** Says it worked, in place of the label for a second or two, like “Saved”. Keep it as short as the label. See useDone. */
+    done?: ReactNode;
     children?: ReactNode;
 };
 export type ButtonProps = Common & ComponentProps<"button"> & {

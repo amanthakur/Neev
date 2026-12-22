@@ -2,6 +2,7 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useId, useState } from "react";
 import { cx } from "../lib/cx.js";
+import { useHeightMotion } from "../lib/motion.js";
 import { Icon } from "../lib/icons.js";
 import { Button } from "../components/button.js";
 import { Tooltip } from "../components/tooltip.js";
@@ -28,7 +29,8 @@ export function Reasoning({ children, durationMs, streaming = false, className }
     const isOpen = open ?? streaming;
     const seconds = durationMs ? Math.max(1, Math.round(durationMs / 1000)) : undefined;
     const id = useId();
-    return (_jsxs("div", { className: cx("nv-reasoning", className), "data-open": isOpen || undefined, children: [_jsxs("button", { type: "button", "aria-expanded": isOpen, "aria-controls": id, onClick: () => setOpen(!isOpen), children: [streaming && _jsx(WorkMark, {}), streaming ? "Thinking" : seconds ? `Thought for ${seconds} second${seconds === 1 ? "" : "s"}` : "Reasoning", _jsx(Icon, { name: "chevron-right", className: "nv-reasoning__chev" })] }), isOpen && (_jsx("div", { id: id, className: "nv-reasoning__body", children: children }))] }));
+    const fold = useHeightMotion(isOpen);
+    return (_jsxs("div", { ref: fold, className: cx("nv-reasoning", className), "data-open": isOpen || undefined, children: [_jsxs("button", { type: "button", "aria-expanded": isOpen, "aria-controls": id, onClick: () => setOpen(!isOpen), children: [streaming && _jsx(WorkMark, {}), streaming ? "Thinking" : seconds ? `Thought for ${seconds} second${seconds === 1 ? "" : "s"}` : "Reasoning", _jsx(Icon, { name: "chevron-right", className: "nv-reasoning__chev" })] }), isOpen && (_jsx("div", { id: id, className: "nv-reasoning__body", children: children }))] }));
 }
 /** What an agent did, step by step: searching, reading, calling tools. Failed steps say why. */
 export function AgentSteps({ steps, label = "Steps", className }) {
@@ -46,7 +48,8 @@ export function Confidence({ level, label, reason, action, className, }) {
  *  turn it down, and the card says clearly what happened next. */
 export function ApprovalCard({ title, description, children, facts, risk = "reversible", state = "pending", onApprove, onReject, onEdit, editLabel = "Change", approveLabel = "Approve", rejectLabel = "Not now", approvedMessage = "Approved.", rejectedMessage = "Nothing was changed.", className, ...props }) {
     const id = useId();
-    return (_jsxs("section", { className: cx("nv-approval", className), "data-state": state, "aria-labelledby": id, ...props, children: [_jsxs("div", { className: "nv-approval__head", children: [_jsx("h3", { id: id, children: title }), state === "pending" && _jsx("span", { className: "nv-sr-only", children: "Waiting for you" }), description && _jsx("p", { className: "nv-approval__description", children: description })] }), facts && facts.length > 0 && (_jsx("dl", { className: "nv-approval__facts", children: facts.map((f) => (_jsxs("div", { children: [_jsx("dt", { children: f.label }), _jsx("dd", { children: f.value })] }, f.label))) })), children && _jsx("div", { className: "nv-approval__body", children: children }), risk === "irreversible" && state === "pending" && _jsx("p", { className: "nv-approval__risk", children: "You can\u2019t undo this after you approve it." }), state === "pending" ? (_jsxs("div", { className: "nv-approval__actions", children: [_jsx(Button, { variant: "primary", onClick: onApprove, children: approveLabel }), onEdit && _jsx(Button, { onClick: onEdit, children: editLabel }), _jsx(Button, { variant: "ghost", onClick: onReject, children: rejectLabel })] })) : (_jsxs("p", { className: "nv-approval__result", role: "status", children: [_jsx(Icon, { name: state === "approved" ? "check" : "minus" }), state === "approved" ? approvedMessage : rejectedMessage] }))] }));
+    const fold = useHeightMotion(state);
+    return (_jsxs("section", { ref: fold, className: cx("nv-approval", className), "data-state": state, "aria-labelledby": id, ...props, children: [_jsxs("div", { className: "nv-approval__head", children: [_jsx("h3", { id: id, children: title }), state === "pending" && _jsx("span", { className: "nv-sr-only", children: "Waiting for you" }), description && _jsx("p", { className: "nv-approval__description", children: description })] }), facts && facts.length > 0 && (_jsx("dl", { className: "nv-approval__facts", children: facts.map((f) => (_jsxs("div", { children: [_jsx("dt", { children: f.label }), _jsx("dd", { children: f.value })] }, f.label))) })), children && _jsx("div", { className: "nv-approval__body", children: children }), risk === "irreversible" && state === "pending" && _jsx("p", { className: "nv-approval__risk", children: "You can\u2019t undo this after you approve it." }), state === "pending" ? (_jsxs("div", { className: "nv-approval__actions", children: [_jsx(Button, { variant: "primary", onClick: onApprove, children: approveLabel }), onEdit && _jsx(Button, { onClick: onEdit, children: editLabel }), _jsx(Button, { variant: "ghost", onClick: onReject, children: rejectLabel })] })) : (_jsxs("p", { className: "nv-approval__result", role: "status", children: [_jsx(Icon, { name: state === "approved" ? "check" : "minus" }), state === "approved" ? approvedMessage : rejectedMessage] }))] }));
 }
 /** Suggested prompts, so nobody has to guess what to type, and the limits stated plainly. */
 export function PromptSuggestions({ suggestions, onPick, limits, layout = "list", label = "Suggestions", className, }) {

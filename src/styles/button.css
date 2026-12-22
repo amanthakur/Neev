@@ -32,9 +32,6 @@
   height: var(--nv-c-icon);
   stroke-width: 1.7;
 }
-.nv-button:active:not(:disabled) {
-  transform: scale(0.97);
-}
 .nv-button:disabled {
   cursor: not-allowed;
   opacity: 0.5;

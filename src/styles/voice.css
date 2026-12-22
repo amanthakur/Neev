@@ -279,7 +279,7 @@
   cursor: pointer;
   touch-action: none;
   user-select: none;
-  transition: background-color var(--nv-motion-press), transform var(--nv-motion-press);
+  transition: background-color var(--nv-dur-fast) var(--nv-ease), transform var(--nv-dur-fast) var(--nv-ease);
 }
 .nv-ptt:hover {
   background: var(--nv-hover);

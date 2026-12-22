@@ -1,6 +1,7 @@
 "use client";
 import { jsx as _jsx } from "react/jsx-runtime";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { usePressMotion } from "./press.js";
 const KEY = "neev-theme";
 const ThemeContext = createContext(null);
 const systemDark = () => typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -16,10 +17,12 @@ export function ThemeScript() {
     return _jsx("script", { dangerouslySetInnerHTML: { __html: code } });
 }
 /** Remembers light, dark or "follow the device" per browser, by setting a class on <html>.
+ *  It also turns on the press motion for every control.
  *  Without a provider, Neev follows the device, and you can still set class="dark" yourself. */
 export function ThemeProvider({ children, defaultTheme = "system" }) {
     const [theme, setThemeState] = useState(defaultTheme);
     const [dark, setDark] = useState(false);
+    usePressMotion();
     useEffect(() => {
         let saved = null;
         try {

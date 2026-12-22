@@ -111,5 +111,5 @@ const PATHS = {
 export const iconNames = Object.keys(PATHS);
 /** Neev's icons. Size follows the font size (1.25em) unless you set width and height. */
 export function Icon({ name, label, className, ...props }) {
-    return (_jsx("svg", { viewBox: "0 0 24 24", className: className ? `nv-icon ${className}` : "nv-icon", "aria-hidden": label ? undefined : true, "aria-label": label, role: label ? "img" : undefined, focusable: "false", dangerouslySetInnerHTML: { __html: PATHS[name] }, ...props }));
+    return (_jsx("svg", { viewBox: "0 0 24 24", className: className ? `nv-icon ${className}` : "nv-icon", "aria-hidden": label ? undefined : true, "aria-label": label, role: label ? "img" : undefined, focusable: "false", "data-icon": name, dangerouslySetInnerHTML: { __html: PATHS[name] }, ...props }));
 }

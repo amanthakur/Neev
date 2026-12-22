@@ -1,3 +1,5 @@
+/** Whether this person asked for less motion, right now. */
+export declare const reducedMotion: () => boolean;
 export type SpringOptions = {
     /** How strongly it pulls toward the target. Higher is snappier. */
     stiffness?: number;
@@ -34,3 +36,8 @@ export declare function flip(el: Element, from: DOMRect, { duration, easing, sca
 /** Children of the container with a data-flip-key glide to their new places whenever the list
  *  re-renders: after sorting, filtering, adding or removing. */
 export declare function useFlipList<T extends HTMLElement>(options?: FlipOptions): import("react").RefObject<T | null>;
+/** Something that opens, closes or changes size moves to its new height instead of jumping. Pass what
+ *  changes it, like `open`. It starts from wherever it is, so people can change their mind midway. */
+export declare function useHeightMotion<T extends HTMLElement>(change: unknown): import("react").RefObject<T | null>;
+/** Measures the chosen child so one mark can slide to it. Sets --nv-slide-x and --nv-slide-w. */
+export declare function useSlide<T extends HTMLElement>(change: unknown, chosen?: string): import("react").RefObject<T | null>;

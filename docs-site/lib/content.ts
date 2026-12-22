@@ -280,11 +280,13 @@ export const pages: DocPage[] = [
           { name: "size", type: '"xs" | "sm" | "md" | "lg" | "xl" | "icon-xs" | "icon-sm" | "icon" | "icon-lg" | "icon-xl"', default: '"md"', description: "24, 28, 32, 40 or 48px tall; the icon sizes are square. Every size is at least 44px on touch screens. Leave it out inside a sized ButtonGroup or ActionBar." },
           { name: "icon / iconEnd", type: "IconName", description: "An icon before or after the label." },
           { name: "loading", type: "boolean", default: "false", description: "Shows a spinner, disables the button and sets aria-busy." },
+          { name: "done", type: "ReactNode", description: "Says it worked, in place of the label: a tick and a word like “Saved”. The button keeps its width. Pass false when it isn’t showing, so screen readers hear the change." },
           { name: "href", type: "string", description: "Renders a link that looks like a button. Use it when the action goes to another page." },
           className,
         ],
       },
     ],
+    notes: ["For done, use the useDone hook: const [saved, markSaved] = useDone(). Call markSaved() when the save worked; the label comes back by itself."],
     accessibility: ["Icon-only buttons need an aria-label.", "type defaults to \"button\", so a button inside a form never submits it by accident."],
   },
   {
@@ -3110,10 +3112,10 @@ export const pages: DocPage[] = [
   },
   {
     slug: "motion-hooks",
-    title: "Spring and FLIP",
+    title: "Motion hooks",
     group: "Primitives",
-    description: "useSpring for drags and throws you can interrupt, and flip or useFlipList to move things smoothly to their new place.",
-    imports: ["useSpring", "flip", "useFlipList"],
+    description: "The pieces behind Neev’s motion: springs you can interrupt, lists that glide, heights that open, numbers that roll.",
+    imports: ["useSpring", "flip", "useFlipList", "useHeightMotion", "NumberRoll", "PressMotion"],
     props: [
       { component: "useSpring(initial, options)", rows: [
         { name: "stiffness", type: "number", default: "380", description: "How strongly it pulls to the target." },
@@ -3130,8 +3132,19 @@ export const pages: DocPage[] = [
       { component: "useFlipList(options)", rows: [
         { name: "returns", type: "ref", description: "Put it on the list. Children with data-flip-key glide to new places after any re-render." },
       ] },
+      { component: "useHeightMotion(change)", rows: [
+        { name: "change", type: "unknown", description: "What makes it taller or shorter, like open. It moves to the new height each time this changes." },
+        { name: "returns", type: "ref", description: "Put it on the element whose height changes." },
+      ] },
+      { component: "NumberRoll", rows: [
+        { name: "value", type: "string", description: "Required. When it changes, only the figures that differ roll. StatCard uses it for you." },
+      ] },
+      { component: "PressMotion", rows: [
+        { name: "PressMotion / usePressMotion()", type: "component / hook", description: "Makes quick taps show and lets icons act. ThemeProvider already includes it, so you only need this without one." },
+        { name: "useEntrance()", type: "boolean", description: "True when the component appeared because of a press, so it may animate in. False on page load." },
+      ] },
     ],
-    notes: ["All three do nothing, or jump straight to the end, when people ask for reduced motion.", "See them working together in the Motion lab on the Motion page."],
+    notes: ["They do nothing, or jump straight to the end, when people ask for reduced motion.", "See them working together in the Motion lab on the Motion page."],
     accessibility: ["Movement never carries meaning on its own: the list's new order, and the sheet's height, are also in the page."],
   },
   {

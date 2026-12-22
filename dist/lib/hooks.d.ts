@@ -30,3 +30,6 @@ export declare function useFloating(open: boolean, anchor: RefObject<HTMLElement
     left: number;
     side: Side;
 };
+/** For a button that says it worked: `const [saved, markSaved] = useDone()`, then
+ *  `<Button done={saved && "Saved"}>`. It goes back on its own. */
+export declare function useDone(ms?: number): readonly [boolean, () => void];

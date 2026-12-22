@@ -4,6 +4,7 @@ import { PageHeader, Section } from "@/components/prose";
 import { DoDont, SpecTable } from "@/components/spec";
 import { MotionDemo } from "./demo";
 import { MotionLab } from "./lab";
+import { PressDemo } from "./press-demo";
 
 export const metadata: Metadata = { title: "Motion", description: "Durations, easing curves and when Neev moves things." };
 
@@ -12,8 +13,36 @@ export default function Motion() {
     <article>
       <PageHeader
         title="Motion"
-        lede="Motion in Neev answers what a person did: a menu opens from its button, a drawer slides in from its edge. It is quick, it never blocks, and it stops when people ask for less."
+        lede="Motion in Neev answers what a person did: a menu opens from its button, a drawer slides in from its edge. A button sinks under your finger and springs back. It is quick, it never blocks, and it stops when people ask for less."
       />
+
+      <Section title="Press" id="press">
+        <p>
+          Everything you can press answers. It sinks in 70ms, then springs back. Small things sink more and big things less, so each one moves its edges by about
+          the same few pixels. Even a quick tap shows. Try these.
+        </p>
+        <PressDemo />
+        <p>
+          The press is built into every component. <code>ThemeProvider</code> adds the part that needs JavaScript: quick taps and icons that act. If your app
+          doesn’t use one, put <code>{"<PressMotion />"}</code> in your layout. The action always runs at once; nothing waits for the motion.
+        </p>
+      </Section>
+
+      <Section title="Springs" id="springs">
+        <p>
+          Springs go a little past the end and settle back. Pair them with <code>--nv-dur-spring</code> (480ms). The bounce comes from the way back, so sinking
+          uses <code>--nv-dur-press</code> (70ms) with no spring.
+        </p>
+        <SpecTable
+          label="Springs"
+          head={["Token", "Feel", "Use for"]}
+          rows={[
+            [<code key="a">--nv-spring</code>, "A clear, short bounce", "Buttons, switches and menus."],
+            [<code key="b">--nv-spring-strong</code>, "More bounce", "Small icons and rating stars."],
+            [<code key="c">--nv-spring-soft</code>, "Almost none", "Dialogs, messages, numbers, and the mark that slides behind a chosen tab."],
+          ]}
+        />
+      </Section>
 
       <Section title="Curves" id="curves">
         <MotionDemo />
@@ -35,7 +64,7 @@ export default function Motion() {
           head={["Token", "Value", "Use for"]}
           rows={[
             [<code key="a">--nv-dur-instant</code>, "50ms", "Hover backgrounds. Anything slower feels laggy under a mouse."],
-            [<code key="b">--nv-dur-fast</code>, "150ms", "Presses, checkboxes, tooltips, small menus."],
+            [<code key="b">--nv-dur-fast</code>, "150ms", "Colour changes, checkboxes, tooltips."],
             [<code key="c">--nv-dur</code>, "250ms", "Popups, dialogs, tabs, cards that expand."],
             [<code key="d">--nv-dur-slow</code>, "400ms", "Drawers, big panels, moving between pages."],
             [<code key="e">--nv-dur-exit</code>, "120ms", "Anything leaving. Exits are shorter than entrances."],
@@ -51,7 +80,7 @@ export default function Motion() {
           head={["Token", "Is"]}
           rows={[
             ["motion-hover", "50ms, standard"],
-            ["motion-press", "150ms, standard"],
+            ["motion-press", "70ms, ease-out"],
             ["motion-enter", "250ms, arrive"],
             ["motion-exit", "120ms, exit"],
             ["motion-move", "400ms, travel"],
@@ -78,7 +107,7 @@ export default function Motion() {
 
       <Section title="Reduced motion" id="reduced">
         <p>
-          When someone turns on reduced motion, Neev keeps fades and colour changes but stops anything that slides, scales, spins or loops. Do the same in your
+          When someone turns on reduced motion, Neev keeps fades and colour changes but stops anything that slides, scales, spins or loops. A pressed button dims instead of sinking. Do the same in your
           own CSS with <code>@media (prefers-reduced-motion: reduce)</code>, or the <code>useReducedMotion</code> hook in JavaScript.
         </p>
       </Section>

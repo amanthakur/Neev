@@ -3,6 +3,7 @@
 import { WorkIndicator } from "./work.tsx";
 import { useEffect, useId, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { useHeightMotion } from "../lib/motion.ts";
 import { Icon } from "../lib/icons.tsx";
 import { Button } from "../components/button.tsx";
 import { Input, Select, Textarea } from "../components/field.tsx";
@@ -433,8 +434,9 @@ export function AgentLimitsCard({ context, plan, planHref, limits = [], defaultE
     setOpen(!open);
     onExpandedChange?.(!open);
   };
+  const fold = useHeightMotion<HTMLDivElement>(open);
   return (
-    <section className={cx("nv-limits", className)} aria-labelledby={`${id}-title`}>
+    <section ref={fold} className={cx("nv-limits", className)} aria-labelledby={`${id}-title`}>
       <button type="button" className="nv-limits__head" aria-expanded={open} aria-controls={`${id}-detail`} onClick={toggle}>
         <span id={`${id}-title`} className="nv-limits__title">
           Context window

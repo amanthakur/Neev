@@ -380,9 +380,6 @@
 .nv-button-group > .nv-button:last-child {
   border-radius: 0 var(--nv-radius-md) var(--nv-radius-md) 0;
 }
-.nv-button-group > .nv-button:active:not(:disabled) {
-  transform: none;
-}
 .nv-button-group > .nv-button:focus-visible {
   z-index: 1;
 }

@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { useHeightMotion } from "../lib/motion.ts";
 import { Icon, type IconName } from "../lib/icons.tsx";
 import { Button } from "../components/button.tsx";
 import { formatBytes } from "../components/file-uploader.tsx";
@@ -41,8 +42,9 @@ export function WebSearch({ queries, results, status, defaultOpen, className }: 
       ? `Searching the web${queries.length ? ` for “${queries[queries.length - 1].text}”` : ""}`
       : `Searched ${queries.length} ${queries.length === 1 ? "query" : "queries"}, found ${results.length} ${results.length === 1 ? "page" : "pages"}`;
   const domains = [...new Set(results.map((r) => domainOf(r.url)))];
+  const fold = useHeightMotion<HTMLDivElement>(isOpen);
   return (
-    <div className={cx("nv-websearch", className)} data-status={status}>
+    <div ref={fold} className={cx("nv-websearch", className)} data-status={status}>
       <button type="button" className="nv-websearch__head" aria-expanded={isOpen} aria-controls={id} onClick={() => setOpen(!isOpen)}>
         <Icon name={status === "searching" ? "loader" : "globe"} className={status === "searching" ? "nv-spin" : undefined} />
         <span className="nv-websearch__title">{head}</span>{" "}

@@ -1,5 +1,6 @@
 "use client";
 
+import { SegmentedControl } from "../components/choosers.tsx";
 import { useState, type ComponentProps, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
 import type { IconName } from "../lib/icons.tsx";
@@ -62,14 +63,16 @@ function ConfidenceArt() {
   return (
     <div className="nv-ai-window">
       <Confidence level="medium" reason="Clause 14.1 can be read two ways. Worth a look before you act." />
-      <div className="nv-segmented nv-ai-window__choice" role="group" aria-label="What to do with this answer">
-        <button type="button" aria-pressed={choice === "use"} onClick={() => setChoice("use")}>
-          Use the answer
-        </button>
-        <button type="button" aria-pressed={choice === "check"} onClick={() => setChoice("check")}>
-          Check it myself
-        </button>
-      </div>
+      <SegmentedControl
+        className="nv-ai-window__choice"
+        label="What to do with this answer"
+        value={choice}
+        onValueChange={(v) => setChoice(v as "use" | "check")}
+        options={[
+          { value: "use", label: "Use the answer" },
+          { value: "check", label: "Check it myself" },
+        ]}
+      />
     </div>
   );
 }

@@ -2,6 +2,7 @@
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
 import { useId, useRef, useState } from "react";
 import { cx } from "../lib/cx.js";
+import { useSlide } from "../lib/motion.js";
 import { useControllable } from "../lib/hooks.js";
 import { Icon } from "../lib/icons.js";
 import { ActionList } from "./action-list.js";
@@ -11,7 +12,8 @@ import { Popup } from "./overlays.js";
  *  Board, Day or Week. For moving between pages of content, use Tabs. */
 export function SegmentedControl({ options, label, value, defaultValue, onValueChange, size, iconOnly, fullWidth, className }) {
     const [current, setCurrent] = useControllable(value, defaultValue ?? options[0]?.value ?? "", onValueChange);
-    return (_jsx("div", { role: "group", "aria-label": label, className: cx("nv-segmented", className), "data-size": size, "data-full": fullWidth ? "" : undefined, children: options.map((o) => (_jsxs("button", { type: "button", "aria-pressed": current === o.value, "aria-label": iconOnly ? o.label : undefined, title: iconOnly ? o.label : undefined, disabled: o.disabled, onClick: () => setCurrent(o.value), children: [o.icon && _jsx(Icon, { name: o.icon }), !iconOnly && _jsx("span", { children: o.label })] }, o.value))) }));
+    const ref = useSlide(current);
+    return (_jsx("div", { ref: ref, role: "group", "aria-label": label, className: cx("nv-segmented", className), "data-size": size, "data-full": fullWidth ? "" : undefined, children: options.map((o) => (_jsxs("button", { type: "button", "aria-pressed": current === o.value, "aria-label": iconOnly ? o.label : undefined, title: iconOnly ? o.label : undefined, disabled: o.disabled, onClick: () => setCurrent(o.value), children: [o.icon && _jsx(Icon, { name: o.icon }), !iconOnly && _jsx("span", { children: o.label })] }, o.value))) }));
 }
 /** A button that opens a searchable list to pick one or several items, like labels or people.
  *  With multiple, choices apply only when people press Apply, so a stray click changes nothing. */

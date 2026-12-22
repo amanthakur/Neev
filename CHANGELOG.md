@@ -5,6 +5,22 @@ follow [Semantic Versioning](https://semver.org/). Pin a release with `npm insta
 
 ## Unreleased
 
+### Added: motion in every control
+
+- **Press:** everything you can press sinks fast and springs back, even on a quick tap. Small things sink more than big ones.
+- **Controls:** the switch thumb stretches, ticks draw themselves, and the mark behind a chosen segment or tab slides.
+- **Icons** act when pressed: the bell rings, refresh turns, send flies up, download drops.
+- **Results:** `Button` takes `done` (“Saved”), with the `useDone` hook. A field turned down gives one short shake.
+  `StatCard` rolls the figures that changed; `NumberRoll` does it anywhere.
+- **Opening and closing:** menus grow from their button, dialogs spring in and leave quickly, a toast slides away, and
+  everything that folds moves to its new height (`useHeightMotion`).
+- **AI:** a new message rises, a finished step draws its tick, and an approval folds up once decided.
+- **Charts** draw in when a press brings them up, never on page load.
+- **New tokens:** `--nv-spring`, `--nv-spring-soft`, `--nv-spring-strong`, `--nv-dur-press` and `--nv-dur-spring`.
+  `--nv-motion-press` is now 70ms.
+- `ThemeProvider` turns on quick taps and icon motion. Apps without it can add `PressMotion`. With reduced motion on,
+  a press dims instead of moving.
+
 ### Changed: a new look
 
 This changes how every app that uses Neev looks. Component names and props still work. To stay on the old look, pin the

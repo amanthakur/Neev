@@ -4,6 +4,7 @@ import { cx } from "../lib/cx.ts";
 import { Icon, type IconName } from "../lib/icons.tsx";
 import { FeaturedIcon } from "./featured-icon.tsx";
 import { Skeleton } from "./feedback.tsx";
+import { NumberRoll } from "./number-roll.tsx";
 
 export type StatCardProps = Omit<ComponentProps<"div">, "children"> & {
   label: string;
@@ -74,7 +75,7 @@ export function StatCard({ label, value, change, changeLabel = "vs last period",
         </>
       ) : (
         <>
-          <p className="nv-stat__value">{value}</p>
+          <p className="nv-stat__value">{typeof value === "string" ? <NumberRoll value={value} /> : value}</p>
           {note && <p className="nv-stat__note">{note}</p>}
           {!note && change !== undefined && (
             <p className="nv-stat__change">

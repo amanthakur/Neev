@@ -169,6 +169,18 @@ export const dark = {
   e4: "0 0 0 1px rgb(255 255 255 / 0.09), inset 0 1px 0 rgb(255 255 255 / 0.07), 0 16px 32px -8px rgb(0 0 0 / 0.6), 0 48px 96px -24px rgb(0 0 0 / 0.85)",
 };
 
+/** A damped spring as a CSS linear() curve. `bounce` runs from 0 (none) to 1 (never stops). */
+function spring(bounce, points = 26) {
+  const z = 1 - bounce;
+  const w = 2.5 * Math.PI;
+  const at = (t) => {
+    if (z >= 1) return 1 - Math.exp(-w * t) * (1 + w * t);
+    const d = w * Math.sqrt(1 - z * z);
+    return 1 - Math.exp(-z * w * t) * (Math.cos(d * t) + ((z * w) / d) * Math.sin(d * t));
+  };
+  return `linear(${Array.from({ length: points + 1 }, (_, i) => (i === points ? 1 : Math.round(at(i / points) * 1000) / 1000)).join(", ")})`;
+}
+
 // The same in both themes.
 const sans = "var(--nv-font-sans)";
 const display = "var(--nv-font-display)";
@@ -342,9 +354,15 @@ export const shared = {
   "ease-arrive": "cubic-bezier(0.23, 1, 0.32, 1)", // entering: pops, popups, flags
   "ease-travel": "cubic-bezier(0.77, 0, 0.175, 1)", // moving from place to place
   "ease-exit": "cubic-bezier(0.5, 0, 0.75, 0)", // leaving: speeds up as it goes
+  // Springs, for the way back after a press and for things that slide. Pair them with dur-spring.
+  spring: spring(0.48), // controls: a clear, short bounce
+  "spring-strong": spring(0.64), // small icons, which can take more
+  "spring-soft": spring(0.24), // dialogs, messages, numbers: settles with almost no bounce
+  "dur-press": "70ms", // sinking under a finger
+  "dur-spring": "480ms", // springing back
   // Semantic motion, as transition timings: `transition: opacity var(--nv-motion-enter)`.
   "motion-hover": "50ms cubic-bezier(0.16, 1, 0.3, 1)",
-  "motion-press": "150ms cubic-bezier(0.16, 1, 0.3, 1)",
+  "motion-press": "70ms ease-out",
   "motion-enter": "250ms cubic-bezier(0.23, 1, 0.32, 1)",
   "motion-exit": "120ms cubic-bezier(0.5, 0, 0.75, 0)",
   "motion-move": "400ms cubic-bezier(0.77, 0, 0.175, 1)",

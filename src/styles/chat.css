@@ -387,9 +387,6 @@
 .nv-composer__send:not(:disabled):hover {
   background: var(--nv-fill-hover);
 }
-.nv-composer__send:not(:disabled):active {
-  transform: scale(0.94);
-}
 .nv-composer__send:disabled {
   background: var(--nv-surface-2);
   color: var(--nv-ink-3);
@@ -424,9 +421,6 @@
   font: 550 var(--nv-text-md)/1 var(--nv-font-sans);
   cursor: pointer;
   transition: transform 160ms var(--nv-ease-arrive);
-}
-.nv-chatbot__launcher:active {
-  transform: scale(0.97);
 }
 .nv-chatbot__launcher > .nv-icon {
   width: 1.15rem;

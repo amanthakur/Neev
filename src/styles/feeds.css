@@ -437,7 +437,7 @@ li[data-unread] .nv-notifications__item-title {
 .nv-tree__chev .nv-icon {
   width: 0.85rem;
   height: 0.85rem;
-  transition: rotate var(--nv-motion-press);
+  transition: rotate var(--nv-dur-fast) var(--nv-ease);
 }
 .nv-tree__item[aria-expanded="true"] > .nv-tree__row .nv-tree__chev .nv-icon {
   rotate: 90deg;

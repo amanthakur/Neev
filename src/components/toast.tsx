@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
 import { Icon, type IconName } from "../lib/icons.tsx";
+import { reducedMotion, useFlipList } from "../lib/motion.ts";
 
 export type ToastTone = "neutral" | "success" | "error" | "warning" | "info";
 export type ToastOptions = {
@@ -63,19 +64,30 @@ function ToastCard({ item, paused }: { item: ToastItem; paused: boolean }) {
   const tone = item.tone ?? "neutral";
   const duration = item.duration ?? (tone === "error" ? 10000 : 5000);
   const left = useRef(duration);
+  const card = useRef<HTMLLIElement>(null);
+  const leaving = useRef(() => {});
   useEffect(() => {
     if (paused || !Number.isFinite(duration)) return;
     const start = Date.now();
-    const t = setTimeout(() => toast.dismiss(item.id), left.current);
+    const t = setTimeout(() => leaving.current(), left.current);
     return () => {
       clearTimeout(t);
       left.current -= Date.now() - start;
     };
   }, [paused, duration, item.id]);
+  // Leaves the way it came, then goes. The others glide into the space.
+  const leave = () => {
+    const el = card.current;
+    if (!el || typeof el.animate !== "function" || reducedMotion()) return toast.dismiss(item.id);
+    el.animate([{}, { opacity: 0, translate: "0 8px", scale: "0.96" }], { duration: 140, easing: "ease-out", fill: "forwards" }).onfinish = () => toast.dismiss(item.id);
+  };
+  useEffect(() => {
+    leaving.current = leave;
+  });
   const icon = ICON[tone];
   const actions = [...(item.action ? [item.action] : []), ...(item.actions ?? [])].slice(0, 2);
   return (
-    <li className="nv-toast" data-tone={tone} data-appearance={item.appearance === "bold" ? "bold" : undefined} data-actions={actions.length > 1 ? "" : undefined}>
+    <li ref={card} data-flip-key={item.id} className="nv-toast" data-tone={tone} data-appearance={item.appearance === "bold" ? "bold" : undefined} data-actions={actions.length > 1 ? "" : undefined}>
       {icon && <Icon name={icon} className="nv-toast__icon" />}
       <div className="nv-toast__text">
         <p className="nv-toast__title">{item.title}</p>
@@ -90,7 +102,7 @@ function ToastCard({ item, paused }: { item: ToastItem; paused: boolean }) {
               className="nv-toast__action"
               onClick={() => {
                 a.onClick();
-                toast.dismiss(item.id);
+                leave();
               }}
             >
               {a.label}
@@ -98,7 +110,7 @@ function ToastCard({ item, paused }: { item: ToastItem; paused: boolean }) {
           ))}
         </div>
       )}
-      <button type="button" className="nv-toast__close" aria-label="Dismiss" onClick={() => toast.dismiss(item.id)}>
+      <button type="button" className="nv-toast__close" aria-label="Dismiss" onClick={leave}>
         <Icon name="close" />
       </button>
     </li>
@@ -110,9 +122,11 @@ function ToastCard({ item, paused }: { item: ToastItem; paused: boolean }) {
 export function Toaster({ position = "bottom-right", className }: { position?: "bottom-right" | "bottom-center" | "top-right" | "top-center"; className?: string }) {
   const list = useSyncExternalStore(subscribe, snapshot, () => empty);
   const [paused, setPaused] = useState(false);
+  const stack = useFlipList<HTMLOListElement>({ duration: 320, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
   return (
     <section aria-label="Notifications" className={cx("nv-toaster", className)} data-position={position}>
       <ol
+        ref={stack}
         aria-live="polite"
         aria-relevant="additions text"
         onPointerEnter={() => setPaused(true)}

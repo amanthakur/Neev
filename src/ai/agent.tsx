@@ -4,6 +4,7 @@ import { formatDuration } from "./duration.ts";
 import { StepMark, WorkMark } from "./work.tsx";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { useHeightMotion } from "../lib/motion.ts";
 import { Icon, type IconName } from "../lib/icons.tsx";
 import { Button } from "../components/button.tsx";
 
@@ -53,8 +54,9 @@ export function ThinkingTrace({ steps, streaming = false, startedAt, durationMs,
     ? `Thinking${seconds !== undefined ? ` for ${formatDuration(seconds)}` : ""}`
     : `Thought${seconds !== undefined ? ` for ${formatDuration(seconds)}` : ""}, in ${steps.length} step${steps.length === 1 ? "" : "s"}`;
 
+  const fold = useHeightMotion<HTMLDivElement>(isOpen);
   return (
-    <div className={cx("nv-thinking", className)} data-streaming={streaming || undefined}>
+    <div ref={fold} className={cx("nv-thinking", className)} data-streaming={streaming || undefined}>
       <button type="button" className="nv-thinking__head" aria-expanded={isOpen} aria-controls={id} onClick={() => setOpen(!isOpen)}>
         {streaming && <WorkMark />}
         <span className="nv-thinking__title">{head}</span>{" "}
@@ -129,8 +131,9 @@ export function AgentProgress({ title, steps, startedAt, onStop, actions, collap
   const failed = steps.find((s) => s.status === "error");
   const seconds = useElapsed(startedAt, running);
   const state = failed ? "Stopped at an error" : running ? "Working" : finished === steps.length ? "Done" : "Waiting";
+  const fold = useHeightMotion<HTMLElement>(collapsed);
   return (
-    <section className={cx("nv-agent-progress", className)} aria-label={title} data-state={failed ? "error" : running ? "running" : "idle"}>
+    <section ref={fold} className={cx("nv-agent-progress", className)} aria-label={title} data-state={failed ? "error" : running ? "running" : "idle"}>
       <header className="nv-agent-progress__head">
         <div>
           <h3 className="nv-agent-progress__title">{title}</h3>
@@ -264,8 +267,9 @@ export function AgentTaskList({ tasks, title = "Tasks", defaultOpen = true, clas
   const id = useId();
   const done = tasks.filter((t) => t.status === "done").length;
   const doing = tasks.find((t) => t.status === "doing");
+  const fold = useHeightMotion<HTMLDivElement>(open);
   return (
-    <div className={cx("nv-tasks", className)}>
+    <div ref={fold} className={cx("nv-tasks", className)}>
       <button type="button" className="nv-tasks__head" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
         <span className="nv-tasks__title">{title}</span>{" "}
         <span className="nv-tasks__count">
@@ -327,8 +331,9 @@ export function ToolCall({ name, status, icon = "tool", input, output, error, du
   const [open, setOpen] = useState(defaultOpen);
   const id = useId();
   const verb = status === "running" ? "Using" : status === "error" ? "Couldn’t use" : "Used";
+  const fold = useHeightMotion<HTMLDivElement>(open);
   return (
-    <div className={cx("nv-tool", className)} data-status={status}>
+    <div ref={fold} className={cx("nv-tool", className)} data-status={status}>
       <button type="button" className="nv-tool__head" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
         {status === "running" ? <WorkMark /> : <Icon name={status === "error" ? "alert-circle" : icon} className="nv-tool__icon" />}
         <span className="nv-tool__name">

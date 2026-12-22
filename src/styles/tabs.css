@@ -68,9 +68,6 @@
 .nv-tabs__tab:hover {
   color: var(--nv-ink);
 }
-.nv-tabs__tab:active {
-  transform: scale(0.97);
-}
 .nv-tabs__tab[aria-selected="true"] {
   color: var(--nv-ink);
 }

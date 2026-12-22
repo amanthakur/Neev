@@ -2,9 +2,11 @@
 
 // Motion helpers: a spring you can interrupt, and FLIP (first, last, invert, play) for moving things
 // smoothly to a new place. Both stop moving when people ask for reduced motion.
-import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
+import { useIsoLayoutEffect } from "./hooks.ts";
 
-const reduced = () => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
+/** Whether this person asked for less motion, right now. */
+export const reducedMotion = () => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
 
 /* ---------- Spring ---------- */
 
@@ -36,7 +38,7 @@ export type SpringController = {
  *  grab feels continuous. Writes through onUpdate, so it never re-renders. */
 export function useSpring(initial: number, options: SpringOptions = {}): SpringController {
   const opts = useRef(options);
-  useLayoutEffect(() => {
+  useIsoLayoutEffect(() => {
     opts.current = options;
   });
   const s = useRef({ x: initial, v: 0, target: initial, raf: 0, last: 0 });
@@ -77,7 +79,7 @@ export function useSpring(initial: number, options: SpringOptions = {}): SpringC
         const st = s.current;
         st.target = target;
         if (velocity !== undefined) st.v = velocity;
-        if (reduced()) {
+        if (reducedMotion()) {
           stop();
           st.x = target;
           emit();
@@ -113,7 +115,7 @@ export type FlipOptions = { duration?: number; easing?: string; scale?: boolean 
 /** Move an element smoothly from where it was (`from`, measured before a change) to where it is
  *  now. Returns the animation, or null when there's nothing to do or motion is reduced. */
 export function flip(el: Element, from: DOMRect, { duration = 400, easing = "cubic-bezier(0.77, 0, 0.175, 1)", scale = true }: FlipOptions = {}) {
-  if (reduced() || typeof el.animate !== "function") return null;
+  if (reducedMotion() || typeof el.animate !== "function") return null;
   const to = el.getBoundingClientRect();
   const dx = from.left - to.left;
   const dy = from.top - to.top;
@@ -134,7 +136,7 @@ export function flip(el: Element, from: DOMRect, { duration = 400, easing = "cub
 export function useFlipList<T extends HTMLElement>(options: FlipOptions = {}) {
   const ref = useRef<T>(null);
   const rects = useRef(new Map<string, DOMRect>());
-  useLayoutEffect(() => {
+  useIsoLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
     const next = new Map<string, DOMRect>();
@@ -146,5 +148,62 @@ export function useFlipList<T extends HTMLElement>(options: FlipOptions = {}) {
     });
     rects.current = next;
   });
+  return ref;
+}
+
+/* ---------- Height ---------- */
+
+/** Something that opens, closes or changes size moves to its new height instead of jumping. Pass what
+ *  changes it, like `open`. It starts from wherever it is, so people can change their mind midway. */
+export function useHeightMotion<T extends HTMLElement>(change: unknown) {
+  const ref = useRef<T>(null);
+  const last = useRef<number | undefined>(undefined);
+  useIsoLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => {
+      last.current = el.offsetHeight;
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  useIsoLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const from = last.current;
+    const to = el.offsetHeight;
+    last.current = to;
+    if (from === undefined || Math.abs(from - to) < 2 || reducedMotion() || typeof el.animate !== "function") return;
+    el.animate(
+      [
+        { height: `${from}px`, overflow: "clip" },
+        { height: `${to}px`, overflow: "clip" },
+      ],
+      { duration: Math.min(380, 180 + Math.abs(to - from) * 0.6), easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
+    );
+  }, [change]);
+  return ref;
+}
+
+/* ---------- Slide ---------- */
+
+/** Measures the chosen child so one mark can slide to it. Sets --nv-slide-x and --nv-slide-w. */
+export function useSlide<T extends HTMLElement>(change: unknown, chosen = '[aria-pressed="true"], [aria-checked="true"]') {
+  const ref = useRef<T>(null);
+  useIsoLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => {
+      const on = el.querySelector<HTMLElement>(chosen);
+      if (!on || !on.offsetWidth) return el.removeAttribute("data-slide");
+      el.style.setProperty("--nv-slide-x", `${on.offsetLeft}px`);
+      el.style.setProperty("--nv-slide-w", `${on.offsetWidth}px`);
+      el.setAttribute("data-slide", "");
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [change, chosen]);
   return ref;
 }

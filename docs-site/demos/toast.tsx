@@ -1,7 +1,8 @@
 "use client";
 
-import { Button, Toaster, toast } from "neev";
+import { Button, toast } from "neev";
 
+// Put <Toaster /> once in your layout. Then call toast() from anywhere.
 export default function ToastDemo() {
   return (
     <div className="demo-row">
@@ -23,7 +24,6 @@ export default function ToastDemo() {
       >
         Show a flag
       </Button>
-      <Toaster />
     </div>
   );
 }

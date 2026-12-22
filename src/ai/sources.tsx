@@ -2,6 +2,7 @@
 
 import { useId, useState, type ComponentProps } from "react";
 import { cx } from "../lib/cx.ts";
+import { useHeightMotion } from "../lib/motion.ts";
 import { Icon } from "../lib/icons.tsx";
 import { Tooltip } from "../components/tooltip.tsx";
 import type { Source } from "./types.ts";
@@ -43,9 +44,10 @@ function Highlighted({ text, mark }: { text: string; mark?: string }) {
 export function SourceList({ sources, label = "Sources", folded, className, ...props }: ComponentProps<"section"> & { sources: Source[]; label?: string; /** Start as one line, “3 sources”, that opens. Good under an answer in a chat. */ folded?: boolean }) {
   const id = useId();
   const [open, setOpen] = useState(!folded);
+  const fold = useHeightMotion<HTMLElement>(open);
   if (!sources.length) return null;
   return (
-    <section className={cx("nv-sources", className)} aria-labelledby={id} {...props}>
+    <section ref={fold} className={cx("nv-sources", className)} aria-labelledby={id} {...props}>
       {folded ? (
         <button type="button" id={id} className="nv-sources__fold" aria-expanded={open} aria-controls={`${id}-l`} onClick={() => setOpen(!open)}>
           {sources.length} {sources.length === 1 ? "source" : "sources"}

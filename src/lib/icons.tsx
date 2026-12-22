@@ -129,6 +129,7 @@ export function Icon({ name, label, className, ...props }: IconProps) {
       aria-label={label}
       role={label ? "img" : undefined}
       focusable="false"
+      data-icon={name}
       dangerouslySetInnerHTML={{ __html: PATHS[name] }}
       {...props}
     />

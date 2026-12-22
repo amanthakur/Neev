@@ -3,8 +3,10 @@ import { cx } from "../lib/cx.js";
 import { Icon } from "../lib/icons.js";
 /** A button, or a link styled as one when you pass `href`. Icon-only buttons need an aria-label. */
 export function Button(props) {
-    const { variant = "secondary", size, icon, iconEnd, loading = false, className, children, ...rest } = props;
-    const inner = (_jsxs(_Fragment, { children: [loading ? _jsx(Icon, { name: "loader", className: "nv-spin" }) : icon && _jsx(Icon, { name: icon }), children, iconEnd && _jsx(Icon, { name: iconEnd })] }));
+    const { variant = "secondary", size, icon, iconEnd, loading = false, done, className, children, ...rest } = props;
+    const label = (_jsxs(_Fragment, { children: [loading ? _jsx(Icon, { name: "loader", className: "nv-spin" }) : icon && _jsx(Icon, { name: icon }), children, iconEnd && _jsx(Icon, { name: iconEnd })] }));
+    // The label keeps its place under the answer, so nothing beside the button moves.
+    const inner = done === undefined ? (label) : (_jsxs(_Fragment, { children: [done ? _jsx("span", { className: "nv-button__was", children: label }) : label, _jsx("span", { className: "nv-button__live", "aria-live": "polite", children: done && (_jsxs("span", { className: "nv-button__done", children: [_jsx(Icon, { name: "check" }), done] })) })] }));
     const classes = cx("nv-button", className);
     if (rest.href !== undefined) {
         const anchor = rest;

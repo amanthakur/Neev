@@ -20,6 +20,7 @@ import {
   TabsTrigger,
   Textarea,
   toast,
+  useDone,
   type UploadItem,
 } from "neev";
 import { AppShell } from "../_shell/app-shell";
@@ -38,16 +39,17 @@ function Row({ label, help, htmlFor, children }: { label: string; help?: string;
 }
 
 function Company({ prefix = "", bare }: { prefix?: string; bare?: boolean }) {
+  const [saved, markSaved] = useDone();
   const [logo, setLogo] = useState<UploadItem[]>([{ id: "logo", name: "neev-logo.svg", size: 6_200, status: "done" }]);
   return (
     <form
       className="ws-form"
       onSubmit={(e) => {
         e.preventDefault();
-        toast.success("Company details saved");
+        markSaved();
       }}
     >
-      {bare ? <p className="ws-lead">Shown on invoices, receipts and emails to customers.</p> : <SectionHeader title="Company" description="Shown on invoices, receipts and emails to customers." actions={<Button type="submit" variant="primary">Save changes</Button>} />}
+      {bare ? <p className="ws-lead">Shown on invoices, receipts and emails to customers.</p> : <SectionHeader title="Company" description="Shown on invoices, receipts and emails to customers." actions={<Button type="submit" variant="primary" done={saved && "Saved"}>Save changes</Button>} />}
       <Row label="Legal name" htmlFor={`${prefix}legal`}>
         <Input id={`${prefix}legal`} defaultValue="Neev Handblock Studio LLP" />
       </Row>
@@ -69,7 +71,7 @@ function Company({ prefix = "", bare }: { prefix?: string; bare?: boolean }) {
       </Row>
       {bare && (
         <div className="ws-save">
-          <Button type="submit" variant="primary">
+          <Button type="submit" variant="primary" done={saved && "Saved"}>
             Save changes
           </Button>
         </div>
@@ -116,10 +118,11 @@ const EVENTS = [
 const CHANNELS = ["Email", "Push", "WhatsApp"] as const;
 
 function Notifications({ bare }: { bare?: boolean }) {
+  const [saved, markSaved] = useDone();
   const [on, setOn] = useState<Record<string, boolean>>({ "order-Push": true, "order-Email": true, "stock-Email": true, "invoice-Email": true, "invoice-WhatsApp": true, "ai-Push": true });
   return (
     <div className="ws-form">
-      {bare ? <p className="ws-lead">Pick where each kind of update reaches you.</p> : <SectionHeader title="Notifications" description="Pick where each kind of update reaches you." actions={<Button variant="primary" onClick={() => toast.success("Notification settings saved")}>Save changes</Button>} />}
+      {bare ? <p className="ws-lead">Pick where each kind of update reaches you.</p> : <SectionHeader title="Notifications" description="Pick where each kind of update reaches you." actions={<Button variant="primary" done={saved && "Saved"} onClick={markSaved}>Save changes</Button>} />}
       <Table label="Notification channels">
         <thead>
           <tr>
@@ -152,7 +155,7 @@ function Notifications({ bare }: { bare?: boolean }) {
       </Row>
       {bare && (
         <div className="ws-save">
-          <Button variant="primary" onClick={() => toast.success("Notification settings saved")}>
+          <Button variant="primary" done={saved && "Saved"} onClick={markSaved}>
             Save changes
           </Button>
         </div>

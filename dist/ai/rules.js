@@ -1,5 +1,6 @@
 "use client";
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { SegmentedControl } from "../components/choosers.js";
 import { useState } from "react";
 import { cx } from "../lib/cx.js";
 import { Switch } from "../components/choice.js";
@@ -24,7 +25,10 @@ function SourceArt() {
 }
 function ConfidenceArt() {
     const [choice, setChoice] = useState("check");
-    return (_jsxs("div", { className: "nv-ai-window", children: [_jsx(Confidence, { level: "medium", reason: "Clause 14.1 can be read two ways. Worth a look before you act." }), _jsxs("div", { className: "nv-segmented nv-ai-window__choice", role: "group", "aria-label": "What to do with this answer", children: [_jsx("button", { type: "button", "aria-pressed": choice === "use", onClick: () => setChoice("use"), children: "Use the answer" }), _jsx("button", { type: "button", "aria-pressed": choice === "check", onClick: () => setChoice("check"), children: "Check it myself" })] })] }));
+    return (_jsxs("div", { className: "nv-ai-window", children: [_jsx(Confidence, { level: "medium", reason: "Clause 14.1 can be read two ways. Worth a look before you act." }), _jsx(SegmentedControl, { className: "nv-ai-window__choice", label: "What to do with this answer", value: choice, onValueChange: (v) => setChoice(v), options: [
+                    { value: "use", label: "Use the answer" },
+                    { value: "check", label: "Check it myself" },
+                ] })] }));
 }
 function ApproveArt() {
     return (_jsxs("div", { className: "nv-ai-window", children: [_jsxs("div", { className: "nv-ai-window__bar", children: [_jsx("b", { children: "Termination notice" }), _jsx("span", { className: "nv-ai-window__meta", children: "Draft" })] }), _jsxs("div", { className: "nv-ai-window__rows", children: [_jsx(Switch, { label: "Ask me before sending", defaultChecked: true, size: "sm" }), _jsx(Switch, { label: "Keep a version to undo", defaultChecked: true, size: "sm" }), _jsx(Switch, { label: "Send without review", size: "sm" })] }), _jsxs("div", { className: "nv-ai-window__foot", children: [_jsx("span", { className: "nv-ai-window__meta", children: "Undo for 30 days" }), _jsxs("span", { className: "nv-ai-window__buttons", children: [_jsx(Button, { size: "sm", variant: "ghost", children: "Not now" }), _jsx(Button, { size: "sm", variant: "primary", children: "Review draft" })] })] })] }));

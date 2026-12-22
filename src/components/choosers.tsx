@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { useSlide } from "../lib/motion.ts";
 import { useControllable } from "../lib/hooks.ts";
 import { Icon, type IconName } from "../lib/icons.tsx";
 import { ActionList, type ActionListItem } from "./action-list.tsx";
@@ -32,8 +33,9 @@ export type SegmentedControlProps = {
  *  Board, Day or Week. For moving between pages of content, use Tabs. */
 export function SegmentedControl({ options, label, value, defaultValue, onValueChange, size, iconOnly, fullWidth, className }: SegmentedControlProps) {
   const [current, setCurrent] = useControllable(value, defaultValue ?? options[0]?.value ?? "", onValueChange);
+  const ref = useSlide<HTMLDivElement>(current);
   return (
-    <div role="group" aria-label={label} className={cx("nv-segmented", className)} data-size={size} data-full={fullWidth ? "" : undefined}>
+    <div ref={ref} role="group" aria-label={label} className={cx("nv-segmented", className)} data-size={size} data-full={fullWidth ? "" : undefined}>
       {options.map((o) => (
         <button
           key={o.value}

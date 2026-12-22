@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Button, Field, FormActions, FormLayout, FormSection, Input, Select, Switch, Textarea, toast } from "neev";
+import { Button, Field, FormActions, FormLayout, FormSection, Input, Select, Switch, Textarea, useDone } from "neev";
 
 export default function FormLayoutDemo() {
+  const [saved, markSaved] = useDone();
   const [error, setError] = useState<string>();
   return (
     <FormLayout
@@ -13,7 +14,7 @@ export default function FormLayoutDemo() {
         const email = String(new FormData(e.currentTarget).get("email") ?? "");
         if (!email.includes("@")) return setError("Enter the whole email address, like orders@example.com.");
         setError(undefined);
-        toast.success("Settings saved");
+        markSaved();
       }}
     >
       <FormSection title="Shop" description="Shown on invoices and packing slips.">
@@ -40,7 +41,7 @@ export default function FormLayoutDemo() {
       </FormSection>
       <FormActions>
         <Button type="reset" variant="ghost">Reset</Button>
-        <Button type="submit" variant="primary">Save settings</Button>
+        <Button type="submit" variant="primary" done={saved && "Saved"}>Save settings</Button>
       </FormActions>
     </FormLayout>
   );
