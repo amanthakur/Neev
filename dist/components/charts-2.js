@@ -1,6 +1,7 @@
 "use client";
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
 import { useId, useState } from "react";
+import { curve } from "../lib/curve.js";
 import { cx } from "../lib/cx.js";
 import { _ChartFrame as ChartFrame, _colorOf as colorOf, _num as num, _PAD as PAD, _yAxis as yAxis } from "./chart.js";
 const nearest = (e, left, w, n) => {
@@ -23,11 +24,11 @@ export function AreaChart(props) {
             const X = (i) => left + (data.length < 2 ? w / 2 : (i / (data.length - 1)) * w);
             const Y = (v) => PAD.top + h - (v / top) * h;
             const every = Math.max(1, Math.ceil(data.length / Math.max(2, Math.floor(w / 56))));
-            const svg = (_jsxs("svg", { width: width, height: height, "aria-hidden": "true", onPointerMove: (e) => setActive(nearest(e, left, w, data.length)), onPointerLeave: () => setActive(null), children: [_jsx("defs", { children: series.map((s, si) => (_jsxs("linearGradient", { id: `${gid}-${si}`, x1: "0", y1: "0", x2: "0", y2: "1", children: [_jsx("stop", { offset: "0%", stopColor: colorOf(s, si), stopOpacity: stacked ? 0.55 : 0.28 }), _jsx("stop", { offset: "100%", stopColor: colorOf(s, si), stopOpacity: stacked ? 0.35 : 0.02 })] }, s.key))) }), values.map((v) => (_jsxs("g", { className: "nv-chart__grid", children: [_jsx("line", { x1: left, x2: left + w, y1: Y(v), y2: Y(v) }), _jsx("text", { x: left - 8, y: Y(v), dy: "0.32em", textAnchor: "end", children: axisFmt(v) })] }, v))), data.map((d, i) => i % every === 0 || i === data.length - 1 ? (_jsx("text", { className: "nv-chart__x", x: X(i), y: height - 8, textAnchor: "middle", children: String(d[props.x]) }, i)) : null), series.map((s, si) => {
+            const svg = (_jsxs("svg", { width: width, height: height, "aria-hidden": "true", onPointerMove: (e) => setActive(nearest(e, left, w, data.length)), onPointerLeave: () => setActive(null), children: [_jsx("defs", { children: series.map((s, si) => (_jsxs("linearGradient", { id: `${gid}-${si}`, x1: "0", y1: "0", x2: "0", y2: "1", children: [_jsx("stop", { offset: "0%", stopColor: colorOf(s, si), stopOpacity: stacked ? 0.32 : 0.12 }), _jsx("stop", { offset: "100%", stopColor: colorOf(s, si), stopOpacity: stacked ? 0.18 : 0 })] }, s.key))) }), values.map((v) => (_jsxs("g", { className: "nv-chart__grid", children: [_jsx("line", { x1: left, x2: left + w, y1: Y(v), y2: Y(v) }), _jsx("text", { x: left - 8, y: Y(v), dy: "0.32em", textAnchor: "end", children: axisFmt(v) })] }, v))), data.map((d, i) => i % every === 0 || i === data.length - 1 ? (_jsx("text", { className: "nv-chart__x", x: X(i), y: height - 8, textAnchor: "middle", children: String(d[props.x]) }, i)) : null), series.map((s, si) => {
                         const lo = data.map((_, i) => (stacked ? bases[i][si] : 0));
                         const hi = data.map((d, i) => lo[i] + num(d[s.key]));
-                        const upper = hi.map((v, i) => `${i ? "L" : "M"}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join(" ");
-                        const lower = lo.map((v, i) => `L${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).reverse().join(" ");
+                        const upper = curve(hi.map((v, i) => [X(i), Y(v)]));
+                        const lower = curve(lo.map((v, i) => [X(i), Y(v)]).reverse()).replace("M", "L");
                         return (_jsxs("g", { children: [_jsx("path", { d: `${upper} ${lower} Z`, fill: `url(#${gid}-${si})` }), _jsx("path", { className: "nv-chart__line", d: upper, stroke: colorOf(s, si) })] }, s.key));
                     }), active !== null && (_jsxs(_Fragment, { children: [_jsx("line", { className: "nv-chart__cursor", x1: X(active), x2: X(active), y1: PAD.top, y2: PAD.top + h }), series.map((s, si) => (_jsx("circle", { className: "nv-chart__dot", cx: X(active), cy: Y((stacked ? bases[active][si] : 0) + num(data[active][s.key])), r: "4", fill: colorOf(s, si) }, s.key)))] }))] }));
             return { svg, tipX: active !== null ? X(active) : 0, tipY: PAD.top };
@@ -61,7 +62,7 @@ export function ComboChart(props) {
                         .filter((s) => lines.includes(s.key))
                         .map((s) => {
                         const si = series.indexOf(s);
-                        const path = data.map((d, i) => `${i ? "L" : "M"}${cx(i).toFixed(1)} ${Y(num(d[s.key])).toFixed(1)}`).join(" ");
+                        const path = curve(data.map((d, i) => [cx(i), Y(num(d[s.key]))]));
                         return (_jsxs("g", { children: [_jsx("path", { className: "nv-chart__line", d: path, stroke: colorOf(s, si), strokeDasharray: s.dashed ? "5 5" : undefined }), data.map((d, i) => (_jsx("circle", { cx: cx(i), cy: Y(num(d[s.key])), r: active === i ? 4.5 : 3, fill: "var(--nv-surface)", stroke: colorOf(s, si), strokeWidth: "2" }, i)))] }, s.key));
                     })] }));
             return { svg, tipX: active !== null ? cx(active) : 0, tipY: PAD.top };
@@ -148,10 +149,10 @@ export function BarList({ items, title, valueLabel = "Value", format = (v) => v.
 }
 /** How many people make it through each step, like visits, carts and orders, with the drop between
  *  steps spelled out. */
-export function FunnelChart({ stages, title, description, format = (v) => v.toLocaleString(), className }) {
+export function FunnelChart({ stages, title, description, hideCaption, format = (v) => v.toLocaleString(), className }) {
     const id = useId();
     const first = stages[0]?.value || 1;
-    return (_jsxs("figure", { className: cx("nv-funnel", className), "aria-labelledby": `${id}-t`, "aria-describedby": description ? `${id}-d` : undefined, children: [_jsxs("figcaption", { className: "nv-chart__caption", children: [_jsx("span", { id: `${id}-t`, className: "nv-chart__title", children: title }), description && (_jsx("span", { id: `${id}-d`, className: "nv-chart__description", children: description }))] }), _jsx("ol", { className: "nv-funnel__stages", children: stages.map((s, i) => {
+    return (_jsxs("figure", { className: cx("nv-funnel", className), "aria-labelledby": `${id}-t`, "aria-describedby": description ? `${id}-d` : undefined, children: [_jsxs("figcaption", { className: hideCaption ? "nv-sr-only" : "nv-chart__caption", children: [_jsx("span", { id: `${id}-t`, className: "nv-chart__title", children: title }), description && (_jsx("span", { id: `${id}-d`, className: "nv-chart__description", children: description }))] }), _jsx("ol", { className: "nv-funnel__stages", children: stages.map((s, i) => {
                     const prev = stages[i - 1];
                     const kept = prev ? (s.value / (prev.value || 1)) * 100 : 100;
                     return (_jsxs("li", { style: { "--w": `${Math.max(4, (s.value / first) * 100)}%`, "--i": i }, children: [_jsxs("div", { className: "nv-funnel__row", children: [_jsx("span", { className: "nv-funnel__label", children: s.label }), _jsx("span", { className: "nv-funnel__value", children: format(s.value) })] }), _jsx("div", { className: "nv-funnel__bar", "aria-hidden": "true", children: _jsx("span", {}) }), _jsx("span", { className: "nv-funnel__rate", children: prev ? `${kept.toFixed(1)}% of the step before` : `${Math.round((s.value / first) * 100)}% start here` })] }, s.label));

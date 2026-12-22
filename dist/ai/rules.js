@@ -2,20 +2,18 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useState } from "react";
 import { cx } from "../lib/cx.js";
-import { BlockPrint } from "../components/block-print.js";
 import { Switch } from "../components/choice.js";
 import { Button } from "../components/button.js";
 import { Markdown } from "./markdown.js";
 import { Confidence, PromptSuggestions } from "./parts.js";
 import { SourceList } from "./sources.js";
-const MOTIF = { source: "arch", confidence: "steps", approve: "cup", prompts: "petal" };
 // `icon` is accepted and left out of the DOM, so older code keeps working.
 /** One promise about how an AI feature behaves, with a live example of it. Use a set of them on an
  *  onboarding screen, a settings page or a "how our AI works" page. */
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function AiRulePanel({ tone, title, description, icon: _icon, children, headingLevel = 3, className, ...props }) {
     const H = `h${headingLevel}`;
-    return (_jsxs("article", { className: cx("nv-ai-panel", className), "data-tone": tone, ...props, children: [_jsx(BlockPrint, { className: "nv-ai-panel__block", columns: 1, rows: 1, motif: MOTIF[tone], tone: "quiet" }), _jsxs("div", { className: "nv-ai-panel__copy", children: [_jsx(H, { children: title }), _jsx("p", { children: description })] }), children && _jsx("div", { className: "nv-ai-panel__art", children: children })] }));
+    return (_jsxs("article", { className: cx("nv-ai-panel", className), "data-tone": tone, ...props, children: [_jsxs("div", { className: "nv-ai-panel__copy", children: [_jsx(H, { children: title }), _jsx("p", { children: description })] }), children && _jsx("div", { className: "nv-ai-panel__art", children: children })] }));
 }
 const CONTRACT = [
     { id: "s1", title: "Northwind MSA", meta: "Clause 9.2, page 14", excerpt: "This agreement renews automatically on 12 March each year unless either party gives notice.", highlight: "renews automatically on 12 March" },

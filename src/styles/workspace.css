@@ -13,12 +13,12 @@
 }
 .nv-writing__caret {
   display: inline-block;
-  width: 0.5em;
-  height: 0.95em;
-  margin-left: 0.15em;
-  border-radius: 1em 1em 0 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-left: 0.375rem;
+  border-radius: 50%;
   background: var(--nv-accent);
-  vertical-align: -0.1em;
+  vertical-align: 0.05em;
 }
 .nv-writing__lines {
   display: grid;
@@ -44,7 +44,7 @@
   min-width: 0;
   min-height: 0;
   flex-direction: column;
-  background: var(--nv-bg);
+  background: var(--nv-surface-sunken);
   color: var(--nv-ink);
 }
 .nv-canvas__bar {
@@ -54,13 +54,11 @@
   align-items: center;
   gap: var(--nv-space-s);
   padding: var(--nv-space-s) var(--nv-space-l);
-  border-bottom: var(--nv-border-thin) solid var(--nv-line);
-  background: var(--nv-surface);
   font: var(--nv-font-body);
 }
 .nv-canvas__title {
   overflow: hidden;
-  font-weight: 600;
+  font-weight: 550;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -78,8 +76,8 @@
   display: flex;
   align-items: center;
   gap: var(--nv-space-s);
-  padding: var(--nv-space-s) var(--nv-space-l);
-  background: var(--nv-surface-2);
+  gap: 0.625rem;
+  padding: 0 var(--nv-space-l) var(--nv-space-s);
   color: var(--nv-ink-2);
   font: var(--nv-font-body);
 }
@@ -113,7 +111,7 @@
 }
 .nv-canvas__page > :is(h1, h2) {
   font: var(--nv-font-heading-xl);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.032em;
 }
 .nv-canvas__page > h3 {
   margin-top: var(--nv-space-s);
@@ -131,11 +129,11 @@
 }
 .nv-review del {
   color: var(--nv-ink-3);
-  text-decoration-color: var(--nv-danger);
+  text-decoration-color: color-mix(in srgb, var(--nv-danger) 60%, transparent);
 }
 .nv-review ins {
-  padding: 0.0625rem 0;
-  border-radius: 3px;
+  padding: 0.0625rem 0.125rem;
+  border-radius: 4px;
   background: var(--nv-success-soft);
   box-decoration-break: clone;
   color: var(--nv-success);
@@ -147,15 +145,12 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--nv-space-xs) var(--nv-space-m);
-  padding: 0.375rem 0.375rem 0.375rem 0.875rem;
-  border-radius: var(--nv-radius-menu);
-  background: var(--nv-surface-2);
-  color: var(--nv-ink-2);
-  font: var(--nv-font-body);
+  color: var(--nv-ink-3);
+  font: var(--nv-font-body-sm);
 }
 .nv-review__bar > div {
   display: flex;
-  gap: var(--nv-space-2xs);
+  gap: 0.375rem;
   margin-left: auto;
 }
 
@@ -173,52 +168,22 @@
   list-style: none;
 }
 .nv-run > ol > li {
-  position: relative;
   display: grid;
-  grid-template-columns: 1.25rem minmax(0, 1fr) auto;
-  gap: 0 var(--nv-space-m);
-  padding-bottom: var(--nv-space-l);
+  grid-template-columns: 1.125rem minmax(0, 1fr) auto;
+  gap: 0 0.75rem;
+  padding-bottom: 1.25rem;
 }
 .nv-run > ol > li:last-child {
   padding-bottom: 0;
-}
-.nv-run > ol > li:not(:last-child)::before {
-  position: absolute;
-  top: 1.5rem;
-  bottom: 0.25rem;
-  left: 0.625rem;
-  width: 1px;
-  background: var(--nv-line);
-  content: "";
-}
-.nv-run__mark {
-  display: grid;
-  height: 1.25rem;
-  place-items: center;
-  color: var(--nv-ink-3);
-}
-.nv-run__mark .nv-icon {
-  width: 1.0625rem;
-  height: 1.0625rem;
-}
-.nv-run > ol > li[data-status="waiting"] .nv-run__mark,
-.nv-run > ol > li[data-status="running"] .nv-run__mark {
-  color: var(--nv-accent);
-}
-.nv-run > ol > li[data-status="waiting"] .nv-run__mark .nv-icon {
-  fill: currentColor;
-}
-.nv-run > ol > li[data-status="failed"] .nv-run__mark {
-  color: var(--nv-danger);
 }
 .nv-run__text p {
   margin: 0;
 }
 .nv-run__title {
-  font-weight: 600;
+  font-weight: 500;
 }
 .nv-run__detail {
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
 }
 .nv-run__action {
   margin-top: var(--nv-space-s);
@@ -229,14 +194,7 @@
   font-variant-numeric: tabular-nums;
 }
 .nv-run__decision {
-  padding: var(--nv-space-l);
-  border-radius: var(--nv-radius-menu);
-  background: var(--nv-surface-2);
-}
-/* Just buttons need no box around them. */
-.nv-run__decision:not(:has(> :not(.nv-button))) {
-  padding: 0 0 0 calc(1.25rem + var(--nv-space-m));
-  background: none;
+  padding-left: 1.875rem;
 }
 
 /* ---------- Needs you ---------- */
@@ -256,7 +214,7 @@
   box-sizing: border-box;
   align-items: center;
   gap: var(--nv-space-l);
-  padding: 0.875rem 0.25rem;
+  padding: 1rem 0;
   border: 0;
   background: none;
   color: var(--nv-ink);
@@ -265,8 +223,12 @@
   text-decoration: none;
   cursor: pointer;
 }
-.nv-needs__item:hover {
-  background: var(--nv-hover);
+.nv-needs__item > .nv-icon {
+  transition: translate var(--nv-dur) var(--nv-ease);
+}
+.nv-needs__item:hover > .nv-icon {
+  color: var(--nv-ink);
+  translate: 3px 0;
 }
 .nv-needs__text {
   display: grid;
@@ -274,11 +236,10 @@
   gap: 0.125rem;
 }
 .nv-needs__text strong {
-  font-size: var(--nv-text-lg);
-  font-weight: 600;
+  font-weight: 500;
 }
 .nv-needs__text span {
-  color: var(--nv-ink-2);
+  color: var(--nv-ink-3);
 }
 .nv-needs .nv-icon {
   width: 1.125rem;

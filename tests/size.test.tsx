@@ -6,11 +6,11 @@ import { Button, ButtonGroup, Input, Select } from "../src/index.ts";
 const tokens = readFileSync("dist/tokens.css", "utf8");
 
 describe("control sizes", () => {
-  it("has five heights, 24 to 48px, and at least 44px on touch", () => {
-    for (const [name, value] of [["xs", "1.5rem"], ["sm", "1.75rem"], ["lg", "2.5rem"], ["xl", "3rem"]]) {
+  it("has five heights, 24 to 52px, and at least 44px on touch", () => {
+    for (const [name, value] of [["xs", "1.5rem"], ["sm", "1.875rem"], ["lg", "2.75rem"], ["xl", "3.25rem"]]) {
       expect(tokens).toContain(`--nv-control-h-${name}: ${value};`);
     }
-    expect(tokens).toContain("--nv-control-h: 2rem;");
+    expect(tokens).toContain("--nv-control-h: 2.25rem;");
     expect(tokens).toMatch(/pointer: coarse[\s\S]*--nv-control-h-sm: 2\.75rem/);
   });
   it("lets a group size its buttons, and a button's own size win", () => {

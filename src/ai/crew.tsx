@@ -93,7 +93,6 @@ export function AgentAvatar({ name, shape = "pebble", expression = "calm", color
           <path d={shapePath(shape)} className="nv-agent-avatar__paper" />
           <g clipPath={`url(#${id}-clip)`}>
             <path d="M0 70 C 30 58, 70 96, 100 70 L100 100 L0 100 Z" className="nv-agent-avatar__fold" />
-            <ellipse cx="34" cy="28" rx="20" ry="9" className="nv-agent-avatar__shine" />
           </g>
           <g className="nv-agent-avatar__face">
             <g className="nv-agent-avatar__eyes">{face.eyes}</g>

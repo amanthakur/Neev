@@ -1,7 +1,7 @@
 import { type ComponentProps, type ReactNode } from "react";
 import { type IconName } from "../lib/icons.tsx";
 import type { AgentStep } from "./types.ts";
-/** The assistant's mark: a doorway cut from a printing block. Pass your own mark as children. Use it
+/** The assistant's mark: a small n that is also a doorway. Pass your own mark as children. Use it
  *  where people need to know who they are talking to, not beside every sentence. */
 export declare function AiMark({ size, className, label, children }: {
     size?: "sm" | "md" | "lg";
@@ -48,6 +48,10 @@ export declare function Confidence({ level, label, reason, action, className, }:
     action?: ReactNode;
     className?: string;
 }): import("react").JSX.Element;
+export type ApprovalFact = {
+    label: string;
+    value: ReactNode;
+};
 export type ApprovalState = "pending" | "approved" | "rejected";
 export type ApprovalCardProps = Omit<ComponentProps<"section">, "title"> & {
     /** What the AI wants to do, as a verb: "Send 3 renewal reminders". */
@@ -55,6 +59,8 @@ export type ApprovalCardProps = Omit<ComponentProps<"section">, "title"> & {
     description?: ReactNode;
     /** The details to check: recipients, a draft, a list of changes. */
     children?: ReactNode;
+    /** What people check before they say yes, one line each: total, who gets it, when. */
+    facts?: ApprovalFact[];
     /** "irreversible" adds a warning that it cannot be undone. */
     risk?: "reversible" | "irreversible";
     state?: ApprovalState;
@@ -62,6 +68,7 @@ export type ApprovalCardProps = Omit<ComponentProps<"section">, "title"> & {
     onReject?: () => void;
     /** Lets people change the details before approving. */
     onEdit?: () => void;
+    editLabel?: string;
     approveLabel?: string;
     rejectLabel?: string;
     /** Said after approval, like "Sent. You can undo for 30 days." */
@@ -70,7 +77,7 @@ export type ApprovalCardProps = Omit<ComponentProps<"section">, "title"> & {
 };
 /** AI suggests, people decide. Anything that matters waits here for a person to approve, change or
  *  turn it down, and the card says clearly what happened next. */
-export declare function ApprovalCard({ title, description, children, risk, state, onApprove, onReject, onEdit, approveLabel, rejectLabel, approvedMessage, rejectedMessage, className, ...props }: ApprovalCardProps): import("react").JSX.Element;
+export declare function ApprovalCard({ title, description, children, facts, risk, state, onApprove, onReject, onEdit, editLabel, approveLabel, rejectLabel, approvedMessage, rejectedMessage, className, ...props }: ApprovalCardProps): import("react").JSX.Element;
 export type PromptSuggestion = {
     /** The text sent when picked. */
     prompt: string;

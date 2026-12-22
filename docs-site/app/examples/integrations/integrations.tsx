@@ -2,7 +2,7 @@
 
 // Example integrations page. The services are generic, made-up ones.
 import { useState } from "react";
-import { Badge, Button, ChipGroup, EmptyState, FeaturedIcon, RelativeTime, SearchField, Switch, toast, type IconName } from "neev";
+import { Button, ChipGroup, EmptyState, Icon, RelativeTime, SearchField, Switch, toast, type IconName } from "neev";
 import { AppShell } from "../_shell/app-shell";
 import "./integrations.css";
 
@@ -30,68 +30,56 @@ export function Integrations() {
   return (
     <AppShell page="integrations" title="Integrations" description={`${services.filter((s) => s.connected).length} connected`}>
       <div className="int__filters">
-        <SearchField label="Search integrations" placeholder="Search integrations" value={query} onChange={setQuery} />
+        <SearchField label="Search apps" placeholder="Search apps" value={query} onChange={setQuery} />
         <ChipGroup label="Filter by kind" value={cats} onValueChange={setCats} options={categories.map((c) => ({ value: c, label: c, count: SERVICES.filter((s) => s.category === c).length }))} />
       </div>
       {shown.length ? (
-        <ul className="int__grid" aria-label="Integrations">
+        <ul className="int__list" aria-label="Apps">
           {shown.map((s) => (
-            <li key={s.id} className="int__card" data-connected={s.connected || undefined}>
-              <div className="int__top">
-                <FeaturedIcon icon={s.icon} appearance="tile" tone="neutral" />
-                {s.connected ? <Badge tone="success" dot>Connected</Badge> : <Badge>{s.category}</Badge>}
-              </div>
-              <h2 className="int__name">{s.name}</h2>
-              <p className="int__desc">{s.description}</p>
-              {s.connected ? (
-                <div className="int__ai">
-                  <Switch
-                    size="sm"
-                    label="Let Neev’s AI read this"
-                    checked={s.ai}
-                    onCheckedChange={(ai) => {
-                      set(s.id, { ai });
-                      toast(ai ? `The AI can now read ${s.name.toLowerCase()}` : `The AI can no longer read ${s.name.toLowerCase()}`);
-                    }}
-                  />
-                  <p>It sees {s.reads}.</p>
-                </div>
-              ) : null}
-              <div className="int__foot">
-                {s.connected ? (
-                  <>
-                    <span>
-                      Synced <RelativeTime date={s.synced ?? now} locale="en-GB" />
-                    </span>
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      onClick={() => {
-                        set(s.id, { connected: false, ai: false });
-                        toast(`${s.name} disconnected`);
-                      }}
-                    >
-                      Disconnect
-                    </Button>
-                  </>
-                ) : (
-                  <Button
-                    size="sm"
-                    icon="plug"
-                    onClick={() => {
-                      set(s.id, { connected: true, synced: Date.now() });
-                      toast.success(`${s.name} connected. The AI can’t read it until you turn that on.`);
-                    }}
-                  >
-                    Connect
-                  </Button>
+            <li key={s.id}>
+              <Icon name={s.icon} />
+              <div className="int__text">
+                <h2>{s.name}</h2>
+                <p>{s.connected ? `Neev can see ${s.reads}.` : s.description}</p>
+                {s.connected && (
+                  <p className="int__synced">
+                    Synced <RelativeTime date={s.synced ?? now} locale="en-GB" />
+                  </p>
                 )}
               </div>
+              {s.connected && (
+                <Switch
+                  size="sm"
+                  label="AI can read"
+                  aria-label={`AI can read ${s.name}`}
+                  checked={s.ai}
+                  onCheckedChange={(ai) => {
+                    set(s.id, { ai });
+                    toast(ai ? `The AI can now read ${s.name.toLowerCase()}` : `The AI can no longer read ${s.name.toLowerCase()}`);
+                  }}
+                />
+              )}
+              <Button
+                size="sm"
+                variant={s.connected ? "ghost" : "secondary"}
+                aria-label={`${s.connected ? "Disconnect" : "Connect"} ${s.name}`}
+                onClick={() => {
+                  if (s.connected) {
+                    set(s.id, { connected: false, ai: false });
+                    toast(`${s.name} disconnected`);
+                  } else {
+                    set(s.id, { connected: true, synced: Date.now() });
+                    toast.success(`${s.name} connected. The AI can’t read it until you turn that on.`);
+                  }
+                }}
+              >
+                {s.connected ? "Disconnect" : "Connect"}
+              </Button>
             </li>
           ))}
         </ul>
       ) : (
-        <EmptyState icon="plug" title="No integration matches" description="Try another word, or clear the filters." />
+        <EmptyState icon="plug" title="No app matches" description="Try another word, or clear the filters." />
       )}
     </AppShell>
   );

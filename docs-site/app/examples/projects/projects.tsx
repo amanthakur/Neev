@@ -5,9 +5,7 @@
 import { useState, type DragEvent } from "react";
 import {
   Avatar,
-  Badge,
   Button,
-  CounterLabel,
   DataGrid,
   DateLabel,
   DropdownMenu,
@@ -38,7 +36,6 @@ const FIRST: Task[] = [
   { id: "t6", title: "Fix the size chart on mobile", status: "Review", owner: "Kabir Mehta", due: "2026-12-18", label: "Website" },
   { id: "t7", title: "Ship the Mumbai pop-up stock", status: "Done", owner: "Rohan Das", due: "2026-12-12", label: "Shipping" },
 ];
-const TONES: Record<string, "accent" | "info" | "success" | "warning" | "neutral"> = { Catalogue: "accent", Supplies: "warning", Shipping: "info", Wholesale: "success", Website: "neutral" };
 
 export function Projects() {
   const [tasks, setTasks] = useState(FIRST);
@@ -76,7 +73,7 @@ export function Projects() {
     <AppShell
       page="projects"
       title="Winter catalogue"
-      description="7 tasks, due by 31 December"
+      description={`${tasks.filter((t) => t.status !== "Done").length} tasks left, due by 31 December`}
       actions={
         <SegmentedControl
           size="sm"
@@ -84,9 +81,9 @@ export function Projects() {
           value={view}
           onValueChange={setView}
           options={[
-            { value: "board", label: "Board", icon: "layers" },
-            { value: "calendar", label: "Calendar", icon: "calendar" },
-            { value: "list", label: "List", icon: "table" },
+            { value: "board", label: "Board" },
+            { value: "calendar", label: "Calendar" },
+            { value: "list", label: "List" },
           ]}
         />
       }
@@ -117,7 +114,7 @@ export function Projects() {
               >
                 <header className="pb__col-head">
                   <h2 id={`col-${status}`}>{status}</h2>
-                  <CounterLabel count={cards.length} label="tasks" />
+                  <span className="pb__label" aria-label={`${cards.length} tasks`}>{cards.length}</span>
                   <Button size="icon-xs" variant="ghost" icon="plus" aria-label={`Add a task to ${status}`} onClick={() => setAdding(status)} />
                 </header>
                 <ul className="pb__cards">
@@ -138,9 +135,7 @@ export function Projects() {
                       }}
                     >
                       <div className="pb__card-top">
-                        <Badge size="sm" shape="rounded" tone={TONES[t.label] ?? "neutral"}>
-                          {t.label}
-                        </Badge>
+                        <span className="pb__label">{t.label}</span>
                         <DropdownMenu>
                           <DropdownMenuTrigger size="icon-xs" variant="ghost" icon="more" aria-label={`Actions for ${t.title}`} />
                           <DropdownMenuContent align="end" label={`Actions for ${t.title}`}>

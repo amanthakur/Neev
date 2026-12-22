@@ -7,7 +7,8 @@ export declare function Citation({ index, source }: {
 }): import("react").JSX.Element;
 /** Where an answer came from, numbered to match its citations, with the supporting words highlighted.
  *  People can check any claim in one click. */
-export declare function SourceList({ sources, label, className, ...props }: ComponentProps<"section"> & {
+export declare function SourceList({ sources, label, folded, className, ...props }: ComponentProps<"section"> & {
     sources: Source[];
-    label?: string;
+    label?: string; /** Start as one line, “3 sources”, that opens. Good under an answer in a chat. */
+    folded?: boolean;
 }): import("react").JSX.Element | null;

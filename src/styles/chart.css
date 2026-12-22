@@ -33,18 +33,16 @@
 }
 .nv-chart__grid line {
   stroke: var(--nv-line);
-  stroke-dasharray: 2 5;
-  stroke-linecap: round;
 }
 .nv-chart__grid text,
 .nv-chart__x {
   fill: var(--nv-ink-3);
-  font-size: 11px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 .nv-chart__line {
   fill: none;
-  stroke-width: 2.5;
+  stroke-width: 1.75;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -86,7 +84,7 @@
   margin: 0;
 }
 .nv-chart__tip-title {
-  font-weight: 600;
+  font-weight: 550;
 }
 .nv-chart__tip-row {
   display: flex;
@@ -98,21 +96,20 @@
   margin-left: auto;
   padding-left: 0.75rem;
   color: var(--nv-ink);
-  font: 600 var(--nv-text-sm)/1 var(--nv-font-sans);
+  font: 550 var(--nv-text-sm)/1 var(--nv-font-sans);
   font-variant-numeric: tabular-nums;
 }
 .nv-chart__tip-row i,
 .nv-chart__legend i {
-  width: 0.6rem;
-  height: 0.6rem;
+  width: 0.75rem;
+  height: 2px;
   flex: none;
   border-radius: 2px;
 }
 .nv-chart__legend {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.25rem 1rem;
+  gap: 0.25rem 1.25rem;
   margin: 0;
   padding: 0;
   color: var(--nv-ink-3);
@@ -125,8 +122,20 @@
   gap: 0.4rem;
 }
 .nv-chart__legend i[data-dashed] {
-  height: 2px;
-  border-radius: 0;
+  mask: repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 5px);
+}
+.nv-chart__line[data-lead] {
+  stroke-width: 2;
+}
+.nv-chart__name {
+  fill: var(--nv-ink-2);
+  font-size: var(--nv-text-md);
+}
+.nv-chart__value {
+  fill: var(--nv-ink);
+  font-size: var(--nv-text-md);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ---------- Scatter ---------- */
@@ -162,7 +171,7 @@
 }
 .nv-radar__spoke[data-active] text {
   fill: var(--nv-ink);
-  font-weight: 600;
+  font-weight: 550;
 }
 
 /* ---------- Bar list ---------- */
@@ -176,7 +185,7 @@
   justify-content: space-between;
   gap: var(--nv-space-m);
   color: var(--nv-ink-2);
-  font: 600 var(--nv-text-sm)/1.4 var(--nv-font-sans);
+  font: 550 var(--nv-text-sm)/1.4 var(--nv-font-sans);
 }
 .nv-barlist__head > :first-child {
   color: var(--nv-ink);
@@ -261,7 +270,7 @@
 }
 .nv-funnel__value {
   color: var(--nv-ink);
-  font-weight: 600;
+  font-weight: 550;
   font-variant-numeric: tabular-nums;
 }
 .nv-funnel__bar {

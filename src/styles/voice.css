@@ -28,10 +28,10 @@
   fill: none;
   stroke: var(--nv-accent);
   stroke-width: 15;
-  opacity: 0.16;
+  opacity: 0.2;
 }
 .nv-orb__door {
-  fill: var(--nv-print-3);
+  fill: var(--nv-accent);
 }
 .nv-orb:is([data-state="listening"], [data-state="speaking"]) .nv-orb__arch {
   opacity: clamp(0.16, calc(var(--lvl) * 6 - var(--n) + 1.2), 1);
@@ -166,7 +166,7 @@
   border-radius: var(--nv-radius-pill);
   background: transparent;
   color: inherit;
-  font: 600 var(--nv-text-xs) / 1 var(--nv-font-sans);
+  font: 550 var(--nv-text-xs) / 1 var(--nv-font-sans);
   cursor: pointer;
   opacity: 0.85;
 }
@@ -215,7 +215,7 @@
 }
 .nv-recorder[data-state="recording"] .nv-recorder__status {
   color: var(--nv-danger);
-  font-weight: 600;
+  font-weight: 550;
 }
 .nv-recorder__dot {
   width: 0.5rem;
@@ -244,7 +244,7 @@
 }
 .nv-recorder__time {
   flex: none;
-  font: 600 var(--nv-text-lg) / 1 var(--nv-font-sans);
+  font: 550 var(--nv-text-lg) / 1 var(--nv-font-sans);
   font-variant-numeric: tabular-nums;
 }
 .nv-recorder__time span {
@@ -275,7 +275,7 @@
   border-radius: var(--nv-radius-pill);
   background: var(--nv-surface);
   color: var(--nv-ink);
-  font: 600 var(--nv-text-md) / 1 var(--nv-font-sans);
+  font: 550 var(--nv-text-md) / 1 var(--nv-font-sans);
   cursor: pointer;
   touch-action: none;
   user-select: none;

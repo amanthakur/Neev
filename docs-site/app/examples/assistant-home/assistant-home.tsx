@@ -28,11 +28,10 @@ export function AssistantHome() {
   return (
     <AppShell
       page="home"
-      title="Neev"
-      description="Tuesday, 22 December"
+      title="Ask Neev"
       actions={
         talking ? (
-          <Button size="sm" icon="chevron-left" onClick={chat.clear}>
+          <Button size="sm" onClick={chat.clear}>
             Back to today
           </Button>
         ) : undefined

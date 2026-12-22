@@ -1,12 +1,11 @@
 "use client";
 
 import { formatDuration } from "./duration.ts";
-import { WorkMark } from "./work.tsx";
+import { StepMark, WorkMark } from "./work.tsx";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
 import { Icon, type IconName } from "../lib/icons.tsx";
 import { Button } from "../components/button.tsx";
-import { ProgressBar } from "../components/progress.tsx";
 
 /** Seconds since `start`, updated every second while `running`. */
 function useElapsed(start: number | undefined, running: boolean) {
@@ -57,10 +56,10 @@ export function ThinkingTrace({ steps, streaming = false, startedAt, durationMs,
   return (
     <div className={cx("nv-thinking", className)} data-streaming={streaming || undefined}>
       <button type="button" className="nv-thinking__head" aria-expanded={isOpen} aria-controls={id} onClick={() => setOpen(!isOpen)}>
-        {streaming ? <WorkMark /> : <Icon name="check" className="nv-thinking__mark" />}
+        {streaming && <WorkMark />}
         <span className="nv-thinking__title">{head}</span>{" "}
         {!isOpen && current && <span className="nv-thinking__now">{current.title}</span>}
-        <Icon name="chevron-down" className="nv-thinking__chev" />
+        <Icon name="chevron-right" className="nv-thinking__chev" />
       </button>
       <span className="nv-sr-only" role="status">
         {streaming && current ? current.title : ""}
@@ -69,7 +68,7 @@ export function ThinkingTrace({ steps, streaming = false, startedAt, durationMs,
         <ol id={id} className="nv-thinking__steps">
           {steps.map((s) => (
             <li key={s.id} data-status={s.status}>
-              <span className="nv-thinking__dot" aria-hidden="true" />
+              <StepMark status={s.status} />
               <div>
                 <p className="nv-thinking__step">{s.title}</p>
                 {s.detail && <div className="nv-thinking__detail">{s.detail}</div>}
@@ -110,23 +109,6 @@ export type AgentProgressProps = {
   className?: string;
 };
 
-function Ring({ value }: { value: number }) {
-  const c = 2 * Math.PI * 8;
-  return (
-    <svg viewBox="0 0 20 20" className="nv-agent-progress__ring" aria-hidden="true">
-      <circle cx="10" cy="10" r="8" className="nv-agent-progress__ring-track" />
-      <circle cx="10" cy="10" r="8" className="nv-agent-progress__ring-fill" strokeDasharray={`${Math.max(0, Math.min(1, value)) * c} ${c}`} />
-    </svg>
-  );
-}
-
-const PROGRESS_ICON: Record<AgentProgressStep["status"], IconName> = {
-  pending: "clock",
-  running: "loader",
-  done: "check",
-  error: "alert",
-  skipped: "minus",
-};
 const PROGRESS_WORD: Record<AgentProgressStep["status"], string> = {
   pending: "not started",
   running: "in progress",
@@ -160,7 +142,7 @@ export function AgentProgress({ title, steps, startedAt, onStop, actions, collap
         </div>
         <div className="nv-agent-progress__tools">
           {running && onStop && (
-            <Button size="sm" icon="stop" onClick={onStop}>
+            <Button size="sm" onClick={onStop}>
               Stop
             </Button>
           )}
@@ -177,13 +159,10 @@ export function AgentProgress({ title, steps, startedAt, onStop, actions, collap
           )}
         </div>
       </header>
-      <ProgressBar label={`${title}: ${finished} of ${steps.length} steps`} value={steps.length ? finished / steps.length : 0} appearance={failed ? "danger" : finished === steps.length ? "success" : "default"} />
       <ol id={listId} className="nv-agent-progress__steps" hidden={collapsed}>
         {steps.map((s) => (
           <li key={s.id} data-status={s.status} aria-current={s.status === "running" ? "step" : undefined}>
-            <span className="nv-agent-progress__icon" data-ring={s.status === "running" && s.progress !== undefined ? "" : undefined}>
-              {s.status === "running" && s.progress !== undefined ? <Ring value={s.progress} /> : <Icon name={PROGRESS_ICON[s.status]} className={s.status === "running" ? "nv-spin" : undefined} />}
-            </span>
+            <StepMark status={s.status} progress={s.progress} />
             <div className="nv-agent-progress__text">
               <span className="nv-agent-progress__label">
                 {s.label}
@@ -288,7 +267,6 @@ export function AgentTaskList({ tasks, title = "Tasks", defaultOpen = true, clas
   return (
     <div className={cx("nv-tasks", className)}>
       <button type="button" className="nv-tasks__head" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
-        <Icon name="list" />
         <span className="nv-tasks__title">{title}</span>{" "}
         <span className="nv-tasks__count">
           {done} of {tasks.length} done
@@ -302,11 +280,7 @@ export function AgentTaskList({ tasks, title = "Tasks", defaultOpen = true, clas
         <ul id={id} className="nv-tasks__list">
           {tasks.map((t) => (
             <li key={t.id} data-status={t.status}>
-              <span className="nv-tasks__box" aria-hidden="true">
-                {t.status === "done" && <Icon name="check" />}
-                {t.status === "doing" && <Icon name="loader" className="nv-spin" />}
-                {t.status === "cancelled" && <Icon name="minus" />}
-              </span>
+              <StepMark status={t.status === "todo" ? "pending" : t.status === "doing" ? "running" : t.status === "done" ? "done" : "skipped"} />
               <span className="nv-tasks__label">
                 {t.label}
                 <span className="nv-sr-only">
@@ -356,15 +330,12 @@ export function ToolCall({ name, status, icon = "tool", input, output, error, du
   return (
     <div className={cx("nv-tool", className)} data-status={status}>
       <button type="button" className="nv-tool__head" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
-        <span className="nv-tool__icon">
-          <Icon name={status === "running" ? "loader" : icon} className={status === "running" ? "nv-spin" : undefined} />
-        </span>
+        {status === "running" ? <WorkMark /> : <Icon name={status === "error" ? "alert-circle" : icon} className="nv-tool__icon" />}
         <span className="nv-tool__name">
           {verb} <strong>{name}</strong>
         </span>{" "}
         {durationMs !== undefined && status !== "running" && <span className="nv-tool__time">{(durationMs / 1000).toFixed(1)}s</span>}
-        {status === "error" && <Icon name="alert" className="nv-tool__err" />}
-        <Icon name="chevron-down" className="nv-tool__chev" />
+        <Icon name="chevron-right" className="nv-tool__chev" />
       </button>
       {open && (
         <div id={id} className="nv-tool__body">

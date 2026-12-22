@@ -8,6 +8,7 @@ import { Select } from "../components/field.js";
 import { Tooltip } from "../components/tooltip.js";
 import { ChatComposer, ChatThread } from "./chat.js";
 import { AiMark, PromptSuggestions } from "./parts.js";
+import { SourceList } from "./sources.js";
 import { useChat } from "./use-chat.js";
 const newId = () => `c${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 const titleOf = (messages) => {
@@ -22,6 +23,10 @@ function Thread({ conversation, respond, model, onChange, assistantName, greetin
     const withModel = useMemo(() => (msgs, opts) => respond(msgs, { ...opts, model: modelRef.current }), [respond]);
     const chat = useChat({ respond: withModel, initialMessages: conversation.messages });
     const composerRef = useRef(null);
+    const last = chat.messages[chat.messages.length - 1];
+    const settled = chat.status === "idle" && last?.role === "assistant";
+    // On a wide screen the sources of the latest answer stand beside it.
+    const cited = [...chat.messages].reverse().find((m) => m.sources?.length && m.status !== "streaming");
     const report = useRef(onChange);
     useIsoLayoutEffect(() => {
         report.current = onChange;
@@ -32,17 +37,17 @@ function Thread({ conversation, respond, model, onChange, assistantName, greetin
             report.current(chat.messages);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [chat.status, chat.messages.length, chat.messages[chat.messages.length - 1]?.feedback]);
-    return (_jsxs(_Fragment, { children: [_jsx(ChatThread, { className: "nv-assistant__thread", messages: chat.messages, activity: chat.activity, assistantName: assistantName, onRetry: chat.retry, onEdit: chat.edit, onFeedback: chat.setFeedback, renderPart: renderPart, label: conversation.title, empty: _jsxs("div", { className: "nv-assistant__empty", children: [_jsx("h2", { children: greeting }), start, suggestions.length > 0 && _jsx(PromptSuggestions, { suggestions: suggestions, limits: limits, onPick: (p) => {
-                                chat.send(p);
-                                composerRef.current?.querySelector("textarea")?.focus();
-                            } })] }) }), _jsx("div", { className: "nv-assistant__composer", ref: composerRef, children: _jsx(ChatComposer, { onSend: chat.send, busy: chat.status === "streaming", onStop: chat.stop, attachments: attachments, placeholder: `Message ${assistantName}`, tools: tools, disclaimer: disclaimer, commands: commands, autoFocus: true }) })] }));
+    return (_jsxs("div", { className: "nv-assistant__body", children: [_jsxs("div", { className: "nv-assistant__column", children: [_jsx(ChatThread, { className: "nv-assistant__thread", messages: chat.messages, activity: chat.activity, assistantName: assistantName, onRetry: chat.retry, onEdit: chat.edit, onFeedback: chat.setFeedback, renderPart: renderPart, label: conversation.title, empty: _jsxs("div", { className: "nv-assistant__empty", children: [_jsx("h2", { children: greeting }), start, suggestions.length > 0 && _jsx(PromptSuggestions, { suggestions: suggestions, limits: limits, onPick: (p) => {
+                                        chat.send(p);
+                                        composerRef.current?.querySelector("textarea")?.focus();
+                                    } })] }) }), _jsxs("div", { className: "nv-assistant__composer", ref: composerRef, children: [settled && last.followUps && last.followUps.length > 0 && (_jsx(PromptSuggestions, { layout: "chips", label: "Ask next", suggestions: last.followUps.map((prompt) => ({ prompt })), onPick: chat.send })), _jsx(ChatComposer, { onSend: chat.send, busy: chat.status === "streaming", onStop: chat.stop, attachments: attachments, placeholder: `Message ${assistantName}`, tools: tools, disclaimer: disclaimer, commands: commands, autoFocus: true })] })] }), cited?.sources && (_jsx("aside", { className: "nv-assistant__rail", "aria-label": "Sources of the latest answer", children: _jsx(SourceList, { sources: cited.sources }) }))] }));
 }
 /** A full-page AI assistant: conversation history, a model picker, streaming answers with reasoning,
  *  steps and sources, attachments, stop, retry, edit and feedback. Plug in your AI with `respond`. */
-export function AssistantChat({ respond, assistantName = "Assistant", greeting = "What can I help with?", start, mark, suggestions = [], limits, models, defaultModel, attachments = true, storageKey, initialConversations, disclaimer = "AI can make mistakes. Check important information.", headingLevel = 1, renderPart, commands, className, }) {
+export function AssistantChat({ respond, assistantName = "Assistant", greeting = "What can I help with?", start, mark, suggestions = [], limits, models, defaultModel, attachments = true, storageKey, initialConversations, defaultConversation, disclaimer = "AI can make mistakes. Check important information.", headingLevel = 1, renderPart, commands, className, }) {
     const Heading = headingLevel === 2 ? "h2" : "h1";
     const [conversations, setConversations] = useState(() => initialConversations ?? []);
-    const [activeId, setActiveId] = useState(() => newId());
+    const [activeId, setActiveId] = useState(() => defaultConversation ?? newId());
     const [model, setModel] = useState(defaultModel ?? models?.[0]?.id);
     const [historyOpen, setHistoryOpen] = useState(false);
     const drawer = useRef(null);
@@ -75,7 +80,7 @@ export function AssistantChat({ respond, assistantName = "Assistant", greeting =
         if (!messages.length)
             return;
         setConversations((all) => {
-            const next = [{ ...active, messages, title: titleOf(messages), updatedAt: Date.now() }, ...all.filter((c) => c.id !== active.id)];
+            const next = [{ ...active, messages, title: active.messages.length ? active.title : titleOf(messages), updatedAt: Date.now() }, ...all.filter((c) => c.id !== active.id)];
             if (storageKey) {
                 try {
                     localStorage.setItem(storageKey, JSON.stringify(next.slice(0, 50).map((c) => ({ ...c, messages: c.messages.map((m) => ({ ...m, attachments: undefined })) }))));

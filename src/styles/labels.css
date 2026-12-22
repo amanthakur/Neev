@@ -1,28 +1,45 @@
 /* ---------- Lozenge ---------- */
+/* A dot and a word. The dot carries the tone, so a column of them stays calm. */
 .nv-lozenge {
+  --tone: var(--nv-ink-3);
   display: inline-flex;
   width: fit-content;
   min-width: 0;
-  height: 1.25rem;
+  height: 1.375rem;
   box-sizing: border-box;
   align-items: center;
-  padding: 0 var(--nv-space-xs);
-  border-radius: var(--nv-radius-sm);
-  background: var(--nv-surface-2);
-  color: var(--nv-ink);
-  font: var(--nv-weight-semibold) var(--nv-text-sm) / 1 var(--nv-font-sans);
+  gap: 0.5rem;
+  color: var(--nv-ink-2);
+  font: 400 var(--nv-text-md) / 1 var(--nv-font-sans);
   vertical-align: middle;
   white-space: nowrap;
+}
+.nv-lozenge::before {
+  width: 0.4375rem;
+  height: 0.4375rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--tone);
+  content: "";
 }
 .nv-lozenge__text {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.nv-lozenge[data-tone="accent"] { background: var(--nv-accent-soft); color: var(--nv-accent); }
-.nv-lozenge[data-tone="info"] { background: var(--nv-info-soft); color: var(--nv-info); }
-.nv-lozenge[data-tone="success"] { background: var(--nv-success-soft); color: var(--nv-success); }
-.nv-lozenge[data-tone="warning"] { background: var(--nv-warning-soft); color: var(--nv-warning); }
-.nv-lozenge[data-tone="danger"] { background: var(--nv-danger-soft); color: var(--nv-danger); }
+.nv-lozenge[data-tone="accent"] { --tone: var(--nv-accent); }
+.nv-lozenge[data-tone="info"] { --tone: var(--nv-info); }
+.nv-lozenge[data-tone="success"] { --tone: var(--nv-success); }
+.nv-lozenge[data-tone="warning"] { --tone: var(--nv-rating); }
+.nv-lozenge[data-tone="danger"] { --tone: var(--nv-danger); }
+.nv-lozenge[data-bold] {
+  padding: 0 var(--nv-space-s);
+  border-radius: var(--nv-radius-sm);
+  font-size: var(--nv-text-sm);
+  font-weight: 500;
+}
+.nv-lozenge[data-bold]::before {
+  display: none;
+}
 .nv-lozenge[data-bold][data-tone="neutral"] { background: var(--nv-ink-3); color: var(--nv-bg); }
 .nv-lozenge[data-bold][data-tone="accent"] { background: var(--nv-accent); color: var(--nv-accent-ink); }
 .nv-lozenge[data-bold][data-tone="info"] { background: var(--nv-info); color: var(--nv-info-ink); }
@@ -140,11 +157,8 @@
   box-sizing: border-box;
   align-items: center;
   gap: var(--nv-space-2xs);
-  padding: 0 var(--nv-space-xs);
-  border-radius: var(--nv-radius-sm);
-  background: var(--nv-surface-2);
-  color: var(--nv-ink);
-  font: var(--nv-weight-medium) var(--nv-text-sm) / 1 var(--nv-font-sans);
+  color: var(--nv-ink-2);
+  font: 400 var(--nv-text-sm) / 1 var(--nv-font-sans);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -152,8 +166,8 @@
   width: 0.8rem;
   height: 0.8rem;
 }
-.nv-date-label[data-tone="accent"] { background: var(--nv-accent-soft); color: var(--nv-accent); }
-.nv-date-label[data-tone="info"] { background: var(--nv-info-soft); color: var(--nv-info); }
-.nv-date-label[data-tone="success"] { background: var(--nv-success-soft); color: var(--nv-success); }
-.nv-date-label[data-tone="warning"] { background: var(--nv-warning-soft); color: var(--nv-warning); }
-.nv-date-label[data-tone="danger"] { background: var(--nv-danger-soft); color: var(--nv-danger); }
+.nv-date-label[data-tone="accent"] { color: var(--nv-accent); }
+.nv-date-label[data-tone="info"] { color: var(--nv-info); }
+.nv-date-label[data-tone="success"] { color: var(--nv-success); }
+.nv-date-label[data-tone="warning"] { color: var(--nv-warning); }
+.nv-date-label[data-tone="danger"] { color: var(--nv-danger); }

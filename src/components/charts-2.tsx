@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState, type CSSProperties, type PointerEvent } from "react";
+import { curve } from "../lib/curve.ts";
 import { cx } from "../lib/cx.ts";
 import { _ChartFrame as ChartFrame, _colorOf as colorOf, _num as num, _PAD as PAD, _yAxis as yAxis, type _Common as Common, type _Datum as Datum } from "./chart.tsx";
 
@@ -39,8 +40,8 @@ export function AreaChart<T extends Datum>(props: AreaChartProps<T>) {
             <defs>
               {series.map((s, si) => (
                 <linearGradient key={s.key} id={`${gid}-${si}`} x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor={colorOf(s, si)} stopOpacity={stacked ? 0.55 : 0.28} />
-                  <stop offset="100%" stopColor={colorOf(s, si)} stopOpacity={stacked ? 0.35 : 0.02} />
+                  <stop offset="0%" stopColor={colorOf(s, si)} stopOpacity={stacked ? 0.32 : 0.12} />
+                  <stop offset="100%" stopColor={colorOf(s, si)} stopOpacity={stacked ? 0.18 : 0} />
                 </linearGradient>
               ))}
             </defs>
@@ -62,8 +63,8 @@ export function AreaChart<T extends Datum>(props: AreaChartProps<T>) {
             {series.map((s, si) => {
               const lo = data.map((_, i) => (stacked ? bases[i][si] : 0));
               const hi = data.map((d, i) => lo[i] + num(d[s.key]));
-              const upper = hi.map((v, i) => `${i ? "L" : "M"}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join(" ");
-              const lower = lo.map((v, i) => `L${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).reverse().join(" ");
+              const upper = curve(hi.map((v, i) => [X(i), Y(v)] as const));
+              const lower = curve(lo.map((v, i) => [X(i), Y(v)] as const).reverse()).replace("M", "L");
               return (
                 <g key={s.key}>
                   <path d={`${upper} ${lower} Z`} fill={`url(#${gid}-${si})`} />
@@ -151,7 +152,7 @@ export function ComboChart<T extends Datum>(props: ComboChartProps<T>) {
               .filter((s) => lines.includes(s.key))
               .map((s) => {
                 const si = series.indexOf(s);
-                const path = data.map((d, i) => `${i ? "L" : "M"}${cx(i).toFixed(1)} ${Y(num(d[s.key])).toFixed(1)}`).join(" ");
+                const path = curve(data.map((d, i) => [cx(i), Y(num(d[s.key]))] as const));
                 return (
                   <g key={s.key}>
                     <path className="nv-chart__line" d={path} stroke={colorOf(s, si)} strokeDasharray={s.dashed ? "5 5" : undefined} />
@@ -396,17 +397,19 @@ export type FunnelChartProps = {
   /** The takeaway in one sentence. */
   description?: string;
   format?: (value: number) => string;
+  /** Hide the title and description when a heading already shows them. */
+  hideCaption?: boolean;
   className?: string;
 };
 
 /** How many people make it through each step, like visits, carts and orders, with the drop between
  *  steps spelled out. */
-export function FunnelChart({ stages, title, description, format = (v) => v.toLocaleString(), className }: FunnelChartProps) {
+export function FunnelChart({ stages, title, description, hideCaption, format = (v) => v.toLocaleString(), className }: FunnelChartProps) {
   const id = useId();
   const first = stages[0]?.value || 1;
   return (
     <figure className={cx("nv-funnel", className)} aria-labelledby={`${id}-t`} aria-describedby={description ? `${id}-d` : undefined}>
-      <figcaption className="nv-chart__caption">
+      <figcaption className={hideCaption ? "nv-sr-only" : "nv-chart__caption"}>
         <span id={`${id}-t`} className="nv-chart__title">
           {title}
         </span>

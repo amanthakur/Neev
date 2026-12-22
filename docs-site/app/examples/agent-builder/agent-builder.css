@@ -34,9 +34,8 @@
   height: 100dvh;
   flex-direction: column;
   gap: var(--nv-space-s);
-  padding: var(--nv-space-m);
-  border-left: 1px solid var(--nv-line);
-  background: var(--nv-surface);
+  padding: var(--nv-space-xl);
+  background: var(--nv-side-bg);
 }
 .ab__preview-head {
   display: flex;

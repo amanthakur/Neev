@@ -25,7 +25,7 @@
   }
 }
 .nv-shell[data-collapsed] .nv-sidebar {
-  width: 3.75rem;
+  width: 4rem;
 }
 .nv-sidebar__inner {
   position: sticky;
@@ -35,7 +35,7 @@
   box-sizing: border-box;
   flex-direction: column;
   gap: var(--nv-space-l);
-  padding: var(--nv-space-m) var(--nv-space-s);
+  padding: var(--nv-space-l) var(--nv-space-m);
   overflow: hidden auto;
 }
 .nv-sidebar__header {
@@ -51,10 +51,10 @@
   gap: 2px;
 }
 .nv-sidebar__group {
-  margin: 1rem 0 0.25rem;
+  margin: 1.5rem 0 0.25rem;
   padding: 0 0.75rem;
   color: var(--nv-ink-3);
-  font: 600 var(--nv-text-sm)/1.3 var(--nv-font-sans);
+  font: 400 var(--nv-text-sm)/1.3 var(--nv-font-sans);
 }
 .nv-sidebar__group:first-child {
   margin-top: 0;
@@ -63,11 +63,11 @@
   display: flex;
   min-height: var(--nv-control-h);
   align-items: center;
-  gap: var(--nv-space-s);
-  padding: 0 var(--nv-space-s);
-  border-radius: var(--nv-radius-sm);
-  color: var(--nv-ink);
-  --nv-link-ink: var(--nv-ink);
+  gap: var(--nv-space-m);
+  padding: 0 var(--nv-space-m);
+  border-radius: var(--nv-radius-md);
+  color: var(--nv-ink-2);
+  --nv-link-ink: var(--nv-ink-2);
   font: 400 var(--nv-text-md)/1.2 var(--nv-font-sans);
   text-decoration: none;
   white-space: nowrap;
@@ -76,21 +76,26 @@
 .nv-sidebar__item:hover {
   background: var(--nv-hover);
 }
+.nv-sidebar__item:hover {
+  color: var(--nv-ink);
+  --nv-link-ink: var(--nv-ink);
+}
 .nv-sidebar__item[aria-current="page"] {
+  color: var(--nv-ink);
+  --nv-link-ink: var(--nv-ink);
   background: var(--nv-selected);
-  font-weight: 600;
+  font-weight: 500;
 }
 .nv-sidebar__item:focus-visible {
   outline-offset: -2px;
 }
 .nv-sidebar__item > .nv-icon {
-  width: 1rem;
-  height: 1rem;
-  color: var(--nv-ink-3);
+  width: 1.125rem;
+  height: 1.125rem;
+  color: inherit;
 }
 .nv-sidebar__item[aria-current="page"] > .nv-icon {
   color: var(--nv-ink);
-  stroke-width: 2;
 }
 .nv-sidebar__label {
   min-width: 0;
@@ -202,13 +207,12 @@
   top: 0;
   z-index: 30;
   display: flex;
-  min-height: 3.5rem;
+  min-height: 5rem;
   box-sizing: border-box;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 0.75rem;
-  padding: 0.5rem clamp(0.75rem, 3vw, 1.5rem);
-  border-bottom: 1px solid var(--nv-line);
+  padding: 0.75rem clamp(1rem, 4vw, 3.25rem);
   background: var(--nv-glass);
   backdrop-filter: saturate(1.6) blur(18px);
   -webkit-backdrop-filter: saturate(1.6) blur(18px);
@@ -228,8 +232,8 @@
 .nv-topbar__title h1 {
   overflow: hidden;
   margin: 0;
-  font: 600 var(--nv-text-lg)/1.25 var(--nv-font-display);
-  letter-spacing: -0.015em;
+  font: var(--nv-font-heading-lg);
+  letter-spacing: -0.022em;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -237,7 +241,7 @@
   overflow: hidden;
   margin: 0;
   color: var(--nv-ink-3);
-  font-size: var(--nv-text-sm);
+  font-size: var(--nv-text-md);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -245,6 +249,28 @@
   .nv-topbar__title p {
     display: none;
   }
+}
+/* A sidebar with its own trigger in the header folds itself, so the bar keeps one for phones only. */
+@media (min-width: 1024px) {
+  .nv-shell:has(.nv-sidebar .nv-sidebar-trigger) .nv-topbar .nv-sidebar-trigger {
+    display: none;
+  }
+  .nv-shell[data-collapsed] .nv-sidebar__header:has(.nv-sidebar-trigger) {
+    flex-direction: column;
+    padding: 0;
+  }
+}
+.nv-sidebar__header .nv-sidebar-trigger {
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-left: auto;
+  border-radius: var(--nv-radius-md);
+}
+.nv-shell[data-collapsed] .nv-sidebar__header .nv-sidebar-trigger {
+  margin: 0;
+}
+.nv-sidebar-drawer .nv-sidebar__header .nv-sidebar-trigger {
+  display: none;
 }
 .nv-topbar__actions {
   display: flex;

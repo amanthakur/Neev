@@ -68,7 +68,7 @@ const RUNS: Run[] = [
 ];
 
 const STATE = {
-  waiting: { text: "Waiting for you", tone: "accent" },
+  waiting: { text: "Waiting for you", tone: "warning" },
   done: { text: "Finished", tone: "neutral" },
   failed: { text: "Failed", tone: "danger" },
 } as const;
@@ -83,7 +83,7 @@ export function AgentRuns() {
   const settle = (state: "done", last: RunEvent) => setRuns((all) => all.map((r) => (r.id === run.id ? { ...r, state, events: [...r.events.slice(0, -1), last] } : r)));
 
   return (
-    <AppShell page="runs" title="Agent runs" description="What your agents did, and what they need">
+    <AppShell page="runs" title="Agent runs">
       <div className="ar">
         <section className="ar__list" aria-label="Runs">
           <SegmentedControl
@@ -179,7 +179,7 @@ export function AgentRuns() {
                 <Button variant="primary" href="../integrations/">
                   Sign in again
                 </Button>
-                <Button icon="refresh" onClick={() => toast("The check will run again tonight at 23:00")}>
+                <Button onClick={() => toast("The check will run again tonight at 23:00")}>
                   Run it tonight
                 </Button>
               </div>

@@ -103,22 +103,21 @@ export function VoiceAgent() {
     <div className="va">
       <header className="va-head">
         <div className="va-brand">
-          <AiMark size="lg" />
+          <AiMark />
           <div>
             <h1>Talk to Neev</h1>
-            <p>Ask about sales, stock and orders, out loud.</p>
           </div>
         </div>
         <div className="va-head__end">
           <span role="status" className="va-micstate">
             {anyMic && (
               <Lozenge tone="danger">
-                <span className="va-dot" aria-hidden="true" /> Microphone on
+                Microphone on
               </Lozenge>
             )}
           </span>
           <ThemeToggle />
-          <Button icon="settings" onClick={() => setOpen(true)}>
+          <Button onClick={() => setOpen(true)}>
             Voice settings
           </Button>
         </div>
@@ -133,13 +132,13 @@ export function VoiceAgent() {
           className="va-tabs"
         >
           <TabsList aria-label="Voice">
-            <TabsTrigger value="call" icon="phone">
+            <TabsTrigger value="call">
               Call
             </TabsTrigger>
-            <TabsTrigger value="notes" icon="mic">
+            <TabsTrigger value="notes">
               Voice notes
             </TabsTrigger>
-            <TabsTrigger value="recordings" icon="list">
+            <TabsTrigger value="recordings">
               Recordings
             </TabsTrigger>
           </TabsList>

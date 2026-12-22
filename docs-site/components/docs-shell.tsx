@@ -30,11 +30,9 @@ export function DocsShell({ children }: { children: ReactNode }) {
         <SidebarHeader>
           <Link href="/" className="brand">
             <NeevMark className="brand__mark" />
-            <span className="brand__text nv-sidebar__hide-on-rail">
-              <strong>Neev</strong>
-              <span>Design system 1.0</span>
-            </span>
+            <strong className="brand__text nv-sidebar__hide-on-rail">Neev</strong>
           </Link>
+          <SidebarTrigger />
         </SidebarHeader>
         <SidebarNav label="Docs">
           {nav.map((group) => (
@@ -56,7 +54,7 @@ export function DocsShell({ children }: { children: ReactNode }) {
         <header className="docs-bar">
           <SidebarTrigger />
           <span className="docs-bar__name">Neev</span>
-          <Button href={REPO} variant="ghost" size="sm" icon="link">
+          <Button href={REPO} variant="ghost" size="sm">
             GitHub
           </Button>
         </header>

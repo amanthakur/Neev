@@ -251,7 +251,7 @@ export function Message({ message, assistantName = "Assistant", avatar, activity
             )}
           </div>
         )}
-        {message.sources && message.sources.length > 0 && !streaming && <SourceList sources={message.sources} />}
+        {message.sources && message.sources.length > 0 && !streaming && <SourceList folded sources={message.sources} />}
         {!streaming && message.status !== "error" && (message.content || message.parts?.length) && <MessageActions message={message} onRetry={isLast ? onRetry : undefined} onFeedback={onFeedback} />}
       </div>
     </article>

@@ -329,7 +329,7 @@
 .nv-drawer__title {
   margin: 0;
   font: var(--nv-font-heading-md);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.022em;
 }
 .nv-drawer__description {
   margin: 0;

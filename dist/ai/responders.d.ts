@@ -7,6 +7,8 @@ export type MockReply = {
     status?: string[];
     steps?: Omit<AgentStep, "status">[];
     sources?: Source[];
+    /** What people may want to ask next. */
+    followUps?: string[];
     /** Chunks to play before the answer text, with pauses: rich parts, status lines, steps.
      *  `{ wait: 600 }` pauses for that many milliseconds. */
     script?: (ChatChunk | {

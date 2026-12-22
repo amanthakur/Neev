@@ -34,7 +34,7 @@
   padding: var(--nv-space-s) var(--nv-space-m);
   border-bottom: 1px solid var(--nv-line);
   color: var(--nv-ink-2);
-  font: 600 var(--nv-text-sm)/1.4 var(--nv-font-sans);
+  font: 550 var(--nv-text-sm)/1.4 var(--nv-font-sans);
   text-align: start;
 }
 .nv-notify-matrix__channel {
@@ -52,7 +52,7 @@ th.nv-notify-matrix__channel {
 .nv-notify-matrix__group {
   padding: var(--nv-space-m) var(--nv-space-m) var(--nv-space-xs);
   color: var(--nv-ink-3);
-  font: 600 var(--nv-text-xs)/1.4 var(--nv-font-sans);
+  font: 550 var(--nv-text-xs)/1.4 var(--nv-font-sans);
   text-align: start;
 }
 .nv-notify-matrix tbody + tbody .nv-notify-matrix__group {

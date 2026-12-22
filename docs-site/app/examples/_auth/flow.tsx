@@ -11,8 +11,6 @@ import {
   Button,
   Checkbox,
   CodeInput,
-  Divider,
-  FeaturedIcon,
   Field,
   Input,
   PasswordInput,
@@ -37,6 +35,8 @@ export type AuthFlowProps = {
   providers?: string[];
   /** Put provider buttons above the email form (good when most people use them). */
   providersFirst?: boolean;
+  /** Offer a passkey, under the providers. */
+  passkey?: boolean;
   /** Centre the heading and text, or keep them on the left edge. */
   align?: "start" | "center";
   signIn?: Copy;
@@ -60,15 +60,13 @@ const VIEWS: AuthView[] = ["sign-in", "sign-up", "code", "forgot", "reset", "don
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
-/** The provider's first letter in a plain tile. Neev ships no logos; use the provider's own mark. */
-const ProviderMark = ({ name }: { name: string }) => <span className="au-mark" data-len={(name.match(/[A-Z]/g) ?? [name[0]]).length > 1 || undefined}>{(name.match(/[A-Z]/g) ?? [name[0]]).join("").slice(0, 2)}</span>;
-
 export function AuthFlow({
   product,
   mark,
   mode = "password",
   providers = [],
   providersFirst = false,
+  passkey = false,
   align = "start",
   signIn,
   signUp,
@@ -203,14 +201,19 @@ export function AuthFlow({
   const providerButtons = providers.length > 0 && (
     <div className="au-providers">
       {providers.map((p) => (
-        <SocialButton key={p} provider={p} icon={<ProviderMark name={p} />} loading={busy === `p-${p}`} onClick={() => provider(p)} />
+        <SocialButton key={p} provider={p} loading={busy === `p-${p}`} onClick={() => provider(p)} />
       ))}
+      {passkey && view === "sign-in" && (
+        <Button size="lg" className="au-wide" loading={busy === "p-passkey"} onClick={() => provider("passkey")}>
+          Use a passkey
+        </Button>
+      )}
     </div>
   );
 
-  const head = ({ title, lead, icon }: { title: string; lead?: ReactNode; icon?: ReactNode }) => (
+  const head = ({ title, lead }: { title: string; lead?: ReactNode }) => (
     <header className="au-head">
-      {icon ?? (mark && <span className="au-brand">{mark}</span>)}
+      {mark && <span className="au-brand">{mark}</span>}
       <h1 ref={heading} tabIndex={-1} id={headingId}>
         {title}
       </h1>
@@ -218,7 +221,7 @@ export function AuthFlow({
     </header>
   );
   const back = (to: AuthView = "sign-in", label = "Back to sign in") => (
-    <Button variant="ghost" size="sm" icon="chevron-left" className="au-back" onClick={() => go(to)}>
+    <Button variant="ghost" size="sm" className="au-back" onClick={() => go(to)}>
       {label}
     </Button>
   );
@@ -229,29 +232,22 @@ export function AuthFlow({
         <>
           {head({
             title: signIn?.title ?? `Sign in to ${product}`,
-            lead: signIn?.lead ?? (
-              <>
-                New to {product}?{" "}
-                <button type="button" className="au-link" onClick={() => go("sign-up")}>
-                  Create an account
-                </button>
-              </>
-            ),
+            lead: signIn?.lead,
           })}
           {providersFirst && providerButtons}
-          {providersFirst && providers.length > 0 && <Divider>or</Divider>}
+          {providersFirst && providers.length > 0 && <p className="au-or">or with email</p>}
           <form className="au-form" onSubmit={submitSignIn} noValidate>
             <Field label="Email" error={errors.email}>
-              <Input name="email" type="email" icon="mail" autoComplete="username" inputMode="email" placeholder="name@example.com" defaultValue={email} />
+              <Input name="email" type="email" size="lg" autoComplete="username" inputMode="email" placeholder="name@example.com" defaultValue={email} />
             </Field>
             {mode === "password" && (
               <Field label="Password" error={errors.password}>
-                <PasswordInput name="password" icon="lock" autoComplete="current-password" />
+                <PasswordInput size="lg" name="password" autoComplete="current-password" />
               </Field>
             )}
             {mode === "password" && (
               <div className="au-row">
-                {remember ? <Checkbox name="remember" label="Remember me for 30 days" /> : <span />}
+                {remember ? <Checkbox name="remember" label="Remember me" /> : <span />}
                 <button type="button" className="au-link" onClick={() => go("forgot")}>
                   Forgot password?
                 </button>
@@ -266,8 +262,16 @@ export function AuthFlow({
               Email me a sign-in code instead
             </button>
           )}
-          {!providersFirst && providers.length > 0 && <Divider>or</Divider>}
+          {!providersFirst && providers.length > 0 && <p className="au-or">or</p>}
           {!providersFirst && providerButtons}
+          {mode === "password" && (
+            <p className="au-foot">
+              New to {product}?{" "}
+              <button type="button" className="au-link" onClick={() => go("sign-up")}>
+                Create an account
+              </button>
+            </p>
+          )}
           {legal && <p className="au-legal">{legal}</p>}
           {extra}
         </>
@@ -287,16 +291,16 @@ export function AuthFlow({
             ),
           })}
           {providersFirst && providerButtons}
-          {providersFirst && providers.length > 0 && <Divider>or</Divider>}
+          {providersFirst && providers.length > 0 && <p className="au-or">or with email</p>}
           <form className="au-form" onSubmit={submitSignUp} noValidate>
             <Field label="Name" error={errors.name}>
-              <Input name="name" autoComplete="name" defaultValue={name} />
+              <Input size="lg" name="name" autoComplete="name" defaultValue={name} />
             </Field>
             <Field label="Work email" error={errors.email}>
-              <Input name="email" type="email" icon="mail" autoComplete="email" inputMode="email" placeholder="name@example.com" defaultValue={email} />
+              <Input name="email" type="email" size="lg" autoComplete="email" inputMode="email" placeholder="name@example.com" defaultValue={email} />
             </Field>
             <Field label="Password" error={errors.password}>
-              <PasswordInput name="password" autoComplete="new-password" value={newPw} onChange={(e) => setNewPw(e.target.value)} aria-describedby="au-strength" />
+              <PasswordInput size="lg" name="password" autoComplete="new-password" value={newPw} onChange={(e) => setNewPw(e.target.value)} aria-describedby="au-strength" />
             </Field>
             <PasswordStrength id="au-strength" value={newPw} avoid={[email.split("@")[0]]} />
             <div>
@@ -316,7 +320,7 @@ export function AuthFlow({
               Create account
             </Button>
           </form>
-          {!providersFirst && providers.length > 0 && <Divider>or</Divider>}
+          {!providersFirst && providers.length > 0 && <p className="au-or">or</p>}
           {!providersFirst && providerButtons}
         </>
       )}
@@ -324,7 +328,6 @@ export function AuthFlow({
       {view === "code" && (
         <>
           {head({
-            icon: <FeaturedIcon icon="mail" appearance="halo" size="lg" />,
             title: "Check your email",
             lead: (
               <>
@@ -358,10 +361,10 @@ export function AuthFlow({
 
       {view === "forgot" && (
         <>
-          {head({ icon: <FeaturedIcon icon="lock" appearance="halo" size="lg" />, title: "Reset your password", lead: "Enter your email and we’ll send a code to choose a new password." })}
+          {head({ title: "Reset your password", lead: "Enter your email and we’ll send a code to choose a new password." })}
           <form className="au-form" onSubmit={submitForgot} noValidate>
             <Field label="Email" error={errors.email}>
-              <Input name="email" type="email" icon="mail" autoComplete="username" inputMode="email" defaultValue={email} placeholder="name@example.com" />
+              <Input name="email" type="email" size="lg" autoComplete="username" inputMode="email" defaultValue={email} placeholder="name@example.com" />
             </Field>
             <Button type="submit" variant="primary" size="lg" className="au-wide" loading={busy === "forgot"}>
               Send reset code
@@ -373,15 +376,15 @@ export function AuthFlow({
 
       {view === "reset" && (
         <>
-          {head({ icon: <FeaturedIcon icon="lock" appearance="halo" size="lg" />, title: "Choose a new password", lead: `For ${email || "your account"}. You’ll stay signed in on this device.` })}
+          {head({ title: "Choose a new password", lead: `For ${email || "your account"}. You’ll stay signed in on this device.` })}
           <form className="au-form" onSubmit={submitReset} noValidate>
             <input type="text" name="username" autoComplete="username" value={email} readOnly hidden />
             <Field label="New password" error={errors.password}>
-              <PasswordInput name="password" autoComplete="new-password" value={newPw} onChange={(e) => setNewPw(e.target.value)} aria-describedby="au-strength-reset" />
+              <PasswordInput size="lg" name="password" autoComplete="new-password" value={newPw} onChange={(e) => setNewPw(e.target.value)} aria-describedby="au-strength-reset" />
             </Field>
             <PasswordStrength id="au-strength-reset" value={newPw} avoid={[email.split("@")[0]]} />
             <Field label="New password again" error={errors.again}>
-              <PasswordInput name="again" autoComplete="new-password" />
+              <PasswordInput size="lg" name="again" autoComplete="new-password" />
             </Field>
             <Button type="submit" variant="primary" size="lg" className="au-wide" loading={busy === "reset"}>
               Save new password
@@ -393,7 +396,6 @@ export function AuthFlow({
       {view === "done" && (
         <>
           {head({
-            icon: <FeaturedIcon icon="check" appearance="halo" tone="success" size="lg" />,
             title: finished === "signed-up" ? `Welcome to ${product}${name ? `, ${name.split(" ")[0]}` : ""}` : finished === "reset" ? "Password changed" : "You’re signed in",
             lead: finished === "reset" ? "Use your new password next time. Other devices were signed out." : finished === "signed-up" ? "Your account is ready." : `Welcome back to ${product}.`,
           })}

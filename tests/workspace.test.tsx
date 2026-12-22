@@ -39,14 +39,14 @@ describe("workspace parts", () => {
     const { container, rerender } = render(<ChangeReview before="Please process the order." after="Please send the order." onKeep={keep} onUndo={undo} by="Neev" />);
     expect(container.querySelector("ins")).toHaveTextContent("send");
     expect(container.querySelector("del")).toHaveTextContent("process");
-    await userEvent.click(screen.getByRole("button", { name: "Keep change" }));
+    await userEvent.click(screen.getByRole("button", { name: "Keep" }));
     expect(keep).toHaveBeenCalled();
     rerender(<ChangeReview before="a b" after="a c" state="undone" onKeep={keep} onUndo={undo} />);
     expect(screen.getByText("a b")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Use it again" })).toBeInTheDocument();
     rerender(<ChangeReview before="a b" after="a c" state="kept" onKeep={keep} onUndo={undo} />);
     expect(screen.getByText("a c")).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Keep change" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Keep" })).toBeNull();
   });
   it("passes axe together", async () => {
     const { container } = render(
@@ -64,9 +64,9 @@ describe("workspace parts", () => {
     expect(screen.getByRole("link", { name: /Approve the reorder/ })).toBeInTheDocument();
     expect(screen.getByText(", waiting for you")).toBeInTheDocument();
   });
-  it("fills the blocks when progress is known", () => {
+  it("fills the arch when progress is known", () => {
     const { container } = render(<WorkMark progress={0.5} />);
-    expect(container.querySelectorAll("[data-on]")).toHaveLength(2);
+    expect(container.querySelector<SVGPathElement>(".nv-work-mark__line")?.style.getPropertyValue("--p")).toBe("50");
   });
   it("says when nothing is waiting", () => {
     render(<NeedsYou items={[]} />);

@@ -1,6 +1,6 @@
 /* The assistant's home, built only from Neev tokens. */
 .shell__main:has(.ah) {
-  max-width: 46rem;
+  max-width: calc(43rem + 6.5rem);
   min-height: calc(100dvh - 4rem);
   padding-bottom: 0;
 }
@@ -23,8 +23,8 @@
 .ah__now h2 {
   margin: 0;
   color: var(--nv-ink);
-  font: 600 clamp(2rem, 5vw, 2.75rem) / 1.04 var(--nv-font-display);
-  letter-spacing: -0.03em;
+  font: 550 clamp(1.875rem, 4.5vw, 2.5rem) / 1.12 var(--nv-font-display);
+  letter-spacing: -0.032em;
 }
 .ah__night {
   display: grid;

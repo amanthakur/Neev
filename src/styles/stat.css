@@ -2,8 +2,8 @@
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: var(--nv-space-s);
-  padding: var(--nv-space-xl);
+  gap: var(--nv-space-2xs);
+  padding: 1.375rem 1.5rem;
   border: var(--nv-border-thin) solid var(--nv-card-line);
   border-radius: var(--nv-radius-lg);
   background: var(--nv-surface);
@@ -24,8 +24,8 @@
   display: flex;
   justify-content: flex-end;
   /* Sits at the bottom, so footers line up across a row of cards. */
-  margin: auto calc(var(--nv-space-xl) * -1) calc(var(--nv-space-xl) * -1);
-  padding: var(--nv-space-m) var(--nv-space-xl);
+  margin: auto -1.5rem -1.375rem;
+  padding: var(--nv-space-m) 1.5rem;
   border-top: var(--nv-border-thin) solid var(--nv-line);
 }
 .nv-stat__top {
@@ -43,14 +43,14 @@
   overflow: hidden;
   margin: 0;
   color: var(--nv-ink-2);
-  font: 500 var(--nv-text-md)/1.3 var(--nv-font-sans);
+  font: 400 var(--nv-text-md)/1.4 var(--nv-font-sans);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .nv-stat__value {
   margin: 0;
   font: var(--nv-font-metric-lg);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.022em;
   font-variant-numeric: tabular-nums;
 }
 .nv-stat__change {
@@ -65,22 +65,15 @@
 .nv-stat__delta {
   display: inline-flex;
   align-items: center;
-  gap: 0.15rem;
-  padding: 0.15rem 0.5rem;
-  border: var(--nv-border-thin) solid var(--nv-line-strong);
-  border-radius: var(--nv-radius-pill);
-  background: var(--nv-surface);
+  gap: 0.2rem;
   color: var(--nv-ink-2);
-  box-shadow: var(--nv-shadow-button);
-  font: 600 var(--nv-text-sm)/1.2 var(--nv-font-sans);
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 .nv-stat__delta .nv-icon {
-  width: 0.85rem;
-  height: 0.85rem;
-  stroke-width: 2;
+  width: 0.875rem;
+  height: 0.875rem;
 }
-/* The change reads as a quiet pill; only the arrow and number take the colour. */
 .nv-stat__delta[data-tone="good"] {
   color: var(--nv-success);
 }
@@ -90,6 +83,7 @@
 .nv-stat__spark {
   width: 100%;
   height: 2rem;
+  margin-top: var(--nv-space-s);
   overflow: visible;
 }
 .nv-stat__spark .nv-stat__spark-area {
@@ -99,7 +93,60 @@
 .nv-stat__spark path {
   fill: none;
   stroke: var(--nv-accent);
-  stroke-width: 2;
+  stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/* ---------- On the page, without a box ---------- */
+.nv-stat[data-plain] {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.nv-stat[data-plain] .nv-stat__footer {
+  margin: var(--nv-space-2xs) 0 0;
+  padding: 0;
+  border: 0;
+  justify-content: flex-start;
+}
+.nv-stat__note {
+  margin: 0;
+  color: var(--nv-ink-3);
+  font-size: var(--nv-text-md);
+  line-height: 1.4;
+}
+.nv-stat__note :is(b, strong) {
+  color: var(--nv-success);
+  font-weight: 500;
+}
+.nv-stat[data-size="hero"] .nv-stat__value {
+  font: var(--nv-font-metric-xl);
+  letter-spacing: -0.045em;
+}
+.nv-stat[data-size="hero"] .nv-stat__label,
+.nv-stat[data-size="hero"] .nv-stat__note {
+  color: var(--nv-ink-2);
+}
+@media (max-width: 600px) {
+  .nv-stat[data-size="hero"] .nv-stat__value {
+    font-size: 2.75rem;
+    line-height: 1.1;
+  }
+}
+.nv-stat-row {
+  display: grid;
+  gap: 1.75rem 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+}
+@media (max-width: 600px) {
+  .nv-stat-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1rem;
+  }
+  .nv-stat-row .nv-stat__label {
+    white-space: normal;
+  }
 }

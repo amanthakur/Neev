@@ -2,28 +2,28 @@
 .aip {
   display: grid;
   align-items: start;
-  gap: var(--nv-space-xl);
+  gap: 3rem clamp(2rem, 5vw, 4.5rem);
 }
 @media (min-width: 1024px) {
   .aip {
-    grid-template-columns: minmax(0, 1fr) 22rem;
+    grid-template-columns: minmax(0, 1fr) 20rem;
   }
 }
 .aip__main,
 .aip__side {
   display: grid;
   min-width: 0;
-  gap: var(--nv-space-m);
+  gap: var(--nv-space-l);
+}
+.aip__side {
+  gap: 2.5rem;
 }
 .aip__list {
   display: grid;
   margin: 0;
   padding: 0;
-  border: 1px solid var(--nv-card-line);
-  border-radius: var(--nv-radius-lg);
-  background: var(--nv-surface);
+  border-top: 1px solid var(--nv-line);
   list-style: none;
-  box-shadow: var(--nv-shadow-xs);
 }
 .aip__list[data-off] {
   opacity: 0.6;
@@ -31,7 +31,7 @@
 .aip__memory {
   display: grid;
   gap: var(--nv-space-xs) var(--nv-space-m);
-  padding: var(--nv-space-m);
+  padding: 1rem 0;
   grid-template-columns: minmax(0, 1fr) auto;
 }
 .aip__memory + .aip__memory {
@@ -85,7 +85,7 @@
 }
 .aip__label {
   color: var(--nv-ink);
-  font-weight: 600;
+  font-weight: 500;
 }
 .aip__switch {
   display: grid;

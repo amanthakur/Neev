@@ -4,7 +4,6 @@
 // Memories are made up and nothing is stored.
 import { useState } from "react";
 import {
-  Badge,
   Button,
   Card,
   CardBody,
@@ -68,15 +67,15 @@ export function AiProfile() {
   };
 
   return (
-    <AppShell page="ai-profile" title="What Neev remembers" description="Neev uses these in new chats. You decide what stays.">
+    <AppShell page="ai-profile" title="Memory">
       <div className="aip">
         <div className="aip__main">
           <SectionHeader
-            title="Memories"
+            title="What Neev remembers"
             description={useMemory ? `${memories.length} things Neev picked up from your chats, or that you asked it to keep.` : "Memory is off. Neev keeps these but won’t use them."}
             actions={
               memories.length > 0 && (
-                <Button variant="ghost" icon="trash" onClick={forgetAll}>
+                <Button variant="ghost" onClick={forgetAll}>
                   Forget all
                 </Button>
               )
@@ -114,9 +113,7 @@ export function AiProfile() {
                     <>
                       <p className="aip__text">{m.text}</p>
                       <p className="aip__meta">
-                        <Badge size="sm" shape="rounded" tone={m.kind === "Preference" ? "accent" : m.kind === "Work" ? "info" : "neutral"}>
-                          {m.kind}
-                        </Badge>
+                        <span>{m.kind}</span>
                         <span>{m.source}</span>
                         <RelativeTime date={m.saved} switchAfterDays={7} />
                       </p>
@@ -142,7 +139,7 @@ export function AiProfile() {
         </div>
 
         <aside className="aip__side">
-          <Card>
+          <Card plain>
             <CardHeader level={2} title="How Neev uses memory" />
             <CardBody className="aip__switches">
               <div className="aip__switch">
@@ -155,7 +152,7 @@ export function AiProfile() {
               </div>
             </CardBody>
           </Card>
-          <Card>
+          <Card plain>
             <CardHeader level={2} title="How Neev answers" />
             <CardBody className="aip__switches">
               <div className="aip__field">
@@ -182,11 +179,11 @@ export function AiProfile() {
               </Button>
             </CardBody>
           </Card>
-          <Card>
+          <Card plain>
             <CardHeader level={2} title="Your data" />
             <CardBody className="aip__switches">
               <UsageLimit label="Memories" used={memories.length} limit={50} appearance="inline" />
-              <Button icon="download" onClick={() => toast("Your memories are being prepared. You’ll get an email.")}>
+              <Button onClick={() => toast("Your memories are being prepared. You’ll get an email.")}>
                 Download my memories
               </Button>
             </CardBody>

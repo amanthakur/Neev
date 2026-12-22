@@ -147,7 +147,8 @@ describe("useChat with the thread and composer", () => {
     await waitFor(() => expect(screen.getByTestId("status")).toHaveTextContent("idle"));
     expect(screen.getByRole("list", { name: "Steps" })).toHaveTextContent("Reading the contract");
     expect(screen.getByRole("button", { name: /Thought for|Reasoning/ })).toHaveAttribute("aria-expanded", "false");
-    expect(screen.getByRole("region", { name: /Sources/ })).toHaveTextContent("Northwind MSA");
+    await userEvent.click(screen.getByRole("button", { name: "1 source" }));
+    expect(screen.getByRole("region", { name: /source/ })).toHaveTextContent("Northwind MSA");
     expect(screen.getByText("12 March", { selector: "mark" })).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Good answer" }));
     expect(screen.getByRole("button", { name: "Good answer" })).toHaveAttribute("aria-pressed", "true");
@@ -213,7 +214,7 @@ describe("Trust parts", () => {
     }
     const { container } = render(<Demo />);
     const card = screen.getByRole("region", { name: "Send 3 renewal reminders" });
-    expect(card).toHaveTextContent("This can’t be undone");
+    expect(card).toHaveTextContent("You can’t undo this");
     expect(await axeViolations(container)).toEqual([]);
     await userEvent.click(screen.getByRole("button", { name: "Approve" }));
     expect(screen.getByRole("status")).toHaveTextContent("Sent to 3 customers.");

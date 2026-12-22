@@ -18,8 +18,7 @@
 }
 .nf__code {
   margin: 0.5rem 0 -0.5rem;
-  color: var(--nv-accent);
-  font-weight: 600;
+  color: var(--nv-ink-3);
 }
 .nf__lead {
   margin: 0;

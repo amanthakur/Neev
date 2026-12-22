@@ -201,8 +201,26 @@ export const fallback: MockReply = {
   text: "This example answers a few things: try **weather in Jaipur**, **NEEV share price**, **dye suppliers near Sanganer**, **how did December go** or **write a washing care card**. Type “/” for commands.",
 };
 
+const draft: MockReply = {
+  status: ["Reading the last order to Bagru"],
+  text: "Here is the order. Nothing is sent until you send it.\n\n> Namaste Ramesh ji, your indigo sold out twice this month. Please send **40 indigo dabu bedsheets** at ₹2,300 each, to reach Jaipur by 12 January. The total is ₹92,000.",
+  followUps: ["Put it in Hindi", "What if sales slow down?"],
+};
+const hindi: MockReply = {
+  text: "> नमस्ते रमेश जी, इस महीने आपका इंडिगो दो बार बिक गया। कृपया **40 इंडिगो दाबू चादरें** ₹2,300 प्रति चादर के भाव से भेजें, जो 12 जनवरी तक जयपुर पहुँच जाएँ। कुल ₹92,000।",
+};
+const slower: MockReply = {
+  status: ["Working out slower months"],
+  text: "If January sells like last January, 40 bedsheets last **nine weeks** instead of six [1]. They don’t spoil, so the risk is ₹31,000 of stock sitting on the shelf for three weeks longer. Ordering 28 would cover six weeks at that rate.",
+  sources: [{ id: "s1", title: "January 2026 orders", meta: "38 bedsheets sold" }],
+  followUps: ["Draft the order to Bagru"],
+};
+
 export const pick = (q: string): MockReply => {
   const t = q.toLowerCase();
+  if (/hindi/.test(t)) return hindi;
+  if (/draft the order/.test(t)) return draft;
+  if (/slow/.test(t)) return slower;
   if (/weather|rain|forecast/.test(t)) return weather;
   if (/share|stock price|neev\b|price of/.test(t)) return stock;
   if (/supplier|near|places|shop/.test(t)) return places;

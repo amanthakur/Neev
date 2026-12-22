@@ -4,11 +4,11 @@
 import { useRef, useState, type FormEvent } from "react";
 import {
   AiLabel,
-  Badge,
   Button,
   Chatbot,
   Details,
-  FeaturedIcon,
+  Icon,
+  Lozenge,
   Field,
   Input,
   Markdown,
@@ -65,7 +65,7 @@ export function Support() {
   };
 
   return (
-    <AppShell page="support" title="Help and support" actions={<Badge tone="success" dot>All systems working</Badge>}>
+    <AppShell page="support" title="Help and support" actions={<Lozenge tone="success">All systems working</Lozenge>}>
       <section className="sup__hero" aria-labelledby="sup-h">
         <h2 id="sup-h">How can we help?</h2>
         <SearchField label="Search help" placeholder="Ask a question or search articles" value={q} onChange={setQ} onSubmit={ask} size="lg" shortcut="/" />
@@ -131,7 +131,7 @@ export function Support() {
           {TOPICS.map((t) => (
             <li key={t.title}>
               <a href={`#${t.title.toLowerCase().replace(/\W+/g, "-")}`}>
-                <FeaturedIcon icon={t.icon} appearance="light" size="sm" />
+                <Icon name={t.icon} />
                 <strong>{t.title}</strong>
                 <span>{t.text}</span>
               </a>

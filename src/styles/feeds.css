@@ -21,9 +21,8 @@
   position: absolute;
   top: calc(2rem + var(--nv-space-2xs));
   bottom: var(--nv-space-2xs);
-  left: calc(1rem - 1px);
-  width: 2px;
-  border-radius: 1px;
+  left: 1rem;
+  width: 1px;
   background: var(--nv-line);
 }
 .nv-activity__mark {
@@ -68,7 +67,7 @@
 }
 .nv-activity__actor {
   color: var(--nv-ink);
-  font-weight: var(--nv-weight-semibold);
+  font-weight: 500;
 }
 .nv-activity__time {
   margin-left: var(--nv-space-xs);
@@ -78,10 +77,9 @@
 }
 .nv-activity__content {
   padding: var(--nv-space-s) var(--nv-space-m);
-  border: var(--nv-border-thin) solid var(--nv-line);
   border-radius: var(--nv-radius-md);
-  background: var(--nv-surface);
-  color: var(--nv-ink);
+  background: var(--nv-surface-sunken);
+  color: var(--nv-ink-2);
 }
 .nv-activity__content > :first-child { margin-top: 0; }
 .nv-activity__content > :last-child { margin-bottom: 0; }
@@ -265,8 +263,8 @@ li[data-unread] .nv-notifications__item-title {
   position: absolute;
   color: var(--nv-ink);
   max-width: 62%;
-  font: 600 calc(var(--size) * 0.2) / 1 var(--nv-font-display);
-  letter-spacing: -0.015em;
+  font: 550 calc(var(--size) * 0.2) / 1 var(--nv-font-display);
+  letter-spacing: -0.022em;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
@@ -328,7 +326,7 @@ li[data-unread] .nv-notifications__item-title {
   font: var(--nv-font-metric-md);
   /* Long totals shrink to stay inside the hole. */
   font-size: clamp(0.875rem, 12cqi, 1.75rem);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.022em;
 }
 .nv-donut__centre span {
   color: var(--nv-ink-3);

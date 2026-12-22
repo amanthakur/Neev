@@ -34,20 +34,12 @@ export type AvatarProps = {
 const PRESENCE_TEXT: Record<Presence, string> = { online: "online", busy: "busy", focus: "focusing", offline: "offline" };
 const STATUS_TEXT: Record<AvatarStatus, string> = { approved: "approved", declined: "declined", locked: "locked" };
 const STATUS_ICON: Record<AvatarStatus, IconName> = { approved: "check", declined: "close", locked: "lock" };
-const TONES = ["accent", "info", "success", "warning", "danger"] as const;
 
 /** Up to two letters from a name: "Meera Joshi" → "MJ", "Neev Studio" → "NS", "kabir" → "K". */
 export function initials(name: string) {
   const words = name.trim().split(/\s+/).filter(Boolean);
   const letters = words.length > 1 ? words[0][0] + words[words.length - 1][0] : (words[0]?.[0] ?? "?");
   return letters.toUpperCase();
-}
-
-/** The same name always gets the same colour. */
-function toneFor(name: string) {
-  let h = 0;
-  for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  return TONES[h % TONES.length];
 }
 
 /** A picture of a person or thing, or their initials when there is no picture or it fails to load. */
@@ -59,7 +51,7 @@ export function Avatar({ name, src, size = "md", appearance = "circle", presence
     src && !failed ? (
       <img className="nv-avatar__img" src={src} alt="" onError={() => setFailed(true)} loading="lazy" decoding="async" />
     ) : (
-      <span className="nv-avatar__initials" data-tone={toneFor(name)} aria-hidden="true">
+      <span className="nv-avatar__initials" aria-hidden="true">
         {appearance === "square" && size === "xs" ? initials(name)[0] : initials(name)}
       </span>
     );

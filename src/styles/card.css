@@ -3,7 +3,7 @@
   min-width: 0;
   flex-direction: column;
   gap: 1.25rem;
-  padding: var(--nv-space-xl);
+  padding: 1.625rem;
   border: var(--nv-border-thin) solid var(--nv-card-line);
   border-radius: var(--nv-radius-lg);
   background: var(--nv-surface);
@@ -28,6 +28,13 @@
     box-shadow: var(--nv-e3);
   }
 }
+.nv-card[data-plain] {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
 .nv-card__header {
   display: flex;
   align-items: flex-start;
@@ -42,7 +49,7 @@
 .nv-card__title {
   margin: 0;
   font: var(--nv-font-heading-sm);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.022em;
   text-wrap: balance;
 }
 .nv-card__description {

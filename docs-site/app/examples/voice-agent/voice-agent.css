@@ -65,21 +65,26 @@
 /* Call */
 .va-call {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--nv-space-m);
   align-items: start;
+}
+.va-call:not([data-talked]) .va-transcript {
+  display: none;
+}
+@media (min-width: 901px) {
+  .va-call[data-talked] {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+  }
 }
 .va-stage {
   display: grid;
   justify-items: center;
-  gap: var(--nv-space-m);
+  gap: var(--nv-space-xl);
   padding: var(--nv-space-xl) var(--nv-space-l);
-  min-height: calc(100dvh - 12rem);
+  min-height: calc(100dvh - 14rem);
   box-sizing: border-box;
   align-content: center;
-  border-radius: var(--nv-radius-2xl);
-  background: var(--nv-bg);
-  box-shadow: var(--nv-e2);
   color: var(--nv-ink);
   text-align: center;
 }
@@ -103,8 +108,8 @@
 .va-caption {
   margin: 0;
   color: var(--nv-ink-3);
-  font: 600 var(--nv-text-2xl) / 1.3 var(--nv-font-display);
-  letter-spacing: -0.01em;
+  font: 550 var(--nv-text-2xl) / 1.3 var(--nv-font-display);
+  letter-spacing: -0.022em;
   text-wrap: balance;
 }
 .va-caption__said {
@@ -166,10 +171,8 @@
   gap: var(--nv-space-s);
   max-height: calc(100dvh - 12rem);
   overflow: auto;
-  padding: var(--nv-space-l);
-  border-radius: var(--nv-radius-2xl);
-  background: var(--nv-surface);
-  box-shadow: var(--nv-shadow-xs);
+  padding: var(--nv-space-m) 0 var(--nv-space-m) var(--nv-space-2xl);
+  border-left: 1px solid var(--nv-line);
 }
 .va-transcript header {
   display: flex;
@@ -195,11 +198,12 @@
   margin: 0;
 }
 .va-turns__who {
-  font-weight: 600;
+  color: var(--nv-ink-3);
+  font-weight: 400;
   font-size: var(--nv-text-sm);
 }
 .va-turns li[data-who="agent"] .va-turns__who {
-  color: var(--nv-accent);
+  color: var(--nv-ink);
 }
 .va-turns__meta {
   color: var(--nv-ink-3);
@@ -235,9 +239,7 @@
 }
 .va-thread__list li[data-who="agent"] p {
   margin: 0;
-  padding: var(--nv-space-s) var(--nv-space-m);
-  border-radius: var(--nv-radius-xl);
-  background: var(--nv-surface-2);
+
 }
 .va-composer {
   display: grid;
@@ -266,11 +268,11 @@
   display: inline-flex;
   align-items: center;
   color: var(--nv-danger);
-  font-weight: 600;
+  font-weight: 550;
   font-size: var(--nv-text-sm);
 }
 .va-time {
-  font: 600 var(--nv-text-lg) / 1 var(--nv-font-sans);
+  font: 550 var(--nv-text-lg) / 1 var(--nv-font-sans);
   font-variant-numeric: tabular-nums;
 }
 .va-live-text {
@@ -282,7 +284,6 @@
 /* Recordings */
 .va-recs {
   display: grid;
-  gap: var(--nv-space-m);
   width: min(100%, 44rem);
   margin: 0 auto;
   padding: 0;
@@ -291,11 +292,8 @@
 .va-recs li {
   display: grid;
   gap: var(--nv-space-s);
-  padding: var(--nv-space-m) var(--nv-space-l);
-  border: 1px solid var(--nv-card-line);
-  border-radius: var(--nv-radius-lg);
-  background: var(--nv-surface);
-  box-shadow: var(--nv-shadow-xs);
+  padding: var(--nv-space-l) 0;
+  border-bottom: 1px solid var(--nv-line);
 }
 .va-recs .nv-audio {
   width: 100%;
@@ -332,6 +330,11 @@
 }
 
 @media (max-width: 900px) {
+  .va-transcript {
+    padding: var(--nv-space-l) 0 0;
+    border-top: 1px solid var(--nv-line);
+    border-left: 0;
+  }
   .va {
     padding: var(--nv-space-m);
   }
@@ -350,14 +353,14 @@
   margin: 0;
   padding: var(--nv-space-s) var(--nv-space-m);
   border-radius: var(--nv-radius-md);
-  background: var(--nv-info-soft);
+  background: var(--nv-surface-sunken);
   color: var(--nv-ink);
   font-size: var(--nv-text-md);
   text-align: left;
 }
 .va-notice[data-tone="danger"] {
-  background: var(--nv-danger-soft);
+  background: var(--nv-surface-sunken);
 }
 .va-notice[data-tone="warning"] {
-  background: var(--nv-warning-soft);
+  background: var(--nv-surface-sunken);
 }

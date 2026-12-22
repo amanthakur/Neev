@@ -166,8 +166,8 @@ export function Call({ settings, turns, setTurns, onMic }: { settings: VoiceSett
   }[phase];
 
   return (
-    <div className="va-call">
-      <section className="va-stage" data-theme="dark" aria-label="Call">
+    <div className="va-call" data-talked={turns.length > 0 || undefined}>
+      <section className="va-stage" aria-label="Call">
         <VoiceOrb state={phase} analyser={phase === "listening" ? mic.analyser : null} size="xl" name="Neev" />
         <p className="va-status" role="status">
           {status}

@@ -91,6 +91,8 @@ export function useChat({ respond, initialMessages = [], onError, onFinish }: Us
           });
         } else if (chunk.type === "sources") {
           patch(reply.id, (m) => ({ ...m, sources: [...(m.sources ?? []), ...chunk.sources] }));
+        } else if (chunk.type === "followUps") {
+          patch(reply.id, (m) => ({ ...m, followUps: chunk.followUps }));
         } else if (chunk.type === "error") {
           throw new Error(chunk.message);
         }

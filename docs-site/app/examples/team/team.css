@@ -5,11 +5,7 @@
   gap: var(--nv-space-m);
 }
 .team__invite {
-  padding: var(--nv-space-l);
-  border: 1px solid var(--nv-card-line);
-  border-radius: var(--nv-radius-lg);
-  background: var(--nv-surface);
-  box-shadow: var(--nv-shadow-xs);
+  max-width: 44rem;
 }
 .team__invite-form {
   display: flex;
@@ -24,7 +20,7 @@
   gap: var(--nv-space-xs);
 }
 .team__invite-form > .nv-button {
-  margin-top: 1.5rem;
+  margin-top: 1.625rem;
 }
 .team__help,
 .team__error {
@@ -60,7 +56,8 @@
 .team__person {
   display: flex;
   align-items: center;
-  gap: var(--nv-space-s);
+  gap: 0.875rem;
+  padding: 0.5rem 0;
   font-weight: 400;
 }
 .team__person > span {
@@ -68,7 +65,7 @@
 }
 .team__person strong {
   color: var(--nv-ink);
-  font-weight: 600;
+  font-weight: 500;
 }
 .team__person span span {
   color: var(--nv-ink-3);

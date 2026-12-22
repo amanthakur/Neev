@@ -3,7 +3,6 @@
 import { useState, type ComponentProps, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
 import type { IconName } from "../lib/icons.tsx";
-import { BlockPrint, type BlockPrintMotif } from "../components/block-print.tsx";
 import { Switch } from "../components/choice.tsx";
 import { Button } from "../components/button.tsx";
 import { Markdown } from "./markdown.tsx";
@@ -13,13 +12,11 @@ import type { Source } from "./types.ts";
 
 export type AiRuleTone = "source" | "confidence" | "approve" | "prompts";
 
-const MOTIF: Record<AiRuleTone, BlockPrintMotif> = { source: "arch", confidence: "steps", approve: "cup", prompts: "petal" };
-
 export type AiRulePanelProps = Omit<ComponentProps<"article">, "title"> & {
   tone: AiRuleTone;
   title: ReactNode;
   description: ReactNode;
-  /** @deprecated Each rule has its own printed block now. */
+  /** @deprecated The panels have no icon now. */
   icon?: IconName;
   /** A small live example of the rule. */
   children?: ReactNode;
@@ -34,7 +31,6 @@ export function AiRulePanel({ tone, title, description, icon: _icon, children, h
   const H = `h${headingLevel}` as "h3";
   return (
     <article className={cx("nv-ai-panel", className)} data-tone={tone} {...props}>
-      <BlockPrint className="nv-ai-panel__block" columns={1} rows={1} motif={MOTIF[tone]} tone="quiet" />
       <div className="nv-ai-panel__copy">
         <H>{title}</H>
         <p>{description}</p>

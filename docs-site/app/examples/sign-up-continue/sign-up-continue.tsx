@@ -4,7 +4,7 @@
 // a message, a passwordless sign up appears over it, and the message goes once they're in.
 import { NeevMark } from "@/components/neev-mark";
 import { useEffect, useRef, useState } from "react";
-import { Button, Textarea, ThemeToggle, type IconName } from "neev";
+import { Button, ChatComposer, ThemeToggle, type IconName } from "neev";
 import { AuthFlow } from "../_auth/flow";
 import "../_auth/auth.css";
 import "./sign-up-continue.css";
@@ -22,6 +22,8 @@ export function SignUpContinue() {
   const [open, setOpen] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
   const [draft, setDraft] = useState("Draft my Q4 sales report for the team");
+  // Changes when the box should fill again, because sending empties it.
+  const [refill, setRefill] = useState(0);
   const [sent, setSent] = useState<string[]>([]);
 
   useEffect(() => {
@@ -36,11 +38,12 @@ export function SignUpContinue() {
     if (location.hash.length > 1) setOpen(true);
   }, []);
 
-  const send = () => {
-    if (!draft.trim()) return;
-    if (!signedIn) return setOpen(true);
-    setSent((s) => [...s, draft.trim()]);
-    setDraft("");
+  const send = (text: string) => {
+    if (signedIn) return setSent((s) => [...s, text]);
+    // Keep the words, so nothing is lost if people decide not to sign up.
+    setDraft(text);
+    setRefill((n) => n + 1);
+    setOpen(true);
   };
 
   return (
@@ -73,18 +76,9 @@ export function SignUpContinue() {
             ))}
           </ol>
         )}
-        <form
-          className="su__composer"
-          onSubmit={(e) => {
-            e.preventDefault();
-            send();
-          }}
-        >
-          <Textarea aria-label="Message" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Ask Neev anything" rows={2} />
-          <Button type="submit" variant="primary" icon="arrow-up" disabled={!draft.trim()}>
-            Send
-          </Button>
-        </form>
+        <div className="su__composer">
+          <ChatComposer onSend={send} draft={draft} draftKey={refill} placeholder="Ask Neev anything" disclaimer="" />
+        </div>
         {!signedIn && !open && (
           <p className="su__nudge">
             You can look around without an account. Press Send, or{" "}
@@ -105,10 +99,10 @@ export function SignUpContinue() {
           providers={["Apple", "Google"]}
           providersFirst
           signIn={{
-            title: "Sign up to send this to Neev",
+            title: "Sign up to send it",
             lead: (
               <>
-                Free while you try it. New or returning, it’s the same: we email you a code. By continuing you agree to the <a href="#">privacy policy</a>.
+                New or returning, it’s the same: we email you a code.
               </>
             ),
           }}
@@ -119,6 +113,7 @@ export function SignUpContinue() {
             history.replaceState(null, "", location.pathname);
             setSent((s) => [...s, draft.trim()]);
             setDraft("");
+            setRefill((n) => n + 1);
           }}
           extra={
             <Button variant="ghost" className="au-wide" onClick={() => setOpen(false)}>

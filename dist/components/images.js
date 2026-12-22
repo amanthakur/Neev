@@ -7,26 +7,18 @@ import { Tooltip } from "./tooltip.js";
 const PRESENCE_TEXT = { online: "online", busy: "busy", focus: "focusing", offline: "offline" };
 const STATUS_TEXT = { approved: "approved", declined: "declined", locked: "locked" };
 const STATUS_ICON = { approved: "check", declined: "close", locked: "lock" };
-const TONES = ["accent", "info", "success", "warning", "danger"];
 /** Up to two letters from a name: "Meera Joshi" → "MJ", "Neev Studio" → "NS", "kabir" → "K". */
 export function initials(name) {
     const words = name.trim().split(/\s+/).filter(Boolean);
     const letters = words.length > 1 ? words[0][0] + words[words.length - 1][0] : (words[0]?.[0] ?? "?");
     return letters.toUpperCase();
 }
-/** The same name always gets the same colour. */
-function toneFor(name) {
-    let h = 0;
-    for (const c of name)
-        h = (h * 31 + c.charCodeAt(0)) >>> 0;
-    return TONES[h % TONES.length];
-}
 /** A picture of a person or thing, or their initials when there is no picture or it fails to load. */
 export function Avatar({ name, src, size = "md", appearance = "circle", presence, status, href, onClick, decorative, className }) {
     const [failed, setFailed] = useState(false);
     const extra = [presence && PRESENCE_TEXT[presence], status && STATUS_TEXT[status]].filter(Boolean).join(", ");
     const label = extra ? `${name} (${extra})` : name;
-    const face = src && !failed ? (_jsx("img", { className: "nv-avatar__img", src: src, alt: "", onError: () => setFailed(true), loading: "lazy", decoding: "async" })) : (_jsx("span", { className: "nv-avatar__initials", "data-tone": toneFor(name), "aria-hidden": "true", children: appearance === "square" && size === "xs" ? initials(name)[0] : initials(name) }));
+    const face = src && !failed ? (_jsx("img", { className: "nv-avatar__img", src: src, alt: "", onError: () => setFailed(true), loading: "lazy", decoding: "async" })) : (_jsx("span", { className: "nv-avatar__initials", "aria-hidden": "true", children: appearance === "square" && size === "xs" ? initials(name)[0] : initials(name) }));
     const inner = (_jsxs(_Fragment, { children: [face, presence && _jsx("span", { className: "nv-avatar__presence", "data-presence": presence, "aria-hidden": "true" }), status && (_jsx("span", { className: "nv-avatar__status", "data-status": status, "aria-hidden": "true", children: _jsx(Icon, { name: STATUS_ICON[status] }) }))] }));
     const common = {
         className: cx("nv-avatar", className),

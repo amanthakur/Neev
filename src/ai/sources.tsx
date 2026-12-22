@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, type ComponentProps } from "react";
+import { useId, useState, type ComponentProps } from "react";
 import { cx } from "../lib/cx.ts";
 import { Icon } from "../lib/icons.tsx";
 import { Tooltip } from "../components/tooltip.tsx";
@@ -40,33 +40,43 @@ function Highlighted({ text, mark }: { text: string; mark?: string }) {
 
 /** Where an answer came from, numbered to match its citations, with the supporting words highlighted.
  *  People can check any claim in one click. */
-export function SourceList({ sources, label = "Sources", className, ...props }: ComponentProps<"section"> & { sources: Source[]; label?: string }) {
+export function SourceList({ sources, label = "Sources", folded, className, ...props }: ComponentProps<"section"> & { sources: Source[]; label?: string; /** Start as one line, “3 sources”, that opens. Good under an answer in a chat. */ folded?: boolean }) {
   const id = useId();
+  const [open, setOpen] = useState(!folded);
   if (!sources.length) return null;
   return (
     <section className={cx("nv-sources", className)} aria-labelledby={id} {...props}>
-      <p id={id} className="nv-sources__label">
-        {label} <span>{sources.length}</span>
-      </p>
-      <ol>
-        {sources.map((s) => (
+      {folded ? (
+        <button type="button" id={id} className="nv-sources__fold" aria-expanded={open} aria-controls={`${id}-l`} onClick={() => setOpen(!open)}>
+          {sources.length} {sources.length === 1 ? "source" : "sources"}
+          <Icon name="chevron-right" />
+        </button>
+      ) : (
+        <p id={id} className="nv-sources__label">
+          {label}
+        </p>
+      )}
+      <ol id={`${id}-l`} hidden={!open}>
+        {sources.map((s, i) => (
           <li key={s.id} className="nv-source">
-            <div className="nv-source__head">
-              <Icon name="doc" />
+            <span className="nv-source__no" aria-hidden="true">
+              {i + 1}
+            </span>
+            <div>
               {s.url ? (
-                <a href={s.url} target="_blank" rel="noreferrer">
+                <a className="nv-source__title" href={s.url} target="_blank" rel="noreferrer">
                   {s.title}
                 </a>
               ) : (
-                <strong>{s.title}</strong>
+                <strong className="nv-source__title">{s.title}</strong>
               )}
               {s.meta && <span className="nv-source__meta">{s.meta}</span>}
+              {s.excerpt && (
+                <blockquote>
+                  <Highlighted text={s.excerpt} mark={s.highlight} />
+                </blockquote>
+              )}
             </div>
-            {s.excerpt && (
-              <blockquote>
-                <Highlighted text={s.excerpt} mark={s.highlight} />
-              </blockquote>
-            )}
           </li>
         ))}
       </ol>

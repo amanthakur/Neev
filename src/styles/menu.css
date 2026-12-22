@@ -92,7 +92,7 @@
   padding: 0.5rem 0.625rem 0.25rem;
   color: var(--nv-ink-3);
   font-size: var(--nv-text-sm);
-  font-weight: 600;
+  font-weight: 550;
 }
 .nv-menu__separator {
   height: 1px;

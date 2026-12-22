@@ -60,11 +60,13 @@ export type FunnelChartProps = {
     /** The takeaway in one sentence. */
     description?: string;
     format?: (value: number) => string;
+    /** Hide the title and description when a heading already shows them. */
+    hideCaption?: boolean;
     className?: string;
 };
 /** How many people make it through each step, like visits, carts and orders, with the drop between
  *  steps spelled out. */
-export declare function FunnelChart({ stages, title, description, format, className }: FunnelChartProps): import("react").JSX.Element;
+export declare function FunnelChart({ stages, title, description, hideCaption, format, className }: FunnelChartProps): import("react").JSX.Element;
 export type HeatmapProps = {
     /** One entry per day: an ISO date and a count. Days not listed count as 0. */
     days: {

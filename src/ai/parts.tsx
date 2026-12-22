@@ -5,20 +5,19 @@ import { cx } from "../lib/cx.ts";
 import { Icon, type IconName } from "../lib/icons.tsx";
 import { Button } from "../components/button.tsx";
 import { Tooltip } from "../components/tooltip.tsx";
-import { WorkMark } from "./work.tsx";
+import { StepMark, WorkMark } from "./work.tsx";
 import type { AgentStep } from "./types.ts";
 
 /* ---------- Disclosure ---------- */
 
-/** The assistant's mark: a doorway cut from a printing block. Pass your own mark as children. Use it
+/** The assistant's mark: a small n that is also a doorway. Pass your own mark as children. Use it
  *  where people need to know who they are talking to, not beside every sentence. */
 export function AiMark({ size = "md", className, label, children }: { size?: "sm" | "md" | "lg"; className?: string; label?: string; children?: ReactNode }) {
   return (
     <span className={cx("nv-ai-mark", className)} data-size={size} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
       {children ?? (
         <svg viewBox="0 0 32 32">
-          <path className="nv-ai-mark__arch" d="M7.5 25V15.5a8.500 8.500 0 0 1 17 0V25z" />
-          <path className="nv-ai-mark__door" d="M13 25v-9.200a3 3 0 0 1 6 0V25z" />
+          <path d="M8 24.5V15.5a8 8 0 0 1 16 0v9h-5.2v-9a2.8 2.8 0 0 0-5.6 0v9z" fill="currentColor" />
         </svg>
       )}
     </span>
@@ -67,9 +66,9 @@ export function Reasoning({ children, durationMs, streaming = false, className }
   return (
     <div className={cx("nv-reasoning", className)} data-open={isOpen || undefined}>
       <button type="button" aria-expanded={isOpen} aria-controls={id} onClick={() => setOpen(!isOpen)}>
-        {streaming ? <WorkMark /> : <Icon name="check" />}
+        {streaming && <WorkMark />}
         {streaming ? "Thinking" : seconds ? `Thought for ${seconds} second${seconds === 1 ? "" : "s"}` : "Reasoning"}
-        <Icon name="chevron-down" className="nv-reasoning__chev" />
+        <Icon name="chevron-right" className="nv-reasoning__chev" />
       </button>
       {isOpen && (
         <div id={id} className="nv-reasoning__body">
@@ -80,8 +79,6 @@ export function Reasoning({ children, durationMs, streaming = false, className }
   );
 }
 
-const STEP_ICON: Record<AgentStep["status"], IconName> = { running: "loader", done: "check", error: "alert" };
-
 /** What an agent did, step by step: searching, reading, calling tools. Failed steps say why. */
 export function AgentSteps({ steps, label = "Steps", className }: { steps: AgentStep[]; label?: string; className?: string }) {
   if (!steps.length) return null;
@@ -89,7 +86,7 @@ export function AgentSteps({ steps, label = "Steps", className }: { steps: Agent
     <ol className={cx("nv-steps", className)} aria-label={label}>
       {steps.map((s) => (
         <li key={s.id} data-status={s.status}>
-          <Icon name={STEP_ICON[s.status]} className={s.status === "running" ? "nv-spin" : undefined} />
+          <StepMark status={s.status} />
           <span className="nv-steps__text">
             <span>{s.label}</span>
             {s.detail && <span className="nv-steps__detail">{s.detail}</span>}
@@ -105,11 +102,7 @@ export function AgentSteps({ steps, label = "Steps", className }: { steps: Agent
 
 export type ConfidenceLevel = "high" | "medium" | "low";
 
-const LEVEL: Record<ConfidenceLevel, { label: string; icon: IconName }> = {
-  high: { label: "Sure", icon: "check" },
-  medium: { label: "Fairly sure", icon: "info" },
-  low: { label: "Not sure", icon: "alert" },
-};
+const LEVEL: Record<ConfidenceLevel, string> = { high: "Sure", medium: "Fairly sure", low: "Not sure" };
 
 /** How sure the AI is, in plain words, and why. A score or a meter looks exact when it isn't, so
  *  give the reason and a way to check. */
@@ -129,18 +122,18 @@ export function Confidence({
   action?: ReactNode;
   className?: string;
 }) {
-  const l = LEVEL[level];
   return (
     <div className={cx("nv-confidence", className)} data-level={level}>
       <p className="nv-confidence__label">
-        <Icon name={l.icon} />
-        {label ?? l.label}
+        {label ?? LEVEL[level]}
       </p>
       {reason && <p className="nv-confidence__reason">{reason}</p>}
       {action && <div className="nv-confidence__action">{action}</div>}
     </div>
   );
 }
+
+export type ApprovalFact = { label: string; value: ReactNode };
 
 export type ApprovalState = "pending" | "approved" | "rejected";
 
@@ -150,6 +143,8 @@ export type ApprovalCardProps = Omit<ComponentProps<"section">, "title"> & {
   description?: ReactNode;
   /** The details to check: recipients, a draft, a list of changes. */
   children?: ReactNode;
+  /** What people check before they say yes, one line each: total, who gets it, when. */
+  facts?: ApprovalFact[];
   /** "irreversible" adds a warning that it cannot be undone. */
   risk?: "reversible" | "irreversible";
   state?: ApprovalState;
@@ -157,6 +152,7 @@ export type ApprovalCardProps = Omit<ComponentProps<"section">, "title"> & {
   onReject?: () => void;
   /** Lets people change the details before approving. */
   onEdit?: () => void;
+  editLabel?: string;
   approveLabel?: string;
   rejectLabel?: string;
   /** Said after approval, like "Sent. You can undo for 30 days." */
@@ -170,11 +166,13 @@ export function ApprovalCard({
   title,
   description,
   children,
+  facts,
   risk = "reversible",
   state = "pending",
   onApprove,
   onReject,
   onEdit,
+  editLabel = "Change",
   approveLabel = "Approve",
   rejectLabel = "Not now",
   approvedMessage = "Approved.",
@@ -187,29 +185,34 @@ export function ApprovalCard({
     <section className={cx("nv-approval", className)} data-state={state} aria-labelledby={id} {...props}>
       <div className="nv-approval__head">
         <h3 id={id}>{title}</h3>
-        {state === "pending" && <span className="nv-approval__wait">Waiting for you</span>}
+        {state === "pending" && <span className="nv-sr-only">Waiting for you</span>}
         {description && <p className="nv-approval__description">{description}</p>}
       </div>
-      {children && <div className="nv-approval__body">{children}</div>}
-      {risk === "irreversible" && state === "pending" && (
-        <p className="nv-approval__risk">
-          <Icon name="alert" />
-          This can’t be undone after you approve it.
-        </p>
+      {facts && facts.length > 0 && (
+        <dl className="nv-approval__facts">
+          {facts.map((f) => (
+            <div key={f.label}>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
       )}
+      {children && <div className="nv-approval__body">{children}</div>}
+      {risk === "irreversible" && state === "pending" && <p className="nv-approval__risk">You can’t undo this after you approve it.</p>}
       {state === "pending" ? (
         <div className="nv-approval__actions">
           <Button variant="primary" onClick={onApprove}>
             {approveLabel}
           </Button>
-          {onEdit && <Button onClick={onEdit}>Edit first</Button>}
+          {onEdit && <Button onClick={onEdit}>{editLabel}</Button>}
           <Button variant="ghost" onClick={onReject}>
             {rejectLabel}
           </Button>
         </div>
       ) : (
         <p className="nv-approval__result" role="status">
-          <Icon name={state === "approved" ? "check-circle" : "close"} />
+          <Icon name={state === "approved" ? "check" : "minus"} />
           {state === "approved" ? approvedMessage : rejectedMessage}
         </p>
       )}
@@ -264,7 +267,6 @@ export function PromptSuggestions({
         <ul className="nv-prompts__limits" aria-label="What it can’t do">
           {limits.map((l) => (
             <li key={l}>
-              <Icon name="info" />
               {l}
             </li>
           ))}

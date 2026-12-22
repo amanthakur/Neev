@@ -5,7 +5,7 @@ export type AiRulePanelProps = Omit<ComponentProps<"article">, "title"> & {
     tone: AiRuleTone;
     title: ReactNode;
     description: ReactNode;
-    /** @deprecated Each rule has its own printed block now. */
+    /** @deprecated The panels have no icon now. */
     icon?: IconName;
     /** A small live example of the rule. */
     children?: ReactNode;

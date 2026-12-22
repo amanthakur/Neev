@@ -1,18 +1,14 @@
 /* Layout for the support example, built only from Neev tokens. */
 .sup__hero {
   display: grid;
-  justify-items: center;
-  gap: var(--nv-space-m);
-  padding: var(--nv-space-xl, 2rem) var(--nv-space-l);
-  border-radius: var(--nv-radius-xl);
-  background: var(--nv-surface);
-  box-shadow: var(--nv-shadow-xs);
-  text-align: center;
+  justify-items: start;
+  gap: var(--nv-space-l);
 }
 .sup__hero h2 {
   margin: 0;
   color: var(--nv-ink);
-  font: 600 var(--nv-text-2xl)/1.2 var(--nv-font-sans);
+  font: var(--nv-font-heading-xl);
+  letter-spacing: -0.032em;
 }
 .sup__hero .nv-search {
   width: min(100%, 36rem);
@@ -43,7 +39,7 @@
 .sup__answer-head h2 {
   margin: 0;
   color: var(--nv-ink);
-  font: 600 var(--nv-text-lg)/1.3 var(--nv-font-sans);
+  font: 550 var(--nv-text-lg)/1.3 var(--nv-font-sans);
 }
 .sup__helped {
   display: flex;
@@ -61,7 +57,7 @@
 }
 .sup__topics {
   display: grid;
-  gap: var(--nv-space-m);
+  gap: 0.5rem 2rem;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
   margin: 0;
   padding: 0;
@@ -72,34 +68,34 @@
   height: 100%;
   box-sizing: border-box;
   align-content: start;
-  gap: var(--nv-space-xs);
-  padding: var(--nv-space-l);
-  border: 1px solid var(--nv-card-line);
-  border-radius: var(--nv-radius-lg);
-  background: var(--nv-surface);
-  color: var(--nv-ink-2);
+  gap: 0.125rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--nv-line);
+  color: var(--nv-ink-3);
   text-decoration: none;
-  box-shadow: var(--nv-shadow-xs);
 }
-.sup__topics a:hover {
-  border-color: var(--nv-line-strong);
-  box-shadow: var(--nv-shadow-xs);
+.sup__topics a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .sup__topics a:focus-visible {
   outline: var(--nv-border-thick) solid var(--nv-accent);
   outline-offset: 2px;
 }
-.sup__topics .nv-featured-icon {
-  margin-bottom: var(--nv-space-xs);
+.sup__topics .nv-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: var(--nv-ink-2);
 }
 .sup__topics strong {
   color: var(--nv-ink);
-  font-weight: 600;
+  font-weight: 500;
 }
 .sup__contact h2 {
   margin: 0;
   color: var(--nv-ink);
-  font: 600 var(--nv-text-lg)/1.3 var(--nv-font-sans);
+  font: 550 var(--nv-text-lg)/1.3 var(--nv-font-sans);
 }
 .sup__contact h2:focus {
   outline: none;

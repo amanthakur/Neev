@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { curve } from "../lib/curve.ts";
 import { cx } from "../lib/cx.ts";
 import { useIsoLayoutEffect } from "../lib/hooks.ts";
 
@@ -26,6 +27,8 @@ type Common<T extends Datum> = {
   description?: string;
   /** Hide the title and description visually when a card header already shows them. */
   hideCaption?: boolean;
+  /** Hide the legend when the page already names the lines. */
+  hideLegend?: boolean;
   /** Formats values on the axis, in the tooltip and in the data table. */
   format?: (value: number) => string;
   /** Shorter format for axis labels. Defaults to `format`. */
@@ -35,6 +38,7 @@ type Common<T extends Datum> = {
 };
 
 const colorOf = (s: Series, i: number) => s.color ?? `var(--nv-chart-${(i % 5) + 1})`;
+const has = (v: unknown) => typeof v === "number" && Number.isFinite(v);
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : 0);
 
 function useWidth() {
@@ -59,6 +63,7 @@ function ChartFrame<T extends Datum>({
   title,
   description,
   hideCaption,
+  hideLegend,
   format = (v) => v.toLocaleString(),
   height,
   className,
@@ -75,7 +80,7 @@ function ChartFrame<T extends Datum>({
   const [ref, width] = useWidth();
   const drawn = width > 0 ? children(width) : null;
   const point = active !== null ? data[active] : undefined;
-  const reading = point ? `${String(point[x])}: ${series.map((s) => `${s.label} ${format(num(point[s.key]))}`).join(", ")}` : "";
+  const reading = point ? `${String(point[x])}: ${series.filter((s) => has(point[s.key])).map((s) => `${s.label} ${format(num(point[s.key]))}`).join(", ")}` : "";
 
   const onKeyDown = (e: KeyboardEvent) => {
     const last = data.length - 1;
@@ -99,6 +104,16 @@ function ChartFrame<T extends Datum>({
           </span>
         )}
       </figcaption>
+      {series.length > 1 && !hideLegend && (
+        <ul className="nv-chart__legend" aria-hidden="true">
+          {series.map((s, i) => (
+            <li key={s.key}>
+              <i style={{ background: colorOf(s, i) }} data-dashed={s.dashed || undefined} />
+              {s.label}
+            </li>
+          ))}
+        </ul>
+      )}
       <div
         ref={ref}
         className="nv-chart__plot"
@@ -113,29 +128,21 @@ function ChartFrame<T extends Datum>({
         {point && drawn && (
           <div className="nv-chart__tip" aria-hidden="true" style={{ left: drawn.tipX, top: drawn.tipY }} data-flip={drawn.tipX > width * 0.6 || undefined}>
             <p className="nv-chart__tip-title">{String(point[x])}</p>
-            {series.map((s, i) => (
-              <p key={s.key} className="nv-chart__tip-row">
-                <i style={{ background: colorOf(s, i) }} />
-                <span>{s.label}</span>
-                <b>{format(num(point[s.key]))}</b>
-              </p>
-            ))}
+            {series.map((s, i) =>
+              has(point[s.key]) ? (
+                <p key={s.key} className="nv-chart__tip-row">
+                  <i style={{ background: colorOf(s, i) }} />
+                  <span>{s.label}</span>
+                  <b>{format(num(point[s.key]))}</b>
+                </p>
+              ) : null,
+            )}
           </div>
         )}
         <p className="nv-sr-only" aria-live="polite">
           {reading}
         </p>
       </div>
-      {series.length > 1 && (
-        <ul className="nv-chart__legend" aria-hidden="true">
-          {series.map((s, i) => (
-            <li key={s.key}>
-              <i style={{ background: colorOf(s, i) }} data-dashed={s.dashed || undefined} />
-              {s.label}
-            </li>
-          ))}
-        </ul>
-      )}
       <table className="nv-sr-only">
         <caption>{title}</caption>
         <thead>
@@ -153,7 +160,7 @@ function ChartFrame<T extends Datum>({
             <tr key={i}>
               <th scope="row">{String(d[x])}</th>
               {series.map((s) => (
-                <td key={s.key}>{format(num(d[s.key]))}</td>
+                <td key={s.key}>{has(d[s.key]) ? format(num(d[s.key])) : "No data"}</td>
               ))}
             </tr>
           ))}
@@ -180,21 +187,27 @@ function yAxis(max: number, target: number, fmt: (v: number) => string) {
 export type LineChartProps<T extends Datum> = Common<T> & {
   /** Fill the area under the first series. */
   area?: boolean;
+  /** Leave out the numbers beside the lines. For a chart whose headline already says the value. */
+  hideAxis?: boolean;
+  /** Marks along the x axis. Without it, as many as fit. */
+  ticks?: string[];
 };
 
 /** Values over time. Hover, tap or use the arrow keys to read each point. */
 export function LineChart<T extends Datum>(props: LineChartProps<T>) {
-  const { data, series, area = false, format = (v: number) => v.toLocaleString(), formatAxis, height = 260 } = props;
+  const { data, series, area = false, hideAxis = false, ticks, format = (v: number) => v.toLocaleString(), formatAxis, height = 260 } = props;
   const [active, setActive] = useState<number | null>(null);
   const gradient = useId();
   const axisFmt = formatAxis ?? format;
   const max = Math.max(0, ...data.flatMap((d) => series.map((s) => num(d[s.key]))));
-  const { top, values, left } = yAxis(max, 4, axisFmt);
+  const axis = yAxis(max, 4, axisFmt);
+  const { top, values } = axis;
+  const left = hideAxis ? 0 : axis.left;
 
   return (
     <ChartFrame {...props} format={format} height={height} active={active} setActive={setActive}>
       {(width) => {
-        const w = Math.max(1, width - left - PAD.right);
+        const w = Math.max(1, width - left - (hideAxis ? 0 : PAD.right));
         const h = height - PAD.top - PAD.bottom;
         const X = (i: number) => left + (data.length < 2 ? w / 2 : (i / (data.length - 1)) * w);
         const Y = (v: number) => PAD.top + h - (v / top) * h;
@@ -209,7 +222,7 @@ export function LineChart<T extends Datum>(props: LineChartProps<T>) {
             {area && (
               <defs>
                 <linearGradient id={gradient} x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor={colorOf(series[0], 0)} stopOpacity="0.3" />
+                  <stop offset="0%" stopColor={colorOf(series[0], 0)} stopOpacity="0.14" />
                   <stop offset="100%" stopColor={colorOf(series[0], 0)} stopOpacity="0" />
                 </linearGradient>
               </defs>
@@ -217,32 +230,37 @@ export function LineChart<T extends Datum>(props: LineChartProps<T>) {
             {values.map((v) => (
               <g key={v} className="nv-chart__grid">
                 <line x1={left} x2={left + w} y1={Y(v)} y2={Y(v)} />
-                <text x={left - 8} y={Y(v)} dy="0.32em" textAnchor="end">
-                  {axisFmt(v)}
-                </text>
+                {!hideAxis && (
+                  <text x={left - 8} y={Y(v)} dy="0.32em" textAnchor="end">
+                    {axisFmt(v)}
+                  </text>
+                )}
               </g>
             ))}
-            {data.map((d, i) =>
-              i % every === 0 || i === data.length - 1 ? (
-                <text key={i} className="nv-chart__x" x={X(i)} y={height - 8} textAnchor="middle">
-                  {String(d[props.x])}
+            {data.map((d, i) => {
+              const last = i === data.length - 1;
+              const label = String(d[props.x]);
+              // The last label always shows, so the one just before it makes room.
+              const show = ticks ? ticks.includes(label) : (i % every === 0 && (last || data.length - 1 - i >= every)) || last;
+              return show ? (
+                <text key={i} className="nv-chart__x" x={X(i)} y={height - 6} textAnchor={hideAxis && i === 0 ? "start" : hideAxis && last ? "end" : "middle"}>
+                  {label}
                 </text>
-              ) : null,
-            )}
+              ) : null;
+            })}
             {active !== null && <line className="nv-chart__cursor" x1={X(active)} x2={X(active)} y1={PAD.top} y2={PAD.top + h} />}
-            {series.map((s, si) => {
-              const line = data.map((d, i) => `${i ? "L" : "M"}${X(i).toFixed(1)} ${Y(num(d[s.key])).toFixed(1)}`).join(" ");
+            {series.map((s, si) => ({ s, si })).reverse().map(({ s, si }) => {
+              // A missing value ends the line there: this month stops at today.
+              const at = data.map((_, i) => i).filter((i) => has(data[i][s.key]));
+              if (!at.length) return null;
+              const line = curve(at.map((i) => [X(i), Y(num(data[i][s.key]))] as const));
+              const end = at[at.length - 1];
               return (
                 <g key={s.key}>
-                  {area && si === 0 && <path d={`${line} L${X(data.length - 1)} ${Y(0)} L${X(0)} ${Y(0)} Z`} fill={`url(#${gradient})`} />}
-                  <path className="nv-chart__line" d={line} stroke={colorOf(s, si)} strokeDasharray={s.dashed ? "5 5" : undefined} />
-                  {area && si === 0 && active === null && data.length > 1 && (
-                    <>
-                      <circle cx={X(data.length - 1)} cy={Y(num(data[data.length - 1][s.key]))} r="8" fill={colorOf(s, si)} opacity="0.18" />
-                      <circle className="nv-chart__dot" cx={X(data.length - 1)} cy={Y(num(data[data.length - 1][s.key]))} r="4.5" fill={colorOf(s, si)} />
-                    </>
-                  )}
-                  {active !== null && <circle className="nv-chart__dot" cx={X(active)} cy={Y(num(data[active][s.key]))} r="4.5" fill={colorOf(s, si)} />}
+                  {area && si === 0 && <path d={`${line} L${X(end)} ${Y(0)} L${X(at[0])} ${Y(0)} Z`} fill={`url(#${gradient})`} />}
+                  <path className="nv-chart__line" data-lead={si === 0 || undefined} d={line} stroke={colorOf(s, si)} strokeDasharray={s.dashed ? "4 5" : undefined} />
+                  {area && si === 0 && active === null && at.length > 1 && <circle className="nv-chart__dot" cx={X(end)} cy={Y(num(data[end][s.key]))} r="4.5" fill={colorOf(s, si)} />}
+                  {active !== null && has(data[active][s.key]) && <circle className="nv-chart__dot" cx={X(active)} cy={Y(num(data[active][s.key]))} r="4.5" fill={colorOf(s, si)} />}
                 </g>
               );
             })}
@@ -257,27 +275,34 @@ export function LineChart<T extends Datum>(props: LineChartProps<T>) {
 export type BarChartProps<T extends Datum> = Common<T> & {
   /** vertical: bars rise from the bottom. horizontal: bars grow to the right, good for long names. */
   layout?: "vertical" | "horizontal";
+  /** The label of the bar that matters, like this month. It keeps the colour and the others go grey. */
+  highlight?: string;
 };
 
 /** Compare amounts across categories. Hover, tap or use the arrow keys to read each bar. */
 export function BarChart<T extends Datum>(props: BarChartProps<T>) {
-  const { data, series, layout = "vertical", format = (v: number) => v.toLocaleString(), formatAxis, height = 260 } = props;
+  const { data, series, layout = "vertical", highlight, format = (v: number) => v.toLocaleString(), formatAxis, height = 260 } = props;
   const [active, setActive] = useState<number | null>(null);
   const axisFmt = formatAxis ?? format;
   const max = Math.max(0, ...data.flatMap((d) => series.map((s) => num(d[s.key]))));
   const { top, values, left: yLeft } = yAxis(max, 4, axisFmt);
   const n = data.length;
+  const fillOf = (d: T, s: Series, si: number) => (highlight !== undefined && String(d[props.x]) !== highlight ? "var(--nv-chart-rest)" : colorOf(s, si));
 
   return (
     <ChartFrame {...props} format={format} height={height} active={active} setActive={setActive}>
       {(width) => {
         if (layout === "horizontal") {
-          const left = Math.min(width * 0.4, Math.max(...data.map((d) => String(d[props.x]).length)) * 7 + 16);
-          const w = Math.max(1, width - left - PAD.right - 8);
-          const h = height - PAD.top - PAD.bottom;
+          const left = Math.min(width * 0.4, Math.max(...data.map((d) => String(d[props.x]).length)) * 7.4 + 16);
+          // One series says its value at the end of each bar, so it needs no scale.
+          const single = series.length === 1;
+          const room = single ? Math.max(...data.map((d) => format(num(d[series[0].key])).length)) * 7.4 + 12 : PAD.right + 8;
+          const w = Math.max(1, width - left - room);
+          const h = single ? height : height - PAD.top - PAD.bottom;
+          const padTop = single ? 0 : PAD.top;
           const band = h / n;
-          const bar = Math.max(3, Math.min(28, (band * 0.6) / series.length));
-          const V = (v: number) => (v / top) * w;
+          const bar = Math.max(3, Math.min(single ? 10 : 24, (band * 0.6) / series.length));
+          const V = (v: number) => (v / (single ? Math.max(max, 1) : top)) * w;
           const svg = (
             <svg
               width={width}
@@ -285,35 +310,40 @@ export function BarChart<T extends Datum>(props: BarChartProps<T>) {
               aria-hidden="true"
               onPointerMove={(e) => {
                 const r = e.currentTarget.getBoundingClientRect();
-                setActive(Math.max(0, Math.min(n - 1, Math.floor((e.clientY - r.top - PAD.top) / band))));
+                setActive(Math.max(0, Math.min(n - 1, Math.floor((e.clientY - r.top - padTop) / band))));
               }}
               onPointerLeave={() => setActive(null)}
             >
-              {values.map((v) => (
+              {!single && values.map((v) => (
                 <g key={v} className="nv-chart__grid">
-                  <line x1={left + V(v)} x2={left + V(v)} y1={PAD.top} y2={PAD.top + h} />
+                  <line x1={left + V(v)} x2={left + V(v)} y1={padTop} y2={padTop + h} />
                   <text x={left + V(v)} y={height - 8} textAnchor="middle">
                     {axisFmt(v)}
                   </text>
                 </g>
               ))}
               {data.map((d, i) => {
-                const y0 = PAD.top + i * band + (band - bar * series.length) / 2;
+                const y0 = padTop + i * band + (band - bar * series.length) / 2;
                 return (
                   <g key={i} data-active={active === i || undefined} className="nv-chart__band">
-                    <rect className="nv-chart__hover" x={left - 4} y={PAD.top + i * band} width={w + 8} height={band} />
-                    <text className="nv-chart__x" x={left - 8} y={PAD.top + i * band + band / 2} dy="0.32em" textAnchor="end">
+                    <rect className="nv-chart__hover" x={left - 4} y={padTop + i * band} width={w + 8} height={band} />
+                    <text className="nv-chart__name" x={0} y={padTop + i * band + band / 2} dy="0.32em">
                       {String(d[props.x])}
                     </text>
                     {series.map((s, si) => (
-                      <rect key={s.key} className="nv-chart__bar" x={left} y={y0 + si * bar} width={Math.max(0, V(num(d[s.key])))} height={Math.max(1, bar - 2)} rx={Math.max(0, Math.min(6, bar / 2))} fill={colorOf(s, si)} />
+                      <rect key={s.key} className="nv-chart__bar" x={left} y={y0 + si * bar} width={Math.max(0, V(num(d[s.key])))} height={Math.max(1, single ? bar : bar - 2)} rx={Math.max(0, Math.min(5, bar / 2))} fill={fillOf(d, s, si)} />
                     ))}
+                    {single && (
+                      <text className="nv-chart__value" x={width} y={padTop + i * band + band / 2} dy="0.32em" textAnchor="end">
+                        {format(num(d[series[0].key]))}
+                      </text>
+                    )}
                   </g>
                 );
               })}
             </svg>
           );
-          return { svg, tipX: active !== null ? left + V(num(data[active][series[0].key])) + 8 : 0, tipY: active !== null ? PAD.top + active * band : 0 };
+          return { svg, tipX: active !== null ? left + V(num(data[active][series[0].key])) + 8 : 0, tipY: active !== null ? padTop + active * band : 0 };
         }
 
         const left = yLeft;
@@ -349,7 +379,7 @@ export function BarChart<T extends Datum>(props: BarChartProps<T>) {
                   <rect className="nv-chart__hover" x={left + i * band} y={PAD.top} width={band} height={h} />
                   {series.map((s, si) => {
                     const v = num(d[s.key]);
-                    return <rect key={s.key} className="nv-chart__bar" x={x0 + si * bar + 1} y={Y(v)} width={Math.max(1, bar - 2)} height={Math.max(0, Y(0) - Y(v))} rx={Math.max(0, Math.min(6, bar / 3))} fill={colorOf(s, si)} />;
+                    return <rect key={s.key} className="nv-chart__bar" x={x0 + si * bar + 1} y={Y(v)} width={Math.max(1, bar - 2)} height={Math.max(0, Y(0) - Y(v))} rx={Math.max(0, Math.min(5, bar / 3))} fill={fillOf(d, s, si)} />;
                   })}
                   {(i % every === 0 || i === n - 1) && (
                     <text className="nv-chart__x" x={left + i * band + band / 2} y={height - 8} textAnchor="middle">

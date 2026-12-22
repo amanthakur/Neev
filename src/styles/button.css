@@ -13,7 +13,7 @@
   box-shadow: var(--nv-shadow-button);
   color: var(--nv-ink);
   --nv-link-ink: var(--nv-ink);
-  font: 600 var(--nv-c-text)/1 var(--nv-font-sans);
+  font: 500 var(--nv-c-text)/1 var(--nv-font-sans);
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
@@ -30,7 +30,7 @@
 .nv-button .nv-icon {
   width: var(--nv-c-icon);
   height: var(--nv-c-icon);
-  stroke-width: 2;
+  stroke-width: 1.7;
 }
 .nv-button:active:not(:disabled) {
   transform: scale(0.97);
@@ -45,7 +45,7 @@
 }
 
 .nv-button[data-variant="secondary"]:hover:not(:disabled) {
-  border-color: var(--nv-control-line);
+  border-color: var(--nv-field-line);
   background: var(--nv-surface-hover);
 }
 .nv-button[data-variant="primary"] {

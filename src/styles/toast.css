@@ -57,7 +57,7 @@
 .nv-toast__title {
   margin: 0;
   font-size: var(--nv-text-md);
-  font-weight: 600;
+  font-weight: 550;
   line-height: 1.4;
 }
 .nv-toast__description {
@@ -74,7 +74,7 @@
   border-radius: var(--nv-radius-md);
   background: var(--nv-fill);
   color: var(--nv-fill-ink);
-  font: 600 var(--nv-text-sm)/1 var(--nv-font-sans);
+  font: 550 var(--nv-text-sm)/1 var(--nv-font-sans);
   cursor: pointer;
 }
 .nv-toast__close {

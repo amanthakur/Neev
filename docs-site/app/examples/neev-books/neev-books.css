@@ -1,170 +1,74 @@
-/* Neev Books: the form on the left, a teal panel on the right that shows the app at work.
-   Teal comes from the palette and is mixed into the surface, so it follows the theme. */
-.nb {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: var(--nv-space-s);
-  min-height: 100dvh;
-  padding: var(--nv-space-s);
-  box-sizing: border-box;
-  background: var(--nv-surface);
-}
-.nb__form {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  gap: var(--nv-space-xl);
-  padding: var(--nv-space-l) var(--nv-space-xl);
-}
-.nb__brand {
-  display: flex;
-  align-items: center;
-  gap: var(--nv-space-s);
-  color: var(--nv-ink);
-  font: var(--nv-font-heading-sm);
-}
-.nb__theme {
-  margin-left: auto;
-}
+/* The invoice, and the one teal mark. */
 .nb-mark {
   display: inline-grid;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 1.75rem;
+  height: 1.75rem;
   place-items: center;
-  border-radius: var(--nv-radius-lg);
+  border-radius: 28%;
   background: var(--nv-teal-700);
   color: #fff;
 }
-.nb__main {
-  display: grid;
-  align-content: center;
-  justify-items: start;
-  padding-left: clamp(0rem, 6vw, 5rem);
+.nb-mark .nv-icon {
+  width: 1rem;
+  height: 1rem;
 }
-.nb__panel {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  justify-items: center;
-  gap: var(--nv-space-2xl);
-  padding: var(--nv-space-2xl) var(--nv-space-xl);
-  border-radius: var(--nv-radius-2xl);
-  background:
-    color-mix(in oklab, var(--nv-teal-500) 9%, var(--nv-surface));
+.nb {
+  gap: 1.75rem;
 }
-.nb__stats {
+.nb > header {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--nv-space-s);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.nb__stats li {
-  display: flex;
-  align-items: center;
-  gap: var(--nv-space-s);
-  padding: var(--nv-space-xs) var(--nv-space-m) var(--nv-space-xs) var(--nv-space-xs);
-  border-radius: var(--nv-radius-lg);
-  background: var(--nv-surface);
-  box-shadow: var(--nv-e1);
-  color: var(--nv-ink-2);
-  font-size: var(--nv-text-md);
-}
-.nb__stats strong {
-  color: var(--nv-ink);
-}
-.nb__stat-icon {
-  display: grid;
-  width: 2rem;
-  height: 2rem;
-  place-items: center;
-  border-radius: var(--nv-radius-md);
-  background: color-mix(in oklab, var(--nv-teal-500) 16%, var(--nv-surface));
-  color: var(--nv-ink);
-}
-.nb__invoice {
-  display: grid;
-  align-self: center;
-  gap: var(--nv-space-m);
-  width: min(100%, 22rem);
-  margin: 0;
-  padding: var(--nv-space-l);
-  border-radius: var(--nv-radius-xl);
-  background: var(--nv-surface);
-  box-shadow: var(--nv-e3);
-  rotate: -1.5deg;
-}
-.nb__invoice-head {
-  display: flex;
+  max-width: min(26rem, calc(50vw - 11rem));
   align-items: start;
   justify-content: space-between;
-  gap: var(--nv-space-s);
+  gap: 1rem;
 }
-.nb__invoice p {
-  margin: 0;
+.nb > header p {
+  color: var(--nv-ink-3);
 }
-.nb__client {
-  color: var(--nv-ink);
-  font: var(--nv-font-heading-sm);
+.nb .nb__sum {
+  font: var(--nv-font-metric-xl);
+  letter-spacing: -0.045em;
 }
-.nb__muted {
-  color: var(--nv-ink-2);
-  font-size: var(--nv-text-sm);
-}
-.nb__invoice dl {
-  display: grid;
-  gap: var(--nv-space-xs);
-  margin: 0;
-}
-.nb__invoice dl > div {
-  display: flex;
-  justify-content: space-between;
-  color: var(--nv-ink-2);
-}
-.nb__invoice dd {
-  margin: 0;
-  color: var(--nv-ink);
+.nb table {
+  width: 100%;
+  max-width: min(26rem, calc(50vw - 11rem));
+  border-collapse: collapse;
   font-variant-numeric: tabular-nums;
 }
-.nb__total {
-  padding-top: var(--nv-space-xs);
+.nb :is(th, td) {
+  padding: 0.8125rem 0;
   border-top: 1px solid var(--nv-line);
-  font-weight: 600;
+  font-weight: 400;
+  text-align: start;
 }
-.nb__total dt {
+.nb td {
+  color: var(--nv-ink-3);
+}
+.nb td:last-child {
   color: var(--nv-ink);
+  font-weight: 500;
+  text-align: end;
 }
-.nb__journey {
+.nb ol {
   display: grid;
-  gap: var(--nv-space-s);
-  width: min(100%, 34rem);
-  padding: var(--nv-space-m) var(--nv-space-l);
-  border-radius: var(--nv-radius-xl);
-  background: var(--nv-surface);
-  box-shadow: var(--nv-e1);
-}
-.nb__journey > p {
+  max-width: min(26rem, calc(50vw - 11rem));
+  gap: 0.75rem;
   margin: 0;
-  color: var(--nv-ink-2);
-  font-size: var(--nv-text-sm);
+  padding: 1.25rem 0 0;
+  border-top: 1px solid var(--nv-line);
+  list-style: none;
 }
-@media (max-width: 960px) {
-  .nb {
-    grid-template-columns: 1fr;
-  }
-  .nb__panel {
-    display: none;
-  }
-  .nb__main {
-    justify-items: center;
-    padding-left: 0;
-  }
-  .nb__form {
-    padding: var(--nv-space-m);
-  }
+.nb li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
-@media (prefers-reduced-motion: reduce) {
-  .nb__invoice {
-    rotate: none;
-  }
+.nb li .nv-icon {
+  width: 1.0625rem;
+  height: 1.0625rem;
+  color: var(--nv-success);
+}
+.nb li time {
+  margin-left: auto;
+  color: var(--nv-ink-3);
 }

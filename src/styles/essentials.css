@@ -275,7 +275,7 @@
   border-radius: 2px;
   background: var(--nv-accent);
   color: var(--nv-accent-ink);
-  font: 700 0.5625rem / 1 var(--nv-font-sans);
+  font: 600 0.5625rem / 1 var(--nv-font-sans);
 }
 .nv-uploader__info {
   display: grid;

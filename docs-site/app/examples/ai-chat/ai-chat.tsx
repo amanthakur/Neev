@@ -9,6 +9,41 @@ const respond = createMockResponder((messages) => pick(messages[messages.length 
 
 const earlier: Conversation[] = [
   {
+    id: "restock",
+    title: "January restock",
+    updatedAt: 4,
+    messages: [
+      { id: "r1", role: "user", content: "How much indigo should I order for January?" },
+      {
+        id: "r2",
+        role: "assistant",
+        status: "done",
+        content:
+          "# Order 40 bedsheets, by 5 January\n\nIndigo dabu sold out twice this month, on the 9th and the 18th. Forty pieces cover six weeks at the current rate [1]. Bagru raises its prices by 8% on the 5th, so ordering late costs about ₹7,400 more [2].\n\n| Supplier | Per piece | Arrives | 40 pieces |\n| --- | --- | --- | --- |\n| Bagru dye house | ₹2,300 | 12 January | ₹92,000 |\n| Kesari Colours | ₹2,450 | 9 January | ₹98,000 |\n| Sanganer Prints | ₹2,520 | 20 January | ₹1,00,800 |",
+        parts: [
+          {
+            id: "p1",
+            kind: "thinking",
+            data: {
+              durationMs: 9000,
+              steps: [
+                { id: "1", title: "Counted December sales", detail: "1,204 orders, 61 of them indigo dabu bedsheets", status: "done" },
+                { id: "2", title: "Checked the shelf", detail: "4 bedsheets left", status: "done" },
+                { id: "3", title: "Compared three price lists", detail: "Bagru is the cheapest until 5 January", status: "done" },
+              ],
+            },
+          },
+        ],
+        sources: [
+          { id: "s1", title: "December orders", meta: "1,204 rows, updated today" },
+          { id: "s2", title: "Bagru price list", meta: "Page 2, “Prices from 5 January”" },
+          { id: "s3", title: "Stock count", meta: "21 December" },
+        ],
+        followUps: ["Draft the order to Bagru", "What if sales slow down?"],
+      },
+    ],
+  },
+  {
     id: "fair",
     title: "Stall plan for the January fair",
     updatedAt: 3,
@@ -54,6 +89,7 @@ export function AiChat() {
         ]}
         limits={["Answers are scripted in this example", "Type / for commands"]}
         initialConversations={earlier}
+        defaultConversation="restock"
         attachments="image/*,.pdf,.csv"
       />
     </div>

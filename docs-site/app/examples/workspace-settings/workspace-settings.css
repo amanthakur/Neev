@@ -17,7 +17,7 @@
 }
 .ws-row__label {
   color: var(--nv-ink);
-  font-weight: 600;
+  font-weight: 550;
 }
 .ws-row__label p {
   margin: 0.125rem 0 0;
@@ -36,7 +36,7 @@
 }
 .ws-event {
   display: grid;
-  font-weight: 600;
+  font-weight: 550;
   text-align: start;
 }
 .ws-event span {

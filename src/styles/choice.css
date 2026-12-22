@@ -114,7 +114,7 @@
   margin-bottom: 0.75rem;
   padding: 0;
   color: var(--nv-ink);
-  font: 600 var(--nv-text-md)/1.35 var(--nv-font-sans);
+  font: 550 var(--nv-text-md)/1.35 var(--nv-font-sans);
 }
 .nv-radio-group__options {
   display: grid;

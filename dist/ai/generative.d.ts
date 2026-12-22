@@ -48,10 +48,11 @@ export type AiSuggestionProps = {
     /** Opens the suggestion for editing before accepting. */
     onEdit?: () => void;
     acceptLabel?: string;
+    discardLabel?: string;
     /** While a new version is coming. */
     working?: boolean;
     className?: string;
 };
 /** An AI suggestion people review before it changes anything: accept it, edit it, ask for another,
  *  or discard it. Nothing changes until they choose. */
-export declare function AiSuggestion({ title, children, original, onAccept, onDiscard, onRetry, onEdit, acceptLabel, working, className }: AiSuggestionProps): import("react").JSX.Element;
+export declare function AiSuggestion({ title, children, original, onAccept, onDiscard, onRetry, onEdit, acceptLabel, discardLabel, working, className }: AiSuggestionProps): import("react").JSX.Element;

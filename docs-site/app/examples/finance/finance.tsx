@@ -1,28 +1,21 @@
 "use client";
 
-// Example finance dashboard. Every figure is made up.
-import { useState } from "react";
-import {
-  AiSuggestion,
-  AreaChart,
-  Badge,
-  Card,
-  CardBody,
-  CardHeader,
-  SankeyChart,
-  SegmentedControl,
-  StageBars,
-  StatCard,
-  Table,
-  toast,
-} from "neev";
-import { AppShell } from "../_shell/app-shell";
+// Example finance page. Every figure is made up. The period changes the chart and every figure.
+import { useState, type CSSProperties } from "react";
+import { AiSuggestion, LineChart, Lozenge, SankeyChart, SegmentedControl, StageBars, StatCard, StatRow, Table, toast } from "neev";
+import { AppShell, Section } from "../_shell/app-shell";
 import "../_shell/insights.css";
 
 const lakh = (v: number) => `₹${(v / 100_000).toLocaleString("en-IN", { maximumFractionDigits: 1 })}L`;
 const rupees = (v: number) => `₹${v.toLocaleString("en-IN")}`;
 
 const FLOW = [
+  { month: "Jan", income: 498_000, spend: 421_000 },
+  { month: "Feb", income: 476_000, spend: 430_000 },
+  { month: "Mar", income: 560_000, spend: 452_000 },
+  { month: "Apr", income: 541_000, spend: 447_000 },
+  { month: "May", income: 602_000, spend: 476_000 },
+  { month: "Jun", income: 634_000, spend: 481_000 },
   { month: "Jul", income: 612_000, spend: 488_000 },
   { month: "Aug", income: 655_000, spend: 502_000 },
   { month: "Sep", income: 701_000, spend: 530_000 },
@@ -39,78 +32,104 @@ const TRANSACTIONS = [
   { id: "5", date: "11 Dec", who: "Sutra Stores, Pune", what: "Wholesale invoice NV-W-214", amount: 96_000, status: "Overdue" },
 ];
 
+const PERIODS = { "3": "3 months", "6": "6 months", "12": "Year" } as const;
+
 export function Finance() {
-  const [range, setRange] = useState("6m");
+  const [range, setRange] = useState<keyof typeof PERIODS>("6");
   const [tip, setTip] = useState(true);
+  const flow = FLOW.slice(-Number(range));
+  const sum = (k: "income" | "spend") => flow.reduce((t, m) => t + m[k], 0);
+  const kept = sum("income") - sum("spend");
   return (
     <AppShell
       page="finance"
       title="Finance"
-      description="July to December 2026"
-      actions={<SegmentedControl size="sm" label="Period" value={range} onValueChange={setRange} options={[{ value: "3m", label: "3 months" }, { value: "6m", label: "6 months" }, { value: "1y", label: "Year" }]} />}
+      actions={<SegmentedControl size="sm" label="Period" value={range} onValueChange={(v) => setRange(v as keyof typeof PERIODS)} options={Object.entries(PERIODS).map(([value, label]) => ({ value, label }))} />}
     >
+      <section className="lead" aria-label="Income and spend">
+        <div className="lead__top">
+          <StatCard plain size="hero" label="Cash in the bank" value="₹18,42,000" note={<><b>₹1,42,800 more</b> than on 22 November</>} />
+          <ul className="lead__key" aria-hidden="true">
+            <li><i style={{ "--c": "var(--nv-chart-1)" } as CSSProperties} />Income</li>
+            <li><i style={{ "--c": "var(--nv-chart-rest)" } as CSSProperties} />Spend</li>
+          </ul>
+        </div>
+        <LineChart
+          key={range}
+          data={flow}
+          x="month"
+          series={[{ key: "income", label: "Income" }, { key: "spend", label: "Spend", color: "var(--nv-chart-rest)" }]}
+          title="Income and spend by month"
+          description="Income stayed above spend every month, with the widest gap in November."
+          hideCaption hideLegend area
+          format={rupees}
+          formatAxis={lakh}
+          height={260}
+        />
+      </section>
+
+      <StatRow aria-label={`Figures for the last ${PERIODS[range].toLowerCase()}`}>
+        <StatCard plain label="Income" value={lakh(sum("income"))} note={`${lakh(flow[flow.length - 1].income)} in December`} />
+        <StatCard plain label="Spend" value={lakh(sum("spend"))} note={`${lakh(flow[flow.length - 1].spend)} in December`} />
+        <StatCard plain label="Kept" value={lakh(kept)} note={`${Math.round((kept / sum("income")) * 100)}% of income`} />
+        <StatCard plain label="Owed to you" value="₹3.1L" note="7 invoices open" />
+      </StatRow>
+
       {tip && (
         <AiSuggestion
-          title="Neev noticed"
+          title="Sutra Stores is 7 days late on ₹96,000"
           acceptLabel="Draft a reminder"
+          discardLabel="Not now"
           onAccept={() => {
             setTip(false);
-            toast("Reminder drafted for Sutra Stores. Review it in Ask Neev before it goes.");
+            toast("Reminder drafted for Sutra Stores", { description: "Read it in Ask Neev before it goes." });
           }}
           onDiscard={() => setTip(false)}
         >
-          Sutra Stores is 7 days late on ₹96,000. They paid the last three invoices within 30 days, so a friendly reminder is likely enough.
+          They paid the last three invoices within 30 days, so a friendly note should be enough.
         </AiSuggestion>
       )}
 
-      <section className="ins__stats" aria-label="Key figures">
-        <StatCard highlight featured label="Cash in the bank" value={lakh(1_842_000)} change={8.4} changeLabel="vs November" icon="rupee" trend={[12, 13, 13.6, 15.1, 17, 18.4]} />
-        <StatCard featured label="Income in December" value={lakh(846_000)} change={-17.4} changeLabel="vs November" icon="trending-up" />
-        <StatCard featured label="Spend in December" value={lakh(611_000)} change={-13} goodWhen="down" changeLabel="vs November" icon="credit" />
-        <StatCard featured label="Owed to you" value={lakh(310_600)} change={4.1} goodWhen="down" changeLabel="vs November" icon="clock" />
-      </section>
+      <Section title="Payments">
+        <Table label="Recent transactions">
+          <thead>
+            <tr>
+              <th scope="col">Payment</th>
+              <th scope="col">Date</th>
+              <th scope="col">Status</th>
+              <th scope="col" className="ins__num">
+                Amount
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {TRANSACTIONS.map((t) => (
+              <tr key={t.id}>
+                <td>
+                  <span className="thing">
+                    <span>
+                      <strong>{t.who}</strong>
+                      <small>{t.what}</small>
+                    </span>
+                  </span>
+                </td>
+                <td>{t.date}</td>
+                <td>
+                  <Lozenge tone={t.status === "Overdue" ? "danger" : t.status === "Received" ? "success" : "neutral"}>
+                    {t.status}
+                  </Lozenge>
+                </td>
+                <td className="ins__num" data-sign={t.status === "Received" ? "in" : undefined}>
+                  {t.amount < 0 ? `−${rupees(-t.amount)}` : `+${rupees(t.amount)}`}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </Table>
+      </Section>
 
-      <div className="ins__row">
-        <Card className="ins__wide">
-          <CardHeader level={2} title="Cash flow" description="Income and spend each month." />
-          <CardBody>
-            <AreaChart
-              hideCaption
-              title="Cash flow, July to December"
-              description="Income stayed above spend every month, with the widest gap in November."
-              data={FLOW}
-              x="month"
-              stacked={false}
-              series={[
-                { key: "income", label: "Income" },
-                { key: "spend", label: "Spend" },
-              ]}
-              format={rupees}
-              formatAxis={lakh}
-            />
-          </CardBody>
-        </Card>
-        <Card>
-          <CardHeader level={2} title="Invoices" description="Wholesale, by stage." />
-          <CardBody>
-            <StageBars
-              hideCaption
-              title="Wholesale invoices by stage"
-              unit="invoices"
-              stages={[
-                { label: "Paid", value: 41, color: "var(--nv-success)" },
-                { label: "Sent", value: 12 },
-                { label: "Due this week", value: 5, color: "var(--nv-warning)" },
-                { label: "Overdue", value: 2, color: "var(--nv-danger)" },
-              ]}
-            />
-          </CardBody>
-        </Card>
-      </div>
-
-      <Card>
-        <CardHeader level={2} title="Where December’s money went" description="From each channel into the business, and out to each cost." />
-        <CardBody>
+      <div className="sec-pair sec-pair--wide">
+        <Section title="Where December’s money went">
           <SankeyChart
             hideCaption
             title="December money flow"
@@ -138,42 +157,21 @@ export function Finance() {
               { source: "studio", target: "kept", value: 235_000 },
             ]}
           />
-        </CardBody>
-      </Card>
-
-      <Card>
-        <CardHeader level={2} title="Recent transactions" />
-        <Table label="Recent transactions">
-          <thead>
-            <tr>
-              <th scope="col">Date</th>
-              <th scope="col">Who</th>
-              <th scope="col">What</th>
-              <th scope="col">Status</th>
-              <th scope="col" className="ins__num">
-                Amount
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {TRANSACTIONS.map((t) => (
-              <tr key={t.id}>
-                <td>{t.date}</td>
-                <td>{t.who}</td>
-                <td>{t.what}</td>
-                <td>
-                  <Badge size="sm" tone={t.status === "Overdue" ? "danger" : t.status === "Received" ? "success" : "neutral"} dot>
-                    {t.status}
-                  </Badge>
-                </td>
-                <td className="ins__num" data-sign={t.status === "Received" ? "in" : undefined}>
-                  {t.amount < 0 ? `−${rupees(-t.amount)}` : `+${rupees(t.amount)}`}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </Table>
-      </Card>
+        </Section>
+        <Section title="Wholesale invoices">
+            <StageBars
+              hideCaption
+              title="Wholesale invoices by stage"
+              unit="invoices"
+              stages={[
+                { label: "Paid", value: 41, color: "var(--nv-success)" },
+                { label: "Sent", value: 12 },
+                { label: "Due this week", value: 5, color: "var(--nv-warning)" },
+                { label: "Overdue", value: 2, color: "var(--nv-danger)" },
+              ]}
+            />
+        </Section>
+      </div>
     </AppShell>
   );
 }

@@ -19,6 +19,8 @@ type Common<T extends Datum> = {
     description?: string;
     /** Hide the title and description visually when a card header already shows them. */
     hideCaption?: boolean;
+    /** Hide the legend when the page already names the lines. */
+    hideLegend?: boolean;
     /** Formats values on the axis, in the tooltip and in the data table. */
     format?: (value: number) => string;
     /** Shorter format for axis labels. Defaults to `format`. */
@@ -30,7 +32,7 @@ declare const colorOf: (s: Series, i: number) => string;
 declare const num: (v: unknown) => number;
 declare function useWidth(): readonly [import("react").RefObject<HTMLDivElement | null>, number];
 /** The parts every chart shares: caption, legend, keyboard reading, tooltip and the data table. */
-declare function ChartFrame<T extends Datum>({ data, x, series, title, description, hideCaption, format, height, className, active, setActive, children, }: Common<T> & {
+declare function ChartFrame<T extends Datum>({ data, x, series, title, description, hideCaption, hideLegend, format, height, className, active, setActive, children, }: Common<T> & {
     height: number;
     active: number | null;
     setActive: (i: number | null) => void;
@@ -54,12 +56,18 @@ declare function yAxis(max: number, target: number, fmt: (v: number) => string):
 export type LineChartProps<T extends Datum> = Common<T> & {
     /** Fill the area under the first series. */
     area?: boolean;
+    /** Leave out the numbers beside the lines. For a chart whose headline already says the value. */
+    hideAxis?: boolean;
+    /** Marks along the x axis. Without it, as many as fit. */
+    ticks?: string[];
 };
 /** Values over time. Hover, tap or use the arrow keys to read each point. */
 export declare function LineChart<T extends Datum>(props: LineChartProps<T>): import("react").JSX.Element;
 export type BarChartProps<T extends Datum> = Common<T> & {
     /** vertical: bars rise from the bottom. horizontal: bars grow to the right, good for long names. */
     layout?: "vertical" | "horizontal";
+    /** The label of the bar that matters, like this month. It keeps the colour and the others go grey. */
+    highlight?: string;
 };
 /** Compare amounts across categories. Hover, tap or use the arrow keys to read each bar. */
 export declare function BarChart<T extends Datum>(props: BarChartProps<T>): import("react").JSX.Element;

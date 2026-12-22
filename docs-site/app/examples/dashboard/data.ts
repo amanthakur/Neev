@@ -46,6 +46,17 @@ export const monthly = (
   ] as const
 ).map(([month, revenue, target]) => ({ month, revenue, target }));
 
+// Revenue for each day. December stops at the 22nd, because that is today in the example. The two
+// lines add up to the headline: ₹4,82,300 so far, against ₹4,44,900 at this point in November.
+const wave = (seed: number, from: number, to: number) => (_: unknown, i: number) => from + ((to - from) * i) / 30 + Math.sin(i * 0.9 + seed) * 1500 + Math.sin(i * 2.3 + seed) * 900;
+const scaled = (days: number[], total: number) => {
+  const k = total / days.slice(0, 22).reduce((t, d) => t + d, 0);
+  return days.map((d) => Math.round((d * k) / 10) * 10);
+};
+const december = scaled(Array.from({ length: 22 }, wave(3, 14600, 35200)), 482_300);
+const november = scaled(Array.from({ length: 30 }, wave(8, 14400, 27200)), 444_900);
+export const daily = Array.from({ length: 31 }, (_, i) => ({ day: i === 0 ? "1 Dec" : i === 30 ? "31 Dec" : `${i + 1}`, december: december[i], november: november[i] }));
+
 export const byChannel = (["Website", "Marketplace", "Wholesale", "Studio store"] as Channel[]).map((channel) => ({
   channel,
   orders: orders.filter((o) => o.channel === channel).length,

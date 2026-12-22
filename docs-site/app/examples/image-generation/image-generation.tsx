@@ -6,7 +6,6 @@ import {
   Button,
   ChipGroup,
   CopyButton,
-  EmptyState,
   Label,
   NumberField,
   ProgressCircle,
@@ -29,12 +28,22 @@ const STYLES = [
   { value: "night", label: "Night market" },
 ];
 
+// Two finished batches to start with, so the page shows what it makes.
+const example = (id: number, prompt: string, style: string, shape: Shape, n: number): Batch => ({
+  id,
+  prompt,
+  style,
+  shape,
+  images: Array.from({ length: n }, (_, i) => ({ seed: id + i * 7919, progress: 1, url: toDataUrl(drawArt(id + i * 7919, style, ...SIZE[shape])) })),
+});
+const FIRST: Batch[] = [example(41, "Small flowers for a cotton bedsheet, evenly spaced", "indigo", "square", 3), example(77, "A bold border for the kantha quilt", "madder", "wide", 2)];
+
 export function ImageGeneration() {
   const [prompt, setPrompt] = useState("A repeating flower block print for a bedsheet border");
   const [style, setStyle] = useState(["indigo"]);
   const [shape, setShape] = useState<Shape>("square");
   const [count, setCount] = useState<number | null>(2);
-  const [batches, setBatches] = useState<Batch[]>([]);
+  const [batches, setBatches] = useState<Batch[]>(FIRST);
   const [used, setUsed] = useState(31);
   const [error, setError] = useState("");
   const timers = useRef<ReturnType<typeof setInterval>[]>([]);
@@ -120,10 +129,7 @@ export function ImageGeneration() {
       </form>
 
       <main className="ig__results" aria-label="Your images">
-        {batches.length === 0 ? (
-          <EmptyState print title="Your images appear here" description="Describe a picture on the left. Each one takes a few seconds; you can keep working while they’re made." />
-        ) : (
-          batches.map((b) => (
+        {batches.map((b) => (
             <section key={b.id} className="ig__batch" aria-label={b.prompt}>
               <header>
                 <p>{b.prompt}</p>
@@ -135,12 +141,11 @@ export function ImageGeneration() {
                     <li key={img.seed}>
                       <img src={img.url} alt={`${b.prompt}, version ${i + 1}, in ${STYLES.find((s) => s.value === b.style)?.label}`} />
                       <div className="ig__actions">
-                        <Button size="sm" icon="download" href={img.url} download={`neev-print-${i + 1}.svg`}>
+                        <Button size="sm" href={img.url} download={`neev-print-${i + 1}.svg`}>
                           Download
                         </Button>
                         <Button
                           size="sm"
-                          icon="refresh"
                           onClick={() => {
                             setPrompt(b.prompt);
                             setStyle([b.style]);
@@ -159,8 +164,7 @@ export function ImageGeneration() {
                 )}
               </ul>
             </section>
-          ))
-        )}
+        ))}
         <p className="ig__note">These are drawn patterns for the example, not real AI images.</p>
       </main>
     </div>

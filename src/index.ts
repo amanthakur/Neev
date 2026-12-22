@@ -43,7 +43,7 @@ export {
   type SidebarItemProps,
 } from "./components/sidebar-layout.tsx";
 export { BlockPrint, type BlockPrintProps, type BlockPrintMotif } from "./components/block-print.tsx";
-export { StatCard, type StatCardProps } from "./components/stat-card.tsx";
+export { StatCard, StatRow, type StatCardProps } from "./components/stat-card.tsx";
 export { Skeleton, EmptyState, type EmptyStateProps } from "./components/feedback.tsx";
 export { Table, DataTable, type Column, type DataTableProps, type SortState } from "./components/data-table.tsx";
 export { LineChart, BarChart, type Series, type LineChartProps, type BarChartProps } from "./components/chart.tsx";
@@ -166,6 +166,6 @@ export { PasswordInput, PasswordStrength, ResendCode, scorePassword, type Passwo
 export { Sheet, type SheetProps, type SheetDetent } from "./components/sheet.tsx";
 export { VoiceOrb, Waveform, AudioMessage, VoiceRecorder, PushToTalk, type VoiceState, type VoiceOrbProps, type WaveformProps, type AudioMessageProps, type VoiceRecorderProps, type PushToTalkProps } from "./ai/voice.tsx";
 export { formatDuration } from "./ai/duration.ts";
-export { WorkIndicator, WorkMark, type WorkIndicatorProps } from "./ai/work.tsx";
+export { StepMark, WorkIndicator, WorkMark, type WorkIndicatorProps } from "./ai/work.tsx";
 export { WritingInPlace, DocumentCanvas, ChangeReview, RunHistory, NeedsYou, type WritingInPlaceProps, type DocumentCanvasProps, type ChangeReviewProps, type ChangeState, type RunEvent, type NeedsYouItem } from "./ai/workspace.tsx";
 export { diffWords, type DiffPart } from "./ai/diff.ts";

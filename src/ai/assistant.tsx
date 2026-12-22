@@ -9,6 +9,7 @@ import { Tooltip } from "../components/tooltip.tsx";
 import { ChatComposer, ChatThread, type RenderPart, type SlashCommand } from "./chat.tsx";
 import { AiMark, PromptSuggestions, type PromptSuggestion } from "./parts.tsx";
 import type { ChatMessage, Responder } from "./types.ts";
+import { SourceList } from "./sources.tsx";
 import { useChat } from "./use-chat.ts";
 
 export type Conversation = { id: string; title: string; messages: ChatMessage[]; updatedAt: number };
@@ -33,6 +34,8 @@ export type AssistantChatProps = {
   /** Keeps conversations in this browser under this key, so they survive a reload. */
   storageKey?: string;
   initialConversations?: Conversation[];
+  /** Open this one first, instead of a new chat. */
+  defaultConversation?: string;
   disclaimer?: ReactNode;
   /** The level of the chat title. Use 2 when the assistant sits inside a page that has its own h1. */
   headingLevel?: 1 | 2;
@@ -87,6 +90,10 @@ function Thread({
   const withModel = useMemo<Responder>(() => (msgs, opts) => respond(msgs, { ...opts, model: modelRef.current }), [respond]);
   const chat = useChat({ respond: withModel, initialMessages: conversation.messages });
   const composerRef = useRef<HTMLDivElement>(null);
+  const last = chat.messages[chat.messages.length - 1];
+  const settled = chat.status === "idle" && last?.role === "assistant";
+  // On a wide screen the sources of the latest answer stand beside it.
+  const cited = [...chat.messages].reverse().find((m) => m.sources?.length && m.status !== "streaming");
   const report = useRef(onChange);
   useIsoLayoutEffect(() => {
     report.current = onChange;
@@ -99,42 +106,52 @@ function Thread({
   }, [chat.status, chat.messages.length, chat.messages[chat.messages.length - 1]?.feedback]);
 
   return (
-    <>
-      <ChatThread
-        className="nv-assistant__thread"
-        messages={chat.messages}
-        activity={chat.activity}
-        assistantName={assistantName}
-        onRetry={chat.retry}
-        onEdit={chat.edit}
-        onFeedback={chat.setFeedback}
-        renderPart={renderPart}
-        label={conversation.title}
-        empty={
-          <div className="nv-assistant__empty">
-            <h2>{greeting}</h2>
-            {start}
-            {suggestions.length > 0 && <PromptSuggestions suggestions={suggestions} limits={limits} onPick={(p) => {
-                  chat.send(p);
-                  composerRef.current?.querySelector("textarea")?.focus();
-                }} />}
-          </div>
-        }
-      />
-      <div className="nv-assistant__composer" ref={composerRef}>
-        <ChatComposer
-          onSend={chat.send}
-          busy={chat.status === "streaming"}
-          onStop={chat.stop}
-          attachments={attachments}
-          placeholder={`Message ${assistantName}`}
-          tools={tools}
-          disclaimer={disclaimer}
-          commands={commands}
-          autoFocus
+    <div className="nv-assistant__body">
+      <div className="nv-assistant__column">
+        <ChatThread
+          className="nv-assistant__thread"
+          messages={chat.messages}
+          activity={chat.activity}
+          assistantName={assistantName}
+          onRetry={chat.retry}
+          onEdit={chat.edit}
+          onFeedback={chat.setFeedback}
+          renderPart={renderPart}
+          label={conversation.title}
+          empty={
+            <div className="nv-assistant__empty">
+              <h2>{greeting}</h2>
+              {start}
+              {suggestions.length > 0 && <PromptSuggestions suggestions={suggestions} limits={limits} onPick={(p) => {
+                    chat.send(p);
+                    composerRef.current?.querySelector("textarea")?.focus();
+                  }} />}
+            </div>
+          }
         />
+        <div className="nv-assistant__composer" ref={composerRef}>
+          {settled && last.followUps && last.followUps.length > 0 && (
+            <PromptSuggestions layout="chips" label="Ask next" suggestions={last.followUps.map((prompt) => ({ prompt }))} onPick={chat.send} />
+          )}
+          <ChatComposer
+            onSend={chat.send}
+            busy={chat.status === "streaming"}
+            onStop={chat.stop}
+            attachments={attachments}
+            placeholder={`Message ${assistantName}`}
+            tools={tools}
+            disclaimer={disclaimer}
+            commands={commands}
+            autoFocus
+          />
+        </div>
       </div>
-    </>
+      {cited?.sources && (
+        <aside className="nv-assistant__rail" aria-label="Sources of the latest answer">
+          <SourceList sources={cited.sources} />
+        </aside>
+      )}
+    </div>
   );
 }
 
@@ -153,6 +170,7 @@ export function AssistantChat({
   attachments = true,
   storageKey,
   initialConversations,
+  defaultConversation,
   disclaimer = "AI can make mistakes. Check important information.",
   headingLevel = 1,
   renderPart,
@@ -161,7 +179,7 @@ export function AssistantChat({
 }: AssistantChatProps) {
   const Heading = headingLevel === 2 ? "h2" : "h1";
   const [conversations, setConversations] = useState<Conversation[]>(() => initialConversations ?? []);
-  const [activeId, setActiveId] = useState<string>(() => newId());
+  const [activeId, setActiveId] = useState<string>(() => defaultConversation ?? newId());
   const [model, setModel] = useState(defaultModel ?? models?.[0]?.id);
   const [historyOpen, setHistoryOpen] = useState(false);
   const drawer = useRef<HTMLDialogElement>(null);
@@ -191,7 +209,7 @@ export function AssistantChat({
   const save = (messages: ChatMessage[]) => {
     if (!messages.length) return;
     setConversations((all) => {
-      const next = [{ ...active, messages, title: titleOf(messages), updatedAt: Date.now() }, ...all.filter((c) => c.id !== active.id)];
+      const next = [{ ...active, messages, title: active.messages.length ? active.title : titleOf(messages), updatedAt: Date.now() }, ...all.filter((c) => c.id !== active.id)];
       if (storageKey) {
         try {
           localStorage.setItem(storageKey, JSON.stringify(next.slice(0, 50).map((c) => ({ ...c, messages: c.messages.map((m) => ({ ...m, attachments: undefined })) }))));

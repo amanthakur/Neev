@@ -5,6 +5,7 @@ import { useId, useState, type FormEvent, type ReactNode } from "react";
 import {
   Avatar,
   Badge,
+  Lozenge,
   Button,
   Checkbox,
   CopyButton,
@@ -233,9 +234,9 @@ export function Account() {
             {state.twoStep ? (
               <>
                 <p className="ac-status">
-                  <Badge tone="success" dot>
+                  <Lozenge tone="success">
                     On
-                  </Badge>
+                  </Lozenge>
                   Using an authenticator app
                 </p>
                 <div className="ac-inline">
@@ -269,9 +270,9 @@ export function Account() {
             ) : (
               <>
                 <p className="ac-status">
-                  <Badge tone="warning" dot>
+                  <Lozenge tone="warning">
                     Off
-                  </Badge>
+                  </Lozenge>
                   Only your password protects this account.
                 </p>
                 <Button size="sm" variant="primary" onClick={() => (set({ twoStep: true, codes: makeCodes() }), setShowCodes(true), toast.success("Two-step sign-in is on. Save your new recovery codes."))}>

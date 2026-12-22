@@ -33,7 +33,7 @@
 }
 .nv-sankey__label {
   fill: var(--nv-ink);
-  font: 600 var(--nv-text-sm) var(--nv-font-sans);
+  font: 550 var(--nv-text-sm) var(--nv-font-sans);
   paint-order: stroke;
   stroke: var(--nv-surface);
   stroke-width: 3px;
@@ -103,7 +103,7 @@
 .nv-radial__centre strong {
   color: var(--nv-ink);
   font: var(--nv-font-metric-md);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.022em;
 }
 .nv-radial__centre span {
   color: var(--nv-ink-2);
@@ -128,7 +128,7 @@
 .nv-radial__value {
   color: var(--nv-ink);
   font-variant-numeric: tabular-nums;
-  font-weight: 600;
+  font-weight: 550;
 }
 .nv-radial__share {
   color: var(--nv-ink-3);
@@ -148,7 +148,7 @@
 .nv-stage-bars__total strong {
   color: var(--nv-ink);
   font: var(--nv-font-metric-md);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.022em;
 }
 .nv-stage-bars__bar {
   display: flex;
@@ -181,7 +181,7 @@
 .nv-stage-bars__value {
   color: var(--nv-ink);
   font-variant-numeric: tabular-nums;
-  font-weight: 600;
+  font-weight: 550;
 }
 .nv-stage-bars__share {
   width: 3rem;

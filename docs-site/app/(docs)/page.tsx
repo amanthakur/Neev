@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { BlockPrint, Button } from "neev";
+import { Button } from "neev";
 import { CodeBlock } from "@/components/code-block";
 import { GroupStill } from "@/components/group-stills";
-import { Showcase } from "@/components/home";
+import { AiBoard, Stage } from "@/components/home";
 import { GROUPS, pages } from "@/lib/content";
 import { REPO } from "@/lib/nav";
 
@@ -15,19 +15,19 @@ import { Button, StatCard } from "neev";
 export default function Page() {
   return (
     <>
-      <StatCard highlight label="Revenue" value="₹4,82,300" change={8.4} />
-      <Button variant="primary" icon="plus">New report</Button>
+      <StatCard plain label="Revenue" value="₹4,82,300" change={8.4} />
+      <Button variant="primary">New report</Button>
     </>
   );
 }`;
 
 const EXAMPLES = [
-  { slug: "dashboard", title: "Dashboard", text: "Key numbers, charts and an orders table." },
+  { slug: "dashboard", title: "Overview", text: "One number, one chart, then the orders." },
+  { slug: "ai-chat", title: "AI chat", text: "An answer with its table, its sources and what to ask next." },
+  { slug: "sign-in", title: "Sign in", text: "One of five pages, with codes, passkeys and a reset." },
   { slug: "ai-workspace", title: "AI workspace", text: "A chat beside the document it is working on." },
-  { slug: "assistant-home", title: "Assistant home", text: "Starts with what needs a decision, not a blank box." },
-  { slug: "voice-agent", title: "Voice agent", text: "Talk, listen back and record a message." },
   { slug: "agent-runs", title: "Agent runs", text: "What the agents did, and the approvals they need." },
-  { slug: "ask-neev", title: "Sign in", text: "One of four sign-in flows, with a one-time code." },
+  { slug: "voice-agent", title: "Voice agent", text: "Talk, listen back and record a message." },
 ];
 
 const FACTS = [
@@ -41,30 +41,29 @@ export default function Home() {
   return (
     <article className="home">
       <header className="hero">
-        <div className="hero__words">
-          <p className="hero__name">
-            <span lang="hi">नीव</span> means foundation
-          </p>
-          <h1>Build on solid ground</h1>
-          <p className="lede">A React design system for dashboards and AI products. Every component is written from scratch, for light and dark.</p>
-          <div className="hero__actions">
-            <Button size="lg" href={`${BASE}/docs/installation/`} variant="primary">
-              Install Neev
-            </Button>
-            <Button size="lg" href={`${BASE}/examples/dashboard/`}>
-              See the dashboard
-            </Button>
-          </div>
+        <h1>Build on solid ground</h1>
+        <p className="lede">Neev is a React design system for dashboards and AI products. The name is Hindi for foundation.</p>
+        <div className="hero__actions">
+          <Button size="lg" href={`${BASE}/docs/installation/`} variant="primary">
+            Install Neev
+          </Button>
+          <Button size="lg" href={`${BASE}/docs/components/`}>
+            Browse components
+          </Button>
         </div>
-        <BlockPrint className="hero__print" stamp />
       </header>
 
-      <section className="home__part" aria-labelledby="showcase">
+      <Stage />
+
+      <section className="home__part" aria-labelledby="ai">
         <div className="home__head">
-          <h2 id="showcase">These are the real components</h2>
-          <p>Hover the chart, change the voice, ship the order. They all share one set of tokens, so they look right together.</p>
+          <h2 id="ai">AI that shows its work and asks first</h2>
+          <p>
+            Agents report each step, answers name their sources, and nothing is sent or bought until a person says yes. Try them; they are the real components.{" "}
+            <Link href="/docs/ai/">Designing for AI</Link>
+          </p>
         </div>
-        <Showcase />
+        <AiBoard />
       </section>
 
       <section className="home__part" aria-labelledby="components">

@@ -11,7 +11,7 @@
   align-items: center;
   gap: var(--nv-space-2xs);
   padding: 0 var(--nv-space-2xs) 0 var(--nv-space-s);
-  border: var(--nv-border-thin) solid var(--nv-control-line);
+  border: var(--nv-border-thin) solid var(--nv-field-line);
   border-radius: var(--nv-radius-md);
   background: var(--nv-surface);
   box-shadow: var(--nv-shadow-button);

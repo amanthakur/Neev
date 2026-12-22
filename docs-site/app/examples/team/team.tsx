@@ -4,12 +4,12 @@
 import { useState } from "react";
 import {
   Avatar,
-  Badge,
   Button,
   ChipGroup,
   CloseButton,
   EmptyState,
   Label,
+  Lozenge,
   RelativeTime,
   SearchField,
   SectionHeader,
@@ -95,7 +95,7 @@ export function Team() {
               {inviteError || "Press Enter after each address. New people join as Members."}
             </p>
           </div>
-          <Button type="submit" variant="primary" icon="mail">
+          <Button type="submit" variant="primary">
             Send invites
           </Button>
         </form>
@@ -103,9 +103,7 @@ export function Team() {
           <ul className="team__pending" aria-label="Waiting to join">
             {pending.map((e) => (
               <li key={e}>
-                <Badge tone="warning" dot>
-                  Invited
-                </Badge>
+                <Lozenge tone="warning">Invited</Lozenge>
                 <span>{e}</span>
                 <CloseButton label={`Cancel the invite to ${e}`} size="xs" onClick={() => setPending((p) => p.filter((x) => x !== e))} />
               </li>
@@ -115,7 +113,7 @@ export function Team() {
       </section>
 
       <section className="team__list" aria-labelledby="members-h">
-        <SectionHeader title="Members" headingLevel={2} />
+        <SectionHeader title="Members" headingLevel={2} divider={false} />
         <div className="team__filters">
           <SearchField label="Search people" placeholder="Search by name or email" value={query} onChange={setQuery} shortcut="/" />
           <ChipGroup
@@ -143,7 +141,7 @@ export function Team() {
                 <tr key={p.id}>
                   <th scope="row">
                     <span className="team__person">
-                      <Avatar name={p.name} size="sm" />
+                      <Avatar name={p.name} />
                       <span>
                         <strong>{p.name}</strong>
                         <span>{p.email}</span>
@@ -152,7 +150,7 @@ export function Team() {
                   </th>
                   <td>
                     {p.role === "Owner" ? (
-                      <Badge tone="accent">Owner</Badge>
+                      <span className="shell__muted">Owner</span>
                     ) : (
                       <Select
                         size="sm"
@@ -170,7 +168,7 @@ export function Team() {
                       </Select>
                     )}
                   </td>
-                  <td>{p.ai ? <Badge tone="success" dot>On</Badge> : <Badge dot>Off</Badge>}</td>
+                  <td><Lozenge tone={p.ai ? "success" : "neutral"}>{p.ai ? "On" : "Off"}</Lozenge></td>
                   <td>
                     <RelativeTime date={p.lastActive} switchAfterDays={14} locale="en-GB" />
                   </td>

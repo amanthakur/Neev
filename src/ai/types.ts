@@ -50,6 +50,8 @@ export type ChatMessage = {
   /** Rich blocks: tool calls, searches, answer cards. */
   parts?: MessagePart[];
   attachments?: Attachment[];
+  /** What people may want to ask next. AssistantChat shows them above the message box. */
+  followUps?: string[];
   error?: string;
   feedback?: "up" | "down";
   createdAt?: number;
@@ -65,6 +67,8 @@ export type ChatChunk =
   /** Add a step, or update one with the same id. */
   | { type: "step"; step: AgentStep }
   | { type: "sources"; sources: Source[] }
+  /** What people may want to ask next. */
+  | { type: "followUps"; followUps: string[] }
   /** Add a rich block, or update one with the same id. Its data is merged with what came before. */
   | { type: "part"; part: MessagePart }
   | { type: "error"; message: string };

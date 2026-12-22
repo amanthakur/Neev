@@ -4,7 +4,7 @@ import { useId, useMemo, type ComponentProps, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
 import { Icon } from "../lib/icons.tsx";
 import { Button } from "../components/button.tsx";
-import { WorkIndicator, WorkMark } from "./work.tsx";
+import { StepMark, WorkIndicator, WorkMark } from "./work.tsx";
 import { diffWords } from "./diff.ts";
 
 /* ---------- Writing in place ---------- */
@@ -144,8 +144,8 @@ export function ChangeReview({ before, after, state = "pending", onKeep, onUndo,
             </Button>
           )}
           {state !== "kept" && (
-            <Button size="sm" icon="check" onClick={onKeep}>
-              {state === "undone" ? "Use it again" : "Keep change"}
+            <Button size="sm" onClick={onKeep}>
+              {state === "undone" ? "Use it again" : "Keep"}
             </Button>
           )}
         </div>
@@ -179,9 +179,7 @@ export function RunHistory({ events, label = "What the agent did", className, ch
       <ol aria-label={label}>
         {events.map((e) => (
           <li key={e.id} data-status={e.status}>
-            <span className="nv-run__mark" aria-hidden="true">
-              {e.status === "running" ? <Icon name="loader" className="nv-spin" /> : <Icon name={e.status === "done" ? "check" : e.status === "failed" ? "alert" : "arch"} />}
-            </span>
+            <StepMark status={e.status === "failed" ? "error" : e.status} />
             <div className="nv-run__text">
               <p className="nv-run__title">
                 {e.title}

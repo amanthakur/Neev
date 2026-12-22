@@ -1,37 +1,152 @@
 /* The shared shell for the app examples, built only from Neev tokens. */
-.shell__logo {
-  width: 2rem;
-  height: 2rem;
-  flex: none;
-}
-.shell__studio {
-  display: grid;
-  min-width: 0;
-}
-.shell__studio strong {
+.shell__home {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  border-radius: var(--nv-radius-md);
   color: var(--nv-ink);
-  font-weight: 700;
+  text-decoration: none;
 }
-.shell__studio span {
-  color: var(--nv-ink-2);
-  font: var(--nv-font-body-sm);
+.shell__home strong {
+  font: 600 1.0625rem/1 var(--nv-font-sans);
+  letter-spacing: -0.032em;
+}
+.shell__me {
+  display: flex;
+  width: 100%;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: var(--nv-radius-md);
+  background: none;
+  color: var(--nv-ink);
+  font: 400 var(--nv-text-md)/1 var(--nv-font-sans);
+  text-align: start;
+  cursor: pointer;
+}
+.shell__me:hover {
+  background: var(--nv-hover);
+}
+.shell__account {
+  display: grid;
+  width: 16rem;
+  gap: var(--nv-space-m);
+  padding: var(--nv-space-s);
+}
+.shell__account p {
+  display: grid;
+  margin: 0;
+  padding: 0 var(--nv-space-xs);
+}
+.shell__account p strong {
+  font-weight: 500;
+}
+.shell__account p span {
+  color: var(--nv-ink-3);
+  font-size: var(--nv-text-sm);
+}
+.shell__account nav {
+  display: grid;
+}
+.shell__link {
+  padding: 0.5rem var(--nv-space-xs);
+  border-radius: var(--nv-radius-sm);
+  color: var(--nv-ink);
+  text-decoration: none;
+}
+.shell__link:hover {
+  background: var(--nv-hover);
 }
 .shell__main {
   display: grid;
   width: 100%;
   box-sizing: border-box;
-  max-width: 72rem;
+  max-width: 74rem;
+  align-content: start;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--nv-space-xl, 2rem);
-  margin: 0 auto;
-  padding: var(--nv-space-l) clamp(1rem, 3vw, 2rem) 4rem;
+  gap: 3rem;
+  padding: 0.5rem clamp(1rem, 4vw, 3.25rem) 6rem;
 }
 .shell__grid {
   display: grid;
-  gap: var(--nv-space-m);
+  gap: var(--nv-space-l);
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
 }
 .shell__muted {
   margin: 0;
   color: var(--nv-ink-2);
+}
+
+/* ---------- Sections ---------- */
+.sec {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 1.25rem;
+}
+.sec__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+.sec__head h2 {
+  margin: 0;
+  font: var(--nv-font-heading-sm);
+  letter-spacing: -0.022em;
+}
+.sec__head p {
+  margin: 0;
+  color: var(--nv-ink-3);
+}
+.sec-pair {
+  display: grid;
+  gap: 3rem clamp(2rem, 5vw, 4.5rem);
+}
+@media (min-width: 1100px) {
+  .sec-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sec-pair--wide {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  }
+}
+
+/* ---------- Products ---------- */
+.cloth {
+  display: block;
+  flex: none;
+  border-radius: 10px;
+}
+.thing {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.875rem;
+}
+.thing > span {
+  display: grid;
+  min-width: 0;
+}
+.thing strong {
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+}
+.thing small,
+.quiet {
+  color: var(--nv-ink-3);
+  font-size: var(--nv-text-sm);
+}
+.num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+@media (max-width: 600px) {
+  .hide-sm {
+    display: none;
+  }
 }

@@ -17,7 +17,7 @@ export { Tooltip } from "./components/tooltip.js";
 export { Toaster, toast } from "./components/toast.js";
 export { SidebarLayout, Sidebar, SidebarHeader, SidebarNav, SidebarGroupLabel, SidebarItem, SidebarFooter, SidebarTrigger, SidebarInset, TopBar, TopBarTitle, TopBarActions, useSidebar, } from "./components/sidebar-layout.js";
 export { BlockPrint } from "./components/block-print.js";
-export { StatCard } from "./components/stat-card.js";
+export { StatCard, StatRow } from "./components/stat-card.js";
 export { Skeleton, EmptyState } from "./components/feedback.js";
 export { Table, DataTable } from "./components/data-table.js";
 export { LineChart, BarChart } from "./components/chart.js";
@@ -83,6 +83,6 @@ export { PasswordInput, PasswordStrength, ResendCode, scorePassword } from "./co
 export { Sheet } from "./components/sheet.js";
 export { VoiceOrb, Waveform, AudioMessage, VoiceRecorder, PushToTalk } from "./ai/voice.js";
 export { formatDuration } from "./ai/duration.js";
-export { WorkIndicator, WorkMark } from "./ai/work.js";
+export { StepMark, WorkIndicator, WorkMark } from "./ai/work.js";
 export { WritingInPlace, DocumentCanvas, ChangeReview, RunHistory, NeedsYou } from "./ai/workspace.js";
 export { diffWords } from "./ai/diff.js";

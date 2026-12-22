@@ -107,6 +107,7 @@ export type AiSuggestionProps = {
   /** Opens the suggestion for editing before accepting. */
   onEdit?: () => void;
   acceptLabel?: string;
+  discardLabel?: string;
   /** While a new version is coming. */
   working?: boolean;
   className?: string;
@@ -114,7 +115,7 @@ export type AiSuggestionProps = {
 
 /** An AI suggestion people review before it changes anything: accept it, edit it, ask for another,
  *  or discard it. Nothing changes until they choose. */
-export function AiSuggestion({ title, children, original, onAccept, onDiscard, onRetry, onEdit, acceptLabel = "Use this", working, className }: AiSuggestionProps) {
+export function AiSuggestion({ title, children, original, onAccept, onDiscard, onRetry, onEdit, acceptLabel = "Use this", discardLabel = "Discard", working, className }: AiSuggestionProps) {
   return (
     <section className={cx("nv-ai-suggestion", className)} aria-label={typeof title === "string" ? title : "AI suggestion"} aria-busy={working || undefined}>
       <GeneratingBorder active={!!working} radius="lg">
@@ -131,21 +132,21 @@ export function AiSuggestion({ title, children, original, onAccept, onDiscard, o
           )}
           <div className="nv-ai-suggestion__body">{children}</div>
           <div className="nv-ai-suggestion__actions">
-            <Button size="sm" variant="primary" icon="check" onClick={onAccept} disabled={working}>
+            <Button size="sm" variant="primary" onClick={onAccept} disabled={working}>
               {acceptLabel}
             </Button>
             {onEdit && (
-              <Button size="sm" icon="pen" onClick={onEdit} disabled={working}>
+              <Button size="sm" onClick={onEdit} disabled={working}>
                 Edit
               </Button>
             )}
             {onRetry && (
-              <Button size="sm" variant="ghost" icon="refresh" onClick={onRetry} disabled={working}>
+              <Button size="sm" variant="ghost" onClick={onRetry} disabled={working}>
                 Try another
               </Button>
             )}
             <Button size="sm" variant="ghost" onClick={onDiscard}>
-              Discard
+              {discardLabel}
             </Button>
           </div>
         </div>

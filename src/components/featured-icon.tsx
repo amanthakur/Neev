@@ -17,7 +17,7 @@ export type FeaturedIconProps = {
 
 /** An icon set in a shape, to anchor a dialog, an empty state, a metric or a step. It gives the
  *  eye a starting point; the words beside it carry the meaning. */
-export function FeaturedIcon({ icon, appearance = "light", tone = "accent", size = "md", label, className }: FeaturedIconProps) {
+export function FeaturedIcon({ icon, appearance = "light", tone = "neutral", size = "md", label, className }: FeaturedIconProps) {
   return (
     <span
       className={cx("nv-featured-icon", className)}

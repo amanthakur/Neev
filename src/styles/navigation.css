@@ -252,7 +252,7 @@
   margin: 0;
   color: var(--nv-ink);
   font: var(--nv-font-heading-lg);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.022em;
   text-wrap: balance;
 }
 .nv-page-header__title[data-truncate] {

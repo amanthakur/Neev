@@ -18,6 +18,8 @@ export type MockReply = {
   status?: string[];
   steps?: Omit<AgentStep, "status">[];
   sources?: Source[];
+  /** What people may want to ask next. */
+  followUps?: string[];
   /** Chunks to play before the answer text, with pauses: rich parts, status lines, steps.
    *  `{ wait: 600 }` pauses for that many milliseconds. */
   script?: (ChatChunk | { wait: number })[];
@@ -51,6 +53,7 @@ export function createMockResponder(
       }
     }
     if (r.sources) yield { type: "sources", sources: r.sources };
+    if (r.followUps) yield { type: "followUps", followUps: r.followUps };
     for (const word of r.text.split(/(?<=\s)/)) {
       yield word;
       await wait(speed, signal);

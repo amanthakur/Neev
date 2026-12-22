@@ -55,7 +55,7 @@ export function WebSearch({ queries, results, status, defaultOpen, className }: 
             ))}
           </span>
         )}
-        <Icon name="chevron-down" className="nv-websearch__chev" />
+        <Icon name="chevron-right" className="nv-websearch__chev" />
       </button>
       {isOpen && (
         <div id={id} className="nv-websearch__body">

@@ -3,22 +3,16 @@
 // Example billing page. Plans, usage and invoices are made up.
 import { useState } from "react";
 import {
-  Badge,
   Button,
-  Card,
-  CardBody,
-  CardHeader,
-  FeaturedIcon,
   Icon,
-  Meter,
-  SectionHeader,
+  Lozenge,
   SegmentedControl,
   Table,
   UsageLimit,
   toast,
   useConfirm,
 } from "neev";
-import { AppShell } from "../_shell/app-shell";
+import { AppShell, Section } from "../_shell/app-shell";
 import "./billing.css";
 
 const PLANS = [
@@ -61,63 +55,48 @@ export function Billing() {
   return (
     <AppShell page="billing" title="Billing" description="Plan, usage and invoices">
       <section className="bill__summary" aria-label="Current plan">
-        <Card>
-          <CardBody className="bill__plan">
-            <FeaturedIcon icon="credit" appearance="light" />
-            <div>
-              <p className="bill__label">Current plan</p>
-              <p className="bill__name">
-                {current.name} <Badge tone="accent">{period === "yearly" ? "Yearly" : "Monthly"}</Badge>
-              </p>
-              <p className="shell__muted">
-                {current.monthly ? `${rupees(price(current.monthly))} ${period === "yearly" ? "a year" : "a month"}. Next bill on 1 January 2027.` : "Free. No card needed."}
-              </p>
-            </div>
-          </CardBody>
-        </Card>
-        <Card>
-          <CardBody className="bill__card">
-            <Icon name="credit" />
-            <div>
-              <p className="bill__label">Paid with</p>
-              <p className="bill__name">Card ending 4821</p>
-              <p className="shell__muted">Expires 08/2028. This is a made-up card.</p>
-            </div>
-            <Button size="sm" onClick={() => toast("In a real app this opens your payment provider’s page.")}>
-              Change
+        <div>
+          <p className="bill__label">Your plan</p>
+          <p className="bill__name">{current.name}</p>
+          <p className="shell__muted">
+            {current.monthly ? `${rupees(price(current.monthly))} ${period === "yearly" ? "a year" : "a month"}. Next bill on 1 January.` : "Free. No card needed."}
+          </p>
+        </div>
+        <div>
+          <p className="bill__label">Paid with</p>
+          <p className="bill__name">Card ending 4821</p>
+          <p className="shell__muted">
+            Expires 08/2028.{" "}
+            <Button variant="link" onClick={() => toast("In a real app this opens your payment provider’s page.")}>
+              Change card
             </Button>
-          </CardBody>
-        </Card>
-      </section>
-
-      <section aria-labelledby="usage-h" className="bill__section">
-        <SectionHeader title="Usage this month" description="Resets on 1 January." headingLevel={2} />
-        <div className="shell__grid">
-          <UsageLimit label="AI messages today" used={412} limit={500} resets="at midnight" action={<Button size="xs">Get more</Button>} />
-          <UsageLimit label="Image credits" used={40} limit={40} resets="on 1 January" action={<Button size="xs" onClick={() => choose("workshop")}>Upgrade</Button>} />
-          <Card>
-            <CardBody className="bill__meters">
-              <Meter label="Seats" value={4} max={5} high={4} goodWhen="low" valueText="4 of 5" />
-              <Meter label="Files" value={18.4} max={50} high={40} goodWhen="low" valueText="18.4 of 50 GB" />
-            </CardBody>
-          </Card>
+          </p>
         </div>
       </section>
 
-      <section className="bill__section" aria-labelledby="plans-h">
-        <SectionHeader
-          title="Plans"
-          description="Paying yearly gives you two months free."
-          headingLevel={2}
-          actions={<SegmentedControl label="Billing period" size="sm" value={period} onValueChange={setPeriod} options={[{ value: "monthly", label: "Monthly" }, { value: "yearly", label: "Yearly" }]} />}
-        />
+      <Section title="Usage this month" description="Resets on 1 January">
+        <div className="bill__usage">
+          <UsageLimit appearance="inline" label="AI messages today" used={412} limit={500} resets="at midnight" />
+          <UsageLimit appearance="inline" label="Image credits" used={31} limit={40} resets="on 1 January" />
+          <UsageLimit appearance="inline" label="Seats" used={4} limit={5} />
+          <UsageLimit appearance="inline" label="Files, GB" used={18.4} limit={50} />
+        </div>
+      </Section>
+
+      <Section
+        title="Plans"
+        description="Paying yearly gives you two months free"
+        action={<SegmentedControl label="Billing period" size="sm" value={period} onValueChange={setPeriod} options={[{ value: "monthly", label: "Monthly" }, { value: "yearly", label: "Yearly" }]} />}
+      >
         <div className="bill__plans">
           {PLANS.map((p) => {
             const isCurrent = p.id === plan;
             return (
-              <Card key={p.id} className="bill__option" data-current={isCurrent || undefined}>
-                <CardHeader title={p.name} description={p.blurb} action={isCurrent ? <Badge tone="success" dot>Current</Badge> : undefined} />
-                <CardBody className="bill__option-body">
+              <div key={p.id} className="bill__option" data-current={isCurrent || undefined}>
+                <header>
+                  <h3>{p.name}</h3>
+                  <p>{p.blurb}</p>
+                </header>
                   <p className="bill__price">
                     {p.monthly ? rupees(price(p.monthly)) : "Free"}
                     {p.monthly > 0 && <span> {period === "yearly" ? "a year" : "a month"}</span>}
@@ -130,18 +109,16 @@ export function Billing() {
                       </li>
                     ))}
                   </ul>
-                  <Button variant={isCurrent ? "secondary" : "primary"} disabled={isCurrent} onClick={() => choose(p.id)}>
+                  <Button variant={p.id === "workshop" && !isCurrent ? "primary" : "secondary"} disabled={isCurrent} onClick={() => choose(p.id)}>
                     {isCurrent ? "Your plan" : `Switch to ${p.name}`}
                   </Button>
-                </CardBody>
-              </Card>
+              </div>
             );
           })}
         </div>
-      </section>
+      </Section>
 
-      <section className="bill__section" aria-labelledby="inv-h">
-        <SectionHeader title="Invoices" headingLevel={2} />
+      <Section title="Invoices">
         <Table label="Invoices">
           <thead>
             <tr>
@@ -163,9 +140,7 @@ export function Billing() {
                 <td>{i.date}</td>
                 <td data-align="end">{rupees(i.amount)}</td>
                 <td>
-                  <Badge tone={i.status === "Paid" ? "success" : "neutral"} dot>
-                    {i.status}
-                  </Badge>
+                  <Lozenge tone={i.status === "Paid" ? "success" : "neutral"}>{i.status}</Lozenge>
                 </td>
                 <td data-align="end">
                   <Button size="icon-sm" variant="ghost" icon="download" aria-label={`Download invoice ${i.id}`} onClick={() => toast("This example has no real invoices to download.")} />
@@ -174,7 +149,7 @@ export function Billing() {
             ))}
           </tbody>
         </Table>
-      </section>
+      </Section>
       {dialog}
     </AppShell>
   );

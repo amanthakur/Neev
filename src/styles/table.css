@@ -19,22 +19,22 @@
 .nv-table th {
   height: 2.25rem;
   padding: 0 0.75rem;
-  color: var(--nv-ink-2);
-  font-size: var(--nv-text-sm);
-  font-weight: 600;
+  color: var(--nv-ink-3);
+  font-size: var(--nv-text-md);
+  font-weight: 400;
   text-align: start;
   white-space: nowrap;
 }
 .nv-table td {
-  height: 2.5rem;
+  height: 3.25rem;
   padding: 0 0.75rem;
   white-space: nowrap;
 }
 .nv-table :is(th, td):first-child {
-  padding-left: 1rem;
+  padding-left: 0;
 }
 .nv-table :is(th, td):last-child {
-  padding-right: 1rem;
+  padding-right: 0;
 }
 .nv-table :is(th, td)[data-align="end"] {
   text-align: end;
@@ -45,12 +45,9 @@
 .nv-table tbody tr:last-child {
   border-bottom: 0;
 }
-.nv-table tbody tr:hover {
-  background: color-mix(in srgb, var(--nv-hover) 60%, transparent);
-}
 .nv-table tfoot {
   border-top: 1px solid var(--nv-line);
-  font-weight: 600;
+  font-weight: 550;
 }
 
 .nv-data-table {
@@ -78,9 +75,6 @@
 }
 .nv-data-table__frame {
   min-width: 0;
-  border-radius: var(--nv-radius-lg);
-  background: var(--nv-surface);
-  box-shadow: var(--nv-e1);
 }
 .nv-data-table__sort {
   display: inline-flex;

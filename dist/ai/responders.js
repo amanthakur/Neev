@@ -35,6 +35,8 @@ export function createMockResponder(reply, { speed = 18 } = {}) {
         }
         if (r.sources)
             yield { type: "sources", sources: r.sources };
+        if (r.followUps)
+            yield { type: "followUps", followUps: r.followUps };
         for (const word of r.text.split(/(?<=\s)/)) {
             yield word;
             await wait(speed, signal);

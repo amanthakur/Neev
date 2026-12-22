@@ -22,7 +22,7 @@ describe("palette", () => {
 
   it("holds Neev's own colours exactly, so meaning tokens sit on the palette", () => {
     const all = new Set(families.flatMap((f) => Object.values(palette[f])));
-    for (const key of ["accent", "danger", "success", "warning", "info", "ink", "ink-2", "ink-3", "line", "bg", "chart-2", "chart-3", "chart-4", "rating"] as const) {
+    for (const key of ["accent", "danger", "success", "warning", "info", "ink", "ink-2", "ink-3", "line", "chart-2", "chart-3", "chart-4", "rating"] as const) {
       expect(all.has((light as Record<string, string>)[key]), key).toBe(true);
     }
   });

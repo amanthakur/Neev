@@ -48,7 +48,7 @@
   box-sizing: border-box;
   align-items: stretch;
   overflow: hidden;
-  border: 1px solid var(--nv-control-line);
+  border: 1px solid var(--nv-field-line);
   border-radius: var(--nv-radius-md);
   background: var(--nv-surface);
   box-shadow: var(--nv-shadow-button);
@@ -154,7 +154,7 @@
   background: var(--nv-success);
 }
 [data-tone="warning"] > .nv-meter__bar > span {
-  background: var(--nv-warning);
+  background: var(--nv-rating);
 }
 [data-tone="bad"] > .nv-meter__bar > span {
   background: var(--nv-danger);

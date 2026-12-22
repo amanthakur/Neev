@@ -1,9 +1,13 @@
 "use client";
 
-// The sidebar shell shared by the workspace, insight and AI profile examples.
+// The shell every example app page shares: one menu, one search, one account button.
 import { NeevMark } from "@/components/neev-mark";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
+  Avatar,
+  Button,
+  CommandMenu,
+  Popup,
   Sidebar,
   SidebarFooter,
   SidebarGroupLabel,
@@ -19,64 +23,158 @@ import {
   TopBarActions,
   TopBarTitle,
   UnderlineNav,
+  type IconName,
 } from "neev";
 import "./app-shell.css";
 
-type Page = "billing" | "team" | "integrations" | "support" | "finance" | "marketing" | "projects" | "ai-profile" | "home" | "runs" | "workspace" | "notifications" | "account";
+export type Page = "overview" | "billing" | "team" | "integrations" | "support" | "finance" | "marketing" | "projects" | "ai-profile" | "home" | "chats" | "runs" | "workspace" | "notifications" | "account";
 
 // The settings pages share one menu across the top, like tabs that are links.
 const SETTINGS: { page: Page; href: string; label: string }[] = [
-  { page: "billing", href: "../billing/", label: "Billing" },
-  { page: "team", href: "../team/", label: "People" },
-  { page: "workspace", href: "../workspace-settings/", label: "Company" },
-  { page: "integrations", href: "../integrations/", label: "Integrations" },
-  { page: "notifications", href: "../notification-settings/", label: "Notifications" },
   { page: "account", href: "../account/", label: "Account" },
-  { page: "support", href: "../support/", label: "Support" },
+  { page: "workspace", href: "../workspace-settings/", label: "Company" },
+  { page: "team", href: "../team/", label: "People" },
+  { page: "billing", href: "../billing/", label: "Billing" },
+  { page: "integrations", href: "../integrations/", label: "Connected apps" },
+  { page: "notifications", href: "../notification-settings/", label: "Notifications" },
 ];
 
-export function AppShell({ page, title, description, actions, children }: { page: Page; title: string; description?: string; actions?: ReactNode; children: ReactNode }) {
+const WORK: { page: Page; href: string; label: string; icon: IconName; end?: number }[] = [
+  { page: "overview", href: "../dashboard/", label: "Overview", icon: "grid" },
+  { page: "finance", href: "../finance/", label: "Finance", icon: "rupee" },
+  { page: "marketing", href: "../marketing/", label: "Marketing", icon: "chart" },
+  { page: "projects", href: "../projects/", label: "Projects", icon: "layers" },
+];
+const AI: typeof WORK = [
+  { page: "home", href: "../assistant-home/", label: "Ask Neev", icon: "arch" },
+  { page: "chats", href: "../ai-chat/", label: "Chats", icon: "chat" },
+  { page: "runs", href: "../agent-runs/", label: "Agent runs", icon: "clock", end: 2 },
+  { page: "ai-profile", href: "../ai-profile/", label: "Memory", icon: "book" },
+];
+
+const go = (href: string) => () => window.location.assign(href);
+
+/** Search for a page from anywhere, with the button or ⌘K. */
+function Search() {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setOpen(true);
+      }
+    };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, []);
+  return (
+    <>
+      <Button variant="ghost" size="icon" icon="search" aria-label="Search, Command K" onClick={() => setOpen(true)} />
+      <CommandMenu
+        open={open}
+        onOpenChange={setOpen}
+        label="Search the studio"
+        placeholder="Search pages and settings"
+        groups={[
+          { title: "Pages", items: [...WORK, ...AI].map((x) => ({ id: x.page, label: x.label, icon: x.icon, onSelect: go(x.href) })) },
+          { title: "Settings", items: SETTINGS.map((x) => ({ id: `s-${x.page}`, label: x.label, icon: "settings" as const, onSelect: go(x.href) })) },
+        ]}
+      />
+    </>
+  );
+}
+
+function Account() {
+  return (
+    <Popup
+      label="Your account"
+      placement={{ side: "top", align: "start" }}
+      trigger={(p) => (
+        <button {...p} type="button" className="shell__me">
+          <Avatar name="Meera Iyer" size="sm" decorative />
+          <span className="nv-sidebar__hide-on-rail">Meera Iyer</span>
+        </button>
+      )}
+    >
+      <div className="shell__account">
+        <p>
+          <strong>Meera Iyer</strong>
+          <span>meera@neevstudio.in</span>
+        </p>
+        <ThemeToggle showLabels />
+        <nav aria-label="Account">
+          <a className="shell__link" href="../account/">Account settings</a>
+          <a className="shell__link" href="../support/">Help and support</a>
+          <a className="shell__link" href="../sign-in/">Sign out</a>
+        </nav>
+      </div>
+    </Popup>
+  );
+}
+
+export function AppShell({ page, title, description, actions, bare, children }: { page: Page; title?: string; description?: string; actions?: ReactNode; /** The page brings its own layout, like a chat. */ bare?: boolean; children: ReactNode }) {
   const inSettings = SETTINGS.some((x) => x.page === page);
   return (
     <SidebarLayout>
-      <Sidebar label="Workspace">
+      <Sidebar label="Studio">
         <SidebarHeader>
-          <NeevMark className="shell__logo" />
-          <span className="shell__studio nv-sidebar__hide-on-rail">
-            <strong>Neev</strong>
-            <span>Jaipur studio</span>
-          </span>
+          <a className="shell__home" href="../dashboard/" aria-label="Neev, overview">
+            <NeevMark size={28} />
+            <strong className="nv-sidebar__hide-on-rail">Neev</strong>
+          </a>
+          <SidebarTrigger />
         </SidebarHeader>
         <SidebarNav>
-          <SidebarItem href="../dashboard/" icon="grid">Overview</SidebarItem>
-          <SidebarItem href="../finance/" icon="rupee" active={page === "finance"}>Finance</SidebarItem>
-          <SidebarItem href="../marketing/" icon="trending-up" active={page === "marketing"}>Marketing</SidebarItem>
-          <SidebarItem href="../projects/" icon="layers" active={page === "projects"}>Projects</SidebarItem>
-          <SidebarGroupLabel>AI</SidebarGroupLabel>
-          <SidebarItem href="../assistant-home/" icon="arch" active={page === "home"}>Neev</SidebarItem>
-          <SidebarItem href="../ai-chat/" icon="chat">Chats</SidebarItem>
-          <SidebarItem href="../agent-runs/" icon="clock" active={page === "runs"}>Agent runs</SidebarItem>
-          <SidebarItem href="../ai-profile/" icon="book" active={page === "ai-profile"}>What Neev remembers</SidebarItem>
-          <SidebarGroupLabel>Workspace</SidebarGroupLabel>
-          <SidebarItem href="../billing/" icon="settings" active={inSettings && page !== "support"}>Settings</SidebarItem>
-          <SidebarItem href="../support/" icon="life-buoy" active={page === "support"}>Help and support</SidebarItem>
+          {WORK.map((x) => (
+            <SidebarItem key={x.page} href={x.href} icon={x.icon} active={page === x.page}>{x.label}</SidebarItem>
+          ))}
+          <SidebarGroupLabel>Assistant</SidebarGroupLabel>
+          {AI.map((x) => (
+            <SidebarItem key={x.page} href={x.href} icon={x.icon} end={x.end} active={page === x.page}>{x.label}</SidebarItem>
+          ))}
         </SidebarNav>
         <SidebarFooter>
-          <ThemeToggle />
+          <SidebarItem href="../account/" icon="settings" active={inSettings}>Settings</SidebarItem>
+          <Account />
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>
-        <TopBar>
-          <SidebarTrigger />
-          <TopBarTitle description={description}>{title}</TopBarTitle>
-          {actions && <TopBarActions>{actions}</TopBarActions>}
-        </TopBar>
-        <main className="shell__main">
-          {inSettings && <UnderlineNav label="Settings" items={SETTINGS.map((x) => ({ label: x.label, href: x.href, current: x.page === page }))} />}
-          {children}
-        </main>
+        {bare ? (
+          children
+        ) : (
+          <>
+            <TopBar>
+              <SidebarTrigger />
+              <TopBarTitle description={inSettings ? undefined : description}>{inSettings ? "Settings" : title}</TopBarTitle>
+              <TopBarActions>
+                <Search />
+                {actions}
+              </TopBarActions>
+            </TopBar>
+            <main className="shell__main">
+              {inSettings && <UnderlineNav label="Settings" items={SETTINGS.map((x) => ({ label: x.label, href: x.href, current: x.page === page }))} />}
+              {children}
+            </main>
+          </>
+        )}
       </SidebarInset>
       <Toaster />
     </SidebarLayout>
+  );
+}
+
+/** A heading and its content, straight on the page. */
+export function Section({ title, description, action, className, children }: { title: string; description?: ReactNode; action?: ReactNode; className?: string; children: ReactNode }) {
+  return (
+    <section className={className ? `sec ${className}` : "sec"} aria-label={title}>
+      <header className="sec__head">
+        <div>
+          <h2>{title}</h2>
+          {description && <p>{description}</p>}
+        </div>
+        {action}
+      </header>
+      {children}
+    </section>
   );
 }

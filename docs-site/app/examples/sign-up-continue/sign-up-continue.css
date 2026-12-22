@@ -1,4 +1,4 @@
-/* Sign up to continue: the app, and a passwordless sign up that floats over it with a soft glow. */
+/* Sign up to continue: the app, and a passwordless sign up over it when it is needed. */
 .su {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -11,7 +11,6 @@
   align-items: center;
   gap: var(--nv-space-xs);
   padding: var(--nv-space-m) var(--nv-space-xs);
-  border-right: 1px solid var(--nv-line);
   background: var(--nv-side-bg);
 }
 .su__rail .nv-theme-toggle {
@@ -40,7 +39,8 @@
 .su__hello h1 {
   margin: 0 0 var(--nv-space-xs);
   color: var(--nv-ink);
-  font: var(--nv-font-heading-xl);
+  font: 550 clamp(1.875rem, 4.5vw, 2.5rem)/1.12 var(--nv-font-sans);
+  letter-spacing: -0.032em;
 }
 .su__hello p {
   margin: 0;
@@ -64,7 +64,7 @@
   max-width: 80%;
   margin: 0;
   padding: var(--nv-space-s) var(--nv-space-m);
-  border-radius: var(--nv-radius-xl);
+  border-radius: 18px;
   background: var(--nv-bubble);
   color: var(--nv-bubble-ink);
 }
@@ -80,22 +80,7 @@
   color: var(--nv-accent);
 }
 .su__composer {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: var(--nv-space-s);
-  width: min(100%, 40rem);
-  padding: var(--nv-space-s);
-  border: 1px solid var(--nv-line-strong);
-  border-radius: var(--nv-radius-xl);
-  background: var(--nv-surface);
-  box-shadow: var(--nv-e2);
-}
-.su__composer .nv-textarea {
-  min-height: 3rem;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
+  width: min(100%, 42rem);
 }
 .su__nudge {
   margin: 0;
@@ -103,14 +88,16 @@
   font-size: var(--nv-text-md);
 }
 
-/* The sign up floats on a frosted layer, so its text reads on any app behind it. */
 .su__dialog {
-  width: min(calc(100% - 2rem), 24rem);
+  width: min(calc(100% - 2rem), 27rem);
   max-height: calc(100dvh - 2rem);
+  box-sizing: border-box;
   overflow: auto;
-  padding: var(--nv-space-xl) var(--nv-space-s);
+  padding: 2.5rem 2.25rem 1.75rem;
   border: 0;
-  background: transparent;
+  border-radius: var(--nv-radius-xl);
+  background: var(--nv-surface);
+  box-shadow: var(--nv-e4);
   color: var(--nv-ink);
 }
 .su__dialog[open] {
@@ -119,15 +106,10 @@
   gap: var(--nv-space-l);
 }
 .su__dialog::backdrop {
-  background: color-mix(in oklab, var(--nv-bg) 92%, transparent);
+  background: var(--nv-scrim);
 }
 .su__dialog .au-demo {
   text-align: center;
-}
-@media (prefers-reduced-transparency: reduce) {
-  .su__dialog::backdrop {
-    background: var(--nv-bg);
-  }
 }
 @media (max-width: 560px) {
   .su {

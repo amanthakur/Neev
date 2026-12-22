@@ -39,7 +39,7 @@
   border-radius: 50%;
   background: var(--nv-accent-soft);
   color: var(--nv-accent);
-  font: 600 var(--nv-text-sm) / 1 var(--nv-font-sans);
+  font: 550 var(--nv-text-sm) / 1 var(--nv-font-sans);
 }
 .ml-card {
   display: grid;
@@ -139,7 +139,7 @@
   top: var(--nv-space-m);
   left: var(--nv-space-m);
   margin: 0;
-  font-weight: 600;
+  font-weight: 550;
 }
 .ml-menu {
   position: absolute;
@@ -438,7 +438,7 @@
 .ml-timeline li[data-state="now"] {
   border-color: var(--nv-accent);
   color: var(--nv-ink);
-  font-weight: 600;
+  font-weight: 550;
 }
 
 /* 6. Budget */

@@ -4,7 +4,7 @@ import { useId, useMemo } from "react";
 import { cx } from "../lib/cx.js";
 import { Icon } from "../lib/icons.js";
 import { Button } from "../components/button.js";
-import { WorkIndicator, WorkMark } from "./work.js";
+import { StepMark, WorkIndicator, WorkMark } from "./work.js";
 import { diffWords } from "./diff.js";
 const WIDTHS = ["94%", "88%", "97%", "62%"];
 /** Text that arrives where it will live, with the space it needs already held open, so the page
@@ -25,13 +25,13 @@ export function ChangeReview({ before, after, state = "pending", onKeep, onUndo,
                     ? after
                     : state === "undone"
                         ? before
-                        : parts.map((p, i) => p.type === "same" ? (_jsx("span", { children: p.text }, i)) : p.type === "add" ? (_jsxs("ins", { children: [_jsx("span", { className: "nv-sr-only", children: "Added: " }), p.text] }, i)) : (_jsxs("del", { children: [_jsx("span", { className: "nv-sr-only", children: "Removed: " }), p.text] }, i))) }), _jsxs("div", { className: "nv-review__bar", children: [_jsx("span", { role: "status", children: state === "pending" ? (reason ? _jsxs(_Fragment, { children: [reason, ", by ", by] }) : `Changed by ${by}`) : state === "kept" ? "Change kept" : "Change undone" }), _jsxs("div", { children: [state !== "undone" && (_jsx(Button, { size: "sm", variant: "ghost", onClick: onUndo, children: "Undo" })), state !== "kept" && (_jsx(Button, { size: "sm", icon: "check", onClick: onKeep, children: state === "undone" ? "Use it again" : "Keep change" }))] })] })] }));
+                        : parts.map((p, i) => p.type === "same" ? (_jsx("span", { children: p.text }, i)) : p.type === "add" ? (_jsxs("ins", { children: [_jsx("span", { className: "nv-sr-only", children: "Added: " }), p.text] }, i)) : (_jsxs("del", { children: [_jsx("span", { className: "nv-sr-only", children: "Removed: " }), p.text] }, i))) }), _jsxs("div", { className: "nv-review__bar", children: [_jsx("span", { role: "status", children: state === "pending" ? (reason ? _jsxs(_Fragment, { children: [reason, ", by ", by] }) : `Changed by ${by}`) : state === "kept" ? "Change kept" : "Change undone" }), _jsxs("div", { children: [state !== "undone" && (_jsx(Button, { size: "sm", variant: "ghost", onClick: onUndo, children: "Undo" })), state !== "kept" && (_jsx(Button, { size: "sm", onClick: onKeep, children: state === "undone" ? "Use it again" : "Keep" }))] })] })] }));
 }
 const RUN_TEXT = { done: "Done", running: "In progress", waiting: "Waiting for you", failed: "Failed" };
 /** What an agent did while nobody was watching, in order, with what came of each step. Put the
  *  decision it is waiting for in `children`, right under the step that needs it. */
 export function RunHistory({ events, label = "What the agent did", className, children, ...props }) {
-    return (_jsxs("div", { className: cx("nv-run", className), ...props, children: [_jsx("ol", { "aria-label": label, children: events.map((e) => (_jsxs("li", { "data-status": e.status, children: [_jsx("span", { className: "nv-run__mark", "aria-hidden": "true", children: e.status === "running" ? _jsx(Icon, { name: "loader", className: "nv-spin" }) : _jsx(Icon, { name: e.status === "done" ? "check" : e.status === "failed" ? "alert" : "arch" }) }), _jsxs("div", { className: "nv-run__text", children: [_jsxs("p", { className: "nv-run__title", children: [e.title, _jsxs("span", { className: "nv-sr-only", children: [", ", RUN_TEXT[e.status].toLowerCase()] })] }), e.detail && _jsx("p", { className: "nv-run__detail", children: e.detail }), e.action && _jsx("div", { className: "nv-run__action", children: e.action })] }), e.time && _jsx("time", { children: e.time })] }, e.id))) }), children && _jsx("div", { className: "nv-run__decision", children: children })] }));
+    return (_jsxs("div", { className: cx("nv-run", className), ...props, children: [_jsx("ol", { "aria-label": label, children: events.map((e) => (_jsxs("li", { "data-status": e.status, children: [_jsx(StepMark, { status: e.status === "failed" ? "error" : e.status }), _jsxs("div", { className: "nv-run__text", children: [_jsxs("p", { className: "nv-run__title", children: [e.title, _jsxs("span", { className: "nv-sr-only", children: [", ", RUN_TEXT[e.status].toLowerCase()] })] }), e.detail && _jsx("p", { className: "nv-run__detail", children: e.detail }), e.action && _jsx("div", { className: "nv-run__action", children: e.action })] }), e.time && _jsx("time", { children: e.time })] }, e.id))) }), children && _jsx("div", { className: "nv-run__decision", children: children })] }));
 }
 /** The few things waiting for a person. Start an assistant with this instead of a blank box: people
  *  see what is ready before they have to think of a question. */

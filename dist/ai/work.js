@@ -3,16 +3,20 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useEffect, useState } from "react";
 import { cx } from "../lib/cx.js";
 import { Icon } from "../lib/icons.js";
-import { BLOCKS } from "../components/block-print.js";
 import { formatDuration } from "./duration.js";
-const ORDER = ["arch", "petal", "cup", "steps"];
-/** Four small printing blocks that stamp in one after another while work goes on. Decoration only:
- *  the words beside it carry the meaning. */
+const ARCH = "M3 14.25V8a5 5 0 0 1 10 0v6.25";
+/** Neev's doorway as a thin line. While work goes on, a stroke travels over it; when you know how far
+ *  it has got, the stroke fills to match. Decoration only: the words beside it carry the meaning. */
 export function WorkMark({ progress, className }) {
-    const filled = progress === undefined ? undefined : Math.round(Math.min(1, Math.max(0, progress)) * ORDER.length);
-    return (_jsx("span", { className: cx("nv-work-mark", className), "data-known": filled !== undefined || undefined, "aria-hidden": "true", children: ORDER.map((m, i) => (_jsx("svg", { viewBox: "0 0 100 100", style: { "--i": i }, "data-on": (filled !== undefined && i < filled) || undefined, children: _jsx("path", { d: BLOCKS[m].a }) }, m))) }));
+    const known = progress !== undefined;
+    return (_jsxs("svg", { className: cx("nv-work-mark", className), viewBox: "0 0 16 16", "data-known": known || undefined, "aria-hidden": "true", focusable: "false", children: [_jsx("path", { className: "nv-work-mark__track", d: ARCH }), _jsx("path", { className: "nv-work-mark__line", d: ARCH, pathLength: 100, style: known ? { "--p": Math.min(1, Math.max(0, progress)) * 100 } : undefined })] }));
 }
-/** Says what the AI is doing now. The blocks print in turn while it works, and rest when it stops. */
+/** The mark in front of a step, the same everywhere agents report: a tick for done, a dot with a soft
+ *  ring for now, a small circle for later. Say the state in words too, for screen readers. */
+export function StepMark({ status, progress, className }) {
+    return (_jsxs("span", { className: cx("nv-step-mark", className), "data-status": status, "aria-hidden": "true", children: [status === "done" && _jsx(Icon, { name: "check" }), status === "error" && _jsx(Icon, { name: "alert-circle" }), status === "skipped" && _jsx(Icon, { name: "minus" }), status === "running" && progress !== undefined ? (_jsxs("svg", { viewBox: "0 0 20 20", className: "nv-step-mark__ring", children: [_jsx("circle", { cx: "10", cy: "10", r: "7" }), _jsx("circle", { cx: "10", cy: "10", r: "7", pathLength: 100, strokeDasharray: `${Math.max(0, Math.min(1, progress)) * 100} 100` })] })) : ((status === "running" || status === "waiting" || status === "pending") && _jsx("i", {}))] }));
+}
+/** Says what the AI is doing now. A stroke travels over the arch while it works, and becomes a tick when it is done. */
 export function WorkIndicator({ children, progress, startedAt, done = false, className }) {
     const [now, setNow] = useState(() => Date.now());
     const timing = startedAt !== undefined && !done;

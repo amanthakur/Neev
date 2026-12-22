@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import {
-  Avatar, AvatarGroup, BarList, BlockPrint, Breadcrumbs, Button, DateLabel, FeaturedIcon, Input, Lozenge, Pagination, ProgressCircle,
+  Avatar, AvatarGroup, BarList, Breadcrumbs, Button, DateLabel, Icon, Input, Lozenge, Pagination, ProgressCircle,
   SectionMessage, Skeleton, Spinner, StatCard, Switch, Tag, VoiceOrb, Heading, Text,
 } from "neev";
 import { Still } from "./home";
@@ -11,7 +11,7 @@ import type { Group } from "@/lib/content";
 const STILLS: Partial<Record<Group, ReactNode>> = {
   Primitives: (
     <div className="still__stack">
-      <Heading size="xl" as="p" style={{ fontFamily: '"Neev word", var(--nv-font-display)' }}>Aa नी ₹</Heading>
+      <Heading size="xl" as="p">Aa नी ₹</Heading>
       <Text tone="muted">Type, space and layout</Text>
     </div>
   ),
@@ -24,13 +24,18 @@ const STILLS: Partial<Record<Group, ReactNode>> = {
       </div>
     </div>
   ),
-  "Images and icons": <BlockPrint columns={4} rows={2} className="still__print" />,
+  "Images and icons": (
+    <div className="still__icons">
+      {(["home", "bag", "users", "chart", "box", "arch", "calendar", "mail", "mic", "layers", "clock", "settings"] as const).map((n) => (
+        <Icon key={n} name={n} />
+      ))}
+    </div>
+  ),
   Labels: (
     <div className="still__row">
       <Lozenge tone="success">Shipped</Lozenge>
       <Lozenge tone="warning">Low stock</Lozenge>
       <Tag>Wholesale</Tag>
-      <Lozenge tone="accent" bold>New</Lozenge>
       <DateLabel value="2026-12-24" />
     </div>
   ),
@@ -60,7 +65,6 @@ const STILLS: Partial<Record<Group, ReactNode>> = {
   ),
   Overlays: (
     <div className="still__dialog">
-      <FeaturedIcon icon="trash" appearance="halo" tone="danger" />
       <strong>Delete this draft?</strong>
       <div className="still__row">
         <Button size="sm">Keep it</Button>

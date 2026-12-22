@@ -34,6 +34,8 @@ export type AssistantChatProps = {
     /** Keeps conversations in this browser under this key, so they survive a reload. */
     storageKey?: string;
     initialConversations?: Conversation[];
+    /** Open this one first, instead of a new chat. */
+    defaultConversation?: string;
     disclaimer?: ReactNode;
     /** The level of the chat title. Use 2 when the assistant sits inside a page that has its own h1. */
     headingLevel?: 1 | 2;
@@ -45,4 +47,4 @@ export type AssistantChatProps = {
 };
 /** A full-page AI assistant: conversation history, a model picker, streaming answers with reasoning,
  *  steps and sources, attachments, stop, retry, edit and feedback. Plug in your AI with `respond`. */
-export declare function AssistantChat({ respond, assistantName, greeting, start, mark, suggestions, limits, models, defaultModel, attachments, storageKey, initialConversations, disclaimer, headingLevel, renderPart, commands, className, }: AssistantChatProps): import("react").JSX.Element;
+export declare function AssistantChat({ respond, assistantName, greeting, start, mark, suggestions, limits, models, defaultModel, attachments, storageKey, initialConversations, defaultConversation, disclaimer, headingLevel, renderPart, commands, className, }: AssistantChatProps): import("react").JSX.Element;

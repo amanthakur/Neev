@@ -1,4 +1,5 @@
 import type { ComponentProps, ReactNode } from "react";
+import { curve } from "../lib/curve.ts";
 import { cx } from "../lib/cx.ts";
 import { Icon, type IconName } from "../lib/icons.tsx";
 import { FeaturedIcon } from "./featured-icon.tsx";
@@ -24,15 +25,21 @@ export type StatCardProps = Omit<ComponentProps<"div">, "children"> & {
   /** A few numbers drawn as a small line, oldest first. */
   trend?: number[];
   loading?: boolean;
-  /** The deep purple card with the block print in its corner. Use it for the one number that matters most. */
+  /** A near-black card. Use it for one number on a screen at most. */
   highlight?: boolean;
+  /** No box: the number sits straight on the page. The calm choice for a row of figures. */
+  plain?: boolean;
+  /** "hero" is for the one number a page opens with. */
+  size?: "md" | "hero";
+  /** The change in words, like "₹37,400 more than this point in November". Shown in place of `change`. */
+  note?: ReactNode;
 };
 
 function Sparkline({ points }: { points: number[] }) {
   if (points.length < 2) return null;
   const min = Math.min(...points);
   const span = Math.max(...points) - min || 1;
-  const d = points.map((p, i) => `${i ? "L" : "M"}${((i / (points.length - 1)) * 100).toFixed(2)} ${(28 - ((p - min) / span) * 24).toFixed(2)}`).join(" ");
+  const d = curve(points.map((p, i) => [(i / (points.length - 1)) * 100, 28 - ((p - min) / span) * 24] as const));
   return (
     <svg className="nv-stat__spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
       <path className="nv-stat__spark-area" d={`${d} L100 30 L0 30 Z`} />
@@ -43,12 +50,12 @@ function Sparkline({ points }: { points: number[] }) {
 
 /** One number that matters, how it changed, and whether that change is good. The direction is also
  *  said in words, so it never depends on colour or the arrow alone. */
-export function StatCard({ label, value, change, changeLabel = "vs last period", goodWhen = "up", icon, featured, actions, footer, trend, loading = false, highlight = false, className, ...props }: StatCardProps) {
+export function StatCard({ label, value, change, changeLabel = "vs last period", goodWhen = "up", icon, featured, actions, footer, trend, loading = false, highlight = false, plain, size = "md", note, className, ...props }: StatCardProps) {
   const dir = change === undefined || change === 0 ? "flat" : change > 0 ? "up" : "down";
   const tone = dir === "flat" ? "neutral" : dir === goodWhen ? "good" : "bad";
   const amount = change === undefined ? "" : `${Math.abs(change).toLocaleString("en", { maximumFractionDigits: 1 })}%`;
   return (
-    <div className={cx("nv-stat", highlight && "nv-highlight", className)} data-theme={highlight ? "dark" : undefined} aria-busy={loading || undefined} {...props}>
+    <div className={cx("nv-stat", highlight && "nv-highlight", className)} data-theme={highlight ? "dark" : undefined} data-plain={plain || undefined} data-size={size === "hero" ? "hero" : undefined} aria-busy={loading || undefined} {...props}>
       {featured && icon && (
         <div className="nv-stat__head">
           <FeaturedIcon icon={icon} appearance="tile" size="md" />
@@ -68,7 +75,8 @@ export function StatCard({ label, value, change, changeLabel = "vs last period",
       ) : (
         <>
           <p className="nv-stat__value">{value}</p>
-          {change !== undefined && (
+          {note && <p className="nv-stat__note">{note}</p>}
+          {!note && change !== undefined && (
             <p className="nv-stat__change">
               <span className="nv-stat__delta" data-tone={tone}>
                 <Icon name={dir === "up" ? "arrow-up-right" : dir === "down" ? "arrow-down-right" : "arrow-right"} />
@@ -84,4 +92,9 @@ export function StatCard({ label, value, change, changeLabel = "vs last period",
       {footer && <div className="nv-stat__footer">{footer}</div>}
     </div>
   );
+}
+
+/** A row of plain figures with even columns. Give it StatCards with `plain`. */
+export function StatRow({ className, ...props }: ComponentProps<"section">) {
+  return <section className={cx("nv-stat-row", className)} {...props} />;
 }

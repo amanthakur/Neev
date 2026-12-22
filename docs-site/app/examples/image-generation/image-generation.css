@@ -12,11 +12,10 @@
   max-height: 100dvh;
   box-sizing: border-box;
   flex-direction: column;
-  gap: var(--nv-space-l);
+  gap: var(--nv-space-2xl);
   overflow-y: auto;
-  padding: var(--nv-space-l);
-  border-right: 1px solid var(--nv-line);
-  background: var(--nv-surface);
+  padding: var(--nv-space-2xl);
+  background: var(--nv-side-bg);
 }
 .ig__top {
   display: flex;

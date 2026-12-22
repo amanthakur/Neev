@@ -34,16 +34,11 @@
 }
 .nv-avatar__initials {
   background: var(--nv-surface-2);
-  color: var(--nv-ink);
-  font: 600 calc(var(--size) * 0.38) / 1 var(--nv-font-sans);
+  color: var(--nv-ink-2);
+  font: 500 calc(var(--size) * 0.36) / 1 var(--nv-font-sans);
   letter-spacing: 0.02em;
   user-select: none;
 }
-.nv-avatar__initials[data-tone="accent"] { background: var(--nv-accent-soft); color: var(--nv-accent); }
-.nv-avatar__initials[data-tone="info"] { background: var(--nv-info-soft); color: var(--nv-info); }
-.nv-avatar__initials[data-tone="success"] { background: var(--nv-success-soft); color: var(--nv-success); }
-.nv-avatar__initials[data-tone="warning"] { background: var(--nv-warning-soft); color: var(--nv-warning); }
-.nv-avatar__initials[data-tone="danger"] { background: var(--nv-danger-soft); color: var(--nv-danger); }
 .nv-avatar[data-size="xs"] .nv-avatar__initials { font-size: 0.5rem; }
 /* A hairline inside photos, so light photos keep their edge on a light page. */
 .nv-avatar__img {
