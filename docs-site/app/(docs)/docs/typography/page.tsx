@@ -34,26 +34,25 @@ export default function Typography() {
     <article>
       <PageHeader
         title="Typography"
-        lede="Neev sets text for people who work in an app all day: 14px body text, tight line heights, and Anek, a warm Indian display face, for titles and big numbers."
+        lede="Neev sets text for people who work in an app all day: 15px body text with room around it, and one typeface at two weights. Size makes the order, not heavier type."
       />
 
       <Section title="Typefaces" id="faces">
         <p>
-          Three faces, all bundled with Neev so nothing loads from another site.{" "}
-          <strong style={{ fontFamily: "var(--nv-font-display)" }}>Anek</strong>, by Ek Type in Mumbai, carries headings and big numbers and gives the product
-          its voice. It draws Latin and Devanagari as one family, so <span lang="hi" style={{ fontFamily: "var(--nv-font-display)" }}>हिंदी</span> sits
-          naturally beside English. <strong>Geist</strong> carries body text, labels and small headings.{" "}
-          <strong style={{ fontFamily: "var(--nv-font-mono)" }}>Geist Mono</strong> is for code, and only code.
+          <strong>Geist</strong> carries everything: headings, numbers, labels and body text. For Hindi and Marathi, Neev adds Anek by Ek Type in Mumbai, so{" "}
+          <span lang="hi">हिंदी</span> sits naturally beside English; browsers fetch it only on pages that need it.{" "}
+          <strong style={{ fontFamily: "var(--nv-font-mono)" }}>Geist Mono</strong> is for code, and only code. All three come with Neev, so nothing loads
+          from another site.
         </p>
         <p>
-          The faces are set with <code>--nv-font-display</code>, <code>--nv-font-sans</code> and <code>--nv-font-mono</code>. Change them in your CSS and every component follows.
+          The faces are set with <code>--nv-font-display</code>, <code>--nv-font-sans</code> and <code>--nv-font-mono</code>. Change them in your CSS and every component follows. Set <code>--nv-font-display</code> if you want headings in a face of their own.
         </p>
       </Section>
 
       <Section title="Headings" id="headings">
         <p>
-          Use the <Link href="/docs/heading/">Heading</Link> component or the <code>--nv-font-heading-*</code> tokens. The five larger sizes use Anek at semibold; the
-          two small ones use Geist, which stays clearer below 16px.
+          Use the <Link href="/docs/heading/">Heading</Link> component or the <code>--nv-font-heading-*</code> tokens. They share one weight, 550,
+          so the size alone says what comes first.
         </p>
         <SpecTable
           label="Heading sizes"
@@ -89,19 +88,19 @@ export default function Typography() {
           })}
         />
         <p>
-          The smallest text is 11px (<code>--nv-text-xs</code>), kept for chart ticks and counters. Never set a paragraph below 12px.
+          The smallest text is 12px (<code>--nv-text-xs</code>), kept for chart ticks and counters. Never set a paragraph below 13px.
         </p>
       </Section>
 
       <Section title="Metrics and code" id="metrics">
         <p>
-          Big numbers use <Link href="/docs/metric-text/">MetricText</Link>: Anek at semibold, with figures of equal width so a column of numbers lines up. Code uses{" "}
-          <code>--nv-font-code</code>, 12px on a 20px line.
+          Big numbers use <Link href="/docs/metric-text/">MetricText</Link>, with figures of equal width so a column of numbers lines up. Code uses{" "}
+          <code>--nv-font-code</code>, 13px on a 22px line.
         </p>
         <SpecTable
           label="Metric sizes"
           head={["Token", "Sample", "Size / line height"]}
-          rows={(["lg", "md", "sm"] as const).map((s) => {
+          rows={(["xl", "lg", "md", "sm"] as const).map((s) => {
             const p = parts(`font-metric-${s}`);
             return [<code key="k">font-metric-{s}</code>, <MetricText key="m" size={s}>₹4,82,300</MetricText>, `${p.size} / ${p.lh}`];
           })}
@@ -114,21 +113,21 @@ export default function Typography() {
           head={["Token", "Weight", "Use for"]}
           rows={[
             [<code key="a">weight-regular</code>, "400", "Body text."],
-            [<code key="b">weight-medium</code>, "500", "Buttons, menu items, emphasis inside a line."],
-            [<code key="c">weight-semibold</code>, "600", "Headings, big numbers, labels, the current item."],
-            [<code key="d">weight-bold</code>, "700", "Rare: strong emphasis inside body text."],
+            [<code key="b">weight-medium</code>, "500", "Buttons, labels, names in a list, emphasis inside a line."],
+            [<code key="c">weight-semibold</code>, "550", "Headings and big numbers."],
+            [<code key="d">weight-bold</code>, "600", "Rare: strong emphasis inside body text."],
           ]}
         />
       </Section>
 
       <Section title="Three text levels" id="levels">
         <div className="f-levels">
-          <p style={{ color: "var(--nv-ink)", fontWeight: 600 }}>Kabir Mehta asked to change his address</p>
+          <p style={{ color: "var(--nv-ink)", fontWeight: 500 }}>Kabir Mehta asked to change his address</p>
           <p style={{ color: "var(--nv-ink-2)" }}>Order NV-4818 hasn’t shipped yet, so the address can still change.</p>
           <p style={{ color: "var(--nv-ink-3)", fontSize: "var(--nv-text-sm)" }}>Marketplace order, 8 minutes ago</p>
         </div>
         <p>
-          Primary <code>--nv-ink</code>, secondary <code>--nv-ink-2</code>, tertiary <code>--nv-ink-3</code>. Use the weight and the level together: a semibold title in ink, a
+          Primary <code>--nv-ink</code>, secondary <code>--nv-ink-2</code>, tertiary <code>--nv-ink-3</code>. Use the weight and the level together: a medium title in ink, a
           regular description in ink-2, small meta in ink-3. Never go lighter than ink-3 for text that people need to read.
         </p>
       </Section>

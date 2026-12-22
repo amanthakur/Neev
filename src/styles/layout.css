@@ -246,6 +246,19 @@
   white-space: nowrap;
 }
 @media (max-width: 600px) {
+  .nv-topbar {
+    min-height: 4rem;
+    gap: 0.5rem;
+    padding-inline: 0.75rem;
+  }
+  /* The name of the page is never cut: when it does not fit, the actions move under it. */
+  .nv-topbar__title {
+    flex: 1 0 auto;
+    max-width: 100%;
+  }
+  .nv-topbar__title h1 {
+    font: var(--nv-font-heading-md);
+  }
   .nv-topbar__title p {
     display: none;
   }

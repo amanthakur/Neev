@@ -541,7 +541,7 @@ export function AgentLimitsCard({ context, plan, planHref, limits = [], defaultE
 export type AgentThinkingProps = {
   /** What it's doing, in a few words: “Searching the docs”. */
   label?: string;
-  /** @deprecated There is one mark now, the printing blocks. */
+  /** @deprecated There is one mark now, the moving arch. */
   variant?: "wave" | "orbit" | "sparkles" | "loop";
   /** @deprecated The label no longer shimmers. */
   shimmer?: boolean;

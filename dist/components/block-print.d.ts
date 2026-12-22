@@ -33,6 +33,6 @@ export type BlockPrintProps = Omit<ComponentProps<"svg">, "children"> & {
     /** Presses the tiles in one after another, once, when it first appears. */
     stamp?: boolean;
 };
-/** Neev's signature: a sheet of hand-carved blocks. It is decoration, so screen readers skip it.
+/** A sheet of hand-carved printing blocks, for a cover or a launch page. It is decoration, so screen readers skip it.
  *  Use it once on a screen, on a home page, a welcome or an empty state, and never behind text. */
 export declare function BlockPrint({ columns, rows, tone, motif, stamp, className, ...props }: BlockPrintProps): import("react").JSX.Element;

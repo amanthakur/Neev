@@ -308,9 +308,9 @@ export function Heading({ size, as, tone, maxLines, className, style, ...props }
 
 /* ---------- MetricText ---------- */
 
-export type MetricTextProps = Polymorphic<{ size?: "sm" | "md" | "lg"; tone?: Tone }>;
+export type MetricTextProps = Polymorphic<{ size?: "sm" | "md" | "lg" | "xl"; tone?: Tone }>;
 
-/** A big number in a dashboard: mono, bold, with figures that line up. */
+/** A big number in a dashboard, with figures that line up. */
 export function MetricText({ as: As = "span", size = "md", tone, className, ...props }: MetricTextProps) {
   return <As className={cx("nv-metric", className)} data-size={size} data-tone={tone && tone !== "default" ? tone : undefined} {...props} />;
 }

@@ -17,7 +17,6 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
   gap: var(--nv-space-m);
   color: var(--nv-ink-3);
   font: var(--nv-font-body-sm);

@@ -40,7 +40,7 @@ const GROUPS: { title: string; note: string; tokens: [string, string, string?][]
   },
   {
     title: "Action and state",
-    note: "Purple only marks what you can act on, or what is selected, focused or live.",
+    note: "Purple only marks the thing to follow: the main line, the current step, a checked box, focus.",
     tokens: [
       ["accent", "Links, checked controls, focus rings, selection.", "bg"],
       ["accent-soft", "Behind accent text."],

@@ -25,9 +25,9 @@ export default function Colour() {
 
       <Section title="Roles" id="roles">
         <ul>
-          <li><strong>Neutrals</strong> make the page: the background, surfaces, text and lines. They carry a trace of indigo, so they belong with the purple. Most of any screen is neutral.</li>
-          <li><strong>Accent purple</strong> marks what you can act on or what is selected: links, checked boxes, the focus ring, the current tab.</li>
-          <li><strong>Deep indigo fill</strong> is for the one primary button in an area, so it stands out without competing with the accent.</li>
+          <li><strong>Neutrals</strong> make the page: the background, surfaces, text and lines. The page is white and the lines are thin. Most of any screen is neutral.</li>
+          <li><strong>Accent purple</strong> marks the one thing to follow: the main line in a chart, the step an agent is on, a checked box, the focus ring.</li>
+          <li><strong>Black fill</strong> is for the one primary button in an area, so it stands out without competing with the accent.</li>
           <li><strong>Status tones</strong> say how something went. Each has a strong colour for text and icons and a soft one for backgrounds.</li>
           <li><strong>AI has no colour of its own.</strong> It uses the same neutrals and accent as everything else. See <Link href="/docs/ai/">Designing for AI</Link>.</li>
         </ul>

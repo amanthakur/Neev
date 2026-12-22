@@ -211,7 +211,6 @@
 .nv-agent-creator__option:has(input:checked) {
   border-color: var(--nv-accent);
   box-shadow: inset 0 0 0 1px var(--nv-accent);
-  background: var(--nv-accent-soft);
 }
 .nv-agent-creator__option:has(input:focus-visible) {
   outline: var(--nv-border-thick) solid var(--nv-accent);

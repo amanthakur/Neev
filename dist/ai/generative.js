@@ -11,7 +11,7 @@ export function GeneratingBorder({ active, children, radius = "lg", label = "AI 
     return (_jsxs("div", { className: cx("nv-ai-border", className), "data-active": active ? "" : undefined, "data-radius": radius, "aria-busy": active || undefined, children: [children, active && (_jsxs("span", { className: "nv-ai-border__tag", role: "status", children: [_jsx(WorkMark, {}), _jsx("span", { children: label })] }))] }));
 }
 /** A button that starts something AI does: “Summarise notes”, “Draft a reply”. It looks like any
- *  other button, because the words say what people get. While it works, the blocks print. */
+ *  other button, because the words say what people get. While it works, the arch moves. */
 export function AiButton({ appearance = "subtle", size = "md", working, icon, className, children, disabled, ...props }) {
     return (_jsxs(Button, { ...props, className: cx("nv-ai-button", className), variant: appearance === "bold" ? "primary" : "secondary", size: size, icon: working ? undefined : icon, disabled: disabled || working, "aria-busy": working || undefined, children: [working && _jsx(WorkMark, {}), children] }));
 }

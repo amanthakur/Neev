@@ -5,14 +5,14 @@ foundations and AI patterns with full guidelines. Install it from GitHub, import
 with CSS.
 
 Neev is Hindi for foundation. It grew out of the design system behind
-[Aman’s portfolio](https://www.amanux.online/design-system/): indigo-tinted neutrals carry the interface, one purple
-marks what you can act on, and a hand-carved block print is its signature.
+[Aman’s portfolio](https://www.amanux.online/design-system/): white pages, thin lines and one typeface, with
+black for the main action and one purple for the thing to follow.
 
 **Docs and live examples: https://amanthakur.github.io/Neev/**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/dashboard-dark.jpg" />
-  <img alt="The Neev example dashboard: a sidebar, four stat cards, a revenue chart, an orders-by-channel chart and an orders table." src=".github/assets/dashboard-light.jpg" />
+  <img alt="The Neev example dashboard: one large revenue figure, a line chart of December against November, four smaller figures and a list of orders." src=".github/assets/dashboard-light.jpg" />
 </picture>
 
 ## Quick start
@@ -33,8 +33,8 @@ import { Button, StatCard } from "neev";
 export default function Page() {
   return (
     <>
-      <StatCard highlight label="Revenue" value="₹4,82,300" change={8.4} changeLabel="vs November" />
-      <Button variant="primary" icon="plus">New report</Button>
+      <StatCard plain size="hero" label="Revenue" value="₹4,82,300" change={8.4} changeLabel="vs November" />
+      <Button variant="primary">New report</Button>
     </>
   );
 }
@@ -127,7 +127,7 @@ To try it without a model, use `createMockResponder({ text: "Hello" })`. The
 - **Accessible.** Keyboard and screen reader support on every component, following the WAI-ARIA patterns. Text meets
   WCAG AA contrast in both themes; a test checks every token pair. Charts carry a hidden data table and can be read
   point by point with the arrow keys.
-- **Dense, for work.** 14px body text and 32px controls with a mouse, 44px controls on touch screens. Animation stops
+- **Room to read.** 15px body text and 36px controls with a mouse, 44px controls on touch screens. Animation stops
   for people who ask for reduced motion.
 - **Server components.** Interactive components are marked `"use client"`, so you can import them anywhere in the
   Next.js App Router.

@@ -214,3 +214,12 @@ describe("Theme", () => {
     expect(localStorage.getItem("neev-theme")).toBeNull();
   });
 });
+
+describe("figures and charts", () => {
+  it("StatCard says its change in words, without a box", () => {
+    const { container } = render(<StatCard plain size="hero" label="Revenue" value="₹4,82,300" note={<><b>₹37,400 more</b> than November</>} change={4} />);
+    expect(screen.getByText("₹37,400 more")).toBeInTheDocument();
+    expect(container.querySelector(".nv-stat")).toHaveAttribute("data-plain", "true");
+    expect(container.querySelector(".nv-stat__delta")).toBeNull();
+  });
+});

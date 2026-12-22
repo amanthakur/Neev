@@ -185,9 +185,9 @@ export const pages: DocPage[] = [
     slug: "metric-text",
     title: "Metric text",
     group: "Primitives",
-    description: "Big numbers for dashboards: Anek at semibold, with figures that line up in a column.",
+    description: "Big numbers for dashboards, with figures that line up in a column.",
     imports: ["MetricText"],
-    props: [{ component: "MetricText", extends: "<span>", rows: [{ name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "16, 24 or 28px." }, { name: "tone", type: "Tone", description: "Colour by meaning." }] }],
+    props: [{ component: "MetricText", extends: "<span>", rows: [{ name: "size", type: '"sm" | "md" | "lg" | "xl"', default: '"md"', description: "17, 22, 28 or 58px." }, { name: "tone", type: "Tone", description: "Colour by meaning." }] }],
     notes: ["Format numbers before passing them, with the reader's locale: ₹4,82,300 in India, $482,300 elsewhere."],
   },
   {
@@ -276,7 +276,7 @@ export const pages: DocPage[] = [
         component: "Button",
         extends: "<button>, or <a> when href is set",
         rows: [
-          { name: "variant", type: '"primary" | "secondary" | "ghost" | "danger" | "link"', default: '"secondary"', description: "Primary is a dark fill for the main action. Secondary turns purple on hover." },
+          { name: "variant", type: '"primary" | "secondary" | "ghost" | "danger" | "link"', default: '"secondary"', description: "Primary is a black fill for the main action, one per area. Secondary is white with a thin line." },
           { name: "size", type: '"xs" | "sm" | "md" | "lg" | "xl" | "icon-xs" | "icon-sm" | "icon" | "icon-lg" | "icon-xl"', default: '"md"', description: "24, 28, 32, 40 or 48px tall; the icon sizes are square. Every size is at least 44px on touch screens. Leave it out inside a sized ButtonGroup or ActionBar." },
           { name: "icon / iconEnd", type: "IconName", description: "An icon before or after the label." },
           { name: "loading", type: "boolean", default: "false", description: "Shows a spinner, disables the button and sets aria-busy." },
@@ -365,7 +365,7 @@ export const pages: DocPage[] = [
     description: "A surface for one group of content. A soft shadow draws its edge, so it needs no outline.",
     imports: ["Card", "CardHeader", "CardBody", "CardFooter"],
     props: [
-      { component: "Card", extends: "<div>", rows: [{ name: "elevation", type: '"rest" | "raised" | "flat"', default: '"rest"', description: "Rest sits on the page, raised is selected or pressable, flat is a hairline for cards inside cards." }, { name: "interactive", type: "boolean", default: "false", description: "Lifts one step on hover. Only when the whole card is a link." }, { name: "highlight", type: "boolean", default: "false", description: "The deep purple card with the block print in its corner. One on a screen, for what matters most." }, className] },
+      { component: "Card", extends: "<div>", rows: [{ name: "elevation", type: '"rest" | "raised" | "flat"', default: '"rest"', description: "Rest sits on the page, raised is selected or pressable, flat is a hairline for cards inside cards." }, { name: "interactive", type: "boolean", default: "false", description: "Lifts one step on hover. Only when the whole card is a link." }, { name: "highlight", type: "boolean", default: "false", description: "A near-black card. One on a screen at most, for what matters most." }, { name: "plain", type: "boolean", default: "false", description: "No box: a heading and its content straight on the page. Space keeps groups apart." }, className] },
       { component: "CardHeader", extends: "<div>", rows: [{ name: "title", type: "ReactNode", description: "Rendered as a heading." }, { name: "level", type: "2 | 3 | 4", default: "3", description: "Heading level, to fit your page outline." }, { name: "description", type: "ReactNode", description: "A line under the title." }, { name: "action", type: "ReactNode", description: "Top right: a badge, a menu or a small button." }] },
     ],
   },
@@ -458,7 +458,7 @@ export const pages: DocPage[] = [
     slug: "block-print",
     title: "Block print",
     group: "Images and icons",
-    description: "Neev’s signature: a sheet of hand-carved printing blocks, drawn as one small SVG.",
+    description: "A pattern of hand-carved printing blocks, drawn as one small SVG, for a cover or a launch page.",
     imports: ["BlockPrint"],
     props: [
       {
@@ -475,7 +475,7 @@ export const pages: DocPage[] = [
     ],
     notes: [
       "Use it once on a screen: a home page, a welcome, a share card or an empty state. It stops being special when it is everywhere.",
-      "Never put text on top of it. The highlighted card already has a faded version that keeps its words clear.",
+      "Never put text on top of it, and keep it off working screens: there, the content brings the colour.",
       "Its colours are --nv-print-1 to --nv-print-6. Set them and the print takes your brand’s colours.",
     ],
     accessibility: ["It is decoration, so it is hidden from screen readers. If the picture carries meaning, use Image with alt text instead."],
@@ -485,7 +485,7 @@ export const pages: DocPage[] = [
     title: "Stat card",
     group: "Text and data",
     description: "One number that matters, how it changed, and whether that change is good.",
-    imports: ["StatCard"],
+    imports: ["StatCard", "StatRow"],
     props: [
       {
         component: "StatCard",
@@ -502,10 +502,14 @@ export const pages: DocPage[] = [
           { name: "actions", type: "ReactNode", description: "Top right, like a menu of actions." },
           { name: "footer", type: "ReactNode", description: "A row under a line, like a “View report” link. Footers line up across a row of cards." },
           { name: "loading", type: "boolean", default: "false", description: "Shows skeletons and sets aria-busy." },
-          { name: "highlight", type: "boolean", default: "false", description: "The deep purple card with the block print in its corner. One on a screen, for what matters most." }, 
+          { name: "highlight", type: "boolean", default: "false", description: "A near-black card. One on a screen at most, for what matters most." },
+          { name: "plain", type: "boolean", default: "false", description: "No box: the figure sits straight on the page. The calm choice for a row of figures." },
+          { name: "size", type: '"md" | "hero"', default: '"md"', description: "hero is for the one number a page opens with." },
+          { name: "note", type: "ReactNode", description: "The change in words, like “71 more than November”. Shown in place of change. Bold text in it is green." },
         ],
       },
     ],
+    notes: ["Open a page with one plain hero figure, then put the others in a StatRow. Boxes around every number make them compete."],
     accessibility: ["The direction is said in words (“Up”, “Down”), not only shown by colour and arrow."],
   },
   {
@@ -568,6 +572,9 @@ export const pages: DocPage[] = [
           { name: "format / formatAxis", type: "(value: number) => string", description: "Formats values; formatAxis for shorter axis labels." },
           { name: "height", type: "number", default: "260", description: "Pixels. Width follows the container." },
           { name: "area", type: "boolean", description: "LineChart only. Fills under the first series." },
+          { name: "hideAxis / ticks", type: "boolean / string[]", description: "LineChart only. Leave out the numbers beside the lines; choose the labels along the bottom." },
+          { name: "highlight", type: "string", description: "BarChart only. The label of the bar that matters: it keeps the colour and the others go grey." },
+          { name: "hideLegend", type: "boolean", description: "When the page already names the lines." },
           { name: "layout", type: '"vertical" | "horizontal"', default: '"vertical"', description: "BarChart only. Horizontal suits long names." },
         ],
       },
@@ -585,7 +592,7 @@ export const pages: DocPage[] = [
     group: "Messages",
     description: "What to show when there is nothing yet, or a search finds nothing. Lead with what people can do.",
     imports: ["EmptyState"],
-    props: [{ component: "EmptyState", extends: "<div>", rows: [{ name: "title", type: "ReactNode", description: "Required." }, { name: "description", type: "ReactNode", description: "Why it is empty and what to do next." }, { name: "icon", type: "IconName", description: "In a soft purple tile." }, { name: "print", type: "boolean", default: "false", description: "A strip of the block print instead of the icon, for a whole empty screen." }, { name: "action", type: "ReactNode", description: "Usually one button." }, { name: "headingLevel", type: "2 | 3 | 4", default: "3", description: "Heading level." }] }],
+    props: [{ component: "EmptyState", extends: "<div>", rows: [{ name: "title", type: "ReactNode", description: "Required." }, { name: "description", type: "ReactNode", description: "Why it is empty and what to do next." }, { name: "icon", type: "IconName", description: "In a soft grey circle." }, { name: "print", type: "boolean", default: "false", description: "A strip of the block print instead of the icon, for a whole empty screen." }, { name: "action", type: "ReactNode", description: "Usually one button." }, { name: "headingLevel", type: "2 | 3 | 4", default: "3", description: "Heading level." }] }],
   },
   {
     slug: "skeleton",
@@ -1453,7 +1460,7 @@ export const pages: DocPage[] = [
     slug: "work-indicator",
     title: "Work indicator",
     group: "AI",
-    description: "Says what the AI is doing now. Four small printing blocks stamp in turn while it works.",
+    description: "Says what the AI is doing now. A stroke travels over a small arch while it works, and turns into a tick when it is done.",
     imports: ["WorkIndicator", "WorkMark"],
     props: [
       {
@@ -1540,6 +1547,7 @@ export const pages: DocPage[] = [
           { name: "attachments", type: "boolean | string", default: "false", description: "Lets people attach files." },
           { name: "storageKey", type: "string", description: "Keeps conversations in this browser under this key, so they survive a reload. Leave out to keep nothing." },
           { name: "initialConversations", type: "Conversation[]", description: "Conversations to start with, from your own storage." },
+          { name: "defaultConversation", type: "string", description: "The id of the conversation to open first, instead of a new chat." },
           { name: "disclaimer", type: "ReactNode", description: "The line under the message box. Defaults to a note that AI can make mistakes." },
           { name: "headingLevel", type: "1 | 2", default: "1", description: "The level of the chat title. Use 2 inside a page that has its own h1." },
           className,
@@ -1681,7 +1689,7 @@ export const pages: DocPage[] = [
     description: "Shows where an answer came from, with the quote that supports it highlighted, so people can check it.",
     imports: ["SourceList", "Citation", "type Source"],
     props: [
-      { component: "SourceList", extends: "<section>", rows: [{ name: "sources", type: "Source[]", description: "The sources, in citation order." }, { name: "label", type: "string", default: '"Sources"', description: "The heading." }, className] },
+      { component: "SourceList", extends: "<section>", rows: [{ name: "sources", type: "Source[]", description: "The sources, in citation order." }, { name: "label", type: "string", default: '"Sources"', description: "The heading." }, { name: "folded", type: "boolean", default: "false", description: "Starts as one line, “3 sources”, that opens. A chat uses this under each answer." }, className] },
       {
         component: "Source",
         rows: [
@@ -1706,10 +1714,11 @@ export const pages: DocPage[] = [
         rows: [
           { name: "title", type: "ReactNode", description: "What the AI wants to do, as a verb: “Send 3 restock emails”." },
           { name: "description / children", type: "ReactNode", description: "Why, and the details to check: who, what, how much." },
-          { name: "risk", type: '"reversible" | "irreversible"', default: '"reversible"', description: "Irreversible adds a warning that it cannot be undone." },
+          { name: "facts", type: "{ label, value }[]", description: "What people check before they say yes, a line each: total, who gets it, when." },
+          { name: "risk", type: '"reversible" | "irreversible"', default: '"reversible"', description: "Irreversible says that it can’t be undone." },
           { name: "state", type: '"pending" | "approved" | "rejected"', default: '"pending"', description: "Once decided, the buttons give way to what happened." },
           { name: "onApprove / onReject / onEdit", type: "() => void", description: "Edit lets people change the details before approving." },
-          { name: "approveLabel / rejectLabel", type: "string", default: '"Approve" / "Not now"', description: "Name the action: “Send emails”." },
+          { name: "approveLabel / editLabel / rejectLabel", type: "string", default: '"Approve" / "Change" / "Not now"', description: "Name the action: “Send emails”." },
           { name: "approvedMessage / rejectedMessage", type: "ReactNode", description: "Said afterwards, like “Sent. Undo within 30 seconds.”" },
         ],
       },
@@ -1801,7 +1810,7 @@ export const pages: DocPage[] = [
         rows: [
           { name: "appearance", type: '"subtle" | "bold"', default: '"subtle"', description: "Bold is for the one AI entry point on a screen." },
           { name: "size", type: '"sm" | "md"', default: '"md"', description: "28 or 32px tall." },
-          { name: "working", type: "boolean", description: "The blocks print and the button is disabled while the AI works." },
+          { name: "working", type: "boolean", description: "The arch moves and the button is disabled while the AI works." },
           { name: "icon", type: "IconName", description: "An icon before the words, if it helps." },
         ],
       },
@@ -1839,7 +1848,7 @@ export const pages: DocPage[] = [
           { name: "original", type: "ReactNode", description: "What it would replace, struck through for comparison." },
           { name: "onAccept / onDiscard", type: "() => void", description: "Required. Nothing changes until people choose." },
           { name: "onEdit / onRetry", type: "() => void", description: "Edit before using; ask for another version." },
-          { name: "acceptLabel", type: "string", default: '"Use this"', description: "Name the result: “Send reply”, “Replace description”." },
+          { name: "acceptLabel / discardLabel", type: "string", default: '"Use this" / "Discard"', description: "Name the result: “Send reply”, “Replace description”." },
           { name: "working", type: "boolean", description: "Marks the card while a new version comes." },
         ],
       },
@@ -2389,7 +2398,7 @@ export const pages: DocPage[] = [
     imports: ["ThinkingTrace"],
     props: [{ component: "ThinkingTrace", rows: [
       { name: "steps", type: "{ id, title, detail?, status }[]", description: "Required. Status is running or done." },
-      { name: "streaming", type: "boolean", description: "True while thinking. The trace opens, the blocks print and the current step is announced." },
+      { name: "streaming", type: "boolean", description: "True while thinking. The trace opens, the arch moves and the current step is announced." },
       { name: "startedAt", type: "number", description: "Date.now() when thinking began, for a live timer." },
       { name: "durationMs", type: "number", description: "How long it thought, once done." },
       className] }],
@@ -2918,6 +2927,7 @@ export const pages: DocPage[] = [
       { name: "stages", type: "{ label, value }[]", description: "Required. In order." },
       { name: "title", type: "string", description: "Required." },
       { name: "description", type: "string", description: "The takeaway." },
+      { name: "hideCaption", type: "boolean", description: "When a heading above already says it." },
       { name: "format", type: "(n) => string", description: "" },
       className] }],
   },
@@ -3138,7 +3148,7 @@ export const pages: DocPage[] = [
       { name: "name", type: "string", default: '"Agent"', description: "Read out with the state: \"Neev, listening\"." },
       { name: "showLabel", type: "boolean", description: "Show the state in words. Always shown with reduced motion." },
       className] }],
-    notes: ["Use one per conversation, as the single moving thing on screen. The door is pink when the agent talks and purple when it listens. Pair it with captions.", "It never stands in for the Microphone on indicator: say that in words too."],
+    notes: ["Use one per conversation, as the single moving thing on screen. The arches light up with the sound. Pair it with captions.", "It never stands in for the Microphone on indicator: say that in words too."],
     accessibility: ["An image named by the agent and its state.", "With reduced motion the arches stand still and the state is always shown in words."],
   },
   {

@@ -21,7 +21,7 @@ export type AiButtonProps = ComponentProps<"button"> & {
     icon?: IconName;
 };
 /** A button that starts something AI does: “Summarise notes”, “Draft a reply”. It looks like any
- *  other button, because the words say what people get. While it works, the blocks print. */
+ *  other button, because the words say what people get. While it works, the arch moves. */
 export declare function AiButton({ appearance, size, working, icon, className, children, disabled, ...props }: AiButtonProps): import("react").JSX.Element;
 export type AiSkillTagProps = {
     /** What the AI used or can use, like “Search orders” or “Read invoices”. */

@@ -38,7 +38,7 @@ export type BlockPrintProps = Omit<ComponentProps<"svg">, "children"> & {
   stamp?: boolean;
 };
 
-/** Neev's signature: a sheet of hand-carved blocks. It is decoration, so screen readers skip it.
+/** A sheet of hand-carved printing blocks, for a cover or a launch page. It is decoration, so screen readers skip it.
  *  Use it once on a screen, on a home page, a welcome or an empty state, and never behind text. */
 export function BlockPrint({ columns = 4, rows = 4, tone = "print", motif, stamp = false, className, ...props }: BlockPrintProps) {
   const tiles = Array.from({ length: columns * rows }, (_, i) => {

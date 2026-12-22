@@ -129,7 +129,7 @@ export default function DesigningForAi() {
         />
         <ul>
           <li>Only one thing moves for AI at a time, and it stops the moment the work stops.</li>
-          <li>With reduced motion the blocks stand still and the words carry the message.</li>
+          <li>With reduced motion the arch stands still and the words carry the message.</li>
           <li>An answer uses the whole column, like a page. Keep bubbles for what people wrote.</li>
           <li>AI buttons are ordinary buttons. AI is part of the product, not a layer above it.</li>
         </ul>

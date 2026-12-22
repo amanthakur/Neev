@@ -80,16 +80,16 @@ export default function Elevation() {
 
       <Section title="Edges and small shadows" id="edges">
         <p>
-          Cards have no outline. A wide, faint indigo shadow draws their edge, so they sit just above the page. Things people press get a real edge and a
-          shadow that reads as a physical button.
+          A card is a hairline with almost no shadow. Most groups need no card at all: a heading and some space keep them apart. Things people press
+          get a slightly stronger line.
         </p>
         <SpecTable
           label="Edge and small shadow tokens"
           head={["Token", "Use"]}
           rows={[
-            [<code key="a">--nv-shadow-xs</code>, "Cards and panels at rest. It also draws their edge."],
+            [<code key="a">--nv-shadow-xs</code>, "Cards and panels at rest. It draws their hairline."],
             [<code key="b">--nv-shadow-button</code>, "Secondary buttons, with --nv-line-strong as the edge."],
-            [<code key="c">--nv-shadow-button-fill</code>, "Primary and danger buttons: a soft drop and an inner highlight."],
+            [<code key="c">--nv-shadow-button-fill</code>, "Primary and danger buttons. Empty by default; the fill is enough."],
             [<code key="d">--nv-line-strong</code>, "The edge of anything pressable that has no fill."],
           ]}
         />

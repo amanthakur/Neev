@@ -34,7 +34,7 @@ const earlier: Conversation[] = [
 
 export function Assistant() {
   return (
-    <div className="example-assistant">
+    <main className="example-assistant">
       <AssistantChat
         respond={respond}
         assistantName="Neev"
@@ -61,6 +61,6 @@ export function Assistant() {
         initialConversations={earlier}
         attachments="image/*,.pdf,.csv"
       />
-    </div>
+    </main>
   );
 }

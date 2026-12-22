@@ -100,7 +100,7 @@ export function ChatThread({ messages, activity, assistantName = "Assistant", av
             return;
         // eslint-disable-next-line react-hooks/set-state-in-effect
         if (lastStatus === "done")
-            setAnnounce(`${assistantName} replied: ${last.content.slice(0, 280)}`);
+            setAnnounce(`${assistantName} replied: ${last.content.replace(/[*_#>`|]+/g, "").replace(/\s+/g, " ").trim().slice(0, 280)}`);
         else if (lastStatus === "error")
             setAnnounce(`${assistantName} could not answer.`);
         // eslint-disable-next-line react-hooks/exhaustive-deps

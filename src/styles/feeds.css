@@ -419,8 +419,8 @@ li[data-unread] .nv-notifications__item-title {
   outline-offset: -2px;
 }
 .nv-tree__item[aria-selected="true"] > .nv-tree__row {
-  background: var(--nv-accent-soft);
-  color: var(--nv-accent);
+  background: var(--nv-selected);
+  color: var(--nv-ink);
   font-weight: var(--nv-weight-medium);
 }
 .nv-tree__item[aria-disabled="true"] > .nv-tree__row {

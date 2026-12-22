@@ -214,7 +214,7 @@
   left: 0;
   width: var(--w);
   border-radius: var(--nv-radius-sm);
-  background: color-mix(in srgb, var(--nv-chart-1) 18%, transparent);
+  background: color-mix(in srgb, var(--nv-chart-1) 11%, transparent);
   content: "";
 }
 .nv-barlist__label,

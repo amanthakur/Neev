@@ -5,6 +5,7 @@
   font-family: var(--nv-font-sans);
 }
 .nv-msg[data-role="user"] {
+  position: relative;
   flex-direction: column;
   align-items: flex-end;
   gap: 0.35rem;
@@ -65,6 +66,7 @@
 }
 .nv-msg__body {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-width: 0;
   flex: 1;
   align-content: start;
@@ -144,6 +146,11 @@
     height: 2.75rem;
   }
 }
+@media (pointer: coarse) {
+  .nv-msg-actions--user button {
+    height: 2.25rem;
+  }
+}
 .nv-msg-actions button:hover {
   background: var(--nv-hover);
   color: var(--nv-ink);
@@ -165,6 +172,9 @@
 }
 /* The edit button on your own messages shows on hover and focus. */
 .nv-msg-actions--user {
+  position: absolute;
+  top: 100%;
+  right: 0;
   margin: 0;
   opacity: 0;
   transition: opacity var(--nv-dur-fast) var(--nv-ease);
@@ -199,6 +209,7 @@
 }
 .nv-thread__inner {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   width: 100%;
   max-width: 46rem;
   box-sizing: border-box;
@@ -528,7 +539,7 @@
   display: flex;
   height: 100dvh;
   min-height: 0;
-  background: var(--nv-surface);
+  background: var(--nv-bg);
   color: var(--nv-ink);
   font-family: var(--nv-font-sans);
 }

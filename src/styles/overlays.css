@@ -85,20 +85,19 @@
 /* ---------- Section message ---------- */
 .nv-section-message {
   --tone: var(--nv-info);
-  --soft: var(--nv-info-soft);
   position: relative;
   display: flex;
   gap: var(--nv-space-m);
   padding: var(--nv-space-l);
-  border-radius: var(--nv-radius-md);
-  background: var(--soft);
+  border-radius: var(--nv-radius-menu);
+  background: var(--nv-surface-sunken);
   color: var(--nv-ink);
   font: var(--nv-font-body);
 }
-.nv-section-message[data-tone="success"] { --tone: var(--nv-success); --soft: var(--nv-success-soft); }
-.nv-section-message[data-tone="warning"] { --tone: var(--nv-warning); --soft: var(--nv-warning-soft); }
-.nv-section-message[data-tone="danger"] { --tone: var(--nv-danger); --soft: var(--nv-danger-soft); }
-.nv-section-message[data-tone="discovery"] { --tone: var(--nv-accent); --soft: var(--nv-accent-soft); }
+.nv-section-message[data-tone="success"] { --tone: var(--nv-success); }
+.nv-section-message[data-tone="warning"] { --tone: var(--nv-warning); }
+.nv-section-message[data-tone="danger"] { --tone: var(--nv-danger); }
+.nv-section-message[data-tone="discovery"] { --tone: var(--nv-accent); }
 .nv-section-message__icon {
   width: 1.15rem;
   height: 1.15rem;

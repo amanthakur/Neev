@@ -65,7 +65,7 @@ const earlier: Conversation[] = [
 
 export function AiChat() {
   return (
-    <div className="example-ai-chat">
+    <main className="example-ai-chat">
       <AssistantChat
         respond={respond}
         assistantName="Neev"
@@ -92,6 +92,6 @@ export function AiChat() {
         defaultConversation="restock"
         attachments="image/*,.pdf,.csv"
       />
-    </div>
+    </main>
   );
 }

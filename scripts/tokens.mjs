@@ -37,7 +37,7 @@ export const light = {
   // hints, timestamps and icons. All three pass 4.5:1 on every surface.
   ink: "#121214",
   "ink-2": "#5c5c63",
-  "ink-3": "#6e6e76",
+  "ink-3": "#6a6a72",
   line: "#ececef", // hairlines
   "line-strong": "#dfdfe3", // edges of cards and secondary buttons
   rating: "#b47b00", // filled stars, 3:1 on light surfaces

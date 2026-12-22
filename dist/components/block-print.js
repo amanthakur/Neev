@@ -22,7 +22,7 @@ const SHEET = [
     ["rain", 1, 3, 2], ["arch", 4, 1, 3], ["petal", 6, 2, 3], ["cup", 2, 4, 1],
     ["petal", 5, 1, 6], ["steps", 1, 4, 3], ["cup", 4, 1, 5], ["rain", 2, 4, 3],
 ];
-/** Neev's signature: a sheet of hand-carved blocks. It is decoration, so screen readers skip it.
+/** A sheet of hand-carved printing blocks, for a cover or a launch page. It is decoration, so screen readers skip it.
  *  Use it once on a screen, on a home page, a welcome or an empty state, and never behind text. */
 export function BlockPrint({ columns = 4, rows = 4, tone = "print", motif, stamp = false, className, ...props }) {
     const tiles = Array.from({ length: columns * rows }, (_, i) => {

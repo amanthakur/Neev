@@ -7,48 +7,53 @@ follow [Semantic Versioning](https://semver.org/). Pin a release with `npm insta
 
 ### Changed: a new look
 
-This changes how every app that uses Neev looks. No code changes are needed. To stay on the old look, pin the tag you
-use now.
+This changes how every app that uses Neev looks. Component names and props still work. To stay on the old look, pin the
+tag you use now.
 
-- **Neutrals** carry a trace of indigo instead of being plain grey, and dark mode is a deep indigo. The purple accent
-  is the same. The palette gains a `neutral` family: 27 families, 567 colours. `gray` is unchanged.
-- **Type:** headings and big numbers use Anek (Ek Type, SIL Open Font License) through the new `--nv-font-display`.
-  It includes Devanagari, which only loads on pages with Hindi or Marathi text. Geist Mono is now only for code.
-- **Depth:** cards lose their outline and get a soft indigo shadow. With `prefers-contrast: more` the outline returns
-  (`--nv-card-line`).
-- **Corners:** 8px on controls, 12px on menus (new `--nv-radius-menu`), 16px on cards, 20px on dialogs.
-- **Charts:** a thicker line, dotted grid lines, a richer area fill and a dot on the latest point. `StatCard` trends
-  are filled too.
+- **Colour:** white pages, plain grey neutrals, and a neutral near-black dark mode. Buttons are black. Purple marks the
+  thing to follow: the main line in a chart, the step in progress, a checked box, focus. The palette gains a `neutral`
+  family: 27 families, 567 colours.
+- **Type:** one typeface, Geist, at lighter weights. Body text is 15px. `--nv-font-display` lets headings use a face of
+  their own. Anek ships for Hindi and Marathi only, and loads on pages that need it.
+- **Shape and space:** controls are 36px high with 10px corners, cards have 18px corners and a hairline, and there is
+  more room between things. New `--nv-radius-menu`, `--nv-field-line`, `--nv-chart-rest` and `--nv-font-metric-xl`.
+- **Status:** `Lozenge` is a dot and a word. `Avatar` initials and `FeaturedIcon` are grey unless you set a tone.
+- **Charts:** smooth, thinner lines and quieter grids. A missing value ends a line, so this month can stop at today.
+  `LineChart` takes `hideAxis`, `hideLegend` and `ticks`; `BarChart` takes `highlight`, and a horizontal chart with one
+  series writes the value beside each bar.
 
-### Changed: AI parts lose the usual AI look
+### Changed: every AI part
 
-The gradients, four-point sparkles, spinning borders, glows, shimmering text and blurry voice ball are gone. All
-component names still work.
+The gradients, sparkles, spinning borders, glows and shimmering text are gone.
 
-- **Working:** every AI part now shows the same sign, four small printing blocks beside plain words. `AgentThinking`
-  still accepts `variant`, `shimmer` and `tone`, and ignores them.
-- **`AiMark`** is a doorway in flat colour, and takes your own mark as children. **`AiButton`** looks like any other
-  button. **`AiSkillTag`** is a plain tag. **`GeneratingBorder`** shows a small tag instead of a moving border.
-- **`VoiceOrb`** is a doorway whose arches light up with the sound.
-- **`Confidence`** says “Sure”, “Fairly sure” or “Not sure” with the reason. Pass `label` for your own words.
-- **Chat:** replies use the whole column. A picture and name show only when you pass `avatar`. `AssistantChat` takes
-  `start` (what is waiting for people) and `mark`.
+- **Steps** look the same everywhere an agent reports: a tick for done, a purple dot for now, a small circle for later
+  (new `StepMark`). **Work in progress** is a stroke that travels over a small arch.
+- **`ApprovalCard`** asks its question as a title and lists what to check with `facts`. It folds to one line once decided.
+- **Answers** read like a page: numbered citations in the text, tables without boxes, and one line that opens for the
+  thinking, tools, searches and sources.
+- **`AssistantChat`** shows sources beside the answer on wide screens, offers what to ask next (`followUps` on a message
+  or a reply), and can open a saved chat first (`defaultConversation`). It also takes `start` and `mark`.
+- **`Confidence`** says “Sure”, “Fairly sure” or “Not sure” with the reason. **`VoiceOrb`** is a doorway whose arches
+  light up with the sound. `AgentThinking` still accepts `variant`, `shimmer` and `tone`, and ignores them.
 - **Removed tokens:** `--nv-ai-from`, `--nv-ai-to`, `--nv-ai-gradient`, `--nv-ai-glow`, `--nv-ai-panel-*` and
   `--nv-dur-ai`. If your own CSS uses them, switch to `--nv-accent`.
-- Fainter avatars and tags got a stronger tint, small cards got more padding, and calendar events lost their
-  coloured side stripe.
+
+### Added: figures without boxes
+
+- `plain` on `StatCard` and `Card`, `size="hero"` and `note` on `StatCard`, and `StatRow` for a row of figures.
 
 ### Added: AI components and templates
 
 - `NeedsYou`, `DocumentCanvas`, `ChangeReview` (with `diffWords`), `RunHistory`, `WritingInPlace`, `WorkIndicator` and
   `WorkMark`.
-- Templates: **AI workspace** (chat beside a document), **Assistant home** and **Agent runs**. Seven others redesigned.
+- Templates: **AI workspace** (chat beside a document), **Assistant home** and **Agent runs**. Every other template is
+  redesigned: the overview, finance, marketing, projects, settings, chats, voice and all five sign-in pages.
 
 ### Added: block print and highlighted cards
 
-- `BlockPrint`: Neev's signature pattern, in a print or a quiet tone, with an optional stamping entrance. Its six
+- `BlockPrint`: a pattern of printing blocks, in a print or a quiet tone, with an optional stamping entrance. Its six
   colours are `--nv-print-1` to `--nv-print-6`.
-- `highlight` on `Card` and `StatCard`: a deep purple card for the one thing that matters most on a screen.
+- `highlight` on `Card` and `StatCard`: a near-black card for the one thing that matters most on a screen.
 - `print` on `EmptyState`: a strip of the block print for a whole empty screen.
 - Docs: a new home page with working components, and an index of every component.
 

@@ -458,8 +458,8 @@ td[data-today] .nv-event-cal__day {
 .nv-model-picker__badge {
   padding: 0 0.375rem;
   border-radius: var(--nv-radius-pill);
-  background: var(--nv-accent-soft);
-  color: var(--nv-accent);
+  background: var(--nv-surface-2);
+  color: var(--nv-ink-2);
   font: 550 var(--nv-text-xs)/1.5 var(--nv-font-sans);
 }
 .nv-composer-tool {
@@ -469,7 +469,7 @@ td[data-today] .nv-event-cal__day {
   gap: var(--nv-space-xs);
   padding: 0 var(--nv-space-s);
   border: 1px solid var(--nv-line);
-  border-radius: var(--nv-radius-pill);
+  border-radius: var(--nv-radius-sm);
   background: none;
   color: var(--nv-ink-2);
   font: 500 var(--nv-text-sm)/1 var(--nv-font-sans);
@@ -484,9 +484,9 @@ td[data-today] .nv-event-cal__day {
   color: var(--nv-ink);
 }
 .nv-composer-tool[aria-pressed="true"] {
-  border-color: color-mix(in srgb, var(--nv-accent) 40%, transparent);
-  background: var(--nv-accent-soft);
-  color: var(--nv-accent);
+  border-color: var(--nv-ink);
+  background: var(--nv-selected);
+  color: var(--nv-ink);
 }
 .nv-composer-tool:focus-visible {
   outline: var(--nv-border-thick) solid var(--nv-accent);

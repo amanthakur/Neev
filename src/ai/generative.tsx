@@ -46,7 +46,7 @@ export type AiButtonProps = ComponentProps<"button"> & {
 };
 
 /** A button that starts something AI does: “Summarise notes”, “Draft a reply”. It looks like any
- *  other button, because the words say what people get. While it works, the blocks print. */
+ *  other button, because the words say what people get. While it works, the arch moves. */
 export function AiButton({ appearance = "subtle", size = "md", working, icon, className, children, disabled, ...props }: AiButtonProps) {
   return (
     <Button

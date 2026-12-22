@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Button, DataTable, type Column } from "neev";
+import { Button, DataTable, Lozenge, type Column } from "neev";
 
 type Product = { sku: string; name: string; stock: number; price: number; status: "Active" | "Low" | "Sold out" };
 
@@ -18,7 +18,7 @@ const tone = { Active: "success", Low: "warning", "Sold out": "danger" } as cons
 
 const columns: Column<Product>[] = [
   { key: "name", header: "Product", sortable: true },
-  { key: "status", header: "Status", cell: (p) => <Badge tone={tone[p.status]}>{p.status}</Badge> },
+  { key: "status", header: "Status", cell: (p) => <Lozenge tone={tone[p.status]}>{p.status}</Lozenge> },
   { key: "stock", header: "In stock", sortable: true, align: "end" },
   { key: "price", header: "Price", sortable: true, align: "end", cell: (p) => <span className="mono">₹{p.price.toLocaleString("en-IN")}</span> },
 ];

@@ -155,8 +155,8 @@
   background: var(--nv-line);
 }
 .nv-action-bar .nv-button[aria-pressed="true"] {
-  background: var(--nv-accent-soft);
-  color: var(--nv-accent);
+  background: var(--nv-selected);
+  color: var(--nv-ink);
 }
 
 /* ---------- Nav list ---------- */
@@ -593,12 +593,12 @@
   background: none;
   color: var(--nv-ink-2);
   font: inherit;
+  font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
 }
 .nv-underline-nav__item:hover {
-  background: var(--nv-hover);
   color: var(--nv-ink);
 }
 .nv-underline-nav__item:focus-visible {
@@ -612,7 +612,7 @@
 }
 .nv-underline-nav__item[aria-current="page"] {
   color: var(--nv-ink);
-  font-weight: 550;
+  font-weight: 500;
 }
 /* Bold text is wider; reserve its width so the row doesn't shift when the current page changes. */
 .nv-underline-nav__item > span[data-text] {
@@ -623,15 +623,14 @@
   overflow: hidden;
   visibility: hidden;
   content: attr(data-text);
-  font-weight: 550;
+  font-weight: 500;
 }
 .nv-underline-nav__item[aria-current="page"]::after {
   position: absolute;
   right: var(--nv-space-s);
   bottom: calc(-0.375rem - 1px);
   left: var(--nv-space-s);
-  height: 2px;
-  border-radius: 2px;
-  background: var(--nv-accent);
+  height: 1.5px;
+  background: var(--nv-ink);
   content: "";
 }

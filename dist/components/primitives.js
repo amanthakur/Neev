@@ -113,7 +113,7 @@ export function Heading({ size, as, tone, maxLines, className, style, ...props }
     const As = as ?? HEADING_TAG[size];
     return (_jsx(As, { className: cx("nv-heading", className), "data-size": size, "data-tone": tone && tone !== "default" ? tone : undefined, "data-clamp": maxLines ? "" : undefined, style: { WebkitLineClamp: maxLines, ...style }, ...props }));
 }
-/** A big number in a dashboard: mono, bold, with figures that line up. */
+/** A big number in a dashboard, with figures that line up. */
 export function MetricText({ as: As = "span", size = "md", tone, className, ...props }) {
     return _jsx(As, { className: cx("nv-metric", className), "data-size": size, "data-tone": tone && tone !== "default" ? tone : undefined, ...props });
 }

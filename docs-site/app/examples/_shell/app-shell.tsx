@@ -69,7 +69,7 @@ function Search() {
   }, []);
   return (
     <>
-      <Button variant="ghost" size="icon" icon="search" aria-label="Search, Command K" onClick={() => setOpen(true)} />
+      <Button className="hide-sm" variant="ghost" size="icon" icon="search" aria-label="Search, Command K" onClick={() => setOpen(true)} />
       <CommandMenu
         open={open}
         onOpenChange={setOpen}

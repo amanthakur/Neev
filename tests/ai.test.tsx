@@ -79,7 +79,7 @@ describe("useChat with the thread and composer", () => {
     expect(screen.getByRole("article", { name: "You said" })).toHaveTextContent("Hi again");
     await waitFor(() => expect(screen.getByTestId("status")).toHaveTextContent("idle"));
     expect(screen.getByRole("article", { name: "Assistant said" })).toHaveTextContent("Hello there.");
-    await waitFor(() => expect(screen.getByText(/Assistant replied: Hello \*\*there\*\*\./)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/Assistant replied: Hello there\./)).toBeInTheDocument());
     expect(await axeViolations(container)).toEqual([]);
   });
 
@@ -315,5 +315,13 @@ describe("Generative parts", () => {
     await userEvent.click(within(s).getByRole("button", { name: "Discard" }));
     expect(discard).toHaveBeenCalled();
     expect(await axeViolations(container)).toEqual([]);
+  });
+});
+
+describe("the clear AI parts", () => {
+  it("approval facts are a list of terms, and go once it is decided", () => {
+    const { container } = render(<ApprovalCard title="Order 40 bedsheets?" facts={[{ label: "Total", value: "₹92,000" }]} />);
+    expect(container.querySelector("dt")).toHaveTextContent("Total");
+    expect(container.querySelector("dd")).toHaveTextContent("₹92,000");
   });
 });

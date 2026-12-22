@@ -7,10 +7,10 @@ export const metadata: Metadata = { title: "Size", description: "One height scal
 
 const SCALE: [string, string, string, string, string, string, string][] = [
   ["xs", "24px", "8px", "4px", "12px", "12px", "Inside dense tables, next to small text, in tags."],
-  ["sm", "28px", "10px", "4px", "14px", "12px", "Toolbars, table footers, filters, secondary rows."],
-  ["md", "32px", "12px", "6px", "16px", "14px", "The default. Forms, page headers, dialogs."],
-  ["lg", "40px", "16px", "8px", "16px", "14px", "The main action on a sparse page, sign in, empty states."],
-  ["xl", "48px", "20px", "8px", "20px", "16px", "Landing pages and the first screen of onboarding."],
+  ["sm", "30px", "12px", "4px", "14px", "13px", "Toolbars, table footers, filters, secondary rows."],
+  ["md", "36px", "15px", "8px", "16px", "14.5px", "The default. Forms, page headers, dialogs."],
+  ["lg", "44px", "20px", "8px", "16px", "15px", "The main action on a sparse page, sign in, empty states."],
+  ["xl", "52px", "24px", "8px", "20px", "17px", "Landing pages and the first screen of onboarding."],
 ];
 
 export default function Size() {
@@ -51,7 +51,7 @@ export default function Size() {
 
       <Section title="Touch screens" id="touch">
         <p>
-          On a touch screen every step from xs to lg grows to 44px, the smallest target a finger can hit reliably, and xl stays at 48px. This happens in CSS
+          On a touch screen every step from xs to lg grows to 44px, the smallest target a finger can hit reliably, and xl stays at 52px. This happens in CSS
           through <code>(pointer: coarse)</code>, so you never write a second layout for phones. Text in fields grows to 16px there too, so phones don’t zoom
           into a field when it gets focus.
         </p>

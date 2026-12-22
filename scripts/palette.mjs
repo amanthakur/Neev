@@ -31,7 +31,7 @@ const FAMILIES = {
   lime: { h: 128, c: 0.19, lift: 0.07 },
   magenta: { h: 338, c: 0.24 },
   mint: { h: 178, c: 0.11 },
-  neutral: { h: 286, c: 0.006, fixed: true, pin: ["#fafafb", "#f4f4f6", "#ececef", "#dfdfe3", "#8e8e96", "#6e6e76", "#5c5c63", "#121214"] },
+  neutral: { h: 286, c: 0.006, fixed: true, pin: ["#fafafb", "#f4f4f6", "#ececef", "#dfdfe3", "#8e8e96", "#6a6a72", "#5c5c63", "#121214"] },
   olive: { h: 110, c: 0.07, lift: 0.02 },
   orange: { h: 52, c: 0.18 },
   pink: { h: 355, c: 0.19, pin: ["#d9609e"] },

@@ -192,7 +192,7 @@ export function DataGrid({ columns, rows, onRowsChange, label, className }) {
 /** “Continue with Google”, full width, with the provider's mark. Use the mark and colours the
  *  provider's brand rules give you; Neev only draws the button. */
 export function SocialButton({ provider, icon, action = "Continue with", onClick, href, loading, disabled, className }) {
-    const inner = (_jsxs(_Fragment, { children: [_jsx("span", { className: "nv-social-button__mark", "aria-hidden": "true", children: loading ? _jsx(Spinner, { size: "sm", label: `Signing in with ${provider}` }) : icon }), _jsx("span", { children: `${action} ${provider}` })] }));
+    const inner = (_jsxs(_Fragment, { children: [(icon || loading) && (_jsx("span", { className: "nv-social-button__mark", "aria-hidden": "true", children: loading ? _jsx(Spinner, { size: "sm", label: `Signing in with ${provider}` }) : icon })), _jsx("span", { children: `${action} ${provider}` })] }));
     return href && !disabled ? (_jsx("a", { className: cx("nv-social-button", className), href: href, onClick: onClick, "aria-busy": loading || undefined, children: inner })) : (_jsx("button", { type: "button", className: cx("nv-social-button", className), onClick: onClick, disabled: disabled || loading, "aria-busy": loading || undefined, children: inner }));
 }
 /** A panel that sits on top of a ChatComposer, joined to it: files in context, a plan to approve,

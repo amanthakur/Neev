@@ -1,6 +1,6 @@
 "use client";
 
-import { ApprovalCard, Button } from "neev";
+import { ApprovalCard, Button, toast } from "neev";
 import { useState } from "react";
 
 type State = "pending" | "approved" | "rejected";
@@ -10,19 +10,20 @@ export default function ApprovalCardDemo() {
   return (
     <div className="demo-stack">
       <ApprovalCard
-        title="Email 3 customers about the delay"
-        description="Neev wrote these from the order notes."
+        title="Order 40 bedsheets from Bagru?"
+        facts={[
+          { label: "Total", value: "₹92,000" },
+          { label: "Arrives", value: "12 January" },
+          { label: "Paid from", value: "Studio account" },
+        ]}
         risk="irreversible"
         state={state}
-        approveLabel="Send emails"
+        approveLabel="Place order"
         onApprove={() => setState("approved")}
+        onEdit={() => toast("Opens the order, so you can change it")}
         onReject={() => setState("rejected")}
-        approvedMessage="Sent to Meera, Kabir and Ananya."
-      >
-        To: Meera Joshi, Kabir Rao, Ananya Iyer
-        <br />
-        Subject: Your quilt ships on Friday
-      </ApprovalCard>
+        approvedMessage="Sent to Bagru. It arrives on 12 January."
+      />
       {state !== "pending" && (
         <Button variant="ghost" size="sm" onClick={() => setState("pending")}>
           Reset the demo

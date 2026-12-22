@@ -31,8 +31,8 @@
   margin-bottom: 0.25rem;
   place-items: center;
   border-radius: var(--nv-radius-md);
-  background: var(--nv-accent-soft);
-  color: var(--nv-accent);
+  background: var(--nv-surface-2);
+  color: var(--nv-ink-2);
 }
 .nv-empty__icon .nv-icon {
   width: 1.5rem;

@@ -91,6 +91,7 @@ p.nv-text + p.nv-text {
 }
 .nv-metric[data-size="sm"] { font: var(--nv-font-metric-sm); letter-spacing: -0.022em; }
 .nv-metric[data-size="lg"] { font: var(--nv-font-metric-lg); }
+.nv-metric[data-size="xl"] { font: var(--nv-font-metric-xl); letter-spacing: -0.045em; }
 :is(.nv-text, .nv-heading, .nv-metric)[data-tone="muted"] { color: var(--nv-ink-3); }
 :is(.nv-text, .nv-heading, .nv-metric)[data-tone="accent"] { color: var(--nv-accent); }
 :is(.nv-text, .nv-heading, .nv-metric)[data-tone="success"] { color: var(--nv-success); }

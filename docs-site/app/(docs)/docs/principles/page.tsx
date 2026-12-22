@@ -5,8 +5,8 @@ export const metadata: Metadata = { title: "Principles" };
 
 const PRINCIPLES: [string, string, string][] = [
   ["Show the work", "Interfaces built with Neev say what they are doing. Labels say where a link goes, numbers say what they compare with, and nothing pretends to be live when it is not.", "A stat card names its comparison, “vs November”, not just an arrow."],
-  ["One loud thing per screen", "Each screen gets one place for colour. Everything around it stays quiet, so the important thing is easy to find.", "The primary button is a dark fill. Purple is saved for state. The highlighted card and the block print appear once, or not at all."],
-  ["Structure carries meaning", "Lines, numbers and type each have one job. Anek marks a heading or a big number, Geist carries everything you read, and mono is only for code.", "Amounts use figures of equal width, so columns line up."],
+  ["One loud thing per screen", "Each screen opens with one number, one question or one answer. Everything around it is smaller and quieter, so people know where to look.", "The overview shows December’s revenue at 58px. The four figures under it are 28px, on the page, without boxes."],
+  ["Structure carries meaning", "Space and a thin line keep groups apart. A box means you can pick the thing up, compare it or decide on it.", "Amounts use figures of equal width, so columns line up."],
   ["Motion explains a change", "Things move to show where something came from or went. Frequent motion is short; nothing eases in, so nothing waits to move.", "The tab selection slides to the chosen tab in 300ms. With reduced motion it just moves."],
   ["Same in both modes, at every size", "Every token has a chosen dark value. Every component is checked at 320px, 390px and wide desktop. Touch targets grow on touch screens.", "Controls are 32px with a mouse and 44px on a phone."],
 ];
@@ -38,7 +38,7 @@ export default function Principles() {
 
       <Section title="Colour" id="colour">
         <ul>
-          <li><strong>Purple is for action and state.</strong> If something is purple, you can press it, or it is selected, focused or live.</li>
+          <li><strong>Purple marks the thing to follow.</strong> The main line in a chart, the step in progress, a checked box, focus.</li>
           <li><strong>Never colour alone.</strong> Selection also changes weight or fill, errors also show text, a stat’s direction is also said in words.</li>
           <li><strong>Dark mode is its own palette.</strong> The purple lightens to #b6a2fa so it keeps 8.4:1 on the dark page.</li>
           <li><strong>More contrast on request.</strong> With prefers-contrast: more, secondary text becomes full ink and hairlines become control lines.</li>

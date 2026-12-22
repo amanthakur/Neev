@@ -462,9 +462,11 @@ export type SocialButtonProps = {
 export function SocialButton({ provider, icon, action = "Continue with", onClick, href, loading, disabled, className }: SocialButtonProps) {
   const inner = (
     <>
-      <span className="nv-social-button__mark" aria-hidden="true">
-        {loading ? <Spinner size="sm" label={`Signing in with ${provider}`} /> : icon}
-      </span>
+      {(icon || loading) && (
+        <span className="nv-social-button__mark" aria-hidden="true">
+          {loading ? <Spinner size="sm" label={`Signing in with ${provider}`} /> : icon}
+        </span>
+      )}
       <span>{`${action} ${provider}`}</span>
     </>
   );

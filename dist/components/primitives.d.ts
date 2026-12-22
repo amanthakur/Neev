@@ -111,10 +111,10 @@ export type HeadingProps = Polymorphic<{
  *  order on the page: one h1, and never skip a level. */
 export declare function Heading({ size, as, tone, maxLines, className, style, ...props }: HeadingProps): import("react").JSX.Element;
 export type MetricTextProps = Polymorphic<{
-    size?: "sm" | "md" | "lg";
+    size?: "sm" | "md" | "lg" | "xl";
     tone?: Tone;
 }>;
-/** A big number in a dashboard: mono, bold, with figures that line up. */
+/** A big number in a dashboard, with figures that line up. */
 export declare function MetricText({ as: As, size, tone, className, ...props }: MetricTextProps): import("react").JSX.Element;
 export type PressableProps = ComponentProps<"button"> & {
     background?: "transparent" | "default" | "raised" | "overlay";
