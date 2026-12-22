@@ -1,6 +1,6 @@
 import { type ComponentProps, type ReactNode } from "react";
 import { type Align } from "../lib/hooks.ts";
-import { type IconName } from "../lib/icons.tsx";
+import { type IconSource } from "../lib/icons.tsx";
 import { type ButtonProps } from "./button.tsx";
 /** A list of actions behind a button. Follows the WAI-ARIA menu button pattern: arrow keys, Home and End
  *  move between items, typing a letter jumps to an item, Escape closes and returns focus. */
@@ -19,7 +19,7 @@ export declare function DropdownMenuContent({ align, side, label, className, sty
 type ItemProps = Omit<ComponentProps<"div">, "onSelect"> & {
     /** Runs when the item is chosen by click, Enter or Space. The menu then closes. */
     onSelect?: () => void;
-    icon?: IconName;
+    icon?: IconSource;
     /** A shortcut hint on the right. Visual only: wire up the shortcut yourself. */
     shortcut?: string;
     tone?: "default" | "danger";

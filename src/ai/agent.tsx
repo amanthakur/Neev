@@ -5,7 +5,7 @@ import { StepMark, WorkMark } from "./work.tsx";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
 import { useHeightMotion } from "../lib/motion.ts";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import { Icon, type IconSource } from "../lib/icons.tsx";
 import { Button } from "../components/button.tsx";
 
 /** Seconds since `start`, updated every second while `running`. */
@@ -306,7 +306,7 @@ export type ToolCallProps = {
   /** What the tool does, as people would say it: "Search orders". */
   name: string;
   status: "running" | "done" | "error";
-  icon?: IconName;
+  icon?: IconSource;
   /** What the agent passed in. Objects are shown as formatted JSON. */
   input?: unknown;
   /** What came back. Objects are shown as formatted JSON. */

@@ -3,7 +3,7 @@
 import { Fragment, useRef, useState, type KeyboardEvent } from "react";
 import { cx } from "../lib/cx.ts";
 import { useIsoLayoutEffect } from "../lib/hooks.ts";
-import { type IconName } from "../lib/icons.tsx";
+import { type IconSource } from "../lib/icons.tsx";
 import { Button } from "./button.tsx";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "./dropdown-menu.tsx";
 import { Tooltip } from "./tooltip.tsx";
@@ -12,7 +12,7 @@ export type ActionBarAction = {
   id: string;
   /** Said by screen readers and shown in the tooltip and the More menu. */
   label: string;
-  icon: IconName;
+  icon: IconSource;
   onSelect: () => void;
   disabled?: boolean;
   /** For toggles like Bold: true or false. Leave out for plain actions. */

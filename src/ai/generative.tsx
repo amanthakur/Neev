@@ -2,7 +2,7 @@
 
 import { type ComponentProps, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import { Icon, type IconSource } from "../lib/icons.tsx";
 import { Button } from "../components/button.tsx";
 import { WorkMark } from "./work.tsx";
 
@@ -42,7 +42,7 @@ export type AiButtonProps = ComponentProps<"button"> & {
   size?: "sm" | "md";
   /** Shows that the AI is working; the button is disabled meanwhile. */
   working?: boolean;
-  icon?: IconName;
+  icon?: IconSource;
 };
 
 /** A button that starts something AI does: “Summarise notes”, “Draft a reply”. It looks like any
@@ -69,7 +69,7 @@ export function AiButton({ appearance = "subtle", size = "md", working, icon, cl
 export type AiSkillTagProps = {
   /** What the AI used or can use, like “Search orders” or “Read invoices”. */
   children: ReactNode;
-  icon?: IconName;
+  icon?: IconSource;
   /** Lets people turn the skill off for this request. */
   onRemove?: () => void;
   className?: string;

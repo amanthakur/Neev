@@ -278,7 +278,7 @@ export const pages: DocPage[] = [
         rows: [
           { name: "variant", type: '"primary" | "secondary" | "ghost" | "danger" | "link"', default: '"secondary"', description: "Primary is a black fill for the main action, one per area. Secondary is white with a thin line." },
           { name: "size", type: '"xs" | "sm" | "md" | "lg" | "xl" | "icon-xs" | "icon-sm" | "icon" | "icon-lg" | "icon-xl"', default: '"md"', description: "24, 28, 32, 40 or 48px tall; the icon sizes are square. Every size is at least 44px on touch screens. Leave it out inside a sized ButtonGroup or ActionBar." },
-          { name: "icon / iconEnd", type: "IconName", description: "An icon before or after the label." },
+          { name: "icon / iconEnd", type: "IconSource", description: "An icon before or after the label." },
           { name: "loading", type: "boolean", default: "false", description: "Shows a spinner, disables the button and sets aria-busy." },
           { name: "done", type: "ReactNode", description: "Says it worked, in place of the label: a tick and a word like “Saved”. The button keeps its width. Pass false when it isn’t showing, so screen readers hear the change." },
           { name: "href", type: "string", description: "Renders a link that looks like a button. Use it when the action goes to another page." },
@@ -295,7 +295,7 @@ export const pages: DocPage[] = [
     group: "Forms and inputs",
     description: "A single-line text field. Input, Textarea and Select share one look.",
     imports: ["Input", "Label"],
-    props: [{ component: "Input", extends: "<input>", rows: [{ name: "icon", type: "IconName", description: "An icon inside the field, at the start, like search." }, { name: "size", type: '"xs" | "sm" | "md" | "lg" | "xl"', default: '"md"', description: "Matches Button heights, so a field and its button line up." }, { name: "aria-invalid", type: "boolean", description: "Turns the border red. Pair it with a message that says how to fix the value." }, className] }],
+    props: [{ component: "Input", extends: "<input>", rows: [{ name: "icon", type: "IconSource", description: "An icon inside the field, at the start, like search." }, { name: "size", type: '"xs" | "sm" | "md" | "lg" | "xl"', default: '"md"', description: "Matches Button heights, so a field and its button line up." }, { name: "aria-invalid", type: "boolean", description: "Turns the border red. Pair it with a message that says how to fix the value." }, className] }],
     accessibility: ["Every field needs a label: <Label htmlFor>, or Field from Form layout. Placeholder text is not a label."],
   },
   {
@@ -352,7 +352,7 @@ export const pages: DocPage[] = [
     imports: ["Badge"],
     props: [{ component: "Badge", extends: "<span>", rows: [
       { name: "tone", type: '"neutral" | "accent" | "info" | "success" | "warning" | "danger" | "outline" | "solid"', default: '"neutral"', description: "Colour." },
-      { name: "icon", type: "IconName", description: "A small icon before the text." },
+      { name: "icon", type: "IconSource", description: "A small icon before the text." },
       { name: "dot", type: "boolean", description: "A dot in the tone's colour, for live states like “Online”." },
       { name: "avatar", type: "string", description: "A small picture before the text, like a person." },
       { name: "shape", type: '"pill" | "rounded"', default: '"pill"', description: "Rounded is calmer in dense tables." },
@@ -392,7 +392,7 @@ export const pages: DocPage[] = [
     imports: ["DropdownMenu", "DropdownMenuTrigger", "DropdownMenuContent", "DropdownMenuItem", "DropdownMenuCheckboxItem", "DropdownMenuLabel", "DropdownMenuSeparator"],
     props: [
       { component: "DropdownMenuContent", extends: "<div>", rows: [{ name: "align", type: '"start" | "center" | "end"', default: '"start"', description: "Which edge of the button the menu lines up with." }, { name: "side", type: '"top" | "bottom"', default: '"bottom"', description: "Preferred side. It flips when there is no room." }, className] },
-      { component: "DropdownMenuItem", extends: "<div>", rows: [{ name: "onSelect", type: "() => void", description: "Runs the action; the menu then closes." }, { name: "icon", type: "IconName", description: "An icon before the text." }, { name: "shortcut", type: "string", description: "A hint on the right. Visual only." }, { name: "tone", type: '"default" | "danger"', default: '"default"', description: "Danger is red, for delete and refund." }, { name: "disabled", type: "boolean", description: "Skipped by the keyboard." }] },
+      { component: "DropdownMenuItem", extends: "<div>", rows: [{ name: "onSelect", type: "() => void", description: "Runs the action; the menu then closes." }, { name: "icon", type: "IconSource", description: "An icon before the text." }, { name: "shortcut", type: "string", description: "A hint on the right. Visual only." }, { name: "tone", type: '"default" | "danger"', default: '"default"', description: "Danger is red, for delete and refund." }, { name: "disabled", type: "boolean", description: "Skipped by the keyboard." }] },
       { component: "DropdownMenuCheckboxItem", rows: [{ name: "checked", type: "boolean", description: "Required." }, { name: "onCheckedChange", type: "(checked: boolean) => void", description: "Required. The menu stays open." }] },
     ],
     notes: ["DropdownMenuTrigger takes every Button prop. The menu opens in the browser's top layer, so a scrolling table or a card edge never clips it."],
@@ -406,7 +406,7 @@ export const pages: DocPage[] = [
     imports: ["Tabs", "TabsList", "TabsTrigger", "TabsPanel"],
     props: [
       { component: "Tabs", extends: "<div>", rows: [{ name: "defaultValue", type: "string", description: "Required. The tab open at first." }, { name: "value / onValueChange", type: "string / (value: string) => void", description: "Control it yourself." }, { name: "variant", type: '"pill" | "line"', default: '"pill"', description: "A segmented control, or an underline." }, className] },
-      { component: "TabsTrigger", extends: "<button>", rows: [{ name: "value", type: "string", description: "Required." }, { name: "icon", type: "IconName", description: "An icon before the text." }] },
+      { component: "TabsTrigger", extends: "<button>", rows: [{ name: "value", type: "string", description: "Required." }, { name: "icon", type: "IconSource", description: "An icon before the text." }] },
       { component: "TabsPanel", extends: "<div>", rows: [{ name: "value", type: "string", description: "Required. Only the open panel renders." }] },
     ],
     accessibility: ["Arrow keys move and open tabs, Home and End jump to the ends. Give TabsList an aria-label when no heading names it."],
@@ -442,7 +442,7 @@ export const pages: DocPage[] = [
     props: [
       { component: "SidebarLayout", extends: "<div>", rows: [{ name: "defaultCollapsed", type: "boolean", default: "false", description: "Start as a rail on desktop." }, className] },
       { component: "Sidebar", rows: [{ name: "label", type: "string", default: '"Main"', description: "Names the sidebar and the phone drawer." }, className] },
-      { component: "SidebarItem", extends: "<a>", rows: [{ name: "icon", type: "IconName", description: "Always visible; the only thing on the rail." }, { name: "active", type: "boolean", description: "Marks the current page." }, { name: "end", type: "ReactNode", description: "A count on the right." }, { name: "as", type: "ElementType", default: '"a"', description: "Your router's link, for example Next.js Link." }] },
+      { component: "SidebarItem", extends: "<a>", rows: [{ name: "icon", type: "IconSource", description: "Always visible; the only thing on the rail." }, { name: "active", type: "boolean", description: "Marks the current page." }, { name: "end", type: "ReactNode", description: "A count on the right." }, { name: "as", type: "ElementType", default: '"a"', description: "Your router's link, for example Next.js Link." }] },
     ],
     notes: ["useSidebar() gives you the drawer and rail state if you build your own trigger."],
     accessibility: ["On the rail, link names stay readable to screen readers and show as a tooltip. The phone drawer is a modal <dialog>: focus stays inside, Escape closes it, choosing a link closes it."],
@@ -499,7 +499,7 @@ export const pages: DocPage[] = [
           { name: "changeLabel", type: "string", default: '"vs last period"', description: "What it compares with." },
           { name: "goodWhen", type: '"up" | "down"', default: '"up"', description: "Set down for refunds, costs or wait times, so a rise shows red." },
           { name: "trend", type: "number[]", description: "A small line, oldest first." },
-          { name: "icon", type: "IconName", description: "An icon in the corner." },
+          { name: "icon", type: "IconSource", description: "An icon in the corner." },
           { name: "featured", type: "boolean", description: "Shows the icon as a featured icon above the label." },
           { name: "actions", type: "ReactNode", description: "Top right, like a menu of actions." },
           { name: "footer", type: "ReactNode", description: "A row under a line, like a “View report” link. Footers line up across a row of cards." },
@@ -594,7 +594,7 @@ export const pages: DocPage[] = [
     group: "Messages",
     description: "What to show when there is nothing yet, or a search finds nothing. Lead with what people can do.",
     imports: ["EmptyState"],
-    props: [{ component: "EmptyState", extends: "<div>", rows: [{ name: "title", type: "ReactNode", description: "Required." }, { name: "description", type: "ReactNode", description: "Why it is empty and what to do next." }, { name: "icon", type: "IconName", description: "In a soft grey circle." }, { name: "art", type: "ReactNode", description: "A drawing instead of the icon, like a NeevCharacter, for a whole empty screen." }, { name: "print", type: "boolean", default: "false", description: "A strip of the block print instead of the icon, for a whole empty screen." }, { name: "action", type: "ReactNode", description: "Usually one button." }, { name: "headingLevel", type: "2 | 3 | 4", default: "3", description: "Heading level." }] }],
+    props: [{ component: "EmptyState", extends: "<div>", rows: [{ name: "title", type: "ReactNode", description: "Required." }, { name: "description", type: "ReactNode", description: "Why it is empty and what to do next." }, { name: "icon", type: "IconSource", description: "In a soft grey circle." }, { name: "art", type: "ReactNode", description: "A drawing instead of the icon, like a NeevCharacter, for a whole empty screen." }, { name: "print", type: "boolean", default: "false", description: "A strip of the block print instead of the icon, for a whole empty screen." }, { name: "action", type: "ReactNode", description: "Usually one button." }, { name: "headingLevel", type: "2 | 3 | 4", default: "3", description: "Heading level." }] }],
   },
   {
     slug: "skeleton",
@@ -963,7 +963,7 @@ export const pages: DocPage[] = [
         component: "Tag",
         rows: [
           { name: "children", type: "ReactNode", description: "The text." },
-          { name: "tone / icon", type: "LabelTone / IconName", description: "Colour and an icon at the start." },
+          { name: "tone / icon", type: "LabelTone / IconSource", description: "Colour and an icon at the start." },
           { name: "href", type: "string", description: "Links to everything with the tag." },
           { name: "onRemove", type: "() => void", description: "Shows a remove button named “Remove {text}”." },
         ],
@@ -1096,7 +1096,7 @@ export const pages: DocPage[] = [
           { name: "children", type: "ReactNode", description: "One sentence." },
           { name: "action", type: "{ label, href? | onClick? }", description: "One link or button after the text, like “Update payment”." },
           { name: "onDismiss", type: "() => void", description: "Announcements only. Problems stay until they are fixed." },
-          { name: "icon", type: "IconName", description: "Replace the default icon." },
+          { name: "icon", type: "IconSource", description: "Replace the default icon." },
         ],
       },
     ],
@@ -1117,7 +1117,7 @@ export const pages: DocPage[] = [
           { name: "title / children", type: "ReactNode", description: "A short title and the detail." },
           { name: "actions", type: "{ label, href? | onClick? }[]", description: "Links or buttons under the text." },
           { name: "onDismiss", type: "() => void", description: "A close button, for tips people can hide." },
-          { name: "icon", type: "IconName", description: "Replace the default icon." },
+          { name: "icon", type: "IconSource", description: "Replace the default icon." },
         ],
       },
     ],
@@ -1273,7 +1273,7 @@ export const pages: DocPage[] = [
         component: "MenuItem",
         rows: [
           { name: "children / description", type: "ReactNode", description: "The label and a second line." },
-          { name: "icon / after", type: "IconName / ReactNode", description: "An icon at the start, and a count or shortcut at the end." },
+          { name: "icon / after", type: "IconSource / ReactNode", description: "An icon at the start, and a count or shortcut at the end." },
           { name: "href / onClick", type: "string / () => void", description: "A link or a button." },
           { name: "selected / disabled", type: "boolean", description: "The current item, and items that can't be used yet." },
         ],
@@ -1962,7 +1962,7 @@ export const pages: DocPage[] = [
           { name: "appearance", type: '"subtle" | "bold"', default: '"subtle"', description: "Bold is for the one AI entry point on a screen." },
           { name: "size", type: '"sm" | "md"', default: '"md"', description: "28 or 32px tall." },
           { name: "working", type: "boolean", description: "The arch moves and the button is disabled while the AI works." },
-          { name: "icon", type: "IconName", description: "An icon before the words, if it helps." },
+          { name: "icon", type: "IconSource", description: "An icon before the words, if it helps." },
         ],
       },
     ],
@@ -1979,7 +1979,7 @@ export const pages: DocPage[] = [
         component: "AiSkillTag",
         rows: [
           { name: "children", type: "ReactNode", description: "The skill, like “Search orders”." },
-          { name: "icon", type: "IconName", description: "An icon for the skill, if it helps." },
+          { name: "icon", type: "IconSource", description: "An icon for the skill, if it helps." },
           { name: "onRemove", type: "() => void", description: "A button named “Turn off {skill}”." },
         ],
       },
@@ -2013,7 +2013,7 @@ export const pages: DocPage[] = [
     description: "An icon set in a soft shape, to give a card, dialog or empty state a clear point to look at first.",
     imports: ["FeaturedIcon"],
     props: [{ component: "FeaturedIcon", rows: [
-      { name: "icon", type: "IconName", description: "Required." },
+      { name: "icon", type: "IconSource", description: "Required." },
       { name: "appearance", type: '"light" | "halo" | "solid" | "outline" | "tile"', default: '"light"', description: "Light is a tinted circle. Halo adds a soft ring, for dialogs and empty states. Solid is for the strongest moment on a page. Outline is quiet. Tile is a white square with an edge, for cards and lists." },
       { name: "tone", type: '"accent" | "neutral" | "info" | "success" | "warning" | "danger"', default: '"accent"', description: "Match the message: danger for a delete dialog, success after a payment." },
       { name: "size", type: '"sm" | "md" | "lg" | "xl"', default: '"md"', description: "32, 40, 48 or 56px." },
@@ -2040,7 +2040,7 @@ export const pages: DocPage[] = [
       { component: "CommandItem", rows: [
         { name: "id, label, onSelect", type: "string, string, () => void", description: "Required. The menu closes after onSelect." },
         { name: "description", type: "string", description: "A second line." },
-        { name: "icon", type: "IconName", description: "An icon before the label." },
+        { name: "icon", type: "IconSource", description: "An icon before the label." },
         { name: "shortcut", type: "string[]", description: "Keys shown at the end, like [\"⌘\", \"N\"]. A hint only: wire the shortcut yourself, and only show one that works." },
         { name: "keywords", type: "string", description: "Other words that should find it: “invoice bill” for “Create invoice”." },
         { name: "disabled", type: "boolean", description: "Shown but skipped." },
@@ -2139,7 +2139,7 @@ export const pages: DocPage[] = [
       { component: "ActivityItem", rows: [
         { name: "id, action, time", type: "string, ReactNode, ReactNode", description: "Required. Action reads after the name: “shipped order NV-4821”." },
         { name: "actor", type: "{ name, src? }", description: "Who did it. Leave out for the system and give an icon." },
-        { name: "icon", type: "IconName", description: "For things the system or an AI did." },
+        { name: "icon", type: "IconSource", description: "For things the system or an AI did." },
         { name: "content", type: "ReactNode", description: "Detail under the line: a quote, a file, a change." },
         { name: "unread", type: "boolean", description: "Adds a dot; screen readers hear “unread”." },
       ] },
@@ -2302,7 +2302,7 @@ export const pages: DocPage[] = [
       { component: "ActionListItem", rows: [
         { name: "id, label", type: "string", description: "Required." },
         { name: "description", type: "ReactNode", description: "" },
-        { name: "leading", type: "IconName | { avatar, src? }", description: "An icon, or a person's avatar." },
+        { name: "leading", type: "IconSource | { avatar, src? }", description: "An icon, or a person's avatar." },
         { name: "trailing", type: "ReactNode", description: "A count, a KeybindingHint, a small icon." },
         { name: "href / onSelect", type: "string / () => void", description: "A link, or an action." },
         { name: "disabled / danger", type: "boolean", description: "Danger is red, for delete." },
@@ -2743,7 +2743,7 @@ export const pages: DocPage[] = [
       { name: "input / output", type: "unknown", description: "Objects show as formatted JSON; strings as text; React nodes as they are." },
       { name: "error", type: "ReactNode", description: "Say what failed and what the agent does next." },
       { name: "durationMs", type: "number", description: "" },
-      { name: "icon", type: "IconName", default: '"tool"', description: "" },
+      { name: "icon", type: "IconSource", default: '"tool"', description: "" },
       { name: "defaultOpen", type: "boolean", description: "" },
       className] }],
     notes: ["Show tool calls for anything that reads private data or changes something. People trust what they can check."],
@@ -3215,7 +3215,7 @@ export const pages: DocPage[] = [
     props: [
       { component: "PasswordInput", extends: "input", rows: [
         { name: "autoComplete", type: '"current-password" | "new-password"', default: '"current-password"', description: "Tells password managers whether to fill or to suggest." },
-        { name: "icon", type: "IconName", description: "An icon at the start, such as lock." },
+        { name: "icon", type: "IconSource", description: "An icon at the start, such as lock." },
         { name: "size", type: "xs | sm | md | lg | xl", description: "" },
         className] },
       { component: "PasswordStrength", rows: [
@@ -3404,13 +3404,13 @@ export const pages: DocPage[] = [
     props: [
       { component: "ComposerPanel", rows: [
         { name: "title", type: "ReactNode", description: "Required." },
-        { name: "icon", type: "IconName", description: "" },
+        { name: "icon", type: "IconSource", description: "" },
         { name: "children", type: "ReactNode", description: "Required. Files in context, a plan to approve, a quoted reply." },
         { name: "actions", type: "ReactNode", description: "" },
         { name: "onClose", type: "() => void", description: "Adds a close button." },
         className] },
       { component: "ComposerTool", rows: [
-        { name: "label / icon", type: "string / IconName", description: "Required." },
+        { name: "label / icon", type: "string / IconSource", description: "Required." },
         { name: "pressed / onPressedChange", type: "boolean / (pressed) => void", description: "Required." },
         { name: "disabled", type: "boolean", description: "" },
         className] },

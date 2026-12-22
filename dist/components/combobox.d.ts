@@ -1,11 +1,11 @@
 import { type ReactNode } from "react";
-import { type IconName } from "../lib/icons.tsx";
+import { type IconSource } from "../lib/icons.tsx";
 export type ComboboxOption = {
     value: string;
     label: string;
     /** A second line under the label. */
     description?: string;
-    icon?: IconName;
+    icon?: IconSource;
     /** Options with the same group are listed together under that heading. */
     group?: string;
     disabled?: boolean;

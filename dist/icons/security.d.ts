@@ -1,0 +1,14 @@
+import type { IconGlyph } from "../lib/icons.tsx";
+export declare const shield: IconGlyph;
+export declare const shieldCheck: IconGlyph;
+export declare const shieldAlert: IconGlyph;
+export declare const shieldOff: IconGlyph;
+export declare const unlock: IconGlyph;
+export declare const key: IconGlyph;
+export declare const password: IconGlyph;
+export declare const fingerprint: IconGlyph;
+export declare const faceScan: IconGlyph;
+export declare const scan: IconGlyph;
+export declare const verified: IconGlyph;
+export declare const ban: IconGlyph;
+export declare const bug: IconGlyph;

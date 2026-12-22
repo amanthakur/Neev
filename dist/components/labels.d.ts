@@ -1,6 +1,6 @@
 import { type ComponentProps, type ReactNode } from "react";
 import { type ISODate } from "../lib/dates.ts";
-import { type IconName } from "../lib/icons.tsx";
+import { type IconSource } from "../lib/icons.tsx";
 export type LabelTone = "neutral" | "accent" | "info" | "success" | "warning" | "danger";
 export type LozengeProps = ComponentProps<"span"> & {
     /** The state it shows: success for done, info for in progress, accent for new, warning for
@@ -17,7 +17,7 @@ export declare function Lozenge({ tone, bold, maxWidth, className, style, childr
 export type TagProps = {
     children: ReactNode;
     tone?: LabelTone;
-    icon?: IconName;
+    icon?: IconSource;
     /** Makes the tag a link to everything with that tag. */
     href?: string;
     /** Shows a remove button. Its label is “Remove {text}”. */

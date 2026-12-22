@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CodeBlock } from "@/components/code-block";
 import { PageHeader, Section } from "@/components/prose";
 import { DoDont, SpecTable } from "@/components/spec";
-import { IconGrid } from "./icons";
+import { IconBrowser } from "./icons";
 
 export const metadata: Metadata = { title: "Iconography", description: "Neev's icon set, sizes and rules." };
 
@@ -15,7 +15,7 @@ export default function Iconography() {
       />
 
       <Section title="The set" id="set">
-        <IconGrid />
+        <IconBrowser />
       </Section>
 
       <Section title="Sizes" id="sizes">
@@ -30,14 +30,31 @@ export default function Iconography() {
           ]}
         />
         <p>Icons take the colour of the text next to them (<code>currentColor</code>), so they follow every state and theme.</p>
-        <CodeBlock code={`<Icon name="download" />                     // decorative, next to a word
+        <CodeBlock code={`import { Icon } from "neev";
+
+<Icon name="download" />                     // decorative, next to a word
 <Icon name="search" label="Search orders" /> // stands alone, so it needs a name`} />
+      </Section>
+
+      <Section title="Two ways in" id="use">
+        <p>The 105 everyday icons go by name, because Neev’s own components use them. The other 400 are imported one by one, so an app ships only the ones it uses. Every <code>icon</code> prop takes either kind.</p>
+        <CodeBlock code={`import { Button, Icon } from "neev";
+import { rocket, truck } from "neev/icons";
+
+<Icon name="search" />               // everyday: a name
+<Icon name={rocket} />               // the rest: an import
+<Button icon={truck}>Track order</Button>`} />
+        <p>To show the whole set, as in an icon picker, import <code>iconGroups</code> from <code>neev/icons</code>. That one brings in every icon.</p>
+        <p>
+          <a href="/Neev/icons/neev-icons.zip" download>Download all 505 icons as SVG files</a> for Figma or any other tool.
+        </p>
       </Section>
 
       <Section title="Guidelines" id="guidelines">
         <ul>
           <li>An icon next to a word is decoration: it is hidden from screen readers. An icon on its own needs a label and, on a button, a tooltip.</li>
           <li>Use one icon for one idea everywhere. Download is always the same arrow.</li>
+          <li>With 505 icons there is often more than one that fits. Pick the plainest, and check it at 16px.</li>
           <li>Match the icon to the action, not the thing: a pencil means edit, not “document”.</li>
         </ul>
         <DoDont

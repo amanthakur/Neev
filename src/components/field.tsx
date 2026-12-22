@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 import { cx } from "../lib/cx.ts";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import { Icon, type IconSource } from "../lib/icons.tsx";
 
 /** Names a form control. Point `htmlFor` at the control's id. */
 export function Label({ className, ...props }: ComponentProps<"label">) {
@@ -12,7 +12,7 @@ export type ControlSize = "xs" | "sm" | "md" | "lg" | "xl";
 
 export type InputProps = Omit<ComponentProps<"input">, "size"> & {
   /** An icon inside the field, at the start. */
-  icon?: IconName;
+  icon?: IconSource;
   size?: ControlSize;
 };
 

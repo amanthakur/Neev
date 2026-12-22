@@ -1,12 +1,12 @@
 import { type ReactNode } from "react";
-import { type IconName } from "../lib/icons.tsx";
+import { type IconSource } from "../lib/icons.tsx";
 import { type ActionListItem } from "./action-list.tsx";
 import type { ControlSize } from "./field.tsx";
 import { Popup } from "./overlays.tsx";
 export type SegmentedOption = {
     value: string;
     label: string;
-    icon?: IconName;
+    icon?: IconSource;
     disabled?: boolean;
 };
 export type SegmentedControlProps = {

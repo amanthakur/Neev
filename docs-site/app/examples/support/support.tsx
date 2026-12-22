@@ -20,18 +20,19 @@ import {
   Textarea,
   ThinkingTrace,
   toast,
-  type IconName,
+  type IconSource,
   type Source,
   createMockResponder,
 } from "neev";
+import { team, truck } from "neev/icons";
 import { AppShell } from "../_shell/app-shell";
 import "./support.css";
 
-const TOPICS: { icon: IconName; title: string; text: string }[] = [
-  { icon: "bag", title: "Orders and shipping", text: "Change an address, split an order, print labels." },
+const TOPICS: { icon: IconSource; title: string; text: string }[] = [
+  { icon: truck, title: "Orders and shipping", text: "Change an address, split an order, print labels." },
   { icon: "credit", title: "Payments and refunds", text: "Payouts, refunds and failed payments." },
   { icon: "chat", title: "Ask Neev and agents", text: "What the AI can see, limits and agents." },
-  { icon: "users", title: "Team and access", text: "Invite people, roles and sign-in." },
+  { icon: team, title: "Team and access", text: "Invite people, roles and sign-in." },
 ];
 const ARTICLES: Source[] = [
   { id: "1", title: "Refund an order, in full or in part", url: "#refunds", meta: "Payments and refunds" },

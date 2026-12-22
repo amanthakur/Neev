@@ -3,7 +3,7 @@
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
 import { useControllable } from "../lib/hooks.ts";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import { Icon, type IconSource } from "../lib/icons.tsx";
 import { Avatar } from "./images.tsx";
 
 export type ActionListItem = {
@@ -12,7 +12,7 @@ export type ActionListItem = {
   /** A second line, or text after the label with descriptionLayout "inline". */
   description?: ReactNode;
   /** An icon, or a person's avatar, before the label. */
-  leading?: IconName | { avatar: string; src?: string };
+  leading?: IconSource | { avatar: string; src?: string };
   /** Something at the end: a count, a keyboard hint, a small icon. */
   trailing?: ReactNode;
   /** Makes the item a link. Only when nothing is selectable. */
@@ -47,7 +47,7 @@ const isGroup = (x: ActionListItem | ActionListGroup): x is ActionListGroup => "
 
 function Leading({ leading }: { leading: ActionListItem["leading"] }) {
   if (!leading) return null;
-  if (typeof leading === "string") return <Icon name={leading} className="nv-action-list__leading" />;
+  if (typeof leading === "string" || "svg" in leading) return <Icon name={leading} className="nv-action-list__leading" />;
   return <Avatar name={leading.avatar} src={leading.src} size="sm" decorative />;
 }
 

@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { type IconName } from "../lib/icons.tsx";
+import { type IconSource } from "../lib/icons.tsx";
 import type { ControlSize } from "./field.tsx";
 export type CloseButtonProps = {
     onClick: () => void;
@@ -70,7 +70,7 @@ export declare function Meter({ label, value, min, max, low, high, goodWhen, val
 export type ChipOption = {
     value: string;
     label: string;
-    icon?: IconName;
+    icon?: IconSource;
     count?: number;
 };
 export type ChipGroupProps = {

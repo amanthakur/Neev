@@ -1,6 +1,6 @@
-import { type IconName } from "../lib/icons.tsx";
+import { type IconSource } from "../lib/icons.tsx";
 export type FeaturedIconProps = {
-    icon: IconName;
+    icon: IconSource;
     /** light: a tinted circle. halo: the circle with a soft ring around it, for dialogs and empty
      *  states. solid: filled, for the strongest moments. outline: thin rings, quiet and airy.
      *  tile: a white rounded square with an edge, for cards and lists. */

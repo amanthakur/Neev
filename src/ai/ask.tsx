@@ -7,7 +7,7 @@ import { Popup } from "../components/overlays.tsx";
 import { Tooltip } from "../components/tooltip.tsx";
 import { cx } from "../lib/cx.ts";
 import { useIsoLayoutEffect } from "../lib/hooks.ts";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import { Icon, type IconSource } from "../lib/icons.tsx";
 import { reducedMotion, useHeightMotion } from "../lib/motion.ts";
 import { useEntrance } from "../lib/press.tsx";
 import { AttachmentTray } from "./asking.tsx";
@@ -24,7 +24,7 @@ export type Mention = {
   label: string;
   /** A quiet detail after the name, like “Today”. */
   meta?: string;
-  icon?: IconName;
+  icon?: IconSource;
   /** Things with the same group are listed together. */
   group?: string;
   href?: string;
@@ -99,7 +99,7 @@ export function MentionList({ id, items, query = "", active, onPick, side = "top
 
 /* ---------- Ideas ---------- */
 
-export type Idea = { prompt: string; /** Shorter words for the button. */ label?: string; icon?: IconName };
+export type Idea = { prompt: string; /** Shorter words for the button. */ label?: string; icon?: IconSource };
 
 /** What to ask next, in one line that scrolls sideways. */
 export function IdeaStrip({ ideas, onPick, label = "Ideas for what to ask next", className }: { ideas: Idea[]; onPick: (prompt: string) => void; label?: string; className?: string }) {
@@ -366,7 +366,7 @@ export function RecordingBar({ state, elapsed, analyser, peaks, error, onCancel,
 
 /* ---------- AskComposer ---------- */
 
-export type AskTool = { id: string; label: string; icon: IconName; description?: string };
+export type AskTool = { id: string; label: string; icon: IconSource; description?: string };
 
 /** Everything that goes with the words. */
 export type AskExtras = {
@@ -868,7 +868,7 @@ export function AskComposer({
   );
 }
 
-function SwapIcon({ name }: { name: IconName }) {
+function SwapIcon({ name }: { name: IconSource }) {
   const entering = useEntrance();
   return <Icon name={name} className={entering ? "nv-ask__swap" : undefined} />;
 }

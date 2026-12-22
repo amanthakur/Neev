@@ -3,7 +3,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
 import { useHeightMotion } from "../lib/motion.ts";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import { Icon, type IconSource } from "../lib/icons.tsx";
 import { Button } from "../components/button.tsx";
 import { formatBytes } from "../components/file-uploader.tsx";
 import { formatDuration } from "./duration.ts";
@@ -297,7 +297,7 @@ export type AttachmentTrayProps = {
   className?: string;
 };
 
-export const kindIcon = (type = "", name = ""): IconName => {
+export const kindIcon = (type = "", name = ""): IconSource => {
   if (type.startsWith("image/")) return "image";
   if (type.startsWith("audio/")) return "mic";
   if (/\.(csv|xlsx?)$/i.test(name) || type.includes("sheet") || type.includes("csv")) return "table";
@@ -392,7 +392,7 @@ export type SavedPrompt = {
   /** The text that goes into the composer. */
   prompt: string;
   category?: string;
-  icon?: IconName;
+  icon?: IconSource;
 };
 
 export type PromptLibraryProps = {

@@ -24,8 +24,9 @@ import {
   TopBarActions,
   TopBarTitle,
   UnderlineNav,
-  type IconName,
+  type IconSource,
 } from "neev";
+import { brain, history, kanban, megaphone } from "neev/icons";
 import "./app-shell.css";
 
 export type Page = "overview" | "billing" | "team" | "integrations" | "support" | "finance" | "marketing" | "projects" | "ai-profile" | "home" | "chats" | "runs" | "workspace" | "notifications" | "account";
@@ -40,17 +41,17 @@ const SETTINGS: { page: Page; href: string; label: string }[] = [
   { page: "notifications", href: "../notification-settings/", label: "Notifications" },
 ];
 
-const WORK: { page: Page; href: string; label: string; icon: IconName; end?: number }[] = [
+const WORK: { page: Page; href: string; label: string; icon: IconSource; end?: number }[] = [
   { page: "overview", href: "../dashboard/", label: "Overview", icon: "grid" },
   { page: "finance", href: "../finance/", label: "Finance", icon: "rupee" },
-  { page: "marketing", href: "../marketing/", label: "Marketing", icon: "chart" },
-  { page: "projects", href: "../projects/", label: "Projects", icon: "layers" },
+  { page: "marketing", href: "../marketing/", label: "Marketing", icon: megaphone },
+  { page: "projects", href: "../projects/", label: "Projects", icon: kanban },
 ];
 const AI: typeof WORK = [
   { page: "home", href: "../assistant-home/", label: "Ask Neev", icon: "arch" },
   { page: "chats", href: "../ai-chat/", label: "Chats", icon: "chat" },
-  { page: "runs", href: "../agent-runs/", label: "Agent runs", icon: "clock", end: 2 },
-  { page: "ai-profile", href: "../ai-profile/", label: "Memory", icon: "book" },
+  { page: "runs", href: "../agent-runs/", label: "Agent runs", icon: history, end: 2 },
+  { page: "ai-profile", href: "../ai-profile/", label: "Memory", icon: brain },
 ];
 
 const go = (href: string) => () => window.location.assign(href);

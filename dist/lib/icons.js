@@ -1,6 +1,6 @@
 import { jsx as _jsx } from "react/jsx-runtime";
-/* One icon family: 24px grid, round ends, stroke from CSS. Most were drawn for the portfolio
-   Neev grew out of; the arrows and chevrons were added in the same style. */
+/* The everyday icons, which Neev's own components use: 24px grid, round ends, stroke from CSS. They go by name.
+   The rest of the set is in src/icons, one export each, so an app ships only the ones it uses. */
 const PATHS = {
     plus: '<path d="M12 5v14M5 12h14"/>',
     minus: '<path d="M5 12h14"/>',
@@ -111,5 +111,5 @@ const PATHS = {
 export const iconNames = Object.keys(PATHS);
 /** Neev's icons. Size follows the font size (1.25em) unless you set width and height. */
 export function Icon({ name, label, className, ...props }) {
-    return (_jsx("svg", { viewBox: "0 0 24 24", className: className ? `nv-icon ${className}` : "nv-icon", "aria-hidden": label ? undefined : true, "aria-label": label, role: label ? "img" : undefined, focusable: "false", "data-icon": name, dangerouslySetInnerHTML: { __html: PATHS[name] }, ...props }));
+    return (_jsx("svg", { viewBox: "0 0 24 24", className: className ? `nv-icon ${className}` : "nv-icon", "aria-hidden": label ? undefined : true, "aria-label": label, role: label ? "img" : undefined, focusable: "false", "data-icon": typeof name === "string" ? name : name.name, dangerouslySetInnerHTML: { __html: typeof name === "string" ? PATHS[name] : name.svg }, ...props }));
 }

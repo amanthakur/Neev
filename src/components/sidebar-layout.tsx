@@ -12,7 +12,7 @@ import {
   type ReactNode,
 } from "react";
 import { cx } from "../lib/cx.ts";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import { Icon, type IconSource } from "../lib/icons.tsx";
 
 type SidebarState = { drawer: boolean; setDrawer: (v: boolean) => void; collapsed: boolean; setCollapsed: (v: boolean) => void };
 const SidebarCtx = createContext<SidebarState | null>(null);
@@ -89,7 +89,7 @@ export function SidebarGroupLabel({ className, ...props }: ComponentProps<"p">) 
 }
 
 export type SidebarItemProps = Omit<ComponentProps<"a">, "children"> & {
-  icon?: IconName;
+  icon?: IconSource;
   /** Marks the current page (aria-current="page"). */
   active?: boolean;
   /** A count on the right. */

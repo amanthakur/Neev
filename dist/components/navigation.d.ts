@@ -1,5 +1,5 @@
 import { type ComponentProps, type ReactNode } from "react";
-import { type IconName } from "../lib/icons.tsx";
+import { type IconSource } from "../lib/icons.tsx";
 export type Crumb = {
     label: string;
     href?: string;
@@ -46,7 +46,7 @@ export declare function MenuSection({ title, separator, children, className }: {
 export type MenuItemProps = {
     children: ReactNode;
     description?: ReactNode;
-    icon?: IconName;
+    icon?: IconSource;
     /** Something at the end: a count, a shortcut, a lozenge. */
     after?: ReactNode;
     /** Makes it a link. */

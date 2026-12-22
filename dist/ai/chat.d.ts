@@ -1,5 +1,5 @@
 import { type ComponentProps, type ReactNode } from "react";
-import { type IconName } from "../lib/icons.tsx";
+import { type IconSource } from "../lib/icons.tsx";
 import type { Attachment, ChatMessage, MessagePart } from "./types.ts";
 /** Draws a part kind Neev doesn't know. Return null to skip it. */
 export type RenderPart = (part: MessagePart, message: ChatMessage) => ReactNode;
@@ -56,7 +56,7 @@ export type SlashCommand = {
     /** What people type after the slash, and see: “summarise”. */
     label: string;
     description?: string;
-    icon?: IconName;
+    icon?: IconSource;
     /** The text that replaces “/command” in the box. */
     insert: string;
 };

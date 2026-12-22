@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 import { curve } from "../lib/curve.ts";
 import { cx } from "../lib/cx.ts";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import { Icon, type IconSource } from "../lib/icons.tsx";
 import { FeaturedIcon } from "./featured-icon.tsx";
 import { Skeleton } from "./feedback.tsx";
 import { NumberRoll } from "./number-roll.tsx";
@@ -16,7 +16,7 @@ export type StatCardProps = Omit<ComponentProps<"div">, "children"> & {
   changeLabel?: string;
   /** Whether a rise is good news. Set "down" for refunds, costs or wait times. */
   goodWhen?: "up" | "down";
-  icon?: IconName;
+  icon?: IconSource;
   /** Shows the icon as a featured icon above the label, instead of small beside it. */
   featured?: boolean;
   /** Controls in the top-right corner, like a DropdownMenu of actions. */

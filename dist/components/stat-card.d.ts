@@ -1,5 +1,5 @@
 import type { ComponentProps, ReactNode } from "react";
-import { type IconName } from "../lib/icons.tsx";
+import { type IconSource } from "../lib/icons.tsx";
 export type StatCardProps = Omit<ComponentProps<"div">, "children"> & {
     label: string;
     /** Already formatted, for example "₹4,82,300". */
@@ -10,7 +10,7 @@ export type StatCardProps = Omit<ComponentProps<"div">, "children"> & {
     changeLabel?: string;
     /** Whether a rise is good news. Set "down" for refunds, costs or wait times. */
     goodWhen?: "up" | "down";
-    icon?: IconName;
+    icon?: IconSource;
     /** Shows the icon as a featured icon above the label, instead of small beside it. */
     featured?: boolean;
     /** Controls in the top-right corner, like a DropdownMenu of actions. */

@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { type IconName } from "../lib/icons.tsx";
+import { type IconSource } from "../lib/icons.tsx";
 export type WebSearchQuery = {
     id: string;
     text: string;
@@ -72,7 +72,7 @@ export type AttachmentTrayProps = {
     label?: string;
     className?: string;
 };
-export declare const kindIcon: (type?: string, name?: string) => IconName;
+export declare const kindIcon: (type?: string, name?: string) => IconSource;
 /** Files waiting to go with a message: pictures as thumbnails, other files as cards with their
  *  type and size, each with upload progress and a remove button. */
 export declare function AttachmentTray({ items, onRemove, label, className }: AttachmentTrayProps): import("react").JSX.Element | null;
@@ -93,7 +93,7 @@ export type SavedPrompt = {
     /** The text that goes into the composer. */
     prompt: string;
     category?: string;
-    icon?: IconName;
+    icon?: IconSource;
 };
 export type PromptLibraryProps = {
     prompts: SavedPrompt[];

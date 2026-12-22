@@ -1,9 +1,9 @@
 import { type ReactNode } from "react";
-import { type IconName } from "../lib/icons.tsx";
+import { type IconSource } from "../lib/icons.tsx";
 export type TreeNode = {
     id: string;
     label: string;
-    icon?: IconName;
+    icon?: IconSource;
     /** Something at the end of the row, like a count. */
     after?: ReactNode;
     children?: TreeNode[];

@@ -2,7 +2,7 @@
 
 import { useState, type ComponentProps, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import { Icon, type IconSource } from "../lib/icons.tsx";
 
 /* ---------- Breadcrumbs ---------- */
 
@@ -155,7 +155,7 @@ export function MenuSection({ title, separator, children, className }: { title?:
 export type MenuItemProps = {
   children: ReactNode;
   description?: ReactNode;
-  icon?: IconName;
+  icon?: IconSource;
   /** Something at the end: a count, a shortcut, a lozenge. */
   after?: ReactNode;
   /** Makes it a link. */

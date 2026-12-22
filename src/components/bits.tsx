@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
 import { useIsoLayoutEffect } from "../lib/hooks.ts";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import { Icon, type IconSource } from "../lib/icons.tsx";
 import { Button, type ButtonSize } from "./button.tsx";
 import { Dialog, DialogContent, DialogFooter } from "./dialog.tsx";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./dropdown-menu.tsx";
@@ -176,7 +176,7 @@ export function CopyButton({ value, label = "Copy", iconOnly, size = "md", varia
     timer.current = setTimeout(() => setState("idle"), 2000);
   };
   const shown = state === "done" ? "Copied" : state === "failed" ? "Couldn’t copy" : label;
-  const icon: IconName = state === "done" ? "check" : state === "failed" ? "x-circle" : "copy";
+  const icon: IconSource = state === "done" ? "check" : state === "failed" ? "x-circle" : "copy";
   const iconSize = (size === "md" ? "icon" : `icon-${size}`) as ButtonSize;
   return (
     <>
@@ -331,7 +331,7 @@ export function useConfirm(): [(options: ConfirmOptions) => Promise<boolean>, Re
 export type UnderlineNavItem = {
   label: string;
   href?: string;
-  icon?: IconName;
+  icon?: IconSource;
   /** A count after the label. */
   counter?: number;
   current?: boolean;
@@ -351,7 +351,7 @@ export function UnderlineNav({ items, label, className }: UnderlineNavProps) {
   const list = useRef<HTMLUListElement>(null);
   const widths = useRef<number[] | null>(null);
   const [shown, setShown] = useState(items.length);
-  const signature = items.map((i) => `${i.label}:${i.counter ?? ""}:${i.icon ?? ""}`).join("|");
+  const signature = items.map((i) => `${i.label}:${i.counter ?? ""}:${typeof i.icon === "object" ? i.icon.name : i.icon ?? ""}`).join("|");
   const measured = useRef("");
 
   useIsoLayoutEffect(() => {

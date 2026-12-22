@@ -7,7 +7,7 @@ import { SearchField } from "../components/controls.tsx";
 import { AvatarGroup } from "../components/images.tsx";
 import { cx } from "../lib/cx.ts";
 import { useIsoLayoutEffect } from "../lib/hooks.ts";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import { Icon, type IconSource } from "../lib/icons.tsx";
 import { reducedMotion, useHeightMotion } from "../lib/motion.ts";
 
 const GLIDE = "cubic-bezier(0.23, 1, 0.32, 1)";
@@ -201,7 +201,7 @@ export function CardBoard({ cards, onReorder, label, className }: CardBoardProps
 
 /* ---------- Recent files ---------- */
 
-export type RecentFile = { id: string; name: string; /** When it was last open: “2 hours ago”. */ when: string; icon?: IconName; href?: string; onSelect?: () => void };
+export type RecentFile = { id: string; name: string; /** When it was last open: “2 hours ago”. */ when: string; icon?: IconSource; href?: string; onSelect?: () => void };
 
 export type RecentFilesProps = { files: RecentFile[]; title?: string; headingLevel?: 2 | 3; className?: string };
 

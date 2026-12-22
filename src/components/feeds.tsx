@@ -2,7 +2,7 @@
 
 import { type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import { Icon, type IconSource } from "../lib/icons.tsx";
 import { Avatar } from "./images.tsx";
 
 /* ---------- ActivityFeed ---------- */
@@ -11,7 +11,7 @@ export type ActivityItem = {
   id: string;
   /** Who did it. Leave out for things the system did, and give an icon instead. */
   actor?: { name: string; src?: string };
-  icon?: IconName;
+  icon?: IconSource;
   /** What happened, after the name: “shipped order #1042”. */
   action: ReactNode;
   /** When. Use a <time dateTime> element. */
@@ -71,7 +71,7 @@ export type NotificationItem = {
   /** A person, for things people did. */
   actor?: { name: string; src?: string };
   /** An icon, for things the system did. */
-  icon?: IconName;
+  icon?: IconSource;
   tone?: "neutral" | "accent" | "success" | "warning" | "danger" | "info";
   /** Where the notification leads. */
   href?: string;

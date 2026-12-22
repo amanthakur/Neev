@@ -1,0 +1,14 @@
+import type { IconGlyph } from "../lib/icons.tsx";
+export declare const chartLine: IconGlyph;
+export declare const chartArea: IconGlyph;
+export declare const chartPie: IconGlyph;
+export declare const chartDonut: IconGlyph;
+export declare const chartBarsHorizontal: IconGlyph;
+export declare const chartScatter: IconGlyph;
+export declare const chartRadar: IconGlyph;
+export declare const chartCandles: IconGlyph;
+export declare const funnel: IconGlyph;
+export declare const gauge: IconGlyph;
+export declare const activity: IconGlyph;
+export declare const presentation: IconGlyph;
+export declare const sigma: IconGlyph;

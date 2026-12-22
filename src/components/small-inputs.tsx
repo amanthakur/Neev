@@ -3,7 +3,7 @@
 import { useId, useRef, useState, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
 import { useControllable, useIsoLayoutEffect, useOutsidePress } from "../lib/hooks.ts";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import { Icon, type IconSource } from "../lib/icons.tsx";
 
 /* ---------- CodeInput ---------- */
 
@@ -155,7 +155,7 @@ export function Rating({ value, defaultValue = 0, onChange, max = 5, readOnly, l
 /* ---------- ContextMenu ---------- */
 
 export type ContextMenuItem =
-  | { label: string; icon?: IconName; shortcut?: string; onSelect: () => void; danger?: boolean; disabled?: boolean }
+  | { label: string; icon?: IconSource; shortcut?: string; onSelect: () => void; danger?: boolean; disabled?: boolean }
   | "separator";
 
 export type ContextMenuProps = {

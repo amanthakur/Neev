@@ -3,7 +3,7 @@
 import { SegmentedControl } from "../components/choosers.tsx";
 import { useState, type ComponentProps, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
-import type { IconName } from "../lib/icons.tsx";
+import type { IconSource } from "../lib/icons.tsx";
 import { Switch } from "../components/choice.tsx";
 import { Button } from "../components/button.tsx";
 import { Markdown } from "./markdown.tsx";
@@ -18,7 +18,7 @@ export type AiRulePanelProps = Omit<ComponentProps<"article">, "title"> & {
   title: ReactNode;
   description: ReactNode;
   /** @deprecated The panels have no icon now. */
-  icon?: IconName;
+  icon?: IconSource;
   /** A small live example of the rule. */
   children?: ReactNode;
   headingLevel?: 2 | 3 | 4;

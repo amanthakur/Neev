@@ -1,5 +1,5 @@
 import { type ComponentProps, type ReactNode } from "react";
-import { type IconName } from "../lib/icons.tsx";
+import { type IconSource } from "../lib/icons.tsx";
 import type { AgentStep } from "./types.ts";
 /** The assistant's mark: Neev's arch on its black tile. Pass your own mark as children. Use it
  *  where people need to know who they are talking to, not beside every sentence. */
@@ -83,7 +83,7 @@ export type PromptSuggestion = {
     prompt: string;
     /** Shorter text to show, if different. */
     label?: string;
-    icon?: IconName;
+    icon?: IconSource;
 };
 /** Suggested prompts, so nobody has to guess what to type, and the limits stated plainly. */
 export declare function PromptSuggestions({ suggestions, onPick, limits, layout, label, className, }: {

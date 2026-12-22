@@ -1,0 +1,32 @@
+/* Voice and media. Drawn for Neev on the same 24px grid and line as src/lib/icons.tsx. */
+import type { IconGlyph } from "../lib/icons.tsx";
+
+export const camera: IconGlyph = { name: "camera", svg: '<circle cx="12" cy="13" r="3.5"/><path d="M3.5 9A2.5 2.5 0 0 1 6 6.5h1.5l1.5-2h6l1.5 2H18A2.5 2.5 0 0 1 20.5 9v8a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 17z"/>' };
+export const cameraOff: IconGlyph = { name: "camera-off", svg: '<path d="M9.5 4.5H15l1.5 2H18A2.5 2.5 0 0 1 20.5 9v7.5M6 6.5A2.5 2.5 0 0 0 3.5 9v8A2.5 2.5 0 0 0 6 19.5h13M9.7 10.5a3.5 3.5 0 0 0 4.8 4.9M4 4l16 16"/>' };
+export const video: IconGlyph = { name: "video", svg: '<rect x="3" y="6" width="12.5" height="12" rx="3"/><path d="M15.5 10.5l5.5-3v9l-5.5-3"/>' };
+export const videoOff: IconGlyph = { name: "video-off", svg: '<path d="M8.5 6h4a3 3 0 0 1 3 3v2.5M15.5 10.5l5.5-3v9l-3-1.6M5 6.2A3 3 0 0 0 3 9v6a3 3 0 0 0 3 3h6.5a3 3 0 0 0 2.7-1.7M4 4l16 16"/>' };
+export const film: IconGlyph = { name: "film", svg: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 4v16M16 4v16M4 8h4M4 12h16M4 16h4M16 8h4M16 16h4"/>' };
+export const music: IconGlyph = { name: "music", svg: '<circle cx="7" cy="17.5" r="2.5"/><circle cx="17" cy="15.5" r="2.5"/><path d="M9.5 17.5v-11l10-2v11"/>' };
+export const headphones: IconGlyph = { name: "headphones", svg: '<rect x="4" y="13.5" width="4" height="6.5" rx="1.75"/><rect x="16" y="13.5" width="4" height="6.5" rx="1.75"/><path d="M4 17v-4.5a8 8 0 0 1 16 0V17"/>' };
+export const waveform: IconGlyph = { name: "waveform", svg: '<path d="M4 10.5v3M8 7v10M12 4v16M16 8v8M20 10.5v3"/>' };
+export const volumeLow: IconGlyph = { name: "volume-low", svg: '<path d="M4.5 9.5h3l4.5-4v13l-4.5-4h-3zM16 9.5a4 4 0 0 1 0 5"/>' };
+export const volumeOff: IconGlyph = { name: "volume-off", svg: '<path d="M4.5 9.5h3l4.5-4v13l-4.5-4h-3zM15.8 9.8l4.4 4.4M20.2 9.8l-4.4 4.4"/>' };
+export const skipBack: IconGlyph = { name: "skip-back", svg: '<path d="M18 5.5v13L8.5 12zM5.5 5.5v13"/>' };
+export const skipForward: IconGlyph = { name: "skip-forward", svg: '<path d="M6 5.5v13l9.5-6.5zM18.5 5.5v13"/>' };
+export const rewind: IconGlyph = { name: "rewind", svg: '<path d="M20 6v12l-8-6zM12 6v12l-8-6z"/>' };
+export const fastForward: IconGlyph = { name: "fast-forward", svg: '<path d="M4 6v12l8-6zM12 6v12l8-6z"/>' };
+export const record: IconGlyph = { name: "record", svg: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/>' };
+export const playCircle: IconGlyph = { name: "play-circle", svg: '<circle cx="12" cy="12" r="8.5"/><path d="M10 8.5v7l5.5-3.5z"/>' };
+export const pauseCircle: IconGlyph = { name: "pause-circle", svg: '<circle cx="12" cy="12" r="8.5"/><path d="M10 9v6M14 9v6"/>' };
+export const stopCircle: IconGlyph = { name: "stop-circle", svg: '<circle cx="12" cy="12" r="8.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/>' };
+export const playlist: IconGlyph = { name: "playlist", svg: '<path d="M4 6h16M4 11h8M4 16h6M14.5 12v8l6-4z"/>' };
+export const radio: IconGlyph = { name: "radio", svg: '<rect x="3.5" y="9" width="17" height="11" rx="3"/><circle cx="8.5" cy="14.5" r="2.5"/><path d="M6.5 9L17 3.5M14 13h3.5M14 16.5h3.5"/>' };
+export const podcast: IconGlyph = { name: "podcast", svg: '<circle cx="12" cy="11" r="2"/><path d="M10 20.5l.4-4a1.6 1.6 0 0 1 3.2 0l.4 4zM8.1 14.9a5.5 5.5 0 1 1 7.8 0M6.7 17.7a8.5 8.5 0 1 1 10.6 0"/>' };
+export const subtitles: IconGlyph = { name: "subtitles", svg: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M6.5 11h6M15.5 11h2M6.5 14.5h2M11.5 14.5h6"/>' };
+export const pictureInPicture: IconGlyph = { name: "picture-in-picture", svg: '<rect x="12" y="13" width="9" height="7" rx="2"/><path d="M20.5 10V7.5a3 3 0 0 0-3-3h-11a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3H9"/>' };
+export const cast: IconGlyph = { name: "cast", svg: '<path d="M3.5 8.5V7A2.5 2.5 0 0 1 6 4.5h12A2.5 2.5 0 0 1 20.5 7v10a2.5 2.5 0 0 1-2.5 2.5h-3.5M3.5 12a7.5 7.5 0 0 1 7.5 7.5M3.5 15.75a3.75 3.75 0 0 1 3.75 3.75M3.5 19.5v.01"/>' };
+export const imagePlus: IconGlyph = { name: "image-plus", svg: '<circle cx="8.5" cy="9.5" r="1.5"/><path d="M12.5 4.5h-6a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3V12M20.5 15.5l-4-4-9 8M15.2 6h5.6M18 3.2v5.6"/>' };
+export const images: IconGlyph = { name: "images", svg: '<rect x="3" y="7.5" width="14" height="12.5" rx="3"/><circle cx="7.5" cy="12" r="1.25"/><path d="M7 4h10.5A3.5 3.5 0 0 1 21 7.5V16M17 16l-3.5-3.5L6 20"/>' };
+export const disc: IconGlyph = { name: "disc", svg: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 6.5a5.5 5.5 0 0 1 5.5 5.5"/>' };
+export const tv: IconGlyph = { name: "tv", svg: '<rect x="3.5" y="7.5" width="17" height="12" rx="3"/><path d="M8 3.5l4 4 4-4"/>' };
+export const equalizer: IconGlyph = { name: "equalizer", svg: '<circle cx="6" cy="14" r="1.75"/><circle cx="12" cy="8" r="1.75"/><circle cx="18" cy="15" r="1.75"/><path d="M6 4v8.25M6 15.75V20M12 4v2.25M12 9.75V20M18 4v9.25M18 16.75V20"/>' };

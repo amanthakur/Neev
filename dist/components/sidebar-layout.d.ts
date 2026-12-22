@@ -1,5 +1,5 @@
 import { type ComponentProps, type ElementType, type ReactNode } from "react";
-import { type IconName } from "../lib/icons.tsx";
+import { type IconSource } from "../lib/icons.tsx";
 type SidebarState = {
     drawer: boolean;
     setDrawer: (v: boolean) => void;
@@ -25,7 +25,7 @@ export declare function SidebarNav({ label, className, ...props }: ComponentProp
 /** A small heading between groups of links. Hidden while the sidebar is a rail. */
 export declare function SidebarGroupLabel({ className, ...props }: ComponentProps<"p">): import("react").JSX.Element;
 export type SidebarItemProps = Omit<ComponentProps<"a">, "children"> & {
-    icon?: IconName;
+    icon?: IconSource;
     /** Marks the current page (aria-current="page"). */
     active?: boolean;
     /** A count on the right. */

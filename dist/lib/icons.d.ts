@@ -108,8 +108,15 @@ declare const PATHS: {
 };
 export type IconName = keyof typeof PATHS;
 export declare const iconNames: IconName[];
-type IconProps = Omit<SVGProps<SVGSVGElement>, "children"> & {
-    name: IconName;
+/** An icon from "neev/icons". */
+export type IconGlyph = {
+    readonly name: string;
+    readonly svg: string;
+};
+/** What every `icon` prop takes: the name of an everyday icon, or an icon from "neev/icons". */
+export type IconSource = IconName | IconGlyph;
+type IconProps = Omit<SVGProps<SVGSVGElement>, "children" | "name"> & {
+    name: IconSource;
     /** Give the icon a name only when it carries meaning on its own. Otherwise it is hidden from screen readers. */
     label?: string;
 };

@@ -2,7 +2,7 @@
 
 import { useId, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import { Icon, type IconSource } from "../lib/icons.tsx";
 import { Button } from "./button.tsx";
 import { Switch } from "./choice.tsx";
 
@@ -14,7 +14,7 @@ export type NotificationEvent = {
   locked?: string[];
 };
 export type NotificationGroup = { title: string; events: NotificationEvent[] };
-export type NotificationChannel = { id: string; label: string; icon?: IconName };
+export type NotificationChannel = { id: string; label: string; icon?: IconSource };
 /** Which channels are on, by event: { invoicePaid: { email: true, push: false } }. */
 export type NotificationValue = Record<string, Record<string, boolean>>;
 

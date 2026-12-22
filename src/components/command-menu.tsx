@@ -3,13 +3,13 @@
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
 import { useIsoLayoutEffect } from "../lib/hooks.ts";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import { Icon, type IconSource } from "../lib/icons.tsx";
 
 export type CommandItem = {
   id: string;
   label: string;
   description?: string;
-  icon?: IconName;
+  icon?: IconSource;
   /** Keys shown at the end, like ["⌘", "N"]. They are hints; wire the shortcut yourself. */
   shortcut?: string[];
   /** Extra words that should find this item, like "invoice bill" for "Create invoice". */

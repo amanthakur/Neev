@@ -4,7 +4,7 @@ import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "rea
 import { cx } from "../lib/cx.ts";
 import { useSlide } from "../lib/motion.ts";
 import { useControllable } from "../lib/hooks.ts";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import { Icon, type IconSource } from "../lib/icons.tsx";
 import { ActionList, type ActionListItem } from "./action-list.tsx";
 import { Button } from "./button.tsx";
 import type { ControlSize } from "./field.tsx";
@@ -12,7 +12,7 @@ import { Popup } from "./overlays.tsx";
 
 /* ---------- Segmented control ---------- */
 
-export type SegmentedOption = { value: string; label: string; icon?: IconName; disabled?: boolean };
+export type SegmentedOption = { value: string; label: string; icon?: IconSource; disabled?: boolean };
 
 export type SegmentedControlProps = {
   options: SegmentedOption[];

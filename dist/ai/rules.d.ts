@@ -1,12 +1,12 @@
 import { type ComponentProps, type ReactNode } from "react";
-import type { IconName } from "../lib/icons.tsx";
+import type { IconSource } from "../lib/icons.tsx";
 export type AiRuleTone = "source" | "confidence" | "approve" | "prompts";
 export type AiRulePanelProps = Omit<ComponentProps<"article">, "title"> & {
     tone: AiRuleTone;
     title: ReactNode;
     description: ReactNode;
     /** @deprecated The panels have no icon now. */
-    icon?: IconName;
+    icon?: IconSource;
     /** A small live example of the rule. */
     children?: ReactNode;
     headingLevel?: 2 | 3 | 4;

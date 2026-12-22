@@ -1,12 +1,12 @@
 import type { ComponentProps } from "react";
 import { cx } from "../lib/cx.ts";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import { Icon, type IconSource } from "../lib/icons.tsx";
 
 export type BadgeTone = "neutral" | "accent" | "info" | "success" | "warning" | "danger" | "outline" | "solid";
 
 export type BadgeProps = ComponentProps<"span"> & {
   tone?: BadgeTone;
-  icon?: IconName;
+  icon?: IconSource;
   /** A small dot in the tone's colour before the text, for live states like "Online". */
   dot?: boolean;
   /** A small round picture before the text, like a person or a shop. */

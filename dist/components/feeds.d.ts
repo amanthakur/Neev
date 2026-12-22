@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { type IconName } from "../lib/icons.tsx";
+import { type IconSource } from "../lib/icons.tsx";
 export type ActivityItem = {
     id: string;
     /** Who did it. Leave out for things the system did, and give an icon instead. */
@@ -7,7 +7,7 @@ export type ActivityItem = {
         name: string;
         src?: string;
     };
-    icon?: IconName;
+    icon?: IconSource;
     /** What happened, after the name: “shipped order #1042”. */
     action: ReactNode;
     /** When. Use a <time dateTime> element. */
@@ -39,7 +39,7 @@ export type NotificationItem = {
         src?: string;
     };
     /** An icon, for things the system did. */
-    icon?: IconName;
+    icon?: IconSource;
     tone?: "neutral" | "accent" | "success" | "warning" | "danger" | "info";
     /** Where the notification leads. */
     href?: string;

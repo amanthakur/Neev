@@ -1,0 +1,32 @@
+/* Shop and money. Drawn for Neev on the same 24px grid and line as src/lib/icons.tsx. */
+import type { IconGlyph } from "../lib/icons.tsx";
+
+export const wallet: IconGlyph = { name: "wallet", svg: '<path d="M18 8.5v-2A2.5 2.5 0 0 0 15.5 4h-9.75a2.25 2.25 0 0 0 0 4.5H18a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5H6.5a3 3 0 0 1-3-3V6.25M16.5 14v.01"/>' };
+export const receipt: IconGlyph = { name: "receipt", svg: '<path d="M5.5 20.5v-15a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v15L16.3 19l-2.15 1.5L12 19l-2.15 1.5L7.7 19zM9 8h6M9 11.5h6M9 15h3"/>' };
+export const invoice: IconGlyph = { name: "invoice", svg: '<path d="M6 3h8l4.5 4.5V21H6zM14 3v5h4.5M9 11h6M9 13.3h6M9 11h1.5c3.3 0 3.3 4.6 0 4.6H9.5l3.5 2.9"/>' };
+export const cart: IconGlyph = { name: "cart", svg: '<circle cx="9" cy="19" r="1.25"/><circle cx="16.5" cy="19" r="1.25"/><path d="M3 4.5h2.2l2.3 11h10l2-8H6"/>' };
+export const cartPlus: IconGlyph = { name: "cart-plus", svg: '<circle cx="9" cy="19" r="1.25"/><circle cx="16.5" cy="19" r="1.25"/><path d="M3 4.5h2.2l2.3 11h10l1.7-7M10.3 8.5h5.4M13 5.8v5.4"/>' };
+export const cartCheck: IconGlyph = { name: "cart-check", svg: '<circle cx="9" cy="19" r="1.25"/><circle cx="16.5" cy="19" r="1.25"/><path d="M3 4.5h2.2l2.3 11h10l1.7-7M10.1 9.14l2.17 2.17 3.62 -4.35"/>' };
+export const basket: IconGlyph = { name: "basket", svg: '<path d="M4 10h16l-1.5 8a2 2 0 0 1-2 1.5h-9a2 2 0 0 1-2-1.5zM8 10l3-5.5M16 10l-3-5.5M10 13.5V16M14 13.5V16"/>' };
+export const store: IconGlyph = { name: "store", svg: '<path d="M5 11v7.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V11M5.5 4h13l2 5a2.85 2.85 0 0 1-5.65 0 2.85 2.85 0 0 1-5.7 0A2.85 2.85 0 0 1 3.5 9zM9.5 20v-3a2.5 2.5 0 0 1 5 0v3"/>' };
+export const gift: IconGlyph = { name: "gift", svg: '<path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12M4.5 8h15a1 1 0 0 1 1 1v3h-17V9a1 1 0 0 1 1-1zM12 8v12M12 8c-1-3-2.3-4.5-4-4.5A2.2 2.2 0 0 0 8 8M12 8c1-3 2.3-4.5 4-4.5A2.2 2.2 0 0 1 16 8"/>' };
+export const truck: IconGlyph = { name: "truck", svg: '<circle cx="7.25" cy="17.5" r="2.25"/><circle cx="17.25" cy="17.5" r="2.25"/><path d="M5 17H4a1 1 0 0 1-1-1V7a1.5 1.5 0 0 1 1.5-1.5h9V17h-4M13.5 9.5h3.7L21 13v4h-1.5M13.5 17H15"/>' };
+export const packageCheck: IconGlyph = { name: "package-check", svg: '<path d="M20 11.5V8l-8-4.5L4 8v8l8 4.5 1-.5M4 8l8 4.5L20 8M12 12.5v8M15 17.65l2.25 2.25 3.75 -4.5"/>' };
+export const packageX: IconGlyph = { name: "package-x", svg: '<path d="M20 11.5V8l-8-4.5L4 8v8l8 4.5 1-.5M4 8l8 4.5L20 8M12 12.5v8M15.7 15.2l4.6 4.6M20.3 15.2l-4.6 4.6"/>' };
+export const percent: IconGlyph = { name: "percent", svg: '<circle cx="7.5" cy="7.5" r="2.25"/><circle cx="16.5" cy="16.5" r="2.25"/><path d="M18 6L6 18"/>' };
+export const discount: IconGlyph = { name: "discount", svg: '<path d="M9.09 4.98A3.37 3.37 0 0 1 14.91 4.98A3.37 3.37 0 0 1 19.02 9.09A3.37 3.37 0 0 1 19.02 14.91A3.37 3.37 0 0 1 14.91 19.02A3.37 3.37 0 0 1 9.09 19.02A3.37 3.37 0 0 1 4.98 14.91A3.37 3.37 0 0 1 4.98 9.09A3.37 3.37 0 0 1 9.09 4.98zM14.5 9.5l-5 5M9.5 9.7v.01M14.5 14.3v.01"/>' };
+export const coins: IconGlyph = { name: "coins", svg: '<circle cx="9" cy="9" r="5.5"/><path d="M15.5 9.5a5.5 5.5 0 1 1-6 6"/>' };
+export const banknote: IconGlyph = { name: "banknote", svg: '<rect x="3" y="6" width="18" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 12v.01M17.5 12v.01"/>' };
+export const dollar: IconGlyph = { name: "dollar", svg: '<path d="M12 3.5v17M16.5 8c-.3-1.8-2-3-4.5-3s-4.5 1.2-4.5 3.3c0 4.7 9 2.2 9 7 0 2.2-1.9 3.7-4.5 3.7s-4.5-1.3-4.7-3.3"/>' };
+export const euro: IconGlyph = { name: "euro", svg: '<path d="M18 6.5a7.5 7.5 0 1 0 0 11M3.5 10.5h9M3.5 13.5h9"/>' };
+export const pound: IconGlyph = { name: "pound", svg: '<path d="M17 7.5A4 4 0 0 0 9 8c0 3 1.5 4.5 1.5 7 0 2-1 3.5-3 4.5h10M7 12.5h7"/>' };
+export const yen: IconGlyph = { name: "yen", svg: '<path d="M6.5 4.5L12 12l5.5-7.5M12 12v7.5M7.5 12.5h9M7.5 16h9"/>' };
+export const bank: IconGlyph = { name: "bank", svg: '<path d="M4 9.5L12 4l8 5.5zM4 20h16M6.5 9.5V17M17.5 9.5V17M10 17v-3a2 2 0 0 1 4 0v3M5 17h14"/>' };
+export const piggyBank: IconGlyph = { name: "piggy-bank", svg: '<path d="M5 12.5c0-3.3 3-5.5 6.5-5.5 1.2 0 2.3.2 3.3.6L18 5.5v3.7a5.5 5.5 0 0 1 1.5 2.3H21V15h-1.9a6 6 0 0 1-2.1 2.2v2.3h-3V18h-4v1.5H7v-2.3a6 6 0 0 1-2-4.7zM5 12.5c-1.4 0-2-.9-2-2M9.8 10h3M15.7 11.5v.01"/>' };
+export const calculator: IconGlyph = { name: "calculator", svg: '<rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M8.5 7.5h7M8.5 12v.01M12 12v.01M15.5 12v.01M8.5 16v.01M12 16v.01M15.5 16v.01"/>' };
+export const ticket: IconGlyph = { name: "ticket", svg: '<path d="M4 6.5h16a1 1 0 0 1 1 1v2.25a2.25 2.25 0 0 0 0 4.5v2.25a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2.25a2.25 2.25 0 0 0 0-4.5V7.5a1 1 0 0 1 1-1zM14 9v1.5M14 13.5V15"/>' };
+export const barcode: IconGlyph = { name: "barcode", svg: '<path d="M4 5.5v13M7 5.5v13M10.5 5.5v13M13.5 5.5v13M17.5 5.5v13M20 5.5v13"/>' };
+export const qrCode: IconGlyph = { name: "qr-code", svg: '<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><path d="M14 14h2.5v2.5M20 14v.01M14 20v-1.5M17.5 20H20v-2.5"/>' };
+export const scale: IconGlyph = { name: "scale", svg: '<path d="M12 4v16M8 20h8M5 7h14M5 7l-2.5 6.5a2.7 2.7 0 0 0 5 0zM19 7l-2.5 6.5a2.7 2.7 0 0 0 5 0z"/>' };
+export const award: IconGlyph = { name: "award", svg: '<circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.3L7 20.5l5-2.5 5 2.5-1.5-7.2"/>' };
+export const trophy: IconGlyph = { name: "trophy", svg: '<path d="M7.5 4h9v6a4.5 4.5 0 0 1-9 0zM7.5 5.5h-3V7a3.5 3.5 0 0 0 3.2 3.5M16.5 5.5h3V7a3.5 3.5 0 0 1-3.2 3.5M12 14.5v3M9 20.5v-1a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1M7.5 20.5h9"/>' };

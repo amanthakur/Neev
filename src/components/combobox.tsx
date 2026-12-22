@@ -3,14 +3,14 @@
 import { useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
 import { useControllable, useFloating, useIsoLayoutEffect, useOutsidePress } from "../lib/hooks.ts";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import { Icon, type IconSource } from "../lib/icons.tsx";
 
 export type ComboboxOption = {
   value: string;
   label: string;
   /** A second line under the label. */
   description?: string;
-  icon?: IconName;
+  icon?: IconSource;
   /** Options with the same group are listed together under that heading. */
   group?: string;
   disabled?: boolean;

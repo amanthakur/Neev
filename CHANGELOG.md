@@ -5,6 +5,16 @@ follow [Semantic Versioning](https://semver.org/). Pin a release with `npm insta
 
 ## Unreleased
 
+### Added: 400 more icons
+
+- **`neev/icons`** has 400 new icons in 17 groups, drawn on the same grid and line: arrows, layout, files, editing, AI,
+  chat, people, media, shop, charts, time, security, devices, travel, nature, everyday, and India and craft.
+  `import { rocket } from "neev/icons"`, then `<Icon name={rocket} />`. An app ships only the ones it imports.
+- Every `icon` prop takes either a name, as before, or an imported icon. The type is `IconSource`; `IconName` still names
+  the 105 everyday icons.
+- `iconGroups` lists the whole set, for icon pickers.
+- **Docs:** search the set, copy the code or the SVG of any icon, or download them all.
+
 ### Added: Neev’s own logo and characters
 
 - **`NeevIcon`, `NeevMark` and `NeevWordmark`** draw the new logo. The icon swaps its lettered eyes for dots below 44px.

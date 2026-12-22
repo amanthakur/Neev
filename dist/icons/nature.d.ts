@@ -1,0 +1,16 @@
+import type { IconGlyph } from "../lib/icons.tsx";
+export declare const cloudLightning: IconGlyph;
+export declare const cloudSnow: IconGlyph;
+export declare const fog: IconGlyph;
+export declare const sunrise: IconGlyph;
+export declare const sunset: IconGlyph;
+export declare const umbrella: IconGlyph;
+export declare const thermometer: IconGlyph;
+export declare const rainbow: IconGlyph;
+export declare const waves: IconGlyph;
+export declare const flame: IconGlyph;
+export declare const leaf: IconGlyph;
+export declare const tree: IconGlyph;
+export declare const flower: IconGlyph;
+export declare const sprout: IconGlyph;
+export declare const paw: IconGlyph;

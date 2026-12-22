@@ -13,7 +13,7 @@ import {
 } from "react";
 import { cx } from "../lib/cx.ts";
 import { useEntrance } from "../lib/press.tsx";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import { Icon, type IconSource } from "../lib/icons.tsx";
 import { Button } from "../components/button.tsx";
 import { Tooltip } from "../components/tooltip.tsx";
 import { Markdown } from "./markdown.tsx";
@@ -376,7 +376,7 @@ export type SlashCommand = {
   /** What people type after the slash, and see: “summarise”. */
   label: string;
   description?: string;
-  icon?: IconName;
+  icon?: IconSource;
   /** The text that replaces “/command” in the box. */
   insert: string;
 };

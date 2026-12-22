@@ -2,7 +2,7 @@
 
 import { useState, type ComponentProps, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import { Icon, type IconSource } from "../lib/icons.tsx";
 import { Tooltip } from "./tooltip.tsx";
 
 /* ---------- Avatar ---------- */
@@ -33,7 +33,7 @@ export type AvatarProps = {
 
 const PRESENCE_TEXT: Record<Presence, string> = { online: "online", busy: "busy", focus: "focusing", offline: "offline" };
 const STATUS_TEXT: Record<AvatarStatus, string> = { approved: "approved", declined: "declined", locked: "locked" };
-const STATUS_ICON: Record<AvatarStatus, IconName> = { approved: "check", declined: "close", locked: "lock" };
+const STATUS_ICON: Record<AvatarStatus, IconSource> = { approved: "check", declined: "close", locked: "lock" };
 
 /** Up to two letters from a name: "Meera Joshi" → "MJ", "Neev Studio" → "NS", "kabir" → "K". */
 export function initials(name: string) {
@@ -230,7 +230,7 @@ export const objectTypes = {
   message: { icon: "chat", tone: "success" },
   image: { icon: "image", tone: "danger" },
   link: { icon: "link", tone: "neutral" },
-} as const satisfies Record<string, { icon: IconName; tone: TileProps["background"] }>;
+} as const satisfies Record<string, { icon: IconSource; tone: TileProps["background"] }>;
 export type ObjectType = keyof typeof objectTypes;
 
 /** A small, coloured mark for a kind of thing (an order, an invoice, a product) so people can tell

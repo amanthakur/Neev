@@ -2,12 +2,12 @@
 
 import { useId, useState, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import { Icon, type IconSource } from "../lib/icons.tsx";
 
 export type NavListItem = {
   label: string;
   href?: string;
-  icon?: IconName;
+  icon?: IconSource;
   /** The page people are on. Its parent opens by itself. */
   current?: boolean;
   /** At the end of the row: a count, a badge. */

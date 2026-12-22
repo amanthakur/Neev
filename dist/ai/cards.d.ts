@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { type IconName } from "../lib/icons.tsx";
+import { type IconSource } from "../lib/icons.tsx";
 export type UsageLimitProps = {
     /** What is counted: “Messages”, “Image credits”. */
     label: string;
@@ -30,7 +30,7 @@ export type AgentTool = {
     id: string;
     label: string;
     description?: string;
-    icon?: IconName;
+    icon?: IconSource;
 };
 export type AgentBuilderProps = {
     value: AgentConfig;
@@ -66,7 +66,7 @@ export type WeatherCardProps = {
     details?: {
         label: string;
         value: string;
-        icon?: IconName;
+        icon?: IconSource;
     }[];
     hourly?: {
         time: string;

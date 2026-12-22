@@ -3,7 +3,7 @@
 import { useId, useState, type ComponentProps, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
 import { useHeightMotion } from "../lib/motion.ts";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import { Icon, type IconSource } from "../lib/icons.tsx";
 import { Button } from "../components/button.tsx";
 import { NeevIconArt } from "../components/brand.tsx";
 import { Tooltip } from "../components/tooltip.tsx";
@@ -231,7 +231,7 @@ export type PromptSuggestion = {
   prompt: string;
   /** Shorter text to show, if different. */
   label?: string;
-  icon?: IconName;
+  icon?: IconSource;
 };
 
 /** Suggested prompts, so nobody has to guess what to type, and the limits stated plainly. */

@@ -157,7 +157,7 @@ export function UnderlineNav({ items, label, className }) {
     const list = useRef(null);
     const widths = useRef(null);
     const [shown, setShown] = useState(items.length);
-    const signature = items.map((i) => `${i.label}:${i.counter ?? ""}:${i.icon ?? ""}`).join("|");
+    const signature = items.map((i) => `${i.label}:${i.counter ?? ""}:${typeof i.icon === "object" ? i.icon.name : i.icon ?? ""}`).join("|");
     const measured = useRef("");
     useIsoLayoutEffect(() => {
         const el = list.current;

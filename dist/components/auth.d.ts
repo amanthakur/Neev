@@ -1,9 +1,9 @@
 import { type ComponentProps } from "react";
-import { type IconName } from "../lib/icons.tsx";
+import { type IconSource } from "../lib/icons.tsx";
 import type { ControlSize } from "./field.tsx";
 export type PasswordInputProps = Omit<ComponentProps<"input">, "size" | "type"> & {
     /** An icon inside the field, at the start, such as "lock". */
-    icon?: IconName;
+    icon?: IconSource;
     size?: ControlSize;
     /** "current-password" when signing in, "new-password" when choosing one. */
     autoComplete?: "current-password" | "new-password";

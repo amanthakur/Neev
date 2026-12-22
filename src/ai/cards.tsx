@@ -2,7 +2,7 @@
 
 import { useId, useState, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import { Icon, type IconSource } from "../lib/icons.tsx";
 import { Button } from "../components/button.tsx";
 import { Checkbox } from "../components/choice.tsx";
 import { Input, Select, Textarea } from "../components/field.tsx";
@@ -75,7 +75,7 @@ export type AgentConfig = {
   starters: string[];
 };
 
-export type AgentTool = { id: string; label: string; description?: string; icon?: IconName };
+export type AgentTool = { id: string; label: string; description?: string; icon?: IconSource };
 
 export type AgentBuilderProps = {
   value: AgentConfig;
@@ -211,7 +211,7 @@ export type WeatherCardProps = {
   now: { temp: number; kind: WeatherKind; label?: string; feelsLike?: number };
   high: number;
   low: number;
-  details?: { label: string; value: string; icon?: IconName }[];
+  details?: { label: string; value: string; icon?: IconSource }[];
   hourly?: { time: string; temp: number; kind: WeatherKind; rain?: number }[];
   daily?: { day: string; high: number; low: number; kind: WeatherKind }[];
   className?: string;

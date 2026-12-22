@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import { Icon, type IconSource } from "../lib/icons.tsx";
 import { reducedMotion, useFlipList } from "../lib/motion.ts";
 
 export type ToastTone = "neutral" | "success" | "error" | "warning" | "info";
@@ -52,7 +52,7 @@ const subscribe = (l: () => void) => {
 const snapshot = () => items;
 const empty: ToastItem[] = [];
 
-const ICON: Record<ToastTone, IconName | null> = {
+const ICON: Record<ToastTone, IconSource | null> = {
   neutral: null,
   success: "check-circle",
   error: "alert-circle",

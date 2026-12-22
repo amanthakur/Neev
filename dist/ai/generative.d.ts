@@ -1,5 +1,5 @@
 import { type ComponentProps, type ReactNode } from "react";
-import { type IconName } from "../lib/icons.tsx";
+import { type IconSource } from "../lib/icons.tsx";
 export type GeneratingBorderProps = {
     /** True while AI is writing into what's inside. */
     active: boolean;
@@ -18,7 +18,7 @@ export type AiButtonProps = ComponentProps<"button"> & {
     size?: "sm" | "md";
     /** Shows that the AI is working; the button is disabled meanwhile. */
     working?: boolean;
-    icon?: IconName;
+    icon?: IconSource;
 };
 /** A button that starts something AI does: “Summarise notes”, “Draft a reply”. It looks like any
  *  other button, because the words say what people get. While it works, the arch moves. */
@@ -26,7 +26,7 @@ export declare function AiButton({ appearance, size, working, icon, className, c
 export type AiSkillTagProps = {
     /** What the AI used or can use, like “Search orders” or “Read invoices”. */
     children: ReactNode;
-    icon?: IconName;
+    icon?: IconSource;
     /** Lets people turn the skill off for this request. */
     onRemove?: () => void;
     className?: string;

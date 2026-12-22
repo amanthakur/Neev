@@ -2,11 +2,11 @@
 
 import { useId, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import { Icon, type IconSource } from "../lib/icons.tsx";
 import { Popup } from "./overlays.tsx";
 
 export type MessageTone = "info" | "success" | "warning" | "danger" | "discovery";
-const ICONS: Record<MessageTone, IconName> = { info: "info", success: "check-circle", warning: "alert", danger: "alert-circle", discovery: "bell" };
+const ICONS: Record<MessageTone, IconSource> = { info: "info", success: "check-circle", warning: "alert", danger: "alert-circle", discovery: "bell" };
 
 export type MessageAction = { label: string; href?: string; onClick?: () => void };
 
@@ -36,7 +36,7 @@ export type BannerProps = {
    *  Announcement is for news, like planned maintenance. */
   tone?: "warning" | "danger" | "announcement";
   children: ReactNode;
-  icon?: IconName;
+  icon?: IconSource;
   action?: MessageAction;
   /** Only announcements can be dismissed; problems stay until they are fixed. */
   onDismiss?: () => void;
@@ -82,7 +82,7 @@ export type SectionMessageProps = {
   tone?: MessageTone;
   title?: ReactNode;
   children?: ReactNode;
-  icon?: IconName;
+  icon?: IconSource;
   /** Links or buttons under the text: "Update payment", "Learn more". */
   actions?: MessageAction[];
   onDismiss?: () => void;

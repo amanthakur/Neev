@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { type IconName } from "../lib/icons.tsx";
+import { type IconSource } from "../lib/icons.tsx";
 export type NotificationEvent = {
     id: string;
     label: string;
@@ -14,7 +14,7 @@ export type NotificationGroup = {
 export type NotificationChannel = {
     id: string;
     label: string;
-    icon?: IconName;
+    icon?: IconSource;
 };
 /** Which channels are on, by event: { invoicePaid: { email: true, push: false } }. */
 export type NotificationValue = Record<string, Record<string, boolean>>;

@@ -1,7 +1,7 @@
 import type { SVGProps } from "react";
 
-/* One icon family: 24px grid, round ends, stroke from CSS. Most were drawn for the portfolio
-   Neev grew out of; the arrows and chevrons were added in the same style. */
+/* The everyday icons, which Neev's own components use: 24px grid, round ends, stroke from CSS. They go by name.
+   The rest of the set is in src/icons, one export each, so an app ships only the ones it uses. */
 const PATHS = {
   plus: '<path d="M12 5v14M5 12h14"/>',
   minus: '<path d="M5 12h14"/>',
@@ -113,8 +113,13 @@ const PATHS = {
 export type IconName = keyof typeof PATHS;
 export const iconNames = Object.keys(PATHS) as IconName[];
 
-type IconProps = Omit<SVGProps<SVGSVGElement>, "children"> & {
-  name: IconName;
+/** An icon from "neev/icons". */
+export type IconGlyph = { readonly name: string; readonly svg: string };
+/** What every `icon` prop takes: the name of an everyday icon, or an icon from "neev/icons". */
+export type IconSource = IconName | IconGlyph;
+
+type IconProps = Omit<SVGProps<SVGSVGElement>, "children" | "name"> & {
+  name: IconSource;
   /** Give the icon a name only when it carries meaning on its own. Otherwise it is hidden from screen readers. */
   label?: string;
 };
@@ -129,8 +134,8 @@ export function Icon({ name, label, className, ...props }: IconProps) {
       aria-label={label}
       role={label ? "img" : undefined}
       focusable="false"
-      data-icon={name}
-      dangerouslySetInnerHTML={{ __html: PATHS[name] }}
+      data-icon={typeof name === "string" ? name : name.name}
+      dangerouslySetInnerHTML={{ __html: typeof name === "string" ? PATHS[name] : name.svg }}
       {...props}
     />
   );

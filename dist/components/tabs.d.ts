@@ -1,5 +1,5 @@
 import { type ComponentProps } from "react";
-import { type IconName } from "../lib/icons.tsx";
+import { type IconSource } from "../lib/icons.tsx";
 export type TabsProps = Omit<ComponentProps<"div">, "defaultValue" | "onChange"> & {
     value?: string;
     defaultValue: string;
@@ -14,7 +14,7 @@ export declare function Tabs({ value, defaultValue, onValueChange, variant, clas
 export declare function TabsList({ className, children, ...props }: ComponentProps<"div">): import("react").JSX.Element;
 export declare function TabsTrigger({ value, icon, className, children, ...props }: ComponentProps<"button"> & {
     value: string;
-    icon?: IconName;
+    icon?: IconSource;
 }): import("react").JSX.Element;
 /** The content for one tab. Only the open panel is rendered. */
 export declare function TabsPanel({ value, className, ...props }: ComponentProps<"div"> & {

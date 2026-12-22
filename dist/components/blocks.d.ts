@@ -1,10 +1,10 @@
 import { type ReactNode } from "react";
-import { type IconName } from "../lib/icons.tsx";
+import { type IconSource } from "../lib/icons.tsx";
 import type { ModelOption } from "../ai/assistant.tsx";
 export type SettingsSection = {
     id: string;
     label: string;
-    icon?: IconName;
+    icon?: IconSource;
     content: ReactNode;
 };
 export type SettingsModalProps = {
@@ -95,7 +95,7 @@ export type SocialButtonProps = {
 export declare function SocialButton({ provider, icon, action, onClick, href, loading, disabled, className }: SocialButtonProps): import("react").JSX.Element;
 export type ComposerPanelProps = {
     title: ReactNode;
-    icon?: IconName;
+    icon?: IconSource;
     children: ReactNode;
     /** Buttons at the end of the title row. */
     actions?: ReactNode;
@@ -118,7 +118,7 @@ export type ModelPickerProps = {
 export declare function ModelPicker({ models, value, onChange, label, className }: ModelPickerProps): import("react").JSX.Element;
 export type ComposerToolProps = {
     label: string;
-    icon: IconName;
+    icon: IconSource;
     pressed: boolean;
     onPressedChange: (pressed: boolean) => void;
     disabled?: boolean;

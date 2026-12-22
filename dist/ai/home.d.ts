@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { type IconName } from "../lib/icons.tsx";
+import { type IconSource } from "../lib/icons.tsx";
 export type BoardCard = {
     id: string;
     /** Names the card for the keyboard and screen readers: “Tasks”. */
@@ -24,7 +24,7 @@ export type RecentFile = {
     id: string;
     name: string; /** When it was last open: “2 hours ago”. */
     when: string;
-    icon?: IconName;
+    icon?: IconSource;
     href?: string;
     onSelect?: () => void;
 };

@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { type IconName } from "../lib/icons.tsx";
+import { type IconSource } from "../lib/icons.tsx";
 import type { ModelOption } from "./assistant.tsx";
 import type { Attachment } from "./types.ts";
 import { type Recording } from "../lib/voice.ts";
@@ -9,7 +9,7 @@ export type Mention = {
     label: string;
     /** A quiet detail after the name, like “Today”. */
     meta?: string;
-    icon?: IconName;
+    icon?: IconSource;
     /** Things with the same group are listed together. */
     group?: string;
     href?: string;
@@ -33,7 +33,7 @@ export declare function MentionList({ id, items, query, active, onPick, side, cl
 export type Idea = {
     prompt: string; /** Shorter words for the button. */
     label?: string;
-    icon?: IconName;
+    icon?: IconSource;
 };
 /** What to ask next, in one line that scrolls sideways. */
 export declare function IdeaStrip({ ideas, onPick, label, className }: {
@@ -84,7 +84,7 @@ export declare function RecordingBar({ state, elapsed, analyser, peaks, error, o
 export type AskTool = {
     id: string;
     label: string;
-    icon: IconName;
+    icon: IconSource;
     description?: string;
 };
 /** Everything that goes with the words. */

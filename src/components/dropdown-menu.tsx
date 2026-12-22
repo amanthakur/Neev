@@ -15,7 +15,7 @@ import {
 } from "react";
 import { cx } from "../lib/cx.ts";
 import { useIsoLayoutEffect, useOutsidePress, usePosition, type Align } from "../lib/hooks.ts";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import { Icon, type IconSource } from "../lib/icons.tsx";
 import { Button, type ButtonProps } from "./button.tsx";
 
 type MenuState = {
@@ -157,7 +157,7 @@ export function DropdownMenuContent({ align = "start", side = "bottom", label, c
 type ItemProps = Omit<ComponentProps<"div">, "onSelect"> & {
   /** Runs when the item is chosen by click, Enter or Space. The menu then closes. */
   onSelect?: () => void;
-  icon?: IconName;
+  icon?: IconSource;
   /** A shortcut hint on the right. Visual only: wire up the shortcut yourself. */
   shortcut?: string;
   tone?: "default" | "danger";

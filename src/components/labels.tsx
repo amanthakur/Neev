@@ -3,7 +3,7 @@
 import { useSyncExternalStore, type ComponentProps, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
 import { formatDate, todayISO, type ISODate } from "../lib/dates.ts";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import { Icon, type IconSource } from "../lib/icons.tsx";
 
 export type LabelTone = "neutral" | "accent" | "info" | "success" | "warning" | "danger";
 
@@ -34,7 +34,7 @@ export function Lozenge({ tone = "neutral", bold, maxWidth = "12rem", className,
 export type TagProps = {
   children: ReactNode;
   tone?: LabelTone;
-  icon?: IconName;
+  icon?: IconSource;
   /** Makes the tag a link to everything with that tag. */
   href?: string;
   /** Shows a remove button. Its label is “Remove {text}”. */

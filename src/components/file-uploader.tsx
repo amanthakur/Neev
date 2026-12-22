@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import { Icon, type IconSource } from "../lib/icons.tsx";
 import { FeaturedIcon } from "./featured-icon.tsx";
 import { ProgressBar } from "./progress.tsx";
 
@@ -44,7 +44,7 @@ export function formatBytes(n: number) {
   return `${(n / 1024 / 1024).toFixed(n < 10 * 1024 * 1024 ? 1 : 0)} MB`;
 }
 
-function iconFor(name: string): IconName {
+function iconFor(name: string): IconSource {
   const ext = name.split(".").pop()?.toLowerCase() ?? "";
   if (["png", "jpg", "jpeg", "gif", "webp", "svg", "avif"].includes(ext)) return "image";
   if (["csv", "xlsx", "xls"].includes(ext)) return "table";

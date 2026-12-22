@@ -4,7 +4,7 @@
 // "send a new code" link that waits before it can be used again.
 import { useEffect, useId, useState, type ComponentProps } from "react";
 import { cx } from "../lib/cx.ts";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import { Icon, type IconSource } from "../lib/icons.tsx";
 import { Meter } from "./controls.tsx";
 import type { ControlSize } from "./field.tsx";
 
@@ -12,7 +12,7 @@ import type { ControlSize } from "./field.tsx";
 
 export type PasswordInputProps = Omit<ComponentProps<"input">, "size" | "type"> & {
   /** An icon inside the field, at the start, such as "lock". */
-  icon?: IconName;
+  icon?: IconSource;
   size?: ControlSize;
   /** "current-password" when signing in, "new-password" when choosing one. */
   autoComplete?: "current-password" | "new-password";

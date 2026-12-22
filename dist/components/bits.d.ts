@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { type IconName } from "../lib/icons.tsx";
+import { type IconSource } from "../lib/icons.tsx";
 export type CounterLabelProps = {
     count: number;
     /** Above this, shows "99+". */
@@ -104,7 +104,7 @@ export declare function useConfirm(): [(options: ConfirmOptions) => Promise<bool
 export type UnderlineNavItem = {
     label: string;
     href?: string;
-    icon?: IconName;
+    icon?: IconSource;
     /** A count after the label. */
     counter?: number;
     current?: boolean;

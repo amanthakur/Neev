@@ -1,0 +1,37 @@
+/* Editing and text. Drawn for Neev on the same 24px grid and line as src/lib/icons.tsx. */
+import type { IconGlyph } from "../lib/icons.tsx";
+
+export const scissors: IconGlyph = { name: "scissors", svg: '<circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.6 7.9L20 16.5M8.6 16.1L20 7.5"/>' };
+export const eraser: IconGlyph = { name: "eraser", svg: '<path d="M8.5 19.5l-4-4a2 2 0 0 1 0-2.8l8.2-8.2a2 2 0 0 1 2.8 0l4 4a2 2 0 0 1 0 2.8l-8.2 8.2zM8.6 8.6l6.8 6.8M8.5 19.5H20"/>' };
+export const highlighter: IconGlyph = { name: "highlighter", svg: '<path d="M9 14.5L6.5 17l.5 2.5 2.5-.5 2.5-2.5M9 14.5L16.9 5a1.5 1.5 0 0 1 2.2-.1l1 1a1.5 1.5 0 0 1-.1 2.2l-8 8.4zM14 20.5h6.5"/>' };
+export const stamp: IconGlyph = { name: "stamp", svg: '<path d="M9 13V9.5C9 8 8 7.5 8 6a2.5 2.5 0 0 1 2.5-2.5h3A2.5 2.5 0 0 1 16 6c0 1.5-1 2-1 3.5V13M6.5 13h11a2 2 0 0 1 2 2v2h-15v-2a2 2 0 0 1 2-2zM5.5 20.5h13"/>' };
+export const signature: IconGlyph = { name: "signature", svg: '<path d="M3.5 16c3.5-2 6.5-6.5 6.5-9.7 0-1.3-.6-1.8-1.3-1.8C6.5 4.5 6 8.5 7 12c.7 2.5 2 3.5 3.2 2.3.9-.9 1.3-2.3 2.1-2.3.9 0 .4 2.3 1.5 2.3 1 0 1.2-1.5 2.2-1.5.9 0 .8 1.5 2 1.5H20M4 20h16"/>' };
+export const bold: IconGlyph = { name: "bold", svg: '<path d="M7.5 4.5h5.25a3.6 3.6 0 0 1 0 7.2H7.5zM7.5 11.7h6.2a3.9 3.9 0 0 1 0 7.8H7.5z"/>' };
+export const italic: IconGlyph = { name: "italic", svg: '<path d="M10 4.5h7M7 19.5h7M14 4.5l-4 15"/>' };
+export const underline: IconGlyph = { name: "underline", svg: '<path d="M7 4v7a5 5 0 0 0 10 0V4M6 20h12"/>' };
+export const strikethrough: IconGlyph = { name: "strikethrough", svg: '<path d="M4 12h16M16.5 8c0-2-1.8-3.5-4.5-3.5S7.5 6 7.5 8c0 1.8 1 3 2.7 4M7.5 16c0 2 1.8 3.5 4.5 3.5s4.5-1.5 4.5-3.5c0-1.8-.8-3-2.3-4"/>' };
+export const heading: IconGlyph = { name: "heading", svg: '<path d="M6 4.5v15M18 4.5v15M6 12h12"/>' };
+export const text: IconGlyph = { name: "text", svg: '<path d="M5 7V5h14v2M12 5v14M9.5 19h5"/>' };
+export const textSize: IconGlyph = { name: "text-size", svg: '<path d="M3.5 8V6h10v2M8.5 6v13M6.5 19h4M14.5 13.5V12h6v1.5M17.5 12v7M16 19h3"/>' };
+export const textColor: IconGlyph = { name: "text-color", svg: '<rect x="4.5" y="17.5" width="15" height="3" rx="1"/><path d="M7 14l5-10 5 10M8.7 10.7h6.6"/>' };
+export const textLeft: IconGlyph = { name: "text-left", svg: '<path d="M4 6h16M4 10h10M4 14h16M4 18h10"/>' };
+export const textCenter: IconGlyph = { name: "text-center", svg: '<path d="M4 6h16M7 10h10M4 14h16M7 18h10"/>' };
+export const textRight: IconGlyph = { name: "text-right", svg: '<path d="M4 6h16M10 10h10M4 14h16M10 18h10"/>' };
+export const textJustify: IconGlyph = { name: "text-justify", svg: '<path d="M4 6h16M4 10h16M4 14h16M4 18h16"/>' };
+export const indent: IconGlyph = { name: "indent", svg: '<path d="M4 5.5h16M11 10h9M11 14h9M4 18.5h16M4 9.5L7 12l-3 2.5"/>' };
+export const outdent: IconGlyph = { name: "outdent", svg: '<path d="M4 5.5h16M11 10h9M11 14h9M4 18.5h16M7 9.5L4 12l3 2.5"/>' };
+export const listOrdered: IconGlyph = { name: "list-ordered", svg: '<path d="M10.5 6.5H20M10.5 12H20M10.5 17.5H20M4.3 5.2L6 4v5M4 15.3c0-1.9 3-1.9 3 0 0 1.2-3 2.3-3 4.2h3"/>' };
+export const listChecks: IconGlyph = { name: "list-checks", svg: '<path d="M12 7h8M12 17h8M3.5 7l1.9 1.9L9 5M3.5 17l1.9 1.9L9 15"/>' };
+export const listPlus: IconGlyph = { name: "list-plus", svg: '<path d="M4 6h16M4 11h16M4 16h7M14.5 17h6M17.5 14v6"/>' };
+export const quote: IconGlyph = { name: "quote", svg: '<path d="M10 7c-3 .7-5 3-5 6.5V17h5v-5H5.2M19 7c-3 .7-5 3-5 6.5V17h5v-5h-4.8"/>' };
+export const superscript: IconGlyph = { name: "superscript", svg: '<path d="M4.5 8l8 10M12.5 8l-8 10M15.5 5.8c0-2.3 3.8-2.3 3.8 0 0 1.5-3.8 2.5-3.8 4.7h4"/>' };
+export const subscript: IconGlyph = { name: "subscript", svg: '<path d="M4.5 5l8 10M12.5 5l-8 10M15.5 15.3c0-2.3 3.8-2.3 3.8 0 0 1.5-3.8 2.5-3.8 4.7h4"/>' };
+export const linkOff: IconGlyph = { name: "link-off", svg: '<path d="M17.2 12.5l1.5-1.5A4 4 0 0 0 13 5.3l-1.5 1.5M6.8 11.5L5.3 13a4 4 0 0 0 5.7 5.7l1.5-1.5M8 3v2M3 8h2M16 21v-2M21 16h-2"/>' };
+export const translate: IconGlyph = { name: "translate", svg: '<path d="M3.5 6h10M8.5 4v2M11.5 6c-1 4-4 7-7.5 8.5M5.5 9c1 2.5 3.2 4.5 6 5.5M12 20.5l4.25-9.5 4.25 9.5M13.4 17.5h5.7"/>' };
+export const spellCheck: IconGlyph = { name: "spell-check", svg: '<path d="M4 14l4-9.5 4 9.5M5.4 10.8h5.2M11.5 17l3 3 6-7"/>' };
+export const paragraph: IconGlyph = { name: "paragraph", svg: '<path d="M13 4.5v15M17 4.5v15M19.5 4.5H10a4.25 4.25 0 0 0 0 8.5h3"/>' };
+export const hash: IconGlyph = { name: "hash", svg: '<path d="M9.5 4l-2 16M16.5 4l-2 16M4.5 9h16M3.5 15h16"/>' };
+export const atSign: IconGlyph = { name: "at-sign", svg: '<circle cx="12" cy="12" r="3.5"/><path d="M15.5 8.5v4.75a2.5 2.5 0 0 0 5 0V12a8.5 8.5 0 1 0-3.5 6.9"/>' };
+export const asterisk: IconGlyph = { name: "asterisk", svg: '<path d="M12 5v14M6 8.5l12 7M6 15.5l12-7"/>' };
+export const lineHeight: IconGlyph = { name: "line-height", svg: '<path d="M11 6h9M11 12h9M11 18h9M5.5 4.5v15M3 7l2.5-2.5L8 7M3 17l2.5 2.5L8 17"/>' };
+export const wordWrap: IconGlyph = { name: "word-wrap", svg: '<path d="M4 6h16M4 12h13a3 3 0 0 1 0 6h-4.5M15 15.5L12.5 18l2.5 2.5M4 18h4"/>' };

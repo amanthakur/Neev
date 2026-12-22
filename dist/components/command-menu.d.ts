@@ -1,10 +1,10 @@
 import { type ReactNode } from "react";
-import { type IconName } from "../lib/icons.tsx";
+import { type IconSource } from "../lib/icons.tsx";
 export type CommandItem = {
     id: string;
     label: string;
     description?: string;
-    icon?: IconName;
+    icon?: IconSource;
     /** Keys shown at the end, like ["⌘", "N"]. They are hints; wire the shortcut yourself. */
     shortcut?: string[];
     /** Extra words that should find this item, like "invoice bill" for "Create invoice". */

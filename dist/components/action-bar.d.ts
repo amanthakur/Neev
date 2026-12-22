@@ -1,9 +1,9 @@
-import { type IconName } from "../lib/icons.tsx";
+import { type IconSource } from "../lib/icons.tsx";
 export type ActionBarAction = {
     id: string;
     /** Said by screen readers and shown in the tooltip and the More menu. */
     label: string;
-    icon: IconName;
+    icon: IconSource;
     onSelect: () => void;
     disabled?: boolean;
     /** For toggles like Bold: true or false. Leave out for plain actions. */

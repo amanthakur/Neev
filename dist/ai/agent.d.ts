@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { type IconName } from "../lib/icons.tsx";
+import { type IconSource } from "../lib/icons.tsx";
 export type ThinkingStep = {
     id: string;
     /** What the model is working out, in a few words: "Comparing December with November". */
@@ -89,7 +89,7 @@ export type ToolCallProps = {
     /** What the tool does, as people would say it: "Search orders". */
     name: string;
     status: "running" | "done" | "error";
-    icon?: IconName;
+    icon?: IconSource;
     /** What the agent passed in. Objects are shown as formatted JSON. */
     input?: unknown;
     /** What came back. Objects are shown as formatted JSON. */

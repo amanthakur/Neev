@@ -1,0 +1,35 @@
+/* Layout and shapes. Drawn for Neev on the same 24px grid and line as src/lib/icons.tsx. */
+import type { IconGlyph } from "../lib/icons.tsx";
+
+export const circle: IconGlyph = { name: "circle", svg: '<circle cx="12" cy="12" r="8.5"/>' };
+export const square: IconGlyph = { name: "square", svg: '<rect x="4" y="4" width="16" height="16" rx="3.5"/>' };
+export const triangle: IconGlyph = { name: "triangle", svg: '<path d="M10.3 5a2 2 0 0 1 3.4 0l6.8 11.5a2 2 0 0 1-1.7 3H5.2a2 2 0 0 1-1.7-3z"/>' };
+export const hexagon: IconGlyph = { name: "hexagon", svg: '<path d="M11 3.6a2 2 0 0 1 2 0l5.8 3.4a2 2 0 0 1 1 1.7v6.6a2 2 0 0 1-1 1.7L13 20.4a2 2 0 0 1-2 0L5.2 17a2 2 0 0 1-1-1.7V8.7a2 2 0 0 1 1-1.7z"/>' };
+export const diamond: IconGlyph = { name: "diamond", svg: '<path d="M10.6 4.1a2 2 0 0 1 2.8 0l6.5 6.5a2 2 0 0 1 0 2.8l-6.5 6.5a2 2 0 0 1-2.8 0l-6.5-6.5a2 2 0 0 1 0-2.8z"/>' };
+export const octagon: IconGlyph = { name: "octagon", svg: '<path d="M8.5 3.5h7l5 5v7l-5 5h-7l-5-5v-7z"/>' };
+export const circleDashed: IconGlyph = { name: "circle-dashed", svg: '<path d="M10.28 3.68A8.5 8.5 0 0 1 13.72 3.68M16.67 4.9A8.5 8.5 0 0 1 19.1 7.33M20.32 10.28A8.5 8.5 0 0 1 20.32 13.72M19.1 16.67A8.5 8.5 0 0 1 16.67 19.1M13.72 20.32A8.5 8.5 0 0 1 10.28 20.32M7.33 19.1A8.5 8.5 0 0 1 4.9 16.67M3.68 13.72A8.5 8.5 0 0 1 3.68 10.28M4.9 7.33A8.5 8.5 0 0 1 7.33 4.9"/>' };
+export const squareDashed: IconGlyph = { name: "square-dashed", svg: '<path d="M4 8.5V7a3 3 0 0 1 3-3h1.5M15.5 4H17a3 3 0 0 1 3 3v1.5M20 15.5V17a3 3 0 0 1-3 3h-1.5M8.5 20H7a3 3 0 0 1-3-3v-1.5M11.5 4h1M11.5 20h1M4 11.5v1M20 11.5v1"/>' };
+export const plusCircle: IconGlyph = { name: "plus-circle", svg: '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12h7M12 8.5v7"/>' };
+export const minusCircle: IconGlyph = { name: "minus-circle", svg: '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12h7"/>' };
+export const plusSquare: IconGlyph = { name: "plus-square", svg: '<rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.5 12h7M12 8.5v7"/>' };
+export const checkSquare: IconGlyph = { name: "check-square", svg: '<rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.5 12.18l2.62 2.62 4.38 -5.25"/>' };
+export const checkDouble: IconGlyph = { name: "check-double", svg: '<path d="M2.5 12.5l4 4 8-9M11.5 15.5l1 1 8.5-9"/>' };
+export const columns: IconGlyph = { name: "columns", svg: '<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M12 4.5v15"/>' };
+export const rows: IconGlyph = { name: "rows", svg: '<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M3.5 12h17"/>' };
+export const panelRight: IconGlyph = { name: "panel-right", svg: '<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M14.5 4.5v15"/>' };
+export const panelTop: IconGlyph = { name: "panel-top", svg: '<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M3.5 9.5h17"/>' };
+export const panelBottom: IconGlyph = { name: "panel-bottom", svg: '<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M3.5 14.5h17"/>' };
+export const layoutGrid: IconGlyph = { name: "layout-grid", svg: '<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>' };
+export const layoutList: IconGlyph = { name: "layout-list", svg: '<rect x="3.5" y="4" width="6" height="6" rx="1.75"/><rect x="3.5" y="14" width="6" height="6" rx="1.75"/><path d="M13 5.5h7.5M13 8.5h4.5M13 15.5h7.5M13 18.5h4.5"/>' };
+export const kanban: IconGlyph = { name: "kanban", svg: '<rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M8 8v8M12 8v4M16 8v6"/>' };
+export const frame: IconGlyph = { name: "frame", svg: '<path d="M7.5 3.5v17M16.5 3.5v17M3.5 7.5h17M3.5 16.5h17"/>' };
+export const crop: IconGlyph = { name: "crop", svg: '<path d="M7 3v11a3 3 0 0 0 3 3h11M3 7h11a3 3 0 0 1 3 3v11"/>' };
+export const ruler: IconGlyph = { name: "ruler", svg: '<path d="M3.5 15.5l12-12 5 5-12 12zM7 12l2 2M10 9l2.5 2.5M13 6l2 2"/>' };
+export const cursor: IconGlyph = { name: "cursor", svg: '<path d="M5 4.5l14.5 5.5-6 2.5-2.5 6z"/>' };
+export const cursorText: IconGlyph = { name: "cursor-text", svg: '<path d="M9 4h1a2 2 0 0 1 2 2 2 2 0 0 1 2-2h1M12 6v12M9 20h1a2 2 0 0 0 2-2 2 2 0 0 0 2 2h1"/>' };
+export const hand: IconGlyph = { name: "hand", svg: '<path d="M8 14.5V6a1.5 1.5 0 0 1 3 0v5M11 11V4.8a1.5 1.5 0 0 1 3 0V11M14 11V6.3a1.5 1.5 0 0 1 3 0V11M17 11V8.8a1.5 1.5 0 0 1 3 0V14a6.5 6.5 0 0 1-6.5 6.5h-1c-2.3 0-3.7-.9-5-3L4.2 14a1.5 1.5 0 0 1 2.5-1.6L8 14.5"/>' };
+export const toggleOn: IconGlyph = { name: "toggle-on", svg: '<rect x="2.5" y="6.5" width="19" height="11" rx="5.5"/><circle cx="16" cy="12" r="2.5"/>' };
+export const toggleOff: IconGlyph = { name: "toggle-off", svg: '<rect x="2.5" y="6.5" width="19" height="11" rx="5.5"/><circle cx="8" cy="12" r="2.5"/>' };
+export const moreVertical: IconGlyph = { name: "more-vertical", svg: '<circle cx="12" cy="5.5" r="1.25" fill="currentColor"/><circle cx="12" cy="12" r="1.25" fill="currentColor"/><circle cx="12" cy="18.5" r="1.25" fill="currentColor"/>' };
+export const gripHorizontal: IconGlyph = { name: "grip-horizontal", svg: '<circle cx="6" cy="9" r="1.1"/><circle cx="12" cy="9" r="1.1"/><circle cx="18" cy="9" r="1.1"/><circle cx="6" cy="15" r="1.1"/><circle cx="12" cy="15" r="1.1"/><circle cx="18" cy="15" r="1.1"/>' };
+export const cornerRadius: IconGlyph = { name: "corner-radius", svg: '<path d="M4.5 19.5V13a8.5 8.5 0 0 1 8.5-8.5h6.5M9.5 19.5v.01M14.5 19.5v.01M19.5 19.5v.01M19.5 14.5v.01M19.5 9.5v.01"/>' };

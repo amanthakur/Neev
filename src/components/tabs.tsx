@@ -3,7 +3,7 @@
 import { createContext, useContext, useId, useRef, useState, type ComponentProps, type KeyboardEvent } from "react";
 import { cx } from "../lib/cx.ts";
 import { useControllable, useIsoLayoutEffect } from "../lib/hooks.ts";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import { Icon, type IconSource } from "../lib/icons.tsx";
 
 type TabsState = { value: string; setValue: (v: string) => void; base: string; variant: "pill" | "line"; panels: number; setPanels: (fn: (n: number) => number) => void };
 const TabsCtx = createContext<TabsState | null>(null);
@@ -87,7 +87,7 @@ export function TabsList({ className, children, ...props }: ComponentProps<"div"
   );
 }
 
-export function TabsTrigger({ value, icon, className, children, ...props }: ComponentProps<"button"> & { value: string; icon?: IconName }) {
+export function TabsTrigger({ value, icon, className, children, ...props }: ComponentProps<"button"> & { value: string; icon?: IconSource }) {
   const ctx = useTabs();
   const selected = ctx.value === value;
   const id = `${ctx.base}-${safe(value)}`;

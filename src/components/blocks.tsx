@@ -3,7 +3,7 @@
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
 import { useControllable, useIsoLayoutEffect } from "../lib/hooks.ts";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import { Icon, type IconSource } from "../lib/icons.tsx";
 import { ActionList } from "./action-list.tsx";
 import { Button } from "./button.tsx";
 import { Dialog, DialogContent } from "./dialog.tsx";
@@ -13,7 +13,7 @@ import type { ModelOption } from "../ai/assistant.tsx";
 
 /* ---------- Settings modal ---------- */
 
-export type SettingsSection = { id: string; label: string; icon?: IconName; content: ReactNode };
+export type SettingsSection = { id: string; label: string; icon?: IconSource; content: ReactNode };
 
 export type SettingsModalProps = {
   open: boolean;
@@ -485,7 +485,7 @@ export function SocialButton({ provider, icon, action = "Continue with", onClick
 
 export type ComposerPanelProps = {
   title: ReactNode;
-  icon?: IconName;
+  icon?: IconSource;
   children: ReactNode;
   /** Buttons at the end of the title row. */
   actions?: ReactNode;
@@ -552,7 +552,7 @@ export function ModelPicker({ models, value, onChange, label = "Model", classNam
 
 export type ComposerToolProps = {
   label: string;
-  icon: IconName;
+  icon: IconSource;
   pressed: boolean;
   onPressedChange: (pressed: boolean) => void;
   disabled?: boolean;

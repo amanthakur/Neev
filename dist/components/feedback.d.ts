@@ -1,5 +1,5 @@
 import type { ComponentProps, ReactNode } from "react";
-import { type IconName } from "../lib/icons.tsx";
+import { type IconSource } from "../lib/icons.tsx";
 /** A grey shape for content that is still loading. Hidden from screen readers: put aria-busy on the
  *  region that is loading. The pulse stops for people who ask for less motion. */
 export declare function Skeleton({ className, ...props }: ComponentProps<"div">): import("react").JSX.Element;
@@ -7,7 +7,7 @@ export type EmptyStateProps = Omit<ComponentProps<"div">, "title"> & {
     title: ReactNode;
     /** Why it is empty and what to do next. */
     description?: ReactNode;
-    icon?: IconName;
+    icon?: IconSource;
     /** A drawing in place of the icon, like a NeevCharacter. For a whole empty screen, not a small panel. */
     art?: ReactNode;
     /** Usually one primary Button. */

@@ -1,12 +1,12 @@
 import { type ReactNode } from "react";
-import { type IconName } from "../lib/icons.tsx";
+import { type IconSource } from "../lib/icons.tsx";
 export type ActionListItem = {
     id: string;
     label: string;
     /** A second line, or text after the label with descriptionLayout "inline". */
     description?: ReactNode;
     /** An icon, or a person's avatar, before the label. */
-    leading?: IconName | {
+    leading?: IconSource | {
         avatar: string;
         src?: string;
     };

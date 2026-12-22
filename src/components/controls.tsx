@@ -3,7 +3,7 @@
 import { Children, useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
 import { useControllable } from "../lib/hooks.ts";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import { Icon, type IconSource } from "../lib/icons.tsx";
 import { KeybindingHint } from "./bits.tsx";
 import { Button, type ButtonSize } from "./button.tsx";
 import type { ControlSize } from "./field.tsx";
@@ -233,7 +233,7 @@ export function Meter({ label, value, min = 0, max = 100, low, high, goodWhen = 
 
 /* ---------- Chips ---------- */
 
-export type ChipOption = { value: string; label: string; icon?: IconName; count?: number };
+export type ChipOption = { value: string; label: string; icon?: IconSource; count?: number };
 
 export type ChipGroupProps = {
   options: ChipOption[];

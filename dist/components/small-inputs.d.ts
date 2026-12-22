@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { type IconName } from "../lib/icons.tsx";
+import { type IconSource } from "../lib/icons.tsx";
 export type CodeInputProps = {
     /** How many characters, usually 4 or 6. */
     length?: number;
@@ -37,7 +37,7 @@ export type RatingProps = {
 export declare function Rating({ value, defaultValue, onChange, max, readOnly, label, size, className }: RatingProps): import("react").JSX.Element;
 export type ContextMenuItem = {
     label: string;
-    icon?: IconName;
+    icon?: IconSource;
     shortcut?: string;
     onSelect: () => void;
     danger?: boolean;

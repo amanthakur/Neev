@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { type IconName } from "../lib/icons.tsx";
+import { type IconSource } from "../lib/icons.tsx";
 export type MessageTone = "info" | "success" | "warning" | "danger" | "discovery";
 export type MessageAction = {
     label: string;
@@ -11,7 +11,7 @@ export type BannerProps = {
      *  Announcement is for news, like planned maintenance. */
     tone?: "warning" | "danger" | "announcement";
     children: ReactNode;
-    icon?: IconName;
+    icon?: IconSource;
     action?: MessageAction;
     /** Only announcements can be dismissed; problems stay until they are fixed. */
     onDismiss?: () => void;
@@ -24,7 +24,7 @@ export type SectionMessageProps = {
     tone?: MessageTone;
     title?: ReactNode;
     children?: ReactNode;
-    icon?: IconName;
+    icon?: IconSource;
     /** Links or buttons under the text: "Update payment", "Learn more". */
     actions?: MessageAction[];
     onDismiss?: () => void;

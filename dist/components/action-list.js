@@ -9,7 +9,7 @@ const isGroup = (x) => "items" in x;
 function Leading({ leading }) {
     if (!leading)
         return null;
-    if (typeof leading === "string")
+    if (typeof leading === "string" || "svg" in leading)
         return _jsx(Icon, { name: leading, className: "nv-action-list__leading" });
     return _jsx(Avatar, { name: leading.avatar, src: leading.src, size: "sm", decorative: true });
 }

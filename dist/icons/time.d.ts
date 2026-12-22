@@ -1,0 +1,11 @@
+import type { IconGlyph } from "../lib/icons.tsx";
+export declare const calendarPlus: IconGlyph;
+export declare const calendarCheck: IconGlyph;
+export declare const calendarX: IconGlyph;
+export declare const calendarDays: IconGlyph;
+export declare const calendarClock: IconGlyph;
+export declare const timer: IconGlyph;
+export declare const alarm: IconGlyph;
+export declare const hourglass: IconGlyph;
+export declare const history: IconGlyph;
+export declare const watch: IconGlyph;

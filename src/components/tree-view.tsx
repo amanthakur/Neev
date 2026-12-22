@@ -3,12 +3,12 @@
 import { useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
 import { useControllable, useIsoLayoutEffect } from "../lib/hooks.ts";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import { Icon, type IconSource } from "../lib/icons.tsx";
 
 export type TreeNode = {
   id: string;
   label: string;
-  icon?: IconName;
+  icon?: IconSource;
   /** Something at the end of the row, like a count. */
   after?: ReactNode;
   children?: TreeNode[];

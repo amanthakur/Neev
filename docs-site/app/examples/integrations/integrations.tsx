@@ -2,21 +2,22 @@
 
 // Example integrations page. The services are generic, made-up ones.
 import { useState } from "react";
-import { NeevCharacter, Button, ChipGroup, EmptyState, Icon, RelativeTime, SearchField, Switch, toast, type IconName } from "neev";
+import { NeevCharacter, Button, ChipGroup, EmptyState, Icon, RelativeTime, SearchField, Switch, toast, type IconSource } from "neev";
+import { chats, receipt, store, truck } from "neev/icons";
 import { AppShell } from "../_shell/app-shell";
 import "./integrations.css";
 
-type Service = { id: string; name: string; category: string; description: string; icon: IconName; connected: boolean; ai: boolean; synced?: number; reads: string };
+type Service = { id: string; name: string; category: string; description: string; icon: IconSource; connected: boolean; ai: boolean; synced?: number; reads: string };
 const now = Date.now();
 const SERVICES: Service[] = [
   { id: "pay", name: "Payments", category: "Money", description: "See payments and payouts next to each order.", icon: "credit", connected: true, ai: false, synced: now - 4 * 60_000, reads: "payment status and payout dates, never card numbers" },
-  { id: "ship", name: "Courier tracking", category: "Orders", description: "Track parcels and tell customers where their order is.", icon: "box", connected: true, ai: true, synced: now - 20 * 60_000, reads: "tracking numbers and delivery status" },
+  { id: "ship", name: "Courier tracking", category: "Orders", description: "Track parcels and tell customers where their order is.", icon: truck, connected: true, ai: true, synced: now - 20 * 60_000, reads: "tracking numbers and delivery status" },
   { id: "mail", name: "Email inbox", category: "Messages", description: "Bring customer emails into Neev and draft replies.", icon: "mail", connected: true, ai: true, synced: now - 2 * 60_000, reads: "emails from customers, not your personal mail" },
   { id: "cal", name: "Calendar", category: "Messages", description: "See fairs, pickups and deadlines on the dashboard.", icon: "calendar", connected: false, ai: false, reads: "event titles and dates" },
-  { id: "files", name: "Cloud files", category: "Files", description: "Use price lists and catalogues as knowledge for agents.", icon: "folder", connected: false, ai: false, reads: "files in the folder you choose" },
-  { id: "books", name: "Accounts", category: "Money", description: "Send invoices and refunds to your accounting software.", icon: "table", connected: false, ai: false, reads: "invoice totals and dates" },
-  { id: "chat", name: "Team chat", category: "Messages", description: "Post low-stock alerts and agent summaries to a channel.", icon: "chat", connected: false, ai: false, reads: "nothing; it only posts" },
-  { id: "market", name: "Marketplace", category: "Orders", description: "Pull marketplace orders in with your website orders.", icon: "bag", connected: true, ai: true, synced: now - 3 * 3_600_000, reads: "orders and reviews" },
+  { id: "files", name: "Cloud files", category: "Files", description: "Use price lists and catalogues as knowledge for agents.", icon: "cloud", connected: false, ai: false, reads: "files in the folder you choose" },
+  { id: "books", name: "Accounts", category: "Money", description: "Send invoices and refunds to your accounting software.", icon: receipt, connected: false, ai: false, reads: "invoice totals and dates" },
+  { id: "chat", name: "Team chat", category: "Messages", description: "Post low-stock alerts and agent summaries to a channel.", icon: chats, connected: false, ai: false, reads: "nothing; it only posts" },
+  { id: "market", name: "Marketplace", category: "Orders", description: "Pull marketplace orders in with your website orders.", icon: store, connected: true, ai: true, synced: now - 3 * 3_600_000, reads: "orders and reviews" },
 ];
 
 export function Integrations() {

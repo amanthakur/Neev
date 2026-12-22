@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import { Icon, type IconSource } from "../lib/icons.tsx";
 
 export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger" | "link";
 /** Heights 24, 28, 32, 40 and 48px. The icon sizes are square, for icon-only buttons. */
@@ -12,9 +12,9 @@ type Common = {
   /** Leave it out inside a ButtonGroup or ActionBar that has a size, so the button takes the group's. */
   size?: ButtonSize;
   /** An icon before the label. */
-  icon?: IconName;
+  icon?: IconSource;
   /** An icon after the label. */
-  iconEnd?: IconName;
+  iconEnd?: IconSource;
   /** Shows a spinner, disables the button and tells screen readers it is busy. */
   loading?: boolean;
   /** Says it worked, in place of the label for a second or two, like “Saved”. Keep it as short as the label. See useDone. */

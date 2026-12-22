@@ -3,10 +3,10 @@
 import { useEffect, useState, type ComponentProps } from "react";
 import { cx } from "../lib/cx.ts";
 import { useSlide } from "../lib/motion.ts";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import { Icon, type IconSource } from "../lib/icons.tsx";
 import { useTheme, type Theme } from "../lib/theme.tsx";
 
-const OPTIONS: { value: Theme; label: string; icon: IconName }[] = [
+const OPTIONS: { value: Theme; label: string; icon: IconSource }[] = [
   { value: "system", label: "Device", icon: "auto" },
   { value: "light", label: "Light", icon: "sun" },
   { value: "dark", label: "Dark", icon: "moon" },
