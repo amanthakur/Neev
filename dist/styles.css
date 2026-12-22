@@ -3781,10 +3781,19 @@ a.nv-source__title:hover {
 }
 .nv-recbar__live .nv-wave {
   max-width: 20rem;
+  /* Bars keep a width people can see. The ones that don't fit wrap out of sight. */
+  flex-wrap: wrap;
+  align-content: flex-start;
+  overflow: hidden;
   height: 2rem;
   color: var(--nv-ink);
 }
+.nv-recbar .nv-wave:not(.nv-wave--live) {
+  align-items: center;
+}
 .nv-recbar .nv-wave__bar {
+  max-width: 3px;
+  flex: 1 0 2px;
   background: currentColor;
 }
 .nv-recbar[data-state="paused"] .nv-wave {
