@@ -141,8 +141,8 @@ export function useHeightMotion(change) {
         if (from === undefined || Math.abs(from - to) < 2 || reducedMotion() || typeof el.animate !== "function")
             return;
         el.animate([
-            { height: `${from}px`, overflow: "clip" },
-            { height: `${to}px`, overflow: "clip" },
+            { height: `${from}px`, overflow: "clip", boxSizing: "border-box" },
+            { height: `${to}px`, overflow: "clip", boxSizing: "border-box" },
         ], { duration: Math.min(380, 180 + Math.abs(to - from) * 0.6), easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
     }, [change]);
     return ref;

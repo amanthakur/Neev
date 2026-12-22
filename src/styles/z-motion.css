@@ -210,11 +210,6 @@
 .nv-segmented[data-slide] > button:is([aria-pressed="true"], [aria-checked="true"]) { background: none; box-shadow: none; }
 .nv-tabs__indicator { transition: translate var(--nv-dur-spring) var(--nv-spring-soft), width var(--nv-dur-spring) var(--nv-spring-soft); }
 
-/* ---------- Saying no: a short shake, once ---------- */
-:is(.nv-field, .nv-token-input)[aria-invalid="true"],
-.nv-code-input[data-invalid] { animation: nv-shake 380ms var(--nv-ease); }
-@keyframes nv-shake { 18% { translate: -5px 0; } 40% { translate: 4px 0; } 62% { translate: -3px 0; } 82% { translate: 1px 0; } }
-
 /* ---------- Opening and closing ---------- */
 .nv-menu {
   transition:

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { Button, NumberRoll, PressMotion, SegmentedControl, ThemeProvider, useDone, useEntrance } from "../src/index.ts";
+import { Button, Input, NumberRoll, PressMotion, SegmentedControl, ThemeProvider, useDone, useEntrance } from "../src/index.ts";
 import { pressScale } from "../src/lib/press.tsx";
 
 afterEach(() => vi.useRealTimers());
@@ -65,6 +65,20 @@ describe("press motion", () => {
 });
 
 describe("results you can see", () => {
+  it("a field shakes when it is turned down, not when it opens that way", async () => {
+    const animate = vi.fn();
+    HTMLElement.prototype.animate = animate as never;
+    const page = (bad: boolean) => <><PressMotion /><Input aria-label="Old" aria-invalid /><Input aria-label="Email" aria-invalid={bad || undefined} /></>;
+    const { rerender } = render(page(false));
+    await act(async () => {});
+    expect(animate).not.toHaveBeenCalled();
+    rerender(page(true));
+    await act(async () => {});
+    expect(animate).toHaveBeenCalledTimes(1);
+    expect(animate.mock.contexts[0]).toBe(screen.getByLabelText("Email"));
+    delete (HTMLElement.prototype as { animate?: unknown }).animate;
+  });
+
   it("a button says it worked, then its label comes back", () => {
     vi.useFakeTimers();
     const Save = () => {

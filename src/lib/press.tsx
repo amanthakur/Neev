@@ -5,12 +5,16 @@
 // it does. One set of listeners serves the whole page.
 import { useEffect, useState } from "react";
 import { useIsoLayoutEffect } from "./hooks.ts";
+import { reducedMotion } from "./motion.ts";
 
 const TARGET = 'button, a, summary, [role="button"], [role="menuitem"], [role="option"], [role="menuitemcheckbox"], [role="menuitemradio"], label, [role="treeitem"]';
 /** A tap shorter than this still shows its press. */
 const HOLD = 110;
 /** How long the icon inside has to act. */
 const ACT = 700;
+
+/** Fields that can turn down what was typed. */
+const REFUSED = '.nv-field[aria-invalid="true"], :is(.nv-code-input, .nv-token-input, .nv-number)[data-invalid]';
 
 let users = 0;
 let lastPress = -Infinity;
@@ -73,6 +77,18 @@ function listen() {
       }, ACT),
     );
   };
+  // A field turned down shakes once. Watching for the change means a page that opens with an error stays still.
+  const refusals = new MutationObserver((changes) => {
+    if (reducedMotion()) return;
+    for (const { target } of changes) {
+      if (!(target instanceof HTMLElement) || !target.matches(REFUSED) || typeof target.animate !== "function") continue;
+      target.animate(
+        [0, -5, 4, -3, 1, 0].map((x) => ({ translate: `${x}px 0` })),
+        { duration: 380, easing: "ease-out" },
+      );
+    }
+  });
+  refusals.observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ["aria-invalid", "data-invalid"] });
   const opts = { capture: true, passive: true } as const;
   document.addEventListener("pointerdown", onDown, opts);
   document.addEventListener("pointerup", onUp, opts);
@@ -80,6 +96,7 @@ function listen() {
   document.addEventListener("dragstart", onCancel, opts);
   document.addEventListener("click", onClick, opts);
   return () => {
+    refusals.disconnect();
     release(false);
     document.removeEventListener("pointerdown", onDown, opts);
     document.removeEventListener("pointerup", onUp, opts);

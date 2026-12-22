@@ -11,7 +11,7 @@ export function PressDemo() {
   const [stars, setStars] = useState(4);
   return (
     <div className="demo-stack demo-wide">
-      <div className="demo-row">
+      <div className="demo-row" style={{ justifyContent: "flex-start" }}>
         <Button variant="primary" done={saved && "Saved"} onClick={markSaved}>
           Save changes
         </Button>
@@ -21,7 +21,7 @@ export function PressDemo() {
         <Button size="icon" icon="plus" aria-label="Add" />
         <Button size="icon" icon="arrow-up" variant="primary" aria-label="Send" />
       </div>
-      <div className="demo-row">
+      <div className="demo-row" style={{ justifyContent: "flex-start" }}>
         <Switch label="Low stock alerts" defaultChecked />
         <Checkbox label="Gift wrap" />
         <Rating label="Your rating" value={stars} onChange={setStars} />
