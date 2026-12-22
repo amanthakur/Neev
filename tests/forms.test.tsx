@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { Calendar, Combobox, DatePicker, DateTimePicker, InlineEdit, Label, Range, TimePicker, parseTypedDate, parseTypedTime } from "../src/index.ts";
@@ -205,6 +205,18 @@ describe("Range", () => {
 });
 
 describe("InlineEdit", () => {
+  it("gives the field back its focus when a slow save fails, so Escape still works", async () => {
+    render(<InlineEdit label="Product name" defaultValue="Dabu quilt" onConfirm={() => new Promise((r) => setTimeout(() => r("The shop is offline"), 60))} />);
+    await userEvent.click(screen.getByRole("button", { name: "Dabu quilt, edit Product name" }));
+    const field = screen.getByRole("textbox");
+    await userEvent.type(field, " two{Enter}");
+    expect(field).toBeDisabled();
+    field.blur(); // Browsers drop focus from a disabled field.
+    expect(await screen.findByRole("alert")).toHaveTextContent("The shop is offline");
+    expect(screen.getByRole("textbox")).toHaveFocus();
+    await userEvent.keyboard("{Escape}");
+    expect(await screen.findByRole("button", { name: "Dabu quilt, edit Product name" })).toHaveFocus();
+  });
   it("edits in place: Enter confirms, Escape cancels, errors keep it open", async () => {
     const onConfirm = vi.fn((v: string) => (v.length > 20 ? "Keep it under 20 characters" : undefined));
     const { container } = render(<InlineEdit label="Product name" defaultValue="Dabu quilt" onConfirm={onConfirm} />);
@@ -220,8 +232,9 @@ describe("InlineEdit", () => {
 
     await userEvent.click(read2);
     await userEvent.type(screen.getByRole("textbox"), " with kantha border{Enter}");
-    expect(screen.getByRole("alert")).toHaveTextContent("Keep it under 20 characters");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Keep it under 20 characters");
     expect(screen.getByRole("textbox")).toHaveAttribute("aria-invalid", "true");
+    await waitFor(() => expect(screen.getByRole("textbox")).toHaveFocus());
     await userEvent.keyboard("{Escape}");
     expect(screen.getByRole("button", { name: "Indigo dabu quilt, edit Product name" })).toHaveFocus();
     expect(await axeViolations(container)).toEqual([]);

@@ -54,6 +54,7 @@ component names still work.
 
 ### Fixed
 
+- `InlineEdit`: after a save fails, focus returns to the field, so Escape and typing work straight away.
 - `Waveform` no longer throws when it has almost no width.
 - `DateTimePicker`: the date and time fields keep a gap between them.
 - `ChatComposer` no longer takes focus when it first appears, which scrolled long pages down to it. Pass `autoFocus` on

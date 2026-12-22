@@ -74,6 +74,15 @@ export function InlineEdit({
     }
   }, [editing]);
 
+  // The field is disabled while it saves, which drops focus. If saving fails, hand it back, so
+  // people can fix the text or press Escape straight away.
+  const failed = useRef(false);
+  useIsoLayoutEffect(() => {
+    if (saving || !failed.current) return;
+    failed.current = false;
+    field.current?.focus();
+  }, [saving]);
+
   const start = () => {
     if (disabled) return;
     setDraft(saved);
@@ -97,6 +106,7 @@ export function InlineEdit({
     if (draft === saved) return cancel(focus);
     setSaving(true);
     const result = await onConfirm?.(draft);
+    failed.current = typeof result === "string";
     setSaving(false);
     if (typeof result === "string") {
       setError(result);
