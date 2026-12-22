@@ -226,7 +226,7 @@ describe("Trust parts", () => {
         <AiLabel />
       </>,
     );
-    expect(screen.getByText("Low confidence")).toBeInTheDocument();
+    expect(screen.getByText("Not sure")).toBeInTheDocument();
     expect(screen.getByLabelText(/AI\. Made with AI/)).toBeInTheDocument();
   });
 

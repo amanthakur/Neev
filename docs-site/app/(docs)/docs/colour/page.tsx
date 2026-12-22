@@ -29,7 +29,7 @@ export default function Colour() {
           <li><strong>Accent purple</strong> marks what you can act on or what is selected: links, checked boxes, the focus ring, the current tab.</li>
           <li><strong>Deep indigo fill</strong> is for the one primary button in an area, so it stands out without competing with the accent.</li>
           <li><strong>Status tones</strong> say how something went. Each has a strong colour for text and icons and a soft one for backgrounds.</li>
-          <li><strong>The AI gradient</strong>, purple to pink, means AI and nothing else. See <Link href="/docs/ai/">Designing for AI</Link>.</li>
+          <li><strong>AI has no colour of its own.</strong> It uses the same neutrals and accent as everything else. See <Link href="/docs/ai/">Designing for AI</Link>.</li>
         </ul>
       </Section>
 

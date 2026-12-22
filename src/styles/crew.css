@@ -140,10 +140,11 @@
   height: 100%;
   min-height: 0;
   grid-template-rows: auto minmax(0, 1fr);
-  border: 1px solid var(--nv-line);
+  border: 1px solid var(--nv-card-line);
   border-radius: var(--nv-radius-lg);
   background: var(--nv-surface);
   font: var(--nv-font-body);
+  box-shadow: var(--nv-shadow-xs);
 }
 .nv-agent-creator__head {
   display: flex;
@@ -267,8 +268,8 @@
 .nv-limits {
   display: grid;
   gap: var(--nv-space-s);
-  padding: var(--nv-space-m);
-  border: 1px solid var(--nv-line);
+  padding: var(--nv-space-xl);
+  border: 1px solid var(--nv-card-line);
   border-radius: var(--nv-radius-lg);
   background: var(--nv-surface);
   box-shadow: var(--nv-shadow-xs);
@@ -435,124 +436,6 @@
   flex: 1;
 }
 
-/* ---------- Agent thinking ---------- */
-.nv-thinking {
-  --tone: var(--nv-ink-3);
-  --ink: var(--nv-ink-2);
-  display: inline-flex;
-  align-items: center;
-  gap: var(--nv-space-s);
-  font: var(--nv-font-body);
-}
-.nv-thinking[data-tone="accent"] {
-  --tone: var(--nv-accent);
-  --ink: var(--nv-accent);
-}
-.nv-thinking__label {
-  color: var(--ink);
-  font-weight: 500;
-}
-.nv-thinking__time {
-  color: var(--nv-ink-3);
-  font-size: var(--nv-text-sm);
-  font-variant-numeric: tabular-nums;
-}
-.nv-thinking__dots {
-  display: grid;
-  width: 0.875rem;
-  height: 0.875rem;
-  gap: 2px;
-  grid-template-columns: repeat(3, 1fr);
-}
-.nv-thinking__dots > span {
-  border-radius: 50%;
-  background: var(--tone);
-  opacity: 0.55;
-}
-.nv-thinking__sparkles,
-.nv-thinking__loop {
-  width: 1.125rem;
-  height: 1.125rem;
-  overflow: visible;
-}
-.nv-thinking__sparkles path {
-  fill: var(--tone);
-  transform-box: fill-box;
-  transform-origin: center;
-  opacity: 0.6;
-}
-.nv-thinking__loop {
-  width: 1.5rem;
-  height: 0.75rem;
-}
-.nv-thinking__loop path {
-  fill: none;
-  stroke-linecap: round;
-  stroke-width: 1.6;
-}
-.nv-thinking__track {
-  stroke: var(--tone);
-  opacity: 0.18;
-}
-.nv-thinking__comet {
-  stroke: var(--tone);
-  stroke-dasharray: 26 74;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .nv-thinking__dots > span {
-    animation: nv-dot 1.4s calc(var(--i) * 0.1s) ease-in-out infinite;
-  }
-  .nv-thinking__dots[data-variant="orbit"] > span {
-    animation: nv-dot 1s calc(var(--i) * 0.125s) linear infinite;
-  }
-  .nv-thinking__dots[data-variant="orbit"] > span[data-centre] {
-    animation: none;
-    opacity: 0.15;
-  }
-  .nv-thinking__sparkles path {
-    animation: nv-twinkle 1.6s calc(var(--i) * 0.28s) ease-in-out infinite;
-  }
-  .nv-thinking__comet {
-    animation: nv-comet 1.8s linear infinite;
-  }
-  .nv-thinking__label[data-shimmer] {
-    background: linear-gradient(90deg, var(--ink) 0 40%, var(--nv-ink) 50%, var(--ink) 60% 100%) 0 0 / 250% 100%;
-    background-clip: text;
-    color: transparent;
-    animation: nv-shimmer 2.2s linear infinite;
-  }
-}
-@keyframes nv-dot {
-  0%, 60%, 100% {
-    opacity: 0.2;
-  }
-  25% {
-    opacity: 1;
-  }
-}
-@keyframes nv-twinkle {
-  0%, 100% {
-    scale: 0.4;
-    opacity: 0.2;
-  }
-  50% {
-    scale: 1;
-    opacity: 1;
-  }
-}
-@keyframes nv-comet {
-  to {
-    stroke-dashoffset: -100;
-  }
-}
-@keyframes nv-shimmer {
-  from {
-    background-position: 100% 0;
-  }
-  to {
-    background-position: -50% 0;
-  }
-}
 .nv-agent-creator[data-bare] {
   grid-template-rows: minmax(0, 1fr);
   border: 0;

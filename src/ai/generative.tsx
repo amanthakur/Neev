@@ -4,28 +4,32 @@ import { type ComponentProps, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
 import { Icon, type IconName } from "../lib/icons.tsx";
 import { Button } from "../components/button.tsx";
-import { AiLabel } from "./parts.tsx";
+import { WorkMark } from "./work.tsx";
 
 /* ---------- GeneratingBorder ---------- */
 
 export type GeneratingBorderProps = {
-  /** True while AI is writing into what's inside. The border turns; at rest it is a plain hairline. */
+  /** True while AI is writing into what's inside. */
   active: boolean;
   children: ReactNode;
   radius?: "sm" | "md" | "lg" | "xl";
-  /** Says what is happening, for screen readers. Pair it with an AiStatus people can see. */
+  /** Says what is happening, on a small tag at the edge. */
   label?: string;
   className?: string;
 };
 
-/** A border that turns in the AI colours while AI writes into a field, a card or a document, and
- *  settles into a hairline when it stops. It shows where the AI is working, so people know what
- *  will change. Only one at a time on a screen. */
+/** Marks the field, card or document that AI is writing into. A small tag on its edge says so, and
+ *  goes away when it stops. For text that arrives as people watch, use WritingInPlace. */
 export function GeneratingBorder({ active, children, radius = "lg", label = "AI is writing", className }: GeneratingBorderProps) {
   return (
     <div className={cx("nv-ai-border", className)} data-active={active ? "" : undefined} data-radius={radius} aria-busy={active || undefined}>
-      <div className="nv-ai-border__inner">{children}</div>
-      {active && <span className="nv-sr-only">{label}</span>}
+      {children}
+      {active && (
+        <span className="nv-ai-border__tag" role="status">
+          <WorkMark />
+          <span>{label}</span>
+        </span>
+      )}
     </div>
   );
 }
@@ -41,25 +45,22 @@ export type AiButtonProps = ComponentProps<"button"> & {
   icon?: IconName;
 };
 
-/** A button that starts something AI does: “Summarise”, “Draft reply”, “Ask Neev”. Its gradient
- *  mark says AI before people read the words. Name the result, not the technology. */
-export function AiButton({ appearance = "subtle", size = "md", working, icon = "spark", className, children, disabled, type = "button", ...props }: AiButtonProps) {
+/** A button that starts something AI does: “Summarise notes”, “Draft a reply”. It looks like any
+ *  other button, because the words say what people get. While it works, the blocks print. */
+export function AiButton({ appearance = "subtle", size = "md", working, icon, className, children, disabled, ...props }: AiButtonProps) {
   return (
-    <button
-      type={type}
+    <Button
+      {...props}
       className={cx("nv-ai-button", className)}
-      data-appearance={appearance}
-      data-size={size}
-      data-working={working ? "" : undefined}
+      variant={appearance === "bold" ? "primary" : "secondary"}
+      size={size}
+      icon={working ? undefined : icon}
       disabled={disabled || working}
       aria-busy={working || undefined}
-      {...props}
     >
-      <span className="nv-ai-button__mark" aria-hidden="true">
-        <Icon name={icon} />
-      </span>
+      {working && <WorkMark />}
       {children}
-    </button>
+    </Button>
   );
 }
 
@@ -76,10 +77,10 @@ export type AiSkillTagProps = {
 
 /** Names a skill or tool the AI used or will use, so people can see how it reached an answer and
  *  turn a skill off. Show them by the prompt box, or on a reply. */
-export function AiSkillTag({ children, icon = "zap", onRemove, className }: AiSkillTagProps) {
+export function AiSkillTag({ children, icon, onRemove, className }: AiSkillTagProps) {
   return (
     <span className={cx("nv-ai-skill", className)}>
-      <Icon name={icon} />
+      {icon && <Icon name={icon} />}
       <span className="nv-ai-skill__text">{children}</span>
       {onRemove && (
         <button type="button" className="nv-ai-skill__remove" aria-label={`Turn off ${typeof children === "string" ? children : "skill"}`} onClick={onRemove}>
@@ -119,8 +120,8 @@ export function AiSuggestion({ title, children, original, onAccept, onDiscard, o
       <GeneratingBorder active={!!working} radius="lg">
         <div className="nv-ai-suggestion__box">
           <header className="nv-ai-suggestion__head">
-            <AiLabel />
             <span className="nv-ai-suggestion__title">{title}</span>
+            <span className="nv-ai-suggestion__by">Written by AI</span>
           </header>
           {original && (
             <div className="nv-ai-suggestion__original">

@@ -1,4 +1,4 @@
-/* Ask Neev: a story panel in the AI gradient beside the sign-in card. */
+/* Ask Neev: one real answer on a deep panel, beside the sign-in card. */
 .an {
   position: relative;
   display: grid;
@@ -10,83 +10,48 @@
   background: var(--nv-bg);
 }
 .an__story {
-  position: relative;
   display: grid;
   grid-template-rows: auto 1fr auto;
-  gap: var(--nv-space-xl);
+  gap: var(--nv-space-2xl);
   overflow: hidden;
-  padding: var(--nv-space-xl);
   border-radius: var(--nv-radius-2xl);
-  /* Soft blooms of the AI colours over the surface, so text on top stays dark and readable. */
-  background:
-    radial-gradient(60% 50% at 20% 15%, color-mix(in oklab, var(--nv-ai-from) 38%, transparent), transparent 70%),
-    radial-gradient(55% 45% at 85% 40%, color-mix(in oklab, var(--nv-ai-to) 32%, transparent), transparent 70%),
-    radial-gradient(70% 50% at 40% 100%, color-mix(in oklab, var(--nv-indigo-400) 30%, transparent), transparent 70%),
-    var(--nv-surface);
+  background: var(--nv-feature-from);
+  color: var(--nv-feature-ink);
 }
-.an__brand {
-  display: flex;
-  align-items: center;
-  gap: var(--nv-space-s);
-  color: var(--nv-ink);
-  font: var(--nv-font-heading-sm);
-}
-.an-mark {
-  display: inline-grid;
-  width: 2.5rem;
-  height: 2.5rem;
-  place-items: center;
-  border-radius: var(--nv-radius-lg);
-  background: linear-gradient(135deg, var(--nv-ai-from), var(--nv-ai-to));
-  box-shadow: var(--nv-e1);
-  color: #fff;
-}
-.an-mark .nv-icon {
-  width: 1.25rem;
-  height: 1.25rem;
+.an__print {
+  border-radius: 0;
 }
 .an__chat {
   display: grid;
+  width: min(100% - 4rem, 30rem);
   align-self: center;
-  gap: var(--nv-space-s);
-  max-width: 26rem;
+  gap: var(--nv-space-l);
+  margin: 0 var(--nv-space-3xl);
+}
+.an__chat p {
+  margin: 0;
 }
 .an__you {
   justify-self: end;
-  margin: 0;
-  padding: var(--nv-space-s) var(--nv-space-m);
-  border-radius: var(--nv-radius-xl) var(--nv-radius-xl) var(--nv-radius-sm) var(--nv-radius-xl);
-  background: var(--nv-bubble);
-  color: var(--nv-bubble-ink);
-  font: var(--nv-font-body);
+  padding: 0.625rem 1rem;
+  border-radius: 18px 18px 6px 18px;
+  background: rgb(255 255 255 / 0.14);
+  font: var(--nv-font-body-lg);
 }
 .an__reply {
   display: grid;
-  grid-template-columns: auto 1fr;
   gap: var(--nv-space-s);
-  padding: var(--nv-space-m);
-  border-radius: var(--nv-radius-xl);
-  background: color-mix(in oklab, var(--nv-surface) 82%, transparent);
-  box-shadow: var(--nv-e2);
-  backdrop-filter: blur(12px);
+  font: 400 var(--nv-text-xl) / 1.45 var(--nv-font-sans);
 }
-.an__reply .an-mark {
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: var(--nv-radius-md);
-}
-.an__reply .an-mark .nv-icon {
-  width: 0.9rem;
-  height: 0.9rem;
-}
-.an__reply p {
-  margin: 0;
-  color: var(--nv-ink);
+.an__source {
+  color: var(--nv-feature-ink-2);
   font: var(--nv-font-body);
+}
+.an__pitch {
+  padding: 0 var(--nv-space-3xl) var(--nv-space-3xl);
 }
 .an__pitch h2 {
   margin: 0 0 var(--nv-space-xs);
-  color: var(--nv-ink);
   font: var(--nv-font-heading-xl);
   letter-spacing: -0.015em;
   text-wrap: balance;
@@ -94,37 +59,21 @@
 .an__pitch p {
   max-width: 30rem;
   margin: 0;
-  color: var(--nv-ink-2);
+  color: var(--nv-feature-ink-2);
   font: var(--nv-font-body-lg);
 }
 .an__side {
   display: grid;
-  grid-template-rows: 1fr auto auto;
+  grid-template-rows: 1fr auto;
   gap: var(--nv-space-s);
 }
 .an__card {
   display: grid;
   place-items: center;
   padding: var(--nv-space-2xl) var(--nv-space-l);
-  border: 1px solid var(--nv-line);
   border-radius: var(--nv-radius-2xl);
   background: var(--nv-surface);
-}
-.an__proof {
-  display: flex;
-  align-items: center;
-  gap: var(--nv-space-m);
-  padding: var(--nv-space-m) var(--nv-space-l);
-  border: 1px solid var(--nv-line);
-  border-radius: var(--nv-radius-2xl);
-  background: var(--nv-surface);
-}
-.an__proof p {
-  margin: 0;
-  color: var(--nv-ink-2);
-}
-.an__proof strong {
-  color: var(--nv-ink);
+  box-shadow: var(--nv-shadow-xs);
 }
 .an__side > .au-demo {
   padding: 0 var(--nv-space-s);
@@ -144,11 +93,5 @@
   }
   .an__card {
     padding: var(--nv-space-2xl) var(--nv-space-m) var(--nv-space-xl);
-  }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .an__reply {
-    background: var(--nv-surface);
-    backdrop-filter: none;
   }
 }

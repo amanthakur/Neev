@@ -1,5 +1,6 @@
 "use client";
 
+import { WorkIndicator } from "./work.tsx";
 import { useEffect, useId, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
 import { Icon } from "../lib/icons.tsx";
@@ -541,68 +542,25 @@ export function AgentLimitsCard({ context, plan, planHref, limits = [], defaultE
 export type AgentThinkingProps = {
   /** What it's doing, in a few words: “Searching the docs”. */
   label?: string;
+  /** @deprecated There is one mark now, the printing blocks. */
   variant?: "wave" | "orbit" | "sparkles" | "loop";
-  /** A light that passes over the label. */
+  /** @deprecated The label no longer shimmers. */
   shimmer?: boolean;
   /** Seconds since startedAt. */
   showTimer?: boolean;
   startedAt?: number;
+  /** @deprecated The mark takes the accent. */
   tone?: "neutral" | "accent";
   className?: string;
 };
 
-function Mark({ variant }: { variant: NonNullable<AgentThinkingProps["variant"]> }) {
-  if (variant === "wave" || variant === "orbit") {
-    // 3 × 3 dots. Wave delays by the diagonal; orbit delays by position around the edge.
-    const ring = [0, 1, 2, 5, 8, 7, 6, 3];
-    return (
-      <span className="nv-thinking__dots" data-variant={variant} aria-hidden="true">
-        {Array.from({ length: 9 }, (_, i) => {
-          const order = variant === "wave" ? (i % 3) + Math.floor(i / 3) : ring.indexOf(i);
-          return <span key={i} style={{ "--i": order } as CSSProperties} data-centre={i === 4 || undefined} />;
-        })}
-      </span>
-    );
-  }
-  if (variant === "sparkles") {
-    const at: [number, number, number][] = [[4, 4, 0], [14, 2, 1], [9, 10, 2], [2, 13, 3], [14, 13, 4]];
-    return (
-      <svg className="nv-thinking__sparkles" viewBox="0 0 18 18" aria-hidden="true">
-        {at.map(([x, y, i]) => (
-          <path key={i} style={{ "--i": i } as CSSProperties} d={`M${x} ${y - 3}Q${x} ${y} ${x + 3} ${y}Q${x} ${y} ${x} ${y + 3}Q${x} ${y} ${x - 3} ${y}Q${x} ${y} ${x} ${y - 3}Z`} />
-        ))}
-      </svg>
-    );
-  }
-  return (
-    <svg className="nv-thinking__loop" viewBox="0 0 24 12" aria-hidden="true">
-      <path pathLength="100" className="nv-thinking__track" d="M12 6C9 1 2 1 2 6s7 5 10 0 7-5 10 0-7 5-10 0Z" />
-      <path pathLength="100" className="nv-thinking__comet" d="M12 6C9 1 2 1 2 6s7 5 10 0 7-5 10 0-7 5-10 0Z" />
-    </svg>
-  );
-}
-
-/** The line that shows an agent is working, above the composer. One live message for screen
- *  readers; the motion stops when people ask for reduced motion. */
-export function AgentThinking({ label = "Thinking", variant = "wave", shimmer = true, showTimer = true, startedAt, tone = "neutral", className }: AgentThinkingProps) {
+/** The line that shows an agent is working, above the composer. The same as WorkIndicator, with a
+ *  timer from the moment it appears. */
+export function AgentThinking({ label = "Thinking", showTimer = true, startedAt, className }: AgentThinkingProps) {
   const [start] = useState(() => startedAt ?? Date.now());
-  const [now, setNow] = useState(start);
-  useEffect(() => {
-    if (!showTimer) return;
-    const t = setInterval(() => setNow(Date.now()), 100);
-    return () => clearInterval(t);
-  }, [showTimer]);
   return (
-    <div className={cx("nv-thinking", className)} data-tone={tone} role="status">
-      <Mark variant={variant} />
-      <span className="nv-thinking__label" data-shimmer={shimmer || undefined}>
-        {label}
-      </span>
-      {showTimer && (
-        <span className="nv-thinking__time" aria-hidden="true">
-          {((now - start) / 1000).toFixed(1)}s
-        </span>
-      )}
-    </div>
+    <WorkIndicator className={className} startedAt={showTimer ? start : undefined}>
+      {label}
+    </WorkIndicator>
   );
 }

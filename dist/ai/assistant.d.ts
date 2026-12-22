@@ -21,6 +21,10 @@ export type AssistantChatProps = {
     assistantName?: string;
     /** The headline on a new chat. */
     greeting?: ReactNode;
+    /** Shown under the headline: what is waiting for people, such as NeedsYou. */
+    start?: ReactNode;
+    /** Your own mark, above the chats. Defaults to AiMark. */
+    mark?: ReactNode;
     suggestions?: PromptSuggestion[];
     limits?: string[];
     /** Models people can choose between. Leave out to hide the picker. */
@@ -41,4 +45,4 @@ export type AssistantChatProps = {
 };
 /** A full-page AI assistant: conversation history, a model picker, streaming answers with reasoning,
  *  steps and sources, attachments, stop, retry, edit and feedback. Plug in your AI with `respond`. */
-export declare function AssistantChat({ respond, assistantName, greeting, suggestions, limits, models, defaultModel, attachments, storageKey, initialConversations, disclaimer, headingLevel, renderPart, commands, className, }: AssistantChatProps): import("react").JSX.Element;
+export declare function AssistantChat({ respond, assistantName, greeting, start, mark, suggestions, limits, models, defaultModel, attachments, storageKey, initialConversations, disclaimer, headingLevel, renderPart, commands, className, }: AssistantChatProps): import("react").JSX.Element;

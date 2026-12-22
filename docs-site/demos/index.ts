@@ -151,6 +151,12 @@ import confidence from "./confidence";
 import promptSuggestions from "./prompt-suggestions";
 import aiIndicators from "./ai-indicators";
 import badge from "./badge";
+import workIndicatorDemo from "./work-indicator";
+import writingInPlaceDemo from "./writing-in-place";
+import changeReviewDemo from "./change-review";
+import documentCanvasDemo from "./document-canvas";
+import runHistoryDemo from "./run-history";
+import needsYouDemo from "./needs-you";
 import blockPrint from "./block-print";
 import button from "./button";
 import card from "./card";
@@ -177,7 +183,7 @@ import tooltip from "./tooltip";
 import topBar from "./top-bar";
 
 export const demos: Record<string, ComponentType> = {
-  "block-print": blockPrint, badge, button, card, charts, checkbox, "data-table": dataTable, dialog, "dropdown-menu": dropdownMenu,
+  "work-indicator": workIndicatorDemo, "writing-in-place": writingInPlaceDemo, "change-review": changeReviewDemo, "document-canvas": documentCanvasDemo, "run-history": runHistoryDemo, "needs-you": needsYouDemo, "block-print": blockPrint, badge, button, card, charts, checkbox, "data-table": dataTable, dialog, "dropdown-menu": dropdownMenu,
   "empty-state": emptyState, "form-layout": formLayout, input, "radio-group": radioGroup, select,
   "sidebar-layout": sidebarLayout, skeleton, "stat-card": statCard, switch: switchDemo, table, tabs,
   textarea, theme, toast, tooltip, "top-bar": topBar,

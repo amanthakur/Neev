@@ -48,7 +48,6 @@
   padding: var(--nv-space-2xl) var(--nv-space-xl);
   border-radius: var(--nv-radius-2xl);
   background:
-    radial-gradient(circle, color-mix(in oklab, var(--nv-teal-500) 22%, transparent) 1px, transparent 1.4px) 0 0 / 14px 14px,
     color-mix(in oklab, var(--nv-teal-500) 9%, var(--nv-surface));
 }
 .nb__stats {

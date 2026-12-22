@@ -14,7 +14,8 @@ export type VoiceOrbProps = {
     showLabel?: boolean;
     className?: string;
 };
-/** The agent's presence in a voice conversation. Its movement says who is talking. */
+/** The agent's presence in a voice conversation: a doorway with arches that light up with the
+ *  sound, so the picture is also a level meter. The name is kept from the earlier, round version. */
 export declare function VoiceOrb({ state, analyser, level, size, name, showLabel, className }: VoiceOrbProps): import("react").JSX.Element;
 export type WaveformProps = {
     /** Live mode: draws the microphone's level as it happens. */

@@ -1,5 +1,6 @@
 "use client";
 import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
+import { WorkIndicator } from "./work.js";
 import { useEffect, useId, useState, useSyncExternalStore } from "react";
 import { cx } from "../lib/cx.js";
 import { Icon } from "../lib/icons.js";
@@ -207,31 +208,9 @@ export function AgentLimitsCard({ context, plan, planHref, limits = [], defaultE
                         return (_jsxs("div", { className: "nv-limits__group", children: [_jsxs("button", { type: "button", "aria-expanded": on, "aria-controls": `${id}-${g.label}`, onClick: () => setGroups({ ...groups, [g.label]: !on }), children: [_jsx(Icon, { name: "chevron-right", className: "nv-limits__chev" }), _jsxs("span", { className: "nv-limits__label", children: [g.label, " ", _jsx("span", { className: "nv-limits__note", children: g.items.length })] }), _jsx("span", { className: "nv-limits__tokens", children: format(total) })] }), _jsx("ul", { id: `${id}-${g.label}`, hidden: !on, children: g.items.map((x) => (_jsxs("li", { children: [_jsx("span", { className: "nv-limits__label", children: x.label }), _jsx("span", { className: "nv-limits__tokens", children: format(x.tokens) })] }, x.label))) })] }, g.label));
                     })] }), limits.length > 0 && (_jsxs("div", { className: "nv-limits__plan", children: [_jsxs("p", { className: "nv-limits__plan-head", children: [_jsxs("span", { children: ["Plan limits", plan && `, ${plan}`] }), planHref && (_jsx("a", { href: planHref, className: "nv-limits__link", children: "Manage plan" }))] }), _jsx("ul", { className: "nv-limits__limits", children: limits.map((l) => (_jsxs("li", { children: [_jsxs("div", { className: "nv-limits__limit-text", children: [_jsx("span", { className: "nv-limits__label", children: l.label }), l.resets && _jsxs("span", { className: "nv-limits__note", children: ["Resets ", l.resets] }), _jsxs("span", { className: "nv-limits__pct", children: [Math.round(l.used * 100), "%"] })] }), _jsx(ProgressBar, { label: `${l.label}: ${Math.round(l.used * 100)}% used`, value: l.used, appearance: l.used >= 0.9 ? "danger" : "default" })] }, l.label))) })] }))] }));
 }
-function Mark({ variant }) {
-    if (variant === "wave" || variant === "orbit") {
-        // 3 × 3 dots. Wave delays by the diagonal; orbit delays by position around the edge.
-        const ring = [0, 1, 2, 5, 8, 7, 6, 3];
-        return (_jsx("span", { className: "nv-thinking__dots", "data-variant": variant, "aria-hidden": "true", children: Array.from({ length: 9 }, (_, i) => {
-                const order = variant === "wave" ? (i % 3) + Math.floor(i / 3) : ring.indexOf(i);
-                return _jsx("span", { style: { "--i": order }, "data-centre": i === 4 || undefined }, i);
-            }) }));
-    }
-    if (variant === "sparkles") {
-        const at = [[4, 4, 0], [14, 2, 1], [9, 10, 2], [2, 13, 3], [14, 13, 4]];
-        return (_jsx("svg", { className: "nv-thinking__sparkles", viewBox: "0 0 18 18", "aria-hidden": "true", children: at.map(([x, y, i]) => (_jsx("path", { style: { "--i": i }, d: `M${x} ${y - 3}Q${x} ${y} ${x + 3} ${y}Q${x} ${y} ${x} ${y + 3}Q${x} ${y} ${x - 3} ${y}Q${x} ${y} ${x} ${y - 3}Z` }, i))) }));
-    }
-    return (_jsxs("svg", { className: "nv-thinking__loop", viewBox: "0 0 24 12", "aria-hidden": "true", children: [_jsx("path", { pathLength: "100", className: "nv-thinking__track", d: "M12 6C9 1 2 1 2 6s7 5 10 0 7-5 10 0-7 5-10 0Z" }), _jsx("path", { pathLength: "100", className: "nv-thinking__comet", d: "M12 6C9 1 2 1 2 6s7 5 10 0 7-5 10 0-7 5-10 0Z" })] }));
-}
-/** The line that shows an agent is working, above the composer. One live message for screen
- *  readers; the motion stops when people ask for reduced motion. */
-export function AgentThinking({ label = "Thinking", variant = "wave", shimmer = true, showTimer = true, startedAt, tone = "neutral", className }) {
+/** The line that shows an agent is working, above the composer. The same as WorkIndicator, with a
+ *  timer from the moment it appears. */
+export function AgentThinking({ label = "Thinking", showTimer = true, startedAt, className }) {
     const [start] = useState(() => startedAt ?? Date.now());
-    const [now, setNow] = useState(start);
-    useEffect(() => {
-        if (!showTimer)
-            return;
-        const t = setInterval(() => setNow(Date.now()), 100);
-        return () => clearInterval(t);
-    }, [showTimer]);
-    return (_jsxs("div", { className: cx("nv-thinking", className), "data-tone": tone, role: "status", children: [_jsx(Mark, { variant: variant }), _jsx("span", { className: "nv-thinking__label", "data-shimmer": shimmer || undefined, children: label }), showTimer && (_jsxs("span", { className: "nv-thinking__time", "aria-hidden": "true", children: [((now - start) / 1000).toFixed(1), "s"] }))] }));
+    return (_jsx(WorkIndicator, { className: className, startedAt: showTimer ? start : undefined, children: label }));
 }

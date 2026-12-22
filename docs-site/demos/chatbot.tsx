@@ -33,7 +33,7 @@ export default function ChatbotDemo() {
         title="Ask Neev"
         subtitle="AI assistant. Answers can be wrong."
         greeting="Hi. I can track an order or explain how to care for your prints."
-        suggestions={[{ prompt: "When will order #1042 ship?", icon: "box" }, { prompt: "How do I wash a block-printed quilt?", icon: "spark" }]}
+        suggestions={[{ prompt: "When will order #1042 ship?", icon: "box" }, { prompt: "How do I wash a block-printed quilt?", icon: "arch" }]}
         limits={["Can’t issue refunds or change payments"]}
       />
     </>

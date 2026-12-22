@@ -1,0 +1,292 @@
+/* ---------- Writing in place ---------- */
+.nv-writing {
+  display: grid;
+  gap: var(--nv-space-m);
+  color: var(--nv-ink);
+  font: var(--nv-font-body-lg);
+}
+.nv-writing__text {
+  margin: 0;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.nv-writing__caret {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.95em;
+  margin-left: 0.15em;
+  border-radius: 1em 1em 0 0;
+  background: var(--nv-accent);
+  vertical-align: -0.1em;
+}
+.nv-writing__lines {
+  display: grid;
+  gap: 0.875rem;
+  padding: 0.25rem 0;
+}
+.nv-writing__lines span {
+  height: 0.5rem;
+  border-radius: var(--nv-radius-xs);
+  background: var(--nv-surface-2);
+}
+.nv-writing__foot {
+  display: flex;
+  min-height: var(--nv-control-h-sm);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nv-space-m);
+}
+
+/* ---------- Document canvas ---------- */
+.nv-canvas {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  background: var(--nv-bg);
+  color: var(--nv-ink);
+}
+.nv-canvas__bar {
+  display: flex;
+  min-height: 3.5rem;
+  box-sizing: border-box;
+  align-items: center;
+  gap: var(--nv-space-s);
+  padding: var(--nv-space-s) var(--nv-space-l);
+  border-bottom: var(--nv-border-thin) solid var(--nv-line);
+  background: var(--nv-surface);
+  font: var(--nv-font-body);
+}
+.nv-canvas__title {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nv-canvas__meta {
+  flex: none;
+  color: var(--nv-ink-3);
+}
+.nv-canvas__actions {
+  display: flex;
+  flex: none;
+  gap: var(--nv-space-xs);
+  margin-left: auto;
+}
+.nv-canvas__working {
+  display: flex;
+  align-items: center;
+  gap: var(--nv-space-s);
+  padding: var(--nv-space-s) var(--nv-space-l);
+  background: var(--nv-surface-2);
+  color: var(--nv-ink-2);
+  font: var(--nv-font-body);
+}
+.nv-canvas__scroll {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  padding: clamp(0.75rem, 2.5vw, 1.5rem);
+}
+.nv-canvas__scroll:focus-visible {
+  outline-offset: -3px;
+}
+.nv-canvas__page {
+  display: grid;
+  max-width: 46rem;
+  min-height: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  box-sizing: border-box;
+  align-content: start;
+  gap: var(--nv-space-l);
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: var(--nv-border-thin) solid var(--nv-card-line);
+  border-radius: var(--nv-radius-lg);
+  background: var(--nv-surface);
+  box-shadow: var(--nv-shadow-xs);
+  font: var(--nv-font-body-lg);
+}
+.nv-canvas__page > :is(h1, h2, h3, p, ul, ol) {
+  margin: 0;
+}
+.nv-canvas__page > :is(h1, h2) {
+  font: var(--nv-font-heading-xl);
+  letter-spacing: -0.02em;
+}
+.nv-canvas__page > h3 {
+  margin-top: var(--nv-space-s);
+  font: var(--nv-font-heading-sm);
+}
+
+/* ---------- Change review ---------- */
+.nv-review {
+  display: grid;
+  gap: var(--nv-space-m);
+}
+.nv-review__text {
+  margin: 0;
+  line-height: 1.7;
+}
+.nv-review del {
+  color: var(--nv-ink-3);
+  text-decoration-color: var(--nv-danger);
+}
+.nv-review ins {
+  padding: 0.0625rem 0;
+  border-radius: 3px;
+  background: var(--nv-success-soft);
+  box-decoration-break: clone;
+  color: var(--nv-success);
+  text-decoration: none;
+}
+.nv-review__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nv-space-xs) var(--nv-space-m);
+  padding: 0.375rem 0.375rem 0.375rem 0.875rem;
+  border-radius: var(--nv-radius-menu);
+  background: var(--nv-surface-2);
+  color: var(--nv-ink-2);
+  font: var(--nv-font-body);
+}
+.nv-review__bar > div {
+  display: flex;
+  gap: var(--nv-space-2xs);
+  margin-left: auto;
+}
+
+/* ---------- Run history ---------- */
+.nv-run {
+  display: grid;
+  gap: var(--nv-space-l);
+  color: var(--nv-ink);
+  font: var(--nv-font-body);
+}
+.nv-run > ol {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nv-run > ol > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr) auto;
+  gap: 0 var(--nv-space-m);
+  padding-bottom: var(--nv-space-l);
+}
+.nv-run > ol > li:last-child {
+  padding-bottom: 0;
+}
+.nv-run > ol > li:not(:last-child)::before {
+  position: absolute;
+  top: 1.5rem;
+  bottom: 0.25rem;
+  left: 0.625rem;
+  width: 1px;
+  background: var(--nv-line);
+  content: "";
+}
+.nv-run__mark {
+  display: grid;
+  height: 1.25rem;
+  place-items: center;
+  color: var(--nv-ink-3);
+}
+.nv-run__mark .nv-icon {
+  width: 1.0625rem;
+  height: 1.0625rem;
+}
+.nv-run > ol > li[data-status="waiting"] .nv-run__mark,
+.nv-run > ol > li[data-status="running"] .nv-run__mark {
+  color: var(--nv-accent);
+}
+.nv-run > ol > li[data-status="waiting"] .nv-run__mark .nv-icon {
+  fill: currentColor;
+}
+.nv-run > ol > li[data-status="failed"] .nv-run__mark {
+  color: var(--nv-danger);
+}
+.nv-run__text p {
+  margin: 0;
+}
+.nv-run__title {
+  font-weight: 600;
+}
+.nv-run__detail {
+  color: var(--nv-ink-2);
+}
+.nv-run__action {
+  margin-top: var(--nv-space-s);
+}
+.nv-run time {
+  color: var(--nv-ink-3);
+  font-size: var(--nv-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.nv-run__decision {
+  padding: var(--nv-space-l);
+  border-radius: var(--nv-radius-menu);
+  background: var(--nv-surface-2);
+}
+/* Just buttons need no box around them. */
+.nv-run__decision:not(:has(> :not(.nv-button))) {
+  padding: 0 0 0 calc(1.25rem + var(--nv-space-m));
+  background: none;
+}
+
+/* ---------- Needs you ---------- */
+.nv-needs {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--nv-line);
+  list-style: none;
+  font: var(--nv-font-body);
+}
+.nv-needs li {
+  border-top: 1px solid var(--nv-line);
+}
+.nv-needs__item {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  align-items: center;
+  gap: var(--nv-space-l);
+  padding: 0.875rem 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--nv-ink);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.nv-needs__item:hover {
+  background: var(--nv-hover);
+}
+.nv-needs__text {
+  display: grid;
+  flex: 1;
+  gap: 0.125rem;
+}
+.nv-needs__text strong {
+  font-size: var(--nv-text-lg);
+  font-weight: 600;
+}
+.nv-needs__text span {
+  color: var(--nv-ink-2);
+}
+.nv-needs .nv-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--nv-ink-3);
+}
+.nv-needs__empty {
+  margin: 0;
+  color: var(--nv-ink-2);
+  font: var(--nv-font-body-lg);
+}

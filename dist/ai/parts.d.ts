@@ -1,11 +1,13 @@
 import { type ComponentProps, type ReactNode } from "react";
 import { type IconName } from "../lib/icons.tsx";
 import type { AgentStep } from "./types.ts";
-/** The AI mark: a spark on the AI gradient. Use it as the assistant's avatar and on AI features. */
-export declare function AiMark({ size, className, label }: {
+/** The assistant's mark: a doorway cut from a printing block. Pass your own mark as children. Use it
+ *  where people need to know who they are talking to, not beside every sentence. */
+export declare function AiMark({ size, className, label, children }: {
     size?: "sm" | "md" | "lg";
     className?: string;
     label?: string;
+    children?: ReactNode;
 }): import("react").JSX.Element;
 /** Says that something was made with AI, and that it can be wrong. Put it next to AI output. */
 export declare function AiLabel({ children, note, className, }: {
@@ -34,10 +36,12 @@ export declare function AgentSteps({ steps, label, className }: {
     className?: string;
 }): import("react").JSX.Element | null;
 export type ConfidenceLevel = "high" | "medium" | "low";
-/** How sure the AI is, in words and in a three-step meter. Low confidence comes with a reason and a
- *  manual path, so weak answers never pass as strong ones. */
-export declare function Confidence({ level, reason, action, className, }: {
+/** How sure the AI is, in plain words, and why. A score or a meter looks exact when it isn't, so
+ *  give the reason and a way to check. */
+export declare function Confidence({ level, label, reason, action, className, }: {
     level: ConfidenceLevel;
+    /** Your own words for the level. Defaults to “Sure”, “Fairly sure” or “Not sure”. */
+    label?: string;
     /** Why, in a sentence: "Clause 14.1 can be read two ways." */
     reason?: ReactNode;
     /** A way to check or do it by hand, such as a button. */
@@ -80,7 +84,7 @@ export declare function PromptSuggestions({ suggestions, onPick, limits, layout,
     onPick: (prompt: string) => void;
     /** Things the assistant will not do, shown after the suggestions: "Can’t give legal advice". */
     limits?: string[];
-    /** list: full-width rows. chips: small pills in a row. grid: cards. */
+    /** list: rows with a line between them. chips: small buttons in a row. grid: two columns. */
     layout?: "list" | "chips" | "grid";
     label?: string;
     className?: string;

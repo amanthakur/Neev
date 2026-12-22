@@ -2,34 +2,40 @@
 
 import { useState, type ComponentProps, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
-import { Icon, type IconName } from "../lib/icons.tsx";
+import type { IconName } from "../lib/icons.tsx";
+import { BlockPrint, type BlockPrintMotif } from "../components/block-print.tsx";
 import { Switch } from "../components/choice.tsx";
 import { Button } from "../components/button.tsx";
 import { Markdown } from "./markdown.tsx";
-import { AiMark, Confidence, PromptSuggestions } from "./parts.tsx";
+import { Confidence, PromptSuggestions } from "./parts.tsx";
 import { SourceList } from "./sources.tsx";
 import type { Source } from "./types.ts";
 
 export type AiRuleTone = "source" | "confidence" | "approve" | "prompts";
 
+const MOTIF: Record<AiRuleTone, BlockPrintMotif> = { source: "arch", confidence: "steps", approve: "cup", prompts: "petal" };
+
 export type AiRulePanelProps = Omit<ComponentProps<"article">, "title"> & {
   tone: AiRuleTone;
   title: ReactNode;
   description: ReactNode;
+  /** @deprecated Each rule has its own printed block now. */
   icon?: IconName;
   /** A small live example of the rule. */
   children?: ReactNode;
   headingLevel?: 2 | 3 | 4;
 };
 
+// `icon` is accepted and left out of the DOM, so older code keeps working.
 /** One promise about how an AI feature behaves, with a live example of it. Use a set of them on an
  *  onboarding screen, a settings page or a "how our AI works" page. */
-export function AiRulePanel({ tone, title, description, icon, children, headingLevel = 3, className, ...props }: AiRulePanelProps) {
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export function AiRulePanel({ tone, title, description, icon: _icon, children, headingLevel = 3, className, ...props }: AiRulePanelProps) {
   const H = `h${headingLevel}` as "h3";
   return (
     <article className={cx("nv-ai-panel", className)} data-tone={tone} {...props}>
+      <BlockPrint className="nv-ai-panel__block" columns={1} rows={1} motif={MOTIF[tone]} tone="quiet" />
       <div className="nv-ai-panel__copy">
-        {icon && <Icon name={icon} />}
         <H>{title}</H>
         <p>{description}</p>
       </div>
@@ -47,7 +53,6 @@ function SourceArt() {
   return (
     <div className="nv-ai-window">
       <div className="nv-ai-window__bar">
-        <AiMark size="sm" />
         <b>Contract assistant</b>
       </div>
       <Markdown sources={CONTRACT}>{"It renews on **12 March** [1]. Send notice by **11 January** [2]."}</Markdown>
@@ -77,7 +82,6 @@ function ApproveArt() {
   return (
     <div className="nv-ai-window">
       <div className="nv-ai-window__bar">
-        <AiMark size="sm" />
         <b>Termination notice</b>
         <span className="nv-ai-window__meta">Draft</span>
       </div>
@@ -122,16 +126,16 @@ function PromptsArt() {
 export function AiRules({ className, headingLevel = 3, ...props }: ComponentProps<"div"> & { headingLevel?: 2 | 3 | 4 }) {
   return (
     <div className={cx("nv-ai-rules", className)} {...props}>
-      <AiRulePanel tone="source" icon="link" headingLevel={headingLevel} title="Show the source" description="Every answer points to where it came from, so people can check it in one click.">
+      <AiRulePanel tone="source" headingLevel={headingLevel} title="Show the source" description="Every answer points to where it came from, so people can check it in one click.">
         <SourceArt />
       </AiRulePanel>
-      <AiRulePanel tone="confidence" icon="alert" headingLevel={headingLevel} title="Design for being wrong" description="Confidence is visible, weak answers are flagged, and there is always a manual path.">
+      <AiRulePanel tone="confidence" headingLevel={headingLevel} title="Design for being wrong" description="The answer says how sure it is and why, and there is always a way to check by hand.">
         <ConfidenceArt />
       </AiRulePanel>
-      <AiRulePanel tone="approve" icon="user" headingLevel={headingLevel} title="Keep people in charge" description="AI suggests and people decide. Anything that matters waits for approval, and every change can be undone.">
+      <AiRulePanel tone="approve" headingLevel={headingLevel} title="Keep people in charge" description="AI suggests and people decide. Anything that matters waits for approval, and every change can be undone.">
         <ApproveArt />
       </AiRulePanel>
-      <AiRulePanel tone="prompts" icon="chat" headingLevel={headingLevel} title="Teach by example" description="Suggested prompts and clear limits, so nobody has to guess what to type.">
+      <AiRulePanel tone="prompts" headingLevel={headingLevel} title="Teach by example" description="Suggested prompts and clear limits, so nobody has to guess what to type.">
         <PromptsArt />
       </AiRulePanel>
     </div>

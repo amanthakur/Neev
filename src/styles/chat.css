@@ -12,7 +12,7 @@
 .nv-msg__bubble {
   max-width: min(85%, 36rem);
   padding: 0.65rem 1rem;
-  border-radius: 22px 22px 6px 22px;
+  border-radius: 18px 18px 6px 18px;
   background: var(--nv-bubble);
   color: var(--nv-bubble-ink);
   font-size: var(--nv-text-md);
@@ -80,11 +80,11 @@
   content: "";
   display: inline-block;
   width: 0.5em;
-  height: 1em;
-  margin-left: 0.15em;
-  border-radius: 2px;
-  background: linear-gradient(var(--nv-ai-from), var(--nv-ai-to));
-  vertical-align: -0.15em;
+  height: 0.95em;
+  margin-left: 0.2em;
+  border-radius: 1em 1em 0 0;
+  background: var(--nv-accent);
+  vertical-align: -0.1em;
   animation: nv-caret 1s steps(2) infinite;
 }
 @keyframes nv-caret {
@@ -96,7 +96,6 @@
   margin: 0;
   color: var(--nv-ink-3);
   font-size: var(--nv-text-sm);
-  font-style: italic;
 }
 .nv-msg__error {
   display: flex;
@@ -200,6 +199,7 @@
   width: 100%;
   max-width: 48rem;
   box-sizing: border-box;
+  align-content: start;
   margin: 0 auto;
   gap: 1.75rem;
   padding: 1.5rem clamp(1rem, 4vw, 1.5rem) 2rem;
@@ -237,21 +237,17 @@
   display: grid;
   gap: 0.35rem;
   padding: 0.8rem 0.6rem 0.55rem 1rem;
-  border: 1px solid var(--nv-line);
+  border: 1px solid var(--nv-line-strong);
   border-radius: var(--nv-radius-xl);
   background: var(--nv-surface);
-  box-shadow: var(--nv-e2);
+  box-shadow: var(--nv-e1);
   transition:
     border-color var(--nv-dur) var(--nv-ease),
     box-shadow var(--nv-dur) var(--nv-ease);
 }
 .nv-composer__box:focus-within {
-  border-color: var(--nv-control-line);
-  box-shadow: var(--nv-e3);
-}
-.nv-composer__box:has(textarea:focus-visible) {
-  outline: 1.5px solid var(--nv-accent);
-  outline-offset: -1px;
+  border-color: var(--nv-ink-2);
+  box-shadow: 0 0 0 1px var(--nv-ink-2), var(--nv-e2);
 }
 .nv-composer textarea {
   display: block;
@@ -320,7 +316,7 @@
   flex: none;
   place-items: center;
   border: 0;
-  border-radius: 50%;
+  border-radius: var(--nv-radius-menu);
   background: none;
   color: var(--nv-ink-3);
   cursor: pointer;
@@ -337,7 +333,7 @@
   margin-left: auto;
   place-items: center;
   border: 0;
-  border-radius: 50%;
+  border-radius: var(--nv-radius-menu);
   background: var(--nv-fill);
   color: var(--nv-fill-ink);
   cursor: pointer;
@@ -514,16 +510,21 @@
   display: flex;
   height: 100dvh;
   min-height: 0;
-  background: var(--nv-bg);
+  background: var(--nv-surface);
   color: var(--nv-ink);
   font-family: var(--nv-font-sans);
+}
+/* Answers read like a page here: larger text on the plain surface. */
+.nv-assistant .nv-msg__answer .nv-markdown,
+.nv-assistant .nv-msg__bubble {
+  font-size: var(--nv-text-lg);
 }
 .nv-assistant__side {
   display: none;
   width: 16.5rem;
   flex: none;
   overflow-y: auto;
-  background: var(--nv-side-bg);
+  background: var(--nv-surface-sunken);
 }
 @media (min-width: 900px) {
   .nv-assistant__side {
@@ -539,6 +540,15 @@
   align-content: start;
   gap: 2px;
   padding: 0.85rem 0.75rem;
+}
+.nv-assistant__brand {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.625rem;
+  margin: 0 0 0.25rem;
+  padding: 0 0.75rem;
+  font: var(--nv-font-heading-sm);
 }
 .nv-assistant__new {
   display: flex;
@@ -596,7 +606,8 @@
   background: var(--nv-hover);
 }
 .nv-assistant__history li button[aria-current="page"] {
-  background: var(--nv-selected);
+  background: var(--nv-surface);
+  box-shadow: var(--nv-shadow-button);
   font-weight: 600;
 }
 .nv-assistant__drawer {
@@ -674,19 +685,16 @@
 }
 .nv-assistant__empty {
   display: grid;
-  min-height: 50dvh;
-  align-content: center;
-  justify-items: center;
-  gap: 1.25rem;
-  text-align: center;
+  min-height: 60dvh;
+  align-content: end;
+  gap: 1.75rem;
 }
 .nv-assistant__empty h2 {
   margin: 0;
-  font: 600 clamp(1.5rem, 4vw, 2rem)/1.2 var(--nv-font-display);
-  letter-spacing: -0.015em;
+  font: 600 clamp(2rem, 5vw, 2.75rem)/1.04 var(--nv-font-display);
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 .nv-assistant__empty .nv-prompts {
   width: 100%;
-  text-align: left;
 }

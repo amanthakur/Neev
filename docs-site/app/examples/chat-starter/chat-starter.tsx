@@ -3,7 +3,7 @@
 // The smallest complete AI chat: one file to copy and point at your own model.
 // Replace `respond` with a call to your API; everything else stays.
 import { useState } from "react";
-import { ChatComposer, ChatThread, ComposerPanel, ComposerTool, ModelPicker, PromptSuggestions, ThemeToggle, createMockResponder, useChat, type Responder } from "neev";
+import { AiMark, ChatComposer, ChatThread, ComposerPanel, ComposerTool, ModelPicker, PromptSuggestions, ThemeToggle, createMockResponder, useChat, type Responder } from "neev";
 import "./chat-starter.css";
 
 const MODELS = [
@@ -30,6 +30,7 @@ export function ChatStarter() {
   return (
     <div className="starter">
       <header className="starter__bar">
+        <AiMark size="sm" />
         <strong>Neev</strong>
         <ModelPicker models={MODELS} value={model} onChange={setModel} />
         <span className="starter__spacer" />
@@ -43,9 +44,9 @@ export function ChatStarter() {
               layout="chips"
               onPick={chat.send}
               suggestions={[
-                { prompt: "Write a product description for the kantha quilt", label: "Describe the kantha quilt", icon: "pen" },
-                { prompt: "Draft a reply to a customer whose order is late", label: "Reply to a late order", icon: "mail" },
-                { prompt: "Summarise this week’s orders", label: "Summarise the week", icon: "chart" },
+                { prompt: "Write a product description for the kantha quilt", label: "Describe the kantha quilt" },
+                { prompt: "Draft a reply to a customer whose order is late", label: "Reply to a late order" },
+                { prompt: "Summarise this week’s orders", label: "Summarise the week" },
               ]}
             />
           </div>

@@ -119,11 +119,7 @@
   gap: var(--nv-space-l);
 }
 .su__dialog::backdrop {
-  background:
-    radial-gradient(40% 55% at 50% -5%, color-mix(in oklab, var(--nv-ai-from) 30%, transparent), transparent 70%),
-    radial-gradient(18% 70% at 50% 0%, color-mix(in oklab, var(--nv-ai-to) 18%, transparent), transparent 80%),
-    color-mix(in oklab, var(--nv-bg) 88%, transparent);
-  backdrop-filter: blur(10px);
+  background: color-mix(in oklab, var(--nv-bg) 92%, transparent);
 }
 .su__dialog .au-demo {
   text-align: center;
@@ -131,7 +127,6 @@
 @media (prefers-reduced-transparency: reduce) {
   .su__dialog::backdrop {
     background: var(--nv-bg);
-    backdrop-filter: none;
   }
 }
 @media (max-width: 560px) {

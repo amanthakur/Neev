@@ -3,8 +3,8 @@
 // design system (https://www.amanux.online/design-system/), with an --nv- prefix.
 import { palette as p } from "./palette.mjs";
 
-// Brand roles. Primary is Neev's purple, secondary its indigo, tertiary the pink at the end of the
-// AI gradient. Each role has a strong colour, text on it, a soft container, text in the container,
+// Brand roles. Primary is Neev's purple, secondary its indigo, tertiary the pink of the block
+// print. Each role has a strong colour, text on it, a soft container, text in the container,
 // and a hover. Light mode uses dark shades; dark mode uses light shades on deep containers.
 const ROLES = { primary: "purple", secondary: "indigo", tertiary: "pink" };
 const roles = (mode) =>
@@ -44,7 +44,7 @@ export const light = {
   "control-line": "#857f96", // borders of fields and secondary buttons (3:1)
   accent: "#7a3fb8", // the one purple: links, checked, selected, focus
   "accent-ink": "#ffffff", // text on accent
-  "accent-soft": "#f3effc", // behind accent text
+  "accent-soft": "#ebe2fa", // behind accent text
   fill: "#1f1833", // primary buttons, tooltips
   "fill-ink": "#ffffff",
   "fill-hover": "#120d20",
@@ -85,18 +85,9 @@ export const light = {
   "chart-3": "#4752b6",
   "chart-4": "#2f8f6f",
   "chart-5": "#a8700c",
-  // AI: the spark gradient marks content an AI made. Used on marks and edges, never on text.
-  "ai-from": "#7a3fb8",
-  "ai-to": "#d9609e",
-  // The four AI rules panels. Each carries white text (at least 4.5:1, see tests/tokens.test.ts).
-  "ai-panel-source": "#7a3fb8",
-  "ai-panel-confidence": "#6440ad",
-  "ai-panel-approve": "#4752b6",
-  "ai-panel-prompts": "#2f62a3",
-  "ai-panel-ink": "#ffffff",
   // The user's own messages in a chat.
-  "bubble": "#1f1833",
-  "bubble-ink": "#ffffff",
+  "bubble": "#e8e4f3",
+  "bubble-ink": "#1a1527",
   // Crisp edges for cards and buttons: a light drop and, on buttons, a soft shade along the bottom.
   "shadow-xs": "0 0 0 1px rgb(40 20 90 / 0.05), 0 1px 1px rgb(40 20 90 / 0.03), 0 3px 6px -2px rgb(40 20 90 / 0.05), 0 12px 24px -12px rgb(40 20 90 / 0.1)",
   "shadow-button": "0 1px 2px rgb(40 20 90 / 0.07), inset 0 -1px 0 rgb(40 20 90 / 0.05)",
@@ -160,13 +151,6 @@ export const dark = {
   "chart-3": "#9fb6f6",
   "chart-4": "#76c9a7",
   "chart-5": "#e7b25a",
-  "ai-from": "#b6a2fa",
-  "ai-to": "#f3a6cc",
-  "ai-panel-source": "#5a2a8a",
-  "ai-panel-confidence": "#4b3088",
-  "ai-panel-approve": "#323c8f",
-  "ai-panel-prompts": "#22497c",
-  "ai-panel-ink": "#ffffff",
   "bubble": "#332a4d",
   "bubble-ink": "#f6f4fb",
   // A shadow barely shows on a dark page, so each step also gets a faint light ring and top edge.
@@ -358,11 +342,6 @@ export const shared = {
   "motion-exit": "120ms cubic-bezier(0.5, 0, 0.75, 0)",
   "motion-move": "400ms cubic-bezier(0.77, 0, 0.175, 1)",
 
-  // AI. The gradient means AI and only AI. The glow sits under AI surfaces while they work.
-  "ai-gradient": "linear-gradient(135deg, var(--nv-ai-from), var(--nv-ai-to))",
-  "ai-glow": "0 0 0 1px color-mix(in srgb, var(--nv-ai-from) 35%, transparent), 0 4px 24px -4px color-mix(in srgb, var(--nv-ai-to) 45%, transparent)",
-  // One slow turn of the generating border: slow enough to read as calm work, not an alarm.
-  "dur-ai": "2400ms",
 
   // Breakpoints, for JavaScript and documentation. CSS media queries cannot read variables, so
   // Neev's own CSS writes the same numbers.

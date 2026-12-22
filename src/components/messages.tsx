@@ -6,7 +6,7 @@ import { Icon, type IconName } from "../lib/icons.tsx";
 import { Popup } from "./overlays.tsx";
 
 export type MessageTone = "info" | "success" | "warning" | "danger" | "discovery";
-const ICONS: Record<MessageTone, IconName> = { info: "info", success: "check-circle", warning: "alert", danger: "alert-circle", discovery: "spark" };
+const ICONS: Record<MessageTone, IconName> = { info: "info", success: "check-circle", warning: "alert", danger: "alert-circle", discovery: "bell" };
 
 export type MessageAction = { label: string; href?: string; onClick?: () => void };
 

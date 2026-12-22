@@ -6,7 +6,7 @@ import "./missing.css";
 
 const places: { href: string; icon: IconName; title: string; text: string }[] = [
   { href: "../dashboard/", icon: "grid", title: "Studio overview", text: "Revenue, orders and stock at a glance." },
-  { href: "../assistant/", icon: "spark", title: "Ask Neev", text: "Ask about an order or a number." },
+  { href: "../assistant/", icon: "chat", title: "Ask Neev", text: "Ask about an order or a number." },
   { href: "../settings/", icon: "settings", title: "Settings", text: "Your profile and notifications." },
 ];
 

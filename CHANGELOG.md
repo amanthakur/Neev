@@ -20,6 +20,30 @@ use now.
 - **Charts:** a thicker line, dotted grid lines, a richer area fill and a dot on the latest point. `StatCard` trends
   are filled too.
 
+### Changed: AI parts lose the usual AI look
+
+The gradients, four-point sparkles, spinning borders, glows, shimmering text and blurry voice ball are gone. All
+component names still work.
+
+- **Working:** every AI part now shows the same sign, four small printing blocks beside plain words. `AgentThinking`
+  still accepts `variant`, `shimmer` and `tone`, and ignores them.
+- **`AiMark`** is a doorway in flat colour, and takes your own mark as children. **`AiButton`** looks like any other
+  button. **`AiSkillTag`** is a plain tag. **`GeneratingBorder`** shows a small tag instead of a moving border.
+- **`VoiceOrb`** is a doorway whose arches light up with the sound.
+- **`Confidence`** says “Sure”, “Fairly sure” or “Not sure” with the reason. Pass `label` for your own words.
+- **Chat:** replies use the whole column. A picture and name show only when you pass `avatar`. `AssistantChat` takes
+  `start` (what is waiting for people) and `mark`.
+- **Removed tokens:** `--nv-ai-from`, `--nv-ai-to`, `--nv-ai-gradient`, `--nv-ai-glow`, `--nv-ai-panel-*` and
+  `--nv-dur-ai`. If your own CSS uses them, switch to `--nv-accent`.
+- Fainter avatars and tags got a stronger tint, small cards got more padding, and calendar events lost their
+  coloured side stripe.
+
+### Added: AI components and templates
+
+- `NeedsYou`, `DocumentCanvas`, `ChangeReview` (with `diffWords`), `RunHistory`, `WritingInPlace`, `WorkIndicator` and
+  `WorkMark`.
+- Templates: **AI workspace** (chat beside a document), **Assistant home** and **Agent runs**. Seven others redesigned.
+
 ### Added: block print and highlighted cards
 
 - `BlockPrint`: Neev's signature pattern, in a print or a quiet tone, with an optional stamping entrance. Its six
@@ -30,6 +54,8 @@ use now.
 
 ### Fixed
 
+- `Waveform` no longer throws when it has almost no width.
+- `DateTimePicker`: the date and time fields keep a gap between them.
 - `ChatComposer` no longer takes focus when it first appears, which scrolled long pages down to it. Pass `autoFocus` on
   pages that are only a chat.
 - `DatePicker` and `DateTimePicker`: the date field is announced as a combobox that opens a calendar, so its

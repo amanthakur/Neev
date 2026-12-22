@@ -5,7 +5,8 @@ import { cx } from "../lib/cx.js";
 import { Icon } from "../lib/icons.js";
 import { Button } from "../components/button.js";
 import { formatBytes } from "../components/file-uploader.js";
-import { formatDuration } from "./agent.js";
+import { formatDuration } from "./duration.js";
+import { WorkMark } from "./work.js";
 const domainOf = (url) => {
     try {
         return new URL(url).hostname.replace(/^www\./, "");
@@ -79,7 +80,7 @@ export function Questionnaire({ questions, title, onSubmit, onSkip, submitLabel 
     };
     const otherChosen = value === OTHER || (Array.isArray(value) && value.includes(OTHER));
     const options = [...(q.options ?? []), ...(q.allowOther ? [{ value: OTHER, label: "Something else" }] : [])];
-    return (_jsxs("form", { className: cx("nv-quiz", className), onSubmit: submit, "aria-labelledby": title ? `${id}-t` : undefined, children: [_jsxs("div", { className: "nv-quiz__top", children: [title && (_jsxs("p", { id: `${id}-t`, className: "nv-quiz__title", children: [_jsx(Icon, { name: "spark" }), " ", title] })), questions.length > 1 && (_jsxs("span", { className: "nv-quiz__count", children: [index + 1, " of ", questions.length] }))] }), _jsxs("fieldset", { className: "nv-quiz__q", children: [_jsx("legend", { ref: legend, tabIndex: -1, className: "nv-quiz__prompt", children: q.prompt }), q.type === "text" ? (_jsx("textarea", { className: "nv-field nv-quiz__text", rows: 3, "aria-label": q.prompt, placeholder: q.placeholder, value: typeof value === "string" ? value : "", onChange: (e) => set(e.target.value) })) : (_jsxs("div", { className: "nv-quiz__options", children: [options.map((o) => {
+    return (_jsxs("form", { className: cx("nv-quiz", className), onSubmit: submit, "aria-labelledby": title ? `${id}-t` : undefined, children: [_jsxs("div", { className: "nv-quiz__top", children: [title && (_jsx("p", { id: `${id}-t`, className: "nv-quiz__title", children: title })), questions.length > 1 && (_jsxs("span", { className: "nv-quiz__count", children: [index + 1, " of ", questions.length] }))] }), _jsxs("fieldset", { className: "nv-quiz__q", children: [_jsx("legend", { ref: legend, tabIndex: -1, className: "nv-quiz__prompt", children: q.prompt }), q.type === "text" ? (_jsx("textarea", { className: "nv-field nv-quiz__text", rows: 3, "aria-label": q.prompt, placeholder: q.placeholder, value: typeof value === "string" ? value : "", onChange: (e) => set(e.target.value) })) : (_jsxs("div", { className: "nv-quiz__options", children: [options.map((o) => {
                                 const checked = q.type === "single" ? value === o.value : Array.isArray(value) && value.includes(o.value);
                                 return (_jsxs("label", { className: "nv-quiz__option", "data-checked": checked || undefined, children: [_jsx("input", { type: q.type === "single" ? "radio" : "checkbox", name: `${id}-${q.id}`, value: o.value, checked: checked, onChange: () => (q.type === "single" ? set(o.value) : toggle(o.value)) }), _jsx("span", { className: "nv-quiz__mark", "aria-hidden": "true", children: checked && _jsx(Icon, { name: "check" }) }), _jsxs("span", { className: "nv-quiz__label", children: [o.label, "description" in o && o.description && _jsx("span", { className: "nv-quiz__desc", children: o.description })] })] }, o.value));
                             }), otherChosen && (_jsx("input", { className: "nv-field", "aria-label": "Your answer", placeholder: "Type your answer", value: other[q.id] ?? "", onChange: (e) => setOther((o) => ({ ...o, [q.id]: e.target.value })) }))] }))] }), _jsxs("div", { className: "nv-quiz__actions", children: [onSkip && (_jsx(Button, { variant: "ghost", size: "sm", onClick: () => {
@@ -117,7 +118,7 @@ export function WorkingIndicator({ label, startedAt, onStop, className }) {
         return () => clearInterval(t);
     }, [startedAt]);
     const seconds = startedAt === undefined ? undefined : Math.max(0, Math.round((now - startedAt) / 1000));
-    return (_jsxs("div", { className: cx("nv-working", className), children: [_jsx("span", { className: "nv-working__orb", "aria-hidden": "true" }), _jsx("span", { className: "nv-working__label", role: "status", children: label }), seconds !== undefined && _jsx("span", { className: "nv-working__time", children: formatDuration(seconds) }), onStop && (_jsx(Button, { size: "xs", icon: "stop", onClick: onStop, children: "Stop" }))] }));
+    return (_jsxs("div", { className: cx("nv-working", className), children: [_jsx(WorkMark, {}), _jsx("span", { className: "nv-working__label", role: "status", children: label }), seconds !== undefined && _jsx("span", { className: "nv-working__time", children: formatDuration(seconds) }), onStop && (_jsx(Button, { size: "xs", icon: "stop", onClick: onStop, children: "Stop" }))] }));
 }
 /** Saved prompts and commands, searchable and grouped, for people who ask the same things often. */
 export function PromptLibrary({ prompts, onPick, title = "Prompt library", className }) {

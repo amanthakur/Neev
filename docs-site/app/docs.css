@@ -441,7 +441,7 @@ code {
   align-items: center;
   gap: 1rem;
 }
-.demo-skeleton > div {
+.demo-skeleton > div:last-child {
   display: grid;
   flex: 1;
   gap: 0.5rem;
@@ -821,9 +821,10 @@ code {
   display: grid;
   gap: 0.25rem;
   padding: 1.25rem;
-  border: 1px solid var(--nv-line);
+  border: 1px solid var(--nv-card-line);
   border-radius: var(--nv-radius-lg);
   background: var(--nv-surface);
+  box-shadow: var(--nv-shadow-xs);
 }
 .f-levels p {
   margin: 0;
@@ -1677,4 +1678,11 @@ code {
 .principles__n {
   color: var(--nv-accent);
   font: var(--nv-font-heading-md);
+}
+.demo-canvas {
+  height: 28rem;
+  overflow: hidden;
+}
+.demo-canvas .nv-canvas {
+  height: 100%;
 }

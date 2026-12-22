@@ -2,7 +2,7 @@ import type { ComponentProps, CSSProperties } from "react";
 import { cx } from "../lib/cx.ts";
 
 /** One carved block. Each is drawn on a 100 by 100 square, in two inks: a is the shape, b the detail. */
-const BLOCKS = {
+export const BLOCKS = {
   arch: { a: "M18 100V50a32 32 0 0 1 64 0v50z", b: "M36 100V52a14 14 0 0 1 28 0v48z" },
   cup: { a: "M18 0v50a32 32 0 0 0 64 0V0z", b: "M50 38a12 12 0 1 0 0 24 12 12 0 0 0 0-24z" },
   petal: {

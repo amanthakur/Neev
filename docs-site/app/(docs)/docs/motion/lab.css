@@ -7,9 +7,10 @@
   display: grid;
   gap: var(--nv-space-2xs);
   padding: var(--nv-space-m) var(--nv-space-l);
-  border: 1px solid var(--nv-line);
+  border: 1px solid var(--nv-card-line);
   border-radius: var(--nv-radius-lg);
   background: var(--nv-surface);
+  box-shadow: var(--nv-shadow-xs);
 }
 .ml-exp {
   display: grid;
@@ -44,9 +45,10 @@
   display: grid;
   gap: var(--nv-space-m);
   padding: var(--nv-space-l);
-  border: 1px solid var(--nv-line);
+  border: 1px solid var(--nv-card-line);
   border-radius: var(--nv-radius-lg);
   background: var(--nv-surface);
+  box-shadow: var(--nv-shadow-xs);
 }
 .ml-note {
   margin: 0;
@@ -286,7 +288,7 @@
   gap: var(--nv-space-2xs);
   width: 100%;
   padding: var(--nv-space-m);
-  border: 1px solid var(--nv-line);
+  border: 1px solid var(--nv-card-line);
   border-radius: var(--nv-radius-lg);
   background: var(--nv-surface-raised);
   box-shadow: var(--nv-e1);
@@ -320,7 +322,7 @@
   gap: var(--nv-space-xs);
   min-height: 13rem;
   padding: var(--nv-space-l);
-  border: 1px solid var(--nv-line);
+  border: 1px solid var(--nv-card-line);
   border-radius: var(--nv-radius-lg);
   background: var(--nv-surface-raised);
   box-shadow: var(--nv-e2);
@@ -392,7 +394,7 @@
   height: 1em;
   margin-left: 0.15em;
   border-radius: 2px;
-  background: linear-gradient(var(--nv-ai-from), var(--nv-ai-to));
+  background: var(--nv-accent);
   vertical-align: -0.12em;
   animation: ml-blink 900ms steps(2, start) infinite;
 }

@@ -152,7 +152,7 @@ export { ActionBar, type ActionBarProps, type ActionBarItem, type ActionBarActio
 export { NavList, type NavListProps, type NavListItem, type NavListGroup } from "./components/nav-list.tsx";
 export { SegmentedControl, SelectPanel, TokenInput, type SegmentedControlProps, type SegmentedOption, type SelectPanelProps, type SelectPanelItem, type TokenInputProps } from "./components/choosers.tsx";
 export { CounterLabel, KeybindingHint, RelativeTime, formatRelative, CopyButton, Truncate, Details, ConfirmationDialog, useConfirm, UnderlineNav, type CounterLabelProps, type KeybindingHintProps, type RelativeTimeProps, type CopyButtonProps, type TruncateProps, type DetailsProps, type ConfirmOptions, type ConfirmationDialogProps, type UnderlineNavProps, type UnderlineNavItem } from "./components/bits.tsx";
-export { ThinkingTrace, AgentProgress, AgentTaskList, ToolCall, formatDuration, useStepRunner, type StepRunnerOptions, type ThinkingTraceProps, type ThinkingStep, type AgentProgressProps, type AgentProgressStep, type AgentTaskListProps, type AgentTask, type ToolCallProps } from "./ai/agent.tsx";
+export { ThinkingTrace, AgentProgress, AgentTaskList, ToolCall, useStepRunner, type StepRunnerOptions, type ThinkingTraceProps, type ThinkingStep, type AgentProgressProps, type AgentProgressStep, type AgentTaskListProps, type AgentTask, type ToolCallProps } from "./ai/agent.tsx";
 export { WebSearch, Questionnaire, AttachmentTray, WorkingIndicator, PromptLibrary, type WebSearchProps, type WebSearchQuery, type WebResult, type QuestionnaireProps, type Question, type QuestionOption, type QuestionnaireAnswers, type AttachmentTrayProps, type TrayItem, type WorkingIndicatorProps, type PromptLibraryProps, type SavedPrompt } from "./ai/asking.tsx";
 export { UsageLimit, AgentBuilder, WeatherCard, StockCard, PlacesCard, type UsageLimitProps, type AgentBuilderProps, type AgentConfig, type AgentTool, type WeatherCardProps, type WeatherKind, type StockCardProps, type PlacesCardProps, type Place } from "./ai/cards.tsx";
 export { CloseButton, SearchField, NumberField, Meter, ChipGroup, ColorPicker, Carousel, type CloseButtonProps, type SearchFieldProps, type NumberFieldProps, type MeterProps, type ChipGroupProps, type ChipOption, type ColorPickerProps, type CarouselProps } from "./components/controls.tsx";
@@ -165,3 +165,7 @@ export { NotificationMatrix, type NotificationMatrixProps, type NotificationGrou
 export { PasswordInput, PasswordStrength, ResendCode, scorePassword, type PasswordInputProps, type PasswordStrengthProps, type ResendCodeProps, type PasswordScore } from "./components/auth.tsx";
 export { Sheet, type SheetProps, type SheetDetent } from "./components/sheet.tsx";
 export { VoiceOrb, Waveform, AudioMessage, VoiceRecorder, PushToTalk, type VoiceState, type VoiceOrbProps, type WaveformProps, type AudioMessageProps, type VoiceRecorderProps, type PushToTalkProps } from "./ai/voice.tsx";
+export { formatDuration } from "./ai/duration.ts";
+export { WorkIndicator, WorkMark, type WorkIndicatorProps } from "./ai/work.tsx";
+export { WritingInPlace, DocumentCanvas, ChangeReview, RunHistory, NeedsYou, type WritingInPlaceProps, type DocumentCanvasProps, type ChangeReviewProps, type ChangeState, type RunEvent, type NeedsYouItem } from "./ai/workspace.tsx";
+export { diffWords, type DiffPart } from "./ai/diff.ts";

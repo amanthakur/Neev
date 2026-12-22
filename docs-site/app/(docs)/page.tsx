@@ -23,11 +23,11 @@ export default function Page() {
 
 const EXAMPLES = [
   { slug: "dashboard", title: "Dashboard", text: "Key numbers, charts and an orders table." },
-  { slug: "stocks-chat", title: "AI chat", text: "Answers with charts, sources and next questions." },
+  { slug: "ai-workspace", title: "AI workspace", text: "A chat beside the document it is working on." },
+  { slug: "assistant-home", title: "Assistant home", text: "Starts with what needs a decision, not a blank box." },
   { slug: "voice-agent", title: "Voice agent", text: "Talk, listen back and record a message." },
-  { slug: "projects", title: "Project board", text: "Drag cards, or move them with the keyboard." },
-  { slug: "neev-labs", title: "Sign in", text: "One of four sign-in flows, with a one-time code." },
-  { slug: "marketing", title: "Marketing", text: "Visits, sign-ups and what they cost." },
+  { slug: "agent-runs", title: "Agent runs", text: "What the agents did, and the approvals they need." },
+  { slug: "ask-neev", title: "Sign in", text: "One of four sign-in flows, with a one-time code." },
 ];
 
 const FACTS = [

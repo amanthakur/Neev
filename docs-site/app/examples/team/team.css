@@ -6,7 +6,7 @@
 }
 .team__invite {
   padding: var(--nv-space-l);
-  border: 1px solid var(--nv-line);
+  border: 1px solid var(--nv-card-line);
   border-radius: var(--nv-radius-lg);
   background: var(--nv-surface);
   box-shadow: var(--nv-shadow-xs);

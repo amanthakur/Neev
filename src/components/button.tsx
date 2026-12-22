@@ -51,7 +51,7 @@ export function Button(props: ButtonProps | ButtonLinkProps) {
       data-variant={variant}
       data-size={size}
       disabled={disabled || loading}
-      aria-busy={loading || undefined}
+      aria-busy={loading || button["aria-busy"] || undefined}
     >
       {inner}
     </button>

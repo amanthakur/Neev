@@ -16,7 +16,7 @@ import { Icon, type IconName } from "../lib/icons.tsx";
 import { Button } from "../components/button.tsx";
 import { Tooltip } from "../components/tooltip.tsx";
 import { Markdown } from "./markdown.tsx";
-import { AgentSteps, AiMark, AiStatus, Reasoning } from "./parts.tsx";
+import { AgentSteps, AiStatus, Reasoning } from "./parts.tsx";
 import { SourceList } from "./sources.tsx";
 import { AttachmentTray } from "./asking.tsx";
 import type { Attachment, ChatMessage, MessagePart } from "./types.ts";
@@ -138,7 +138,7 @@ export type MessageProps = {
   message: ChatMessage;
   /** The assistant's name, read before each reply. */
   assistantName?: string;
-  /** Your own avatar for the assistant. Defaults to the AI mark. */
+  /** A picture and name beside each reply. Use it when several agents answer in one chat. */
   avatar?: ReactNode;
   /** What the AI is doing, while this message streams. */
   activity?: string;
@@ -152,8 +152,8 @@ export type MessageProps = {
   className?: string;
 };
 
-/** One turn of a conversation. People's messages sit on the right; replies on the left with the AI
- *  mark, their reasoning, steps, sources and actions. */
+/** One turn of a conversation. People's messages sit on the right in a quiet bubble. Replies use the
+ *  whole column, like a page, with their steps, sources and actions. */
 export function Message({ message, assistantName = "Assistant", avatar, activity, isLast, onRetry, onEdit, onFeedback, renderPart, className }: MessageProps) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(message.content);
@@ -222,9 +222,9 @@ export function Message({ message, assistantName = "Assistant", avatar, activity
   const streaming = message.status === "streaming";
   return (
     <article className={cx("nv-msg", className)} data-role="assistant" aria-label={`${assistantName} said`} aria-busy={streaming || undefined}>
-      <div className="nv-msg__avatar">{avatar ?? <AiMark />}</div>
+      {avatar && <div className="nv-msg__avatar">{avatar}</div>}
       <div className="nv-msg__body">
-        <p className="nv-msg__name">{assistantName}</p>
+        {avatar && <p className="nv-msg__name">{assistantName}</p>}
         {message.steps && message.steps.length > 0 && <AgentSteps steps={message.steps} />}
         {message.reasoning && (
           <Reasoning streaming={streaming && !message.content} durationMs={message.reasoningMs}>

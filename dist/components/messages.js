@@ -4,7 +4,7 @@ import { useId } from "react";
 import { cx } from "../lib/cx.js";
 import { Icon } from "../lib/icons.js";
 import { Popup } from "./overlays.js";
-const ICONS = { info: "info", success: "check-circle", warning: "alert", danger: "alert-circle", discovery: "spark" };
+const ICONS = { info: "info", success: "check-circle", warning: "alert", danger: "alert-circle", discovery: "bell" };
 function Actions({ actions, className }) {
     if (!actions?.length)
         return null;

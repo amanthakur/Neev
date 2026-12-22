@@ -22,7 +22,7 @@ import {
 } from "neev";
 import "./app-shell.css";
 
-type Page = "billing" | "team" | "integrations" | "support" | "finance" | "marketing" | "projects" | "ai-profile" | "workspace" | "notifications" | "account";
+type Page = "billing" | "team" | "integrations" | "support" | "finance" | "marketing" | "projects" | "ai-profile" | "home" | "runs" | "workspace" | "notifications" | "account";
 
 // The settings pages share one menu across the top, like tabs that are links.
 const SETTINGS: { page: Page; href: string; label: string }[] = [
@@ -53,8 +53,10 @@ export function AppShell({ page, title, description, actions, children }: { page
           <SidebarItem href="../marketing/" icon="trending-up" active={page === "marketing"}>Marketing</SidebarItem>
           <SidebarItem href="../projects/" icon="layers" active={page === "projects"}>Projects</SidebarItem>
           <SidebarGroupLabel>AI</SidebarGroupLabel>
-          <SidebarItem href="../ai-chat/" icon="spark">Ask Neev</SidebarItem>
-          <SidebarItem href="../ai-profile/" icon="bot" active={page === "ai-profile"}>What Neev remembers</SidebarItem>
+          <SidebarItem href="../assistant-home/" icon="arch" active={page === "home"}>Neev</SidebarItem>
+          <SidebarItem href="../ai-chat/" icon="chat">Chats</SidebarItem>
+          <SidebarItem href="../agent-runs/" icon="clock" active={page === "runs"}>Agent runs</SidebarItem>
+          <SidebarItem href="../ai-profile/" icon="book" active={page === "ai-profile"}>What Neev remembers</SidebarItem>
           <SidebarGroupLabel>Workspace</SidebarGroupLabel>
           <SidebarItem href="../billing/" icon="settings" active={inSettings && page !== "support"}>Settings</SidebarItem>
           <SidebarItem href="../support/" icon="life-buoy" active={page === "support"}>Help and support</SidebarItem>

@@ -13,7 +13,7 @@
   background: var(--nv-surface);
   color: var(--nv-ink);
   box-shadow: var(--nv-shadow-button);
-  font: 600 1.75rem / 1 var(--nv-font-mono);
+  font: 600 1.75rem / 1 var(--nv-font-display);
   text-align: center;
   caret-color: var(--nv-accent);
   transition:

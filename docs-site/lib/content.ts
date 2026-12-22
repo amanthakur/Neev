@@ -1344,10 +1344,137 @@ export const pages: DocPage[] = [
   },
   // ---------- AI ----------
   {
+    slug: "needs-you",
+    title: "Needs you",
+    group: "AI",
+    description: "The few things waiting for a person’s decision. Start an assistant with this instead of a blank box.",
+    imports: ["NeedsYou"],
+    props: [
+      {
+        component: "NeedsYou",
+        rows: [
+          { name: "items", type: "{ id, title, detail?, onSelect?, href? }[]", description: "Required. Start each title with a verb: “Approve the reorder”." },
+          { name: "label", type: "string", default: "\"Needs you\"", description: "Names the list for screen readers." },
+          { name: "empty", type: "ReactNode", default: "\"Nothing is waiting for you.\"", description: "Shown when the list is empty." },
+          className,
+        ],
+      },
+    ],
+    notes: ["Keep it to about five. If more is waiting, link to the full list.", "The Assistant home example shows it with a chat below."],
+    accessibility: ["A list of buttons or links. The detail line is the description of each one."],
+  },
+  {
+    slug: "document-canvas",
+    title: "Document canvas",
+    group: "AI",
+    description: "The document a chat is working on, kept beside the conversation. The chat explains; the canvas holds the result.",
+    imports: ["DocumentCanvas"],
+    props: [
+      {
+        component: "DocumentCanvas",
+        rows: [
+          { name: "title", type: "string", description: "Required. The document’s name." },
+          { name: "meta", type: "ReactNode", description: "Beside the title, like “Version 3”." },
+          { name: "actions", type: "ReactNode", description: "Buttons at the right, like Share and Send." },
+          { name: "working", type: "ReactNode", description: "What the AI is changing right now. Shows a line under the title." },
+          { name: "onClose / closeLabel", type: "() => void / string", description: "A back button, for small screens where the canvas covers the chat." },
+          className,
+        ],
+      },
+    ],
+    notes: ["Give it a height: it fills its box and scrolls inside.", "The AI workspace example puts it beside a chat."],
+    accessibility: ["The canvas is a region named by its title. Its scroll area can be reached with the keyboard."],
+  },
+  {
+    slug: "change-review",
+    title: "Change review",
+    group: "AI",
+    description: "One AI edit, shown word by word inside the text itself. People keep it or undo it, and can change their mind.",
+    imports: ["ChangeReview", "diffWords", "type ChangeState"],
+    props: [
+      {
+        component: "ChangeReview",
+        rows: [
+          { name: "before / after", type: "string", description: "Required. Neev works out which words changed." },
+          { name: "state", type: "\"pending\" | \"kept\" | \"undone\"", default: "\"pending\"", description: "You hold the state, so you can save it." },
+          { name: "onKeep / onUndo", type: "() => void", description: "Undo stays available after keeping, and the other way round." },
+          { name: "by", type: "string", default: "\"AI\"", description: "Who made the change." },
+          { name: "reason", type: "ReactNode", description: "Why, in a few words: “Warmer opening”." },
+          className,
+        ],
+      },
+    ],
+    notes: ["Use it for text. For a whole suggested reply that replaces nothing, use AI suggestion."],
+    accessibility: ["Added and removed words are marked with ins and del, and said in words to screen readers."],
+  },
+  {
+    slug: "run-history",
+    title: "Run history",
+    group: "AI",
+    description: "What an agent did while nobody was watching, in order, with what came of each step and the decision it is waiting for.",
+    imports: ["RunHistory", "type RunEvent"],
+    props: [
+      {
+        component: "RunHistory",
+        rows: [
+          { name: "events", type: "{ id, title, detail?, time?, status, action? }[]", description: "Required. Status is done, running, waiting or failed. Start each title with a verb." },
+          { name: "children", type: "ReactNode", description: "The decision it is waiting for, right under the steps." },
+          { name: "label", type: "string", default: "\"What the agent did\"", description: "Names the list for screen readers." },
+          className,
+        ],
+      },
+    ],
+    notes: ["For a run people are watching live, use Agent progress. Use this one afterwards."],
+    accessibility: ["An ordered list. Each step’s status is said in words, not only shown by its icon."],
+  },
+  {
+    slug: "writing-in-place",
+    title: "Writing in place",
+    group: "AI",
+    description: "Text that arrives where it will live, with the space it needs already held open, so the page does not jump.",
+    imports: ["WritingInPlace"],
+    props: [
+      {
+        component: "WritingInPlace",
+        rows: [
+          { name: "text", type: "string", description: "Required. The text so far." },
+          { name: "writing", type: "boolean", description: "Required. True while more is coming." },
+          { name: "lines", type: "number", default: "2", description: "Faint lines that hold space for what is still to come." },
+          { name: "label", type: "ReactNode", default: "\"Writing\"", description: "What is being written: “Writing the description”." },
+          { name: "onStop", type: "() => void", description: "Adds a Stop button." },
+          className,
+        ],
+      },
+    ],
+    notes: ["Follow it with Change review if the text replaced something."],
+    accessibility: ["The region is busy while text arrives, so screen readers read it once, when it is done."],
+  },
+  {
+    slug: "work-indicator",
+    title: "Work indicator",
+    group: "AI",
+    description: "Says what the AI is doing now. Four small printing blocks stamp in turn while it works.",
+    imports: ["WorkIndicator", "WorkMark"],
+    props: [
+      {
+        component: "WorkIndicator",
+        rows: [
+          { name: "children", type: "ReactNode", description: "Required. What is happening: “Reading 3 contracts”, not “Processing”." },
+          { name: "progress", type: "number", description: "From 0 to 1. Fills the blocks to match instead of repeating." },
+          { name: "startedAt", type: "number", description: "Date.now() when it began. Shows how long it has taken." },
+          { name: "done", type: "boolean", default: "false", description: "The blocks become a tick. Say what was done." },
+          className,
+        ],
+      },
+    ],
+    notes: ["This is Neev’s one sign for “AI is working”. Chat, buttons and agents all use the same blocks. WorkMark is the blocks alone."],
+    accessibility: ["The words are a status region, announced when they change. The blocks and timer are hidden from screen readers.", "The blocks stand still for people who ask for less motion."],
+  },
+  {
     slug: "ai-rules",
     title: "AI rules panels",
     group: "AI",
-    description: "Four panels that state how your AI behaves, each with a small live example. Put them on an onboarding screen, a settings page or your own guidelines.",
+    description: "Four panels that state how your AI behaves, each with its own printed block and a small live example. Put them on an onboarding screen, a settings page or your own guidelines.",
     imports: ["AiRules", "AiRulePanel"],
     props: [
       { component: "AiRules", extends: "<div>", rows: [{ name: "headingLevel", type: "2 | 3 | 4", default: "3", description: "The heading level of each panel title, so the panels fit your page outline." }, className] },
@@ -1355,9 +1482,8 @@ export const pages: DocPage[] = [
         component: "AiRulePanel",
         extends: "<article>",
         rows: [
-          { name: "tone", type: '"source" | "confidence" | "approve" | "prompts"', description: "The panel colour. Each tone is a deep shade that keeps white text above 4.5:1 in both themes." },
+          { name: "tone", type: '"source" | "confidence" | "approve" | "prompts"', description: "Which block is printed beside the title: arch, steps, cup or petal." },
           { name: "title / description", type: "ReactNode", description: "The rule, and one or two sentences on what it means for people." },
-          { name: "icon", type: "IconName", description: "A small icon above the title." },
           { name: "children", type: "ReactNode", description: "A live example of the rule, built from Neev components." },
           { name: "headingLevel", type: "2 | 3 | 4", default: "3", description: "The heading level of the title." },
         ],
@@ -1407,6 +1533,8 @@ export const pages: DocPage[] = [
           { name: "respond", type: "Responder", description: "Your AI. It receives the chosen model as options.model." },
           { name: "assistantName", type: "string", default: '"Assistant"', description: "Read before each reply and used in the message box placeholder." },
           { name: "greeting", type: "ReactNode", default: '"What can I help with?"', description: "The headline on a new chat." },
+          { name: "start", type: "ReactNode", description: "Under the headline on a new chat: what is waiting for people, such as NeedsYou." },
+          { name: "mark", type: "ReactNode", description: "Your own mark above the list of chats." },
           { name: "suggestions / limits", type: "PromptSuggestion[] / string[]", description: "Shown on a new chat." },
           { name: "models / defaultModel", type: "ModelOption[] / string", description: "Models people can pick between. Leave out to hide the picker." },
           { name: "attachments", type: "boolean | string", default: "false", description: "Lets people attach files." },
@@ -1434,7 +1562,7 @@ export const pages: DocPage[] = [
         rows: [
           { name: "messages", type: "ChatMessage[]", description: "The conversation. useChat gives you this." },
           { name: "activity", type: "string", description: "What the AI is doing while it streams, like “Reading 3 files”." },
-          { name: "assistantName / avatar", type: "string / ReactNode", description: "The assistant's name and picture. The avatar defaults to the AI mark." },
+          { name: "assistantName / avatar", type: "string / ReactNode", description: "The assistant's name, and a picture to show beside each reply. Leave the picture out when only one assistant answers." },
           { name: "onRetry / onEdit / onFeedback", type: "function", description: "Turn on retry for the last reply, editing your own messages, and thumbs up or down." },
           { name: "empty", type: "ReactNode", description: "Shown before the first message: a greeting and suggestions." },
           { name: "label", type: "string", description: "Names the conversation for screen readers." },
@@ -1592,13 +1720,13 @@ export const pages: DocPage[] = [
     slug: "confidence",
     title: "Confidence",
     group: "AI",
-    description: "Says how sure the AI is, in words and a three-step meter, and what to do when it is not sure.",
+    description: "Says how sure the AI is in plain words, why, and how to check.",
     imports: ["Confidence"],
     props: [
       {
         component: "Confidence",
         rows: [
-          { name: "level", type: '"high" | "medium" | "low"', description: "Shown as words, a meter and a colour. Never colour alone." },
+          { name: "level", type: '"high" | "medium" | "low"', description: "Shown as “Sure”, “Fairly sure” or “Not sure”." },
           { name: "reason", type: "ReactNode", description: "Why: “Two sources agree.”" },
           { name: "action", type: "ReactNode", description: "What to do about it, like a button to check the source." },
           className,
@@ -1618,7 +1746,7 @@ export const pages: DocPage[] = [
         rows: [
           { name: "suggestions", type: "{ prompt, label?, icon? }[]", description: "The prompt is sent; the label is shown if it differs." },
           { name: "onPick", type: "(prompt: string) => void", description: "Called with the prompt." },
-          { name: "layout", type: '"list" | "chips" | "grid"', default: '"list"', description: "A list in narrow panels, chips under an answer, a grid on an empty page." },
+          { name: "layout", type: '"list" | "chips" | "grid"', default: '"list"', description: "Rows with a line between them, chips above a message box, or two even columns." },
           { name: "limits", type: "string[]", description: "What it cannot do, listed under the suggestions." },
           className,
         ],
@@ -1632,7 +1760,7 @@ export const pages: DocPage[] = [
     description: "Small parts that say AI is involved and what it is doing: the mark, the label, the status line, reasoning and agent steps.",
     imports: ["AiMark", "AiLabel", "AiStatus", "Reasoning", "AgentSteps"],
     props: [
-      { component: "AiMark", rows: [{ name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "The assistant's mark. Decorative unless you give it a label." }, { name: "label", type: "string", description: "An accessible name, when the mark stands alone." }] },
+      { component: "AiMark", rows: [{ name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "The assistant's mark. Decorative unless you give it a label. Pass your own mark as children." }, { name: "label", type: "string", description: "An accessible name, when the mark stands alone." }] },
       { component: "AiLabel", rows: [{ name: "children", type: "ReactNode", default: '"AI"', description: "Put it next to anything AI wrote or changed." }, { name: "note", type: "string", default: '"Made with AI. It can make mistakes…"', description: "Explains it, in a tooltip and to screen readers." }] },
       { component: "AiStatus", rows: [{ name: "children", type: "ReactNode", default: '"Thinking"', description: "Say exactly what is happening: “Reading 3 invoices”, not “Loading”." }] },
       { component: "Reasoning", rows: [{ name: "children", type: "string", description: "The model's reasoning, folded by default." }, { name: "durationMs / streaming", type: "number / boolean", description: "Shows “Thought for 4s”, or “Thinking” while it streams." }] },
@@ -1643,9 +1771,9 @@ export const pages: DocPage[] = [
 
   {
     slug: "generating-border",
-    title: "Generating border",
+    title: "Writing marker",
     group: "AI",
-    description: "A border that turns in the AI colours while AI writes into something, and settles into a hairline when it stops.",
+    description: "Marks the field, card or document that AI is writing into, with a small tag on its edge. The component is called GeneratingBorder.",
     imports: ["GeneratingBorder"],
     props: [
       {
@@ -1654,17 +1782,17 @@ export const pages: DocPage[] = [
           { name: "active", type: "boolean", description: "True while AI is writing into the content." },
           { name: "children", type: "ReactNode", description: "The field, card or document being written." },
           { name: "radius", type: '"sm" | "md" | "lg" | "xl"', default: '"lg"', description: "Match the radius of what it wraps." },
-          { name: "label", type: "string", default: '"AI is writing"', description: "Said to screen readers while active." },
+          { name: "label", type: "string", default: '"AI is writing"', description: "The words on the tag, also announced to screen readers." },
         ],
       },
     ],
-    notes: ["Use one at a time, only while AI is actually writing. Pair it with an AiStatus that says what is happening. With reduced motion it stays still."],
+    notes: ["Use one at a time, only while AI is writing. For text that streams in, Writing in place is usually better."],
   },
   {
     slug: "ai-button",
     title: "AI button",
     group: "AI",
-    description: "A button that starts something AI does, like “Summarise” or “Draft reply”. Its gradient mark says AI before the words do.",
+    description: "A button that starts something AI does, like “Summarise” or “Draft reply”. It looks like any other button, because the words say what people get.",
     imports: ["AiButton"],
     props: [
       {
@@ -1672,9 +1800,9 @@ export const pages: DocPage[] = [
         extends: "<button>",
         rows: [
           { name: "appearance", type: '"subtle" | "bold"', default: '"subtle"', description: "Bold is for the one AI entry point on a screen." },
-          { name: "size", type: '"sm" | "md"', default: '"md"', description: "24 or 32px tall." },
-          { name: "working", type: "boolean", description: "The mark turns and the button is disabled while the AI works." },
-          { name: "icon", type: "IconName", default: '"spark"', description: "The mark's icon." },
+          { name: "size", type: '"sm" | "md"', default: '"md"', description: "28 or 32px tall." },
+          { name: "working", type: "boolean", description: "The blocks print and the button is disabled while the AI works." },
+          { name: "icon", type: "IconName", description: "An icon before the words, if it helps." },
         ],
       },
     ],
@@ -1691,7 +1819,7 @@ export const pages: DocPage[] = [
         component: "AiSkillTag",
         rows: [
           { name: "children", type: "ReactNode", description: "The skill, like “Search orders”." },
-          { name: "icon", type: "IconName", default: '"zap"', description: "An icon for the skill." },
+          { name: "icon", type: "IconName", description: "An icon for the skill, if it helps." },
           { name: "onRemove", type: "() => void", description: "A button named “Turn off {skill}”." },
         ],
       },
@@ -1712,7 +1840,7 @@ export const pages: DocPage[] = [
           { name: "onAccept / onDiscard", type: "() => void", description: "Required. Nothing changes until people choose." },
           { name: "onEdit / onRetry", type: "() => void", description: "Edit before using; ask for another version." },
           { name: "acceptLabel", type: "string", default: '"Use this"', description: "Name the result: “Send reply”, “Replace description”." },
-          { name: "working", type: "boolean", description: "Shows the generating border while a new version comes." },
+          { name: "working", type: "boolean", description: "Marks the card while a new version comes." },
         ],
       },
     ],
@@ -2261,7 +2389,7 @@ export const pages: DocPage[] = [
     imports: ["ThinkingTrace"],
     props: [{ component: "ThinkingTrace", rows: [
       { name: "steps", type: "{ id, title, detail?, status }[]", description: "Required. Status is running or done." },
-      { name: "streaming", type: "boolean", description: "True while thinking. The trace opens, the title shimmers and the current step is announced." },
+      { name: "streaming", type: "boolean", description: "True while thinking. The trace opens, the blocks print and the current step is announced." },
       { name: "startedAt", type: "number", description: "Date.now() when thinking began, for a live timer." },
       { name: "durationMs", type: "number", description: "How long it thought, once done." },
       className] }],
@@ -2353,16 +2481,14 @@ export const pages: DocPage[] = [
     slug: "agent-thinking",
     title: "Agent thinking",
     group: "AI",
-    description: "A small live line that says the agent is working, with a timer. Four motions to match the moment.",
+    description: "A small live line that says the agent is working, with a timer. The same as Work indicator, counting from the moment it appears.",
     imports: ["AgentThinking"],
     props: [{ component: "AgentThinking", rows: [
       { name: "label", type: "string", default: "Thinking", description: "Say what it is doing when you know." },
-      { name: "variant", type: "wave | orbit | sparkles | loop", default: "wave", description: "" },
-      { name: "shimmer", type: "boolean", default: "true", description: "A light that passes across the label." },
       { name: "showTimer", type: "boolean", default: "true", description: "" },
       { name: "startedAt", type: "number", description: "Counts from this time." },
-      { name: "tone", type: "neutral | accent", default: "neutral", description: "" },
       className] }],
+    notes: ["The older variant, shimmer and tone props are still accepted, and do nothing."],
     accessibility: ["A status region, so the label is announced once without stealing focus. The timer is not announced every second.", "All motion stops when people ask for less motion."],
   },
   {
@@ -3000,9 +3126,9 @@ export const pages: DocPage[] = [
   },
   {
     slug: "voice-orb",
-    title: "Voice orb",
+    title: "Voice presence",
     group: "AI",
-    description: "The agent's presence in a voice conversation. Its movement says who is talking: it breathes when ready, leans toward your voice, ripples while thinking and pulses as it speaks.",
+    description: "The agent's presence in a voice conversation: a doorway whose arches light up with the sound, nearest first, so it is also a level meter. The component is called VoiceOrb.",
     imports: ["VoiceOrb"],
     props: [{ component: "VoiceOrb", rows: [
       { name: "state", type: "idle | listening | thinking | speaking | muted | off", description: "Required." },
@@ -3012,8 +3138,8 @@ export const pages: DocPage[] = [
       { name: "name", type: "string", default: '"Agent"', description: "Read out with the state: \"Neev, listening\"." },
       { name: "showLabel", type: "boolean", description: "Show the state in words. Always shown with reduced motion." },
       className] }],
-    notes: ["Use one orb per conversation, as the single moving thing on screen. Pair it with captions: the orb shows who is talking, the words show what was said.", "It never stands in for the Microphone on indicator: say that in words too."],
-    accessibility: ["An image named by the agent and its state.", "With reduced motion it stops moving: a ring that thickens while someone talks, and the state in words."],
+    notes: ["Use one per conversation, as the single moving thing on screen. The door is pink when the agent talks and purple when it listens. Pair it with captions.", "It never stands in for the Microphone on indicator: say that in words too."],
+    accessibility: ["An image named by the agent and its state.", "With reduced motion the arches stand still and the state is always shown in words."],
   },
   {
     slug: "voice-recorder",

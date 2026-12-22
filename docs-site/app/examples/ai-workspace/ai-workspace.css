@@ -1,0 +1,104 @@
+/* The AI workspace: chat and document side by side, or one at a time on small screens. */
+.aw {
+  display: grid;
+  height: 100dvh;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  background: var(--nv-surface);
+  color: var(--nv-ink);
+}
+.aw__chat {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  border-right: 1px solid var(--nv-line);
+}
+.aw__bar {
+  display: flex;
+  min-height: 3.5rem;
+  box-sizing: border-box;
+  align-items: center;
+  gap: var(--nv-space-m);
+  padding: var(--nv-space-s) var(--nv-space-l);
+  border-bottom: 1px solid var(--nv-line);
+}
+.aw__bar h1 {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  margin: 0;
+  font: var(--nv-font-heading-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.aw__thread .nv-thread__inner {
+  max-width: 42rem;
+}
+.aw__thread :is(.nv-markdown, .nv-msg__bubble) {
+  font-size: var(--nv-text-lg);
+}
+.aw__ask {
+  display: grid;
+  width: 100%;
+  max-width: 42rem;
+  box-sizing: border-box;
+  gap: var(--nv-space-m);
+  margin: 0 auto;
+  padding: var(--nv-space-s) var(--nv-space-xl) var(--nv-space-m);
+}
+.aw__quiet {
+  color: var(--nv-ink-2);
+}
+.aw__table {
+  width: 100%;
+  border-collapse: collapse;
+  font: var(--nv-font-body);
+  font-variant-numeric: tabular-nums;
+}
+.aw__table :is(th, td) {
+  padding: 0.625rem 0;
+  border-bottom: 1px solid var(--nv-line);
+  font-weight: 400;
+  text-align: right;
+}
+.aw__table :is(th, td):first-child {
+  text-align: left;
+}
+.aw__table thead th {
+  color: var(--nv-ink-2);
+}
+.aw__table tfoot :is(th, td) {
+  border-bottom: 0;
+  font-weight: 600;
+}
+.aw__switch {
+  display: none;
+}
+@media (max-width: 959px) {
+  .aw {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .aw__switch {
+    display: block;
+    grid-row: 1;
+    padding: var(--nv-space-s) var(--nv-space-l);
+    border-bottom: 1px solid var(--nv-line);
+  }
+  .aw__chat,
+  .aw__canvas {
+    grid-row: 2;
+    grid-column: 1;
+    border-right: 0;
+  }
+  .aw[data-view="chat"] .aw__canvas,
+  .aw[data-view="document"] .aw__chat {
+    display: none;
+  }
+  .aw__bar {
+    display: none;
+  }
+  .aw__ask {
+    padding-inline: var(--nv-space-l);
+  }
+}

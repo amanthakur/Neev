@@ -1,7 +1,5 @@
 import { type ReactNode } from "react";
 import { type IconName } from "../lib/icons.tsx";
-/** "48s", "2m 05s". */
-export declare function formatDuration(seconds: number): string;
 export type ThinkingStep = {
     id: string;
     /** What the model is working out, in a few words: "Comparing December with November". */

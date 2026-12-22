@@ -113,7 +113,7 @@ export function ImageGeneration() {
           <Label htmlFor="ig-count">How many</Label>
           <NumberField id="ig-count" value={count} onValueChange={setCount} min={1} max={4} unit={n === 1 ? "image" : "images"} />
         </div>
-        <Button type="submit" variant="primary" icon="spark" size="lg" loading={busy}>
+        <Button type="submit" variant="primary" size="lg" loading={busy}>
           {busy ? "Making images" : `Make ${n} image${n === 1 ? "" : "s"}`}
         </Button>
         <UsageLimit label="Image credits" used={used} limit={40} resets="on 1 January" appearance="inline" action={<Button size="xs">Get more</Button>} />

@@ -16,127 +16,58 @@
 }
 .nv-orb__body {
   --lvl: 0;
-  position: relative;
   width: var(--orb);
-  height: var(--orb);
-  border-radius: 50%;
-  isolation: isolate;
 }
-.nv-orb__ring {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 1.5px solid color-mix(in oklab, var(--nv-ai-from) 50%, transparent);
-  opacity: 0.35;
-  transform: scale(calc(1 + var(--lvl) * 0.22));
+.nv-orb__body svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
 }
-.nv-orb__blob {
-  position: absolute;
-  inset: 14%;
-  border-radius: 46% 54% 52% 48% / 48% 46% 54% 52%;
-  filter: blur(calc(var(--orb) * 0.025));
-  transform: scale(calc(1 + var(--lvl) * 0.16));
+/* Each arch lights when the sound reaches it, nearest the door first. */
+.nv-orb__arch {
+  fill: none;
+  stroke: var(--nv-accent);
+  stroke-width: 15;
+  opacity: 0.16;
 }
-.nv-orb__blob--a {
-  background: radial-gradient(circle at 35% 35%, var(--nv-ai-from), transparent 70%);
+.nv-orb__door {
+  fill: var(--nv-print-3);
 }
-.nv-orb__blob--b {
-  inset: 18%;
-  background: radial-gradient(circle at 65% 40%, var(--nv-ai-to), transparent 70%);
+.nv-orb:is([data-state="listening"], [data-state="speaking"]) .nv-orb__arch {
+  opacity: clamp(0.16, calc(var(--lvl) * 6 - var(--n) + 1.2), 1);
 }
-.nv-orb__blob--c {
-  inset: 20%;
-  background: radial-gradient(circle at 50% 70%, var(--nv-indigo-400), transparent 70%);
-}
-.nv-orb__shine {
-  position: absolute;
-  inset: 22% 30% 52% 26%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgb(255 255 255 / 0.55), transparent 70%);
-  filter: blur(calc(var(--orb) * 0.02));
+.nv-orb[data-state="listening"] .nv-orb__door {
+  fill: var(--nv-accent);
 }
 .nv-orb__label {
   margin: 0;
   color: var(--nv-ink-2);
   font: 500 var(--nv-text-md) / 1.2 var(--nv-font-sans);
 }
-.nv-orb[data-state="muted"] .nv-orb__body,
-.nv-orb[data-state="off"] .nv-orb__body {
-  filter: grayscale(1);
-  opacity: 0.55;
+.nv-orb[data-state="muted"] .nv-orb__arch {
+  stroke: var(--nv-ink-3);
 }
-.nv-orb[data-state="off"] .nv-orb__body {
-  filter: saturate(0.6);
-  opacity: 0.6;
+.nv-orb[data-state="muted"] .nv-orb__door {
+  fill: var(--nv-ink-3);
 }
-
 @media (prefers-reduced-motion: no-preference) {
-  .nv-orb:not([data-reduced]) .nv-orb__blob--a {
-    animation: nv-orb-morph 9s ease-in-out infinite;
-  }
-  .nv-orb:not([data-reduced]) .nv-orb__blob--b {
-    animation: nv-orb-morph 11s ease-in-out infinite reverse;
-  }
-  .nv-orb:not([data-reduced]) .nv-orb__blob--c {
-    animation: nv-orb-morph 13s ease-in-out infinite;
-  }
-  .nv-orb:not([data-reduced])[data-state="idle"] .nv-orb__body {
-    animation: nv-orb-breathe 5s ease-in-out infinite;
-  }
-  .nv-orb:not([data-reduced])[data-state="listening"] .nv-orb__ring {
-    opacity: calc(0.25 + var(--lvl) * 0.75);
-  }
-  .nv-orb:not([data-reduced])[data-state="listening"] .nv-orb__blob {
-    animation-duration: 4s;
-  }
-  .nv-orb:not([data-reduced])[data-state="thinking"] .nv-orb__ring {
-    border-color: transparent;
-    background: conic-gradient(from 0deg, transparent 0 65%, var(--nv-ai-from), var(--nv-ai-to)) border-box;
-    mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
-    opacity: 0.9;
-    animation: nv-orb-spin 1.6s linear infinite;
-  }
-  .nv-orb:not([data-reduced])[data-state="thinking"] .nv-orb__blob {
-    animation-duration: 3s;
-    scale: 0.92;
-  }
-  .nv-orb:not([data-reduced])[data-state="speaking"] .nv-orb__blob {
-    transform: scale(calc(1 + var(--lvl) * 0.3));
+  .nv-orb:not([data-reduced])[data-state="thinking"] .nv-orb__arch {
+    animation: nv-orb-count 1.6s calc(var(--n) * 0.18s) var(--nv-ease) infinite;
   }
 }
-@keyframes nv-orb-morph {
+@keyframes nv-orb-count {
   0%,
+  60%,
   100% {
-    border-radius: 46% 54% 52% 48% / 48% 46% 54% 52%;
-    rotate: 0deg;
+    opacity: 0.16;
   }
-  33% {
-    border-radius: 56% 44% 42% 58% / 52% 58% 42% 48%;
-  }
-  66% {
-    border-radius: 42% 58% 56% 44% / 44% 50% 50% 56%;
-    rotate: 120deg;
+  25% {
+    opacity: 1;
   }
 }
-@keyframes nv-orb-breathe {
-  50% {
-    scale: 1.035;
-  }
-}
-@keyframes nv-orb-spin {
-  to {
-    rotate: 360deg;
-  }
-}
-/* Reduced motion: a calm ring whose thickness shows the state, and the state in words. */
-.nv-orb[data-reduced][data-state="listening"] .nv-orb__ring,
-.nv-orb[data-reduced][data-state="speaking"] .nv-orb__ring {
-  border-width: 4px;
-  opacity: 0.8;
-  transform: none;
-}
-.nv-orb[data-reduced] .nv-orb__blob {
-  transform: none;
+/* With reduced motion the arches stand still and the words say the state. */
+.nv-orb[data-reduced]:is([data-state="listening"], [data-state="speaking"]) .nv-orb__arch {
+  opacity: 0.6;
 }
 
 /* ---------- Waveform ---------- */
@@ -264,9 +195,10 @@
   display: grid;
   gap: var(--nv-space-m);
   padding: var(--nv-space-l);
-  border: 1px solid var(--nv-line);
+  border: 1px solid var(--nv-card-line);
   border-radius: var(--nv-radius-lg);
   background: var(--nv-surface);
+  box-shadow: var(--nv-shadow-xs);
 }
 .nv-recorder__head {
   display: flex;

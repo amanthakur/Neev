@@ -29,7 +29,7 @@ import "./support.css";
 const TOPICS: { icon: IconName; title: string; text: string }[] = [
   { icon: "bag", title: "Orders and shipping", text: "Change an address, split an order, print labels." },
   { icon: "credit", title: "Payments and refunds", text: "Payouts, refunds and failed payments." },
-  { icon: "spark", title: "Ask Neev and agents", text: "What the AI can see, limits and agents." },
+  { icon: "chat", title: "Ask Neev and agents", text: "What the AI can see, limits and agents." },
   { icon: "users", title: "Team and access", text: "Invite people, roles and sign-in." },
 ];
 const ARTICLES: Source[] = [
@@ -70,7 +70,7 @@ export function Support() {
         <h2 id="sup-h">How can we help?</h2>
         <SearchField label="Search help" placeholder="Ask a question or search articles" value={q} onChange={setQ} onSubmit={ask} size="lg" shortcut="/" />
         <div className="sup__ask">
-          <Button variant="primary" icon="spark" onClick={ask} loading={answer === "thinking"}>
+          <Button variant="primary" onClick={ask} loading={answer === "thinking"}>
             Ask Neev
           </Button>
           <span>Answers come from our help articles, with links to each one.</span>

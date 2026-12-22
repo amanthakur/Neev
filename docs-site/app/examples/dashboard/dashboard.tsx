@@ -376,7 +376,7 @@ export function Dashboard() {
                   items={[
                     { id: "a1", actor: { name: "Meera Iyer" }, action: "shipped 4 orders to Mumbai", time: "10:42" },
                     { id: "a2", actor: { name: "Rohan Das" }, action: "added 20 Bagru cushion covers to stock", time: "09:15" },
-                    { id: "a3", icon: "spark", action: "Ask Neev drafted a reply to Kabir Mehta", time: "08:58", content: "“Your address is updated. The order leaves Jaipur tomorrow.”" },
+                    { id: "a3", icon: "arch", action: "Ask Neev drafted a reply to Kabir Mehta", time: "08:58", content: "“Your address is updated. The order leaves Jaipur tomorrow.”" },
                     { id: "a4", actor: { name: "Zoya Khan" }, action: "refunded order NV-4790", time: "Yesterday" },
                   ]}
                 />

@@ -31,6 +31,10 @@ function inline(text, sources, key) {
         else if (m[5]) {
             const index = Number(token.slice(1, -1));
             const source = sources?.[index - 1];
+            // A citation sits against the word it supports, before any full stop.
+            const before = out[out.length - 1];
+            if (source && typeof before === "string")
+                out[out.length - 1] = before.trimEnd();
             out.push(source ? _jsx(Citation, { index: index, source: source }, k) : token);
         }
         last = m.index + token.length;

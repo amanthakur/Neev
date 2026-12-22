@@ -4,7 +4,7 @@
 // a message, a passwordless sign up appears over it, and the message goes once they're in.
 import { NeevMark } from "@/components/neev-mark";
 import { useEffect, useRef, useState } from "react";
-import { Button, Icon, Textarea, ThemeToggle, type IconName } from "neev";
+import { Button, Textarea, ThemeToggle, type IconName } from "neev";
 import { AuthFlow } from "../_auth/flow";
 import "../_auth/auth.css";
 import "./sign-up-continue.css";
@@ -67,7 +67,7 @@ export function SignUpContinue() {
               <li key={i}>
                 <p className="su__you">{m}</p>
                 <p className="su__reply">
-                  <Icon name="spark" /> On it. I’ll put the draft in your reports when it’s ready, usually in about a minute.
+                  On it. I’ll put the draft in your reports when it’s ready, usually in about a minute.
                 </p>
               </li>
             ))}

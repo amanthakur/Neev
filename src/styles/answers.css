@@ -4,7 +4,7 @@
   gap: var(--nv-space-xs);
 }
 .nv-usage[data-appearance="card"] {
-  padding: var(--nv-space-m);
+  padding: var(--nv-space-l) var(--nv-space-xl);
   border: var(--nv-border-thin) solid var(--nv-card-line);
   border-radius: var(--nv-radius-lg);
   background: var(--nv-surface);
@@ -145,7 +145,7 @@
   display: grid;
   max-width: 30rem;
   gap: var(--nv-space-m);
-  padding: var(--nv-space-l);
+  padding: var(--nv-space-xl);
   overflow: hidden;
   border: var(--nv-border-thin) solid var(--nv-card-line);
   border-radius: var(--nv-radius-lg);
@@ -153,25 +153,14 @@
   box-shadow: var(--nv-shadow-xs);
 }
 .nv-answer__foot {
-  margin: 0 calc(var(--nv-space-l) * -1) calc(var(--nv-space-l) * -1);
-  padding: var(--nv-space-s) var(--nv-space-l);
+  margin: 0 calc(var(--nv-space-xl) * -1) calc(var(--nv-space-xl) * -1);
+  padding: var(--nv-space-s) var(--nv-space-xl);
   border-top: var(--nv-border-thin) solid var(--nv-line);
   color: var(--nv-ink-3);
   font: var(--nv-font-body-sm);
 }
 
 /* Weather */
-.nv-weather {
-  /* The sky sets the card's mood: a faint wash at the top, from the tokens. */
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--nv-info) 12%, transparent), transparent 9rem),
-    var(--nv-surface);
-}
-.nv-weather[data-kind="sun"] {
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--nv-warning) 14%, transparent), transparent 9rem),
-    var(--nv-surface);
-}
 .nv-weather__now {
   display: flex;
   align-items: flex-start;
@@ -195,7 +184,7 @@
   align-items: flex-start;
   margin: var(--nv-space-xs) 0 0;
   color: var(--nv-ink);
-  font: 600 3.5rem/1 var(--nv-font-sans);
+  font: 600 3.5rem/1 var(--nv-font-display);
   letter-spacing: -0.015em;
   font-variant-numeric: tabular-nums;
 }
@@ -333,7 +322,7 @@
   top: 0;
   bottom: 0;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--nv-info), var(--nv-warning));
+  background: var(--nv-chart-5);
 }
 
 /* Stock */
@@ -424,7 +413,7 @@
 .nv-places__head h3 {
   margin: 0;
   color: var(--nv-ink);
-  font: 600 var(--nv-text-md)/1.4 var(--nv-font-sans);
+  font: var(--nv-font-heading-sm);
 }
 .nv-places__head span {
   color: var(--nv-ink-3);

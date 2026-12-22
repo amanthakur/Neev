@@ -20,6 +20,10 @@ export type AssistantChatProps = {
   assistantName?: string;
   /** The headline on a new chat. */
   greeting?: ReactNode;
+  /** Shown under the headline: what is waiting for people, such as NeedsYou. */
+  start?: ReactNode;
+  /** Your own mark, above the chats. Defaults to AiMark. */
+  mark?: ReactNode;
   suggestions?: PromptSuggestion[];
   limits?: string[];
   /** Models people can choose between. Leave out to hide the picker. */
@@ -52,6 +56,7 @@ function Thread({
   onChange,
   assistantName,
   greeting,
+  start,
   suggestions,
   limits,
   attachments,
@@ -66,6 +71,7 @@ function Thread({
   onChange: (messages: ChatMessage[]) => void;
   assistantName: string;
   greeting: ReactNode;
+  start?: ReactNode;
   suggestions: PromptSuggestion[];
   limits?: string[];
   attachments: boolean | string;
@@ -106,9 +112,9 @@ function Thread({
         label={conversation.title}
         empty={
           <div className="nv-assistant__empty">
-            <AiMark size="lg" />
             <h2>{greeting}</h2>
-            {suggestions.length > 0 && <PromptSuggestions layout="grid" suggestions={suggestions} limits={limits} onPick={(p) => {
+            {start}
+            {suggestions.length > 0 && <PromptSuggestions suggestions={suggestions} limits={limits} onPick={(p) => {
                   chat.send(p);
                   composerRef.current?.querySelector("textarea")?.focus();
                 }} />}
@@ -138,6 +144,8 @@ export function AssistantChat({
   respond,
   assistantName = "Assistant",
   greeting = "What can I help with?",
+  start,
+  mark,
   suggestions = [],
   limits,
   models,
@@ -202,6 +210,10 @@ export function AssistantChat({
 
   const history = (
     <nav className="nv-assistant__history" aria-label="Chats">
+      <p className="nv-assistant__brand">
+        {mark ?? <AiMark size="sm" />}
+        {assistantName}
+      </p>
       <button type="button" className="nv-assistant__new" onClick={startNew}>
         <Icon name="new-chat" />
         New chat
@@ -269,6 +281,7 @@ export function AssistantChat({
           onChange={save}
           assistantName={assistantName}
           greeting={greeting}
+          start={start}
           suggestions={suggestions}
           limits={limits}
           attachments={attachments}

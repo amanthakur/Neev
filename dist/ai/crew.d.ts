@@ -113,16 +113,18 @@ export declare function AgentLimitsCard({ context, plan, planHref, limits, defau
 export type AgentThinkingProps = {
     /** What it's doing, in a few words: “Searching the docs”. */
     label?: string;
+    /** @deprecated There is one mark now, the printing blocks. */
     variant?: "wave" | "orbit" | "sparkles" | "loop";
-    /** A light that passes over the label. */
+    /** @deprecated The label no longer shimmers. */
     shimmer?: boolean;
     /** Seconds since startedAt. */
     showTimer?: boolean;
     startedAt?: number;
+    /** @deprecated The mark takes the accent. */
     tone?: "neutral" | "accent";
     className?: string;
 };
-/** The line that shows an agent is working, above the composer. One live message for screen
- *  readers; the motion stops when people ask for reduced motion. */
-export declare function AgentThinking({ label, variant, shimmer, showTimer, startedAt, tone, className }: AgentThinkingProps): import("react").JSX.Element;
+/** The line that shows an agent is working, above the composer. The same as WorkIndicator, with a
+ *  timer from the moment it appears. */
+export declare function AgentThinking({ label, showTimer, startedAt, className }: AgentThinkingProps): import("react").JSX.Element;
 export {};

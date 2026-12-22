@@ -15,7 +15,7 @@ export type MessageProps = {
     message: ChatMessage;
     /** The assistant's name, read before each reply. */
     assistantName?: string;
-    /** Your own avatar for the assistant. Defaults to the AI mark. */
+    /** A picture and name beside each reply. Use it when several agents answer in one chat. */
     avatar?: ReactNode;
     /** What the AI is doing, while this message streams. */
     activity?: string;
@@ -28,8 +28,8 @@ export type MessageProps = {
     renderPart?: RenderPart;
     className?: string;
 };
-/** One turn of a conversation. People's messages sit on the right; replies on the left with the AI
- *  mark, their reasoning, steps, sources and actions. */
+/** One turn of a conversation. People's messages sit on the right in a quiet bubble. Replies use the
+ *  whole column, like a page, with their steps, sources and actions. */
 export declare function Message({ message, assistantName, avatar, activity, isLast, onRetry, onEdit, onFeedback, renderPart, className }: MessageProps): import("react").JSX.Element;
 export type ChatThreadProps = Omit<ComponentProps<"div">, "children"> & {
     messages: ChatMessage[];

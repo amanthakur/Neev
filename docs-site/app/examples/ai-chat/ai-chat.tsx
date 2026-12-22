@@ -34,7 +34,7 @@ export function AiChat() {
       <AssistantChat
         respond={respond}
         assistantName="Neev"
-        greeting="What should we work on?"
+        greeting="What do you want to know?"
         models={[
           { id: "fast", label: "Neev Fast" },
           { id: "deep", label: "Neev Thorough" },

@@ -5,7 +5,8 @@ import { cx } from "../lib/cx.ts";
 import { Icon, type IconName } from "../lib/icons.tsx";
 import { Button } from "../components/button.tsx";
 import { formatBytes } from "../components/file-uploader.tsx";
-import { formatDuration } from "./agent.tsx";
+import { formatDuration } from "./duration.ts";
+import { WorkMark } from "./work.tsx";
 
 /* ---------- Web search ---------- */
 
@@ -187,7 +188,7 @@ export function Questionnaire({ questions, title, onSubmit, onSkip, submitLabel 
       <div className="nv-quiz__top">
         {title && (
           <p id={`${id}-t`} className="nv-quiz__title">
-            <Icon name="spark" /> {title}
+            {title}
           </p>
         )}
         {questions.length > 1 && (
@@ -366,7 +367,7 @@ export function WorkingIndicator({ label, startedAt, onStop, className }: Workin
   const seconds = startedAt === undefined ? undefined : Math.max(0, Math.round((now - startedAt) / 1000));
   return (
     <div className={cx("nv-working", className)}>
-      <span className="nv-working__orb" aria-hidden="true" />
+      <WorkMark />
       <span className="nv-working__label" role="status">
         {label}
       </span>

@@ -5,15 +5,22 @@ import { cx } from "../lib/cx.ts";
 import { Icon, type IconName } from "../lib/icons.tsx";
 import { Button } from "../components/button.tsx";
 import { Tooltip } from "../components/tooltip.tsx";
+import { WorkMark } from "./work.tsx";
 import type { AgentStep } from "./types.ts";
 
 /* ---------- Disclosure ---------- */
 
-/** The AI mark: a spark on the AI gradient. Use it as the assistant's avatar and on AI features. */
-export function AiMark({ size = "md", className, label }: { size?: "sm" | "md" | "lg"; className?: string; label?: string }) {
+/** The assistant's mark: a doorway cut from a printing block. Pass your own mark as children. Use it
+ *  where people need to know who they are talking to, not beside every sentence. */
+export function AiMark({ size = "md", className, label, children }: { size?: "sm" | "md" | "lg"; className?: string; label?: string; children?: ReactNode }) {
   return (
     <span className={cx("nv-ai-mark", className)} data-size={size} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
-      <Icon name="spark" />
+      {children ?? (
+        <svg viewBox="0 0 32 32">
+          <path className="nv-ai-mark__arch" d="M7.5 25V15.5a8.500 8.500 0 0 1 17 0V25z" />
+          <path className="nv-ai-mark__door" d="M13 25v-9.200a3 3 0 0 1 6 0V25z" />
+        </svg>
+      )}
     </span>
   );
 }
@@ -32,7 +39,6 @@ export function AiLabel({
   return (
     <Tooltip content={note}>
       <span className={cx("nv-ai-label", className)} tabIndex={0} aria-label={`${typeof children === "string" ? children : "AI"}. ${note}`}>
-        <Icon name="spark" />
         {children}
       </span>
     </Tooltip>
@@ -46,7 +52,7 @@ export function AiLabel({
 export function AiStatus({ children = "Thinking", className }: { children?: ReactNode; className?: string }) {
   return (
     <p className={cx("nv-ai-status", className)} role="status">
-      <span className="nv-ai-status__orb" aria-hidden="true" />
+      <WorkMark />
       <span>{children}</span>
     </p>
   );
@@ -61,7 +67,7 @@ export function Reasoning({ children, durationMs, streaming = false, className }
   return (
     <div className={cx("nv-reasoning", className)} data-open={isOpen || undefined}>
       <button type="button" aria-expanded={isOpen} aria-controls={id} onClick={() => setOpen(!isOpen)}>
-        <Icon name="spark" />
+        {streaming ? <WorkMark /> : <Icon name="check" />}
         {streaming ? "Thinking" : seconds ? `Thought for ${seconds} second${seconds === 1 ? "" : "s"}` : "Reasoning"}
         <Icon name="chevron-down" className="nv-reasoning__chev" />
       </button>
@@ -99,21 +105,24 @@ export function AgentSteps({ steps, label = "Steps", className }: { steps: Agent
 
 export type ConfidenceLevel = "high" | "medium" | "low";
 
-const LEVEL: Record<ConfidenceLevel, { bars: number; label: string; tone: string }> = {
-  high: { bars: 3, label: "High confidence", tone: "success" },
-  medium: { bars: 2, label: "Medium confidence", tone: "warning" },
-  low: { bars: 1, label: "Low confidence", tone: "danger" },
+const LEVEL: Record<ConfidenceLevel, { label: string; icon: IconName }> = {
+  high: { label: "Sure", icon: "check" },
+  medium: { label: "Fairly sure", icon: "info" },
+  low: { label: "Not sure", icon: "alert" },
 };
 
-/** How sure the AI is, in words and in a three-step meter. Low confidence comes with a reason and a
- *  manual path, so weak answers never pass as strong ones. */
+/** How sure the AI is, in plain words, and why. A score or a meter looks exact when it isn't, so
+ *  give the reason and a way to check. */
 export function Confidence({
   level,
+  label,
   reason,
   action,
   className,
 }: {
   level: ConfidenceLevel;
+  /** Your own words for the level. Defaults to “Sure”, “Fairly sure” or “Not sure”. */
+  label?: string;
   /** Why, in a sentence: "Clause 14.1 can be read two ways." */
   reason?: ReactNode;
   /** A way to check or do it by hand, such as a button. */
@@ -122,15 +131,11 @@ export function Confidence({
 }) {
   const l = LEVEL[level];
   return (
-    <div className={cx("nv-confidence", className)} data-tone={l.tone}>
-      <div className="nv-confidence__top">
-        <span className="nv-confidence__meter" aria-hidden="true">
-          {[1, 2, 3].map((n) => (
-            <i key={n} data-on={n <= l.bars || undefined} />
-          ))}
-        </span>
-        <span className="nv-confidence__label">{l.label}</span>
-      </div>
+    <div className={cx("nv-confidence", className)} data-level={level}>
+      <p className="nv-confidence__label">
+        <Icon name={l.icon} />
+        {label ?? l.label}
+      </p>
       {reason && <p className="nv-confidence__reason">{reason}</p>}
       {action && <div className="nv-confidence__action">{action}</div>}
     </div>
@@ -181,12 +186,9 @@ export function ApprovalCard({
   return (
     <section className={cx("nv-approval", className)} data-state={state} aria-labelledby={id} {...props}>
       <div className="nv-approval__head">
-        <AiMark size="sm" />
-        <div className="nv-approval__titles">
-          <p className="nv-approval__eyebrow">Needs your approval</p>
-          <h3 id={id}>{title}</h3>
-          {description && <p className="nv-approval__description">{description}</p>}
-        </div>
+        <h3 id={id}>{title}</h3>
+        {state === "pending" && <span className="nv-approval__wait">Waiting for you</span>}
+        {description && <p className="nv-approval__description">{description}</p>}
       </div>
       {children && <div className="nv-approval__body">{children}</div>}
       {risk === "irreversible" && state === "pending" && (
@@ -197,16 +199,12 @@ export function ApprovalCard({
       )}
       {state === "pending" ? (
         <div className="nv-approval__actions">
-          <Button variant="ghost" onClick={onReject}>
-            {rejectLabel}
-          </Button>
-          {onEdit && (
-            <Button icon="pen" onClick={onEdit}>
-              Edit
-            </Button>
-          )}
           <Button variant="primary" onClick={onApprove}>
             {approveLabel}
+          </Button>
+          {onEdit && <Button onClick={onEdit}>Edit first</Button>}
+          <Button variant="ghost" onClick={onReject}>
+            {rejectLabel}
           </Button>
         </div>
       ) : (
@@ -242,7 +240,7 @@ export function PromptSuggestions({
   onPick: (prompt: string) => void;
   /** Things the assistant will not do, shown after the suggestions: "Can’t give legal advice". */
   limits?: string[];
-  /** list: full-width rows. chips: small pills in a row. grid: cards. */
+  /** list: rows with a line between them. chips: small buttons in a row. grid: two columns. */
   layout?: "list" | "chips" | "grid";
   label?: string;
   className?: string;
@@ -254,9 +252,7 @@ export function PromptSuggestions({
           <li key={s.prompt}>
             <button type="button" onClick={() => onPick(s.prompt)}>
               {s.icon && layout !== "chips" && (
-                <span className="nv-prompts__icon" aria-hidden="true">
-                  <Icon name={s.icon} />
-                </span>
+                <Icon name={s.icon} className="nv-prompts__icon" />
               )}
               <span className="nv-prompts__text">{s.label ?? s.prompt}</span>
               {layout === "list" && <Icon name="arrow-right" className="nv-prompts__go" />}

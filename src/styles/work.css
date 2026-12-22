@@ -1,0 +1,57 @@
+/* ---------- Work mark and indicator: four blocks that print in turn ---------- */
+.nv-work-mark {
+  display: inline-flex;
+  flex: none;
+  gap: 0.1875rem;
+}
+.nv-work-mark svg {
+  width: 0.8125rem;
+  height: 0.8125rem;
+  fill: var(--nv-accent);
+}
+.nv-work-mark[data-known] svg:not([data-on]) {
+  opacity: 0.25;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nv-work-mark:not([data-known]) svg {
+    animation: nv-work-stamp 2.4s calc(var(--i) * 0.3s) var(--nv-ease) infinite both;
+  }
+  .nv-work-mark[data-known] svg {
+    transition: opacity var(--nv-dur) var(--nv-ease);
+  }
+}
+/* Pressed down, held while the others print, then lifted together. */
+@keyframes nv-work-stamp {
+  0% {
+    opacity: 0.25;
+    scale: 1.2;
+  }
+  10%,
+  62% {
+    opacity: 1;
+    scale: 1;
+  }
+  80%,
+  100% {
+    opacity: 0.25;
+    scale: 1;
+  }
+}
+.nv-work {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--nv-space-s);
+  color: var(--nv-ink-2);
+  font: var(--nv-font-body);
+}
+.nv-work > .nv-icon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--nv-success);
+  stroke-width: 2;
+}
+.nv-work__time {
+  color: var(--nv-ink-3);
+  font-variant-numeric: tabular-nums;
+}

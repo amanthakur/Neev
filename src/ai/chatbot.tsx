@@ -111,7 +111,6 @@ export function Chatbot({
             label={`Conversation with ${title}`}
             empty={
               <div className="nv-chatbot__empty">
-                <AiMark size="lg" />
                 <p>{greeting}</p>
                 {suggestions.length > 0 && <PromptSuggestions suggestions={suggestions} limits={limits} onPick={(p) => {
                       chat.send(p);

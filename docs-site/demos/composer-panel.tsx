@@ -20,7 +20,7 @@ export default function ComposerPanelDemo() {
         tools={
           <>
             <ComposerTool label="Web search" icon="globe" pressed={web} onPressedChange={setWeb} />
-            <ComposerTool label="Think first" icon="spark" pressed={think} onPressedChange={setThink} />
+            <ComposerTool label="Think first" icon="clock" pressed={think} onPressedChange={setThink} />
           </>
         }
       />

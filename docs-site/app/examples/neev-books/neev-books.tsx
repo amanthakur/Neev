@@ -8,9 +8,9 @@ import "../_auth/auth.css";
 import "./neev-books.css";
 
 const STATS: [IconName, string, string][] = [
-  ["users", "12,400", "businesses"],
-  ["doc", "1.4M", "invoices sent"],
-  ["check", "94%", "paid on time"],
+  ["doc", "Invoices", "in two languages"],
+  ["rupee", "GST", "worked out for you"],
+  ["bell", "Reminders", "for late bills"],
 ];
 
 export function NeevBooks() {

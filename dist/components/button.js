@@ -11,5 +11,5 @@ export function Button(props) {
         return (_jsx("a", { ...anchor, className: classes, "data-variant": variant, "data-size": size, children: inner }));
     }
     const { disabled, type = "button", ...button } = rest;
-    return (_jsx("button", { ...button, type: type, className: classes, "data-variant": variant, "data-size": size, disabled: disabled || loading, "aria-busy": loading || undefined, children: inner }));
+    return (_jsx("button", { ...button, type: type, className: classes, "data-variant": variant, "data-size": size, disabled: disabled || loading, "aria-busy": loading || button["aria-busy"] || undefined, children: inner }));
 }

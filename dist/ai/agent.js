@@ -1,5 +1,7 @@
 "use client";
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { formatDuration } from "./duration.js";
+import { WorkMark } from "./work.js";
 import { useEffect, useId, useRef, useState } from "react";
 import { cx } from "../lib/cx.js";
 import { Icon } from "../lib/icons.js";
@@ -16,13 +18,6 @@ function useElapsed(start, running) {
     }, [running, start]);
     return start === undefined ? undefined : Math.max(0, Math.round((now - start) / 1000));
 }
-/** "48s", "2m 05s". */
-export function formatDuration(seconds) {
-    if (seconds < 60)
-        return `${seconds}s`;
-    const m = Math.floor(seconds / 60);
-    return `${m}m ${String(seconds % 60).padStart(2, "0")}s`;
-}
 /** The model's thinking as a short list of titled steps, with a timer. Use it for reasoning
  *  models; for a single block of reasoning text, use Reasoning. */
 export function ThinkingTrace({ steps, streaming = false, startedAt, durationMs, className }) {
@@ -35,7 +30,7 @@ export function ThinkingTrace({ steps, streaming = false, startedAt, durationMs,
     const head = streaming
         ? `Thinking${seconds !== undefined ? ` for ${formatDuration(seconds)}` : ""}`
         : `Thought${seconds !== undefined ? ` for ${formatDuration(seconds)}` : ""}, in ${steps.length} step${steps.length === 1 ? "" : "s"}`;
-    return (_jsxs("div", { className: cx("nv-thinking", className), "data-streaming": streaming || undefined, children: [_jsxs("button", { type: "button", className: "nv-thinking__head", "aria-expanded": isOpen, "aria-controls": id, onClick: () => setOpen(!isOpen), children: [_jsx(Icon, { name: "spark", className: "nv-thinking__mark" }), _jsx("span", { className: "nv-thinking__title", children: head }), " ", !isOpen && current && _jsx("span", { className: "nv-thinking__now", children: current.title }), _jsx(Icon, { name: "chevron-down", className: "nv-thinking__chev" })] }), _jsx("span", { className: "nv-sr-only", role: "status", children: streaming && current ? current.title : "" }), isOpen && (_jsx("ol", { id: id, className: "nv-thinking__steps", children: steps.map((s) => (_jsxs("li", { "data-status": s.status, children: [_jsx("span", { className: "nv-thinking__dot", "aria-hidden": "true" }), _jsxs("div", { children: [_jsx("p", { className: "nv-thinking__step", children: s.title }), s.detail && _jsx("div", { className: "nv-thinking__detail", children: s.detail })] })] }, s.id))) }))] }));
+    return (_jsxs("div", { className: cx("nv-thinking", className), "data-streaming": streaming || undefined, children: [_jsxs("button", { type: "button", className: "nv-thinking__head", "aria-expanded": isOpen, "aria-controls": id, onClick: () => setOpen(!isOpen), children: [streaming ? _jsx(WorkMark, {}) : _jsx(Icon, { name: "check", className: "nv-thinking__mark" }), _jsx("span", { className: "nv-thinking__title", children: head }), " ", !isOpen && current && _jsx("span", { className: "nv-thinking__now", children: current.title }), _jsx(Icon, { name: "chevron-down", className: "nv-thinking__chev" })] }), _jsx("span", { className: "nv-sr-only", role: "status", children: streaming && current ? current.title : "" }), isOpen && (_jsx("ol", { id: id, className: "nv-thinking__steps", children: steps.map((s) => (_jsxs("li", { "data-status": s.status, children: [_jsx("span", { className: "nv-thinking__dot", "aria-hidden": "true" }), _jsxs("div", { children: [_jsx("p", { className: "nv-thinking__step", children: s.title }), s.detail && _jsx("div", { className: "nv-thinking__detail", children: s.detail })] })] }, s.id))) }))] }));
 }
 function Ring({ value }) {
     const c = 2 * Math.PI * 8;

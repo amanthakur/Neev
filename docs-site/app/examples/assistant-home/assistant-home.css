@@ -1,0 +1,43 @@
+/* The assistant's home, built only from Neev tokens. */
+.shell__main:has(.ah) {
+  max-width: 46rem;
+  min-height: calc(100dvh - 4rem);
+  padding-bottom: 0;
+}
+.ah {
+  display: grid;
+  align-content: start;
+  gap: var(--nv-space-5xl);
+  padding-top: clamp(1rem, 5vh, 3rem);
+}
+.ah[data-talking] {
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0;
+  height: calc(100dvh - 6rem);
+  padding-top: 0;
+}
+.ah__now {
+  display: grid;
+  gap: var(--nv-space-2xl);
+}
+.ah__now h2 {
+  margin: 0;
+  color: var(--nv-ink);
+  font: 600 clamp(2rem, 5vw, 2.75rem) / 1.04 var(--nv-font-display);
+  letter-spacing: -0.03em;
+}
+.ah__night {
+  display: grid;
+  gap: var(--nv-space-l);
+}
+.ah__night h3 {
+  margin: 0;
+  color: var(--nv-ink);
+  font: var(--nv-font-heading-sm);
+}
+.ah__ask {
+  position: sticky;
+  bottom: 0;
+  padding: var(--nv-space-s) 0 var(--nv-space-m);
+  background: var(--nv-bg);
+}

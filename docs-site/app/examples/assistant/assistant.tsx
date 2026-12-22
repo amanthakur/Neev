@@ -1,6 +1,6 @@
 "use client";
 
-import { AssistantChat, createMockResponder, type Conversation } from "neev";
+import { AssistantChat, NeedsYou, createMockResponder, type Conversation } from "neev";
 import { fallback, replies } from "./replies";
 
 const respond = createMockResponder(
@@ -38,7 +38,15 @@ export function Assistant() {
       <AssistantChat
         respond={respond}
         assistantName="Neev"
-        greeting="What should we look at today?"
+        greeting="Pick up where you left off"
+        start={
+          <NeedsYou
+            items={[
+              { id: "restock", title: "January restock plan", detail: "One change is waiting for you to keep or undo", href: "../ai-workspace/" },
+              { id: "runs", title: "Restock check", detail: "Needs your approval to send the order", href: "../agent-runs/" },
+            ]}
+          />
+        }
         models={[
           { id: "fast", label: "Neev Fast" },
           { id: "deep", label: "Neev Thorough" },

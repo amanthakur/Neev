@@ -39,6 +39,9 @@ function inline(text: string, sources: Source[] | undefined, key: string): React
     } else if (m[5]) {
       const index = Number(token.slice(1, -1));
       const source = sources?.[index - 1];
+      // A citation sits against the word it supports, before any full stop.
+      const before = out[out.length - 1];
+      if (source && typeof before === "string") out[out.length - 1] = before.trimEnd();
       out.push(source ? <Citation key={k} index={index} source={source} /> : token);
     }
     last = m.index + token.length;

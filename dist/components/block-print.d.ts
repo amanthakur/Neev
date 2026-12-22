@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 /** One carved block. Each is drawn on a 100 by 100 square, in two inks: a is the shape, b the detail. */
-declare const BLOCKS: {
+export declare const BLOCKS: {
     readonly arch: {
         readonly a: "M18 100V50a32 32 0 0 1 64 0v50z";
         readonly b: "M36 100V52a14 14 0 0 1 28 0v48z";
@@ -36,4 +36,3 @@ export type BlockPrintProps = Omit<ComponentProps<"svg">, "children"> & {
 /** Neev's signature: a sheet of hand-carved blocks. It is decoration, so screen readers skip it.
  *  Use it once on a screen, on a home page, a welcome or an empty state, and never behind text. */
 export declare function BlockPrint({ columns, rows, tone, motif, stamp, className, ...props }: BlockPrintProps): import("react").JSX.Element;
-export {};

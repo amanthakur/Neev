@@ -1,17 +1,16 @@
 import { type ComponentProps, type ReactNode } from "react";
 import { type IconName } from "../lib/icons.tsx";
 export type GeneratingBorderProps = {
-    /** True while AI is writing into what's inside. The border turns; at rest it is a plain hairline. */
+    /** True while AI is writing into what's inside. */
     active: boolean;
     children: ReactNode;
     radius?: "sm" | "md" | "lg" | "xl";
-    /** Says what is happening, for screen readers. Pair it with an AiStatus people can see. */
+    /** Says what is happening, on a small tag at the edge. */
     label?: string;
     className?: string;
 };
-/** A border that turns in the AI colours while AI writes into a field, a card or a document, and
- *  settles into a hairline when it stops. It shows where the AI is working, so people know what
- *  will change. Only one at a time on a screen. */
+/** Marks the field, card or document that AI is writing into. A small tag on its edge says so, and
+ *  goes away when it stops. For text that arrives as people watch, use WritingInPlace. */
 export declare function GeneratingBorder({ active, children, radius, label, className }: GeneratingBorderProps): import("react").JSX.Element;
 export type AiButtonProps = ComponentProps<"button"> & {
     /** Subtle sits among other buttons; bold is the one AI entry point on a screen. */
@@ -21,9 +20,9 @@ export type AiButtonProps = ComponentProps<"button"> & {
     working?: boolean;
     icon?: IconName;
 };
-/** A button that starts something AI does: “Summarise”, “Draft reply”, “Ask Neev”. Its gradient
- *  mark says AI before people read the words. Name the result, not the technology. */
-export declare function AiButton({ appearance, size, working, icon, className, children, disabled, type, ...props }: AiButtonProps): import("react").JSX.Element;
+/** A button that starts something AI does: “Summarise notes”, “Draft a reply”. It looks like any
+ *  other button, because the words say what people get. While it works, the blocks print. */
+export declare function AiButton({ appearance, size, working, icon, className, children, disabled, ...props }: AiButtonProps): import("react").JSX.Element;
 export type AiSkillTagProps = {
     /** What the AI used or can use, like “Search orders” or “Read invoices”. */
     children: ReactNode;

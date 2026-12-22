@@ -18,7 +18,7 @@ import {
   TabsTrigger,
   ThemeToggle,
   Toaster,
-  VoiceOrb,
+  AiMark,
   useTextToSpeech,
 } from "neev";
 import { Call } from "./call";
@@ -103,12 +103,7 @@ export function VoiceAgent() {
     <div className="va">
       <header className="va-head">
         <div className="va-brand">
-          <VoiceOrb
-            state={anyMic ? "listening" : "idle"}
-            size="sm"
-            name="Neev"
-            className="va-brand__orb"
-          />
+          <AiMark size="lg" />
           <div>
             <h1>Talk to Neev</h1>
             <p>Ask about sales, stock and orders, out loud.</p>

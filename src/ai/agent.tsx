@@ -1,5 +1,7 @@
 "use client";
 
+import { formatDuration } from "./duration.ts";
+import { WorkMark } from "./work.tsx";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
 import { Icon, type IconName } from "../lib/icons.tsx";
@@ -15,13 +17,6 @@ function useElapsed(start: number | undefined, running: boolean) {
     return () => clearInterval(t);
   }, [running, start]);
   return start === undefined ? undefined : Math.max(0, Math.round((now - start) / 1000));
-}
-
-/** "48s", "2m 05s". */
-export function formatDuration(seconds: number) {
-  if (seconds < 60) return `${seconds}s`;
-  const m = Math.floor(seconds / 60);
-  return `${m}m ${String(seconds % 60).padStart(2, "0")}s`;
 }
 
 /* ---------- Thinking trace ---------- */
@@ -62,7 +57,7 @@ export function ThinkingTrace({ steps, streaming = false, startedAt, durationMs,
   return (
     <div className={cx("nv-thinking", className)} data-streaming={streaming || undefined}>
       <button type="button" className="nv-thinking__head" aria-expanded={isOpen} aria-controls={id} onClick={() => setOpen(!isOpen)}>
-        <Icon name="spark" className="nv-thinking__mark" />
+        {streaming ? <WorkMark /> : <Icon name="check" className="nv-thinking__mark" />}
         <span className="nv-thinking__title">{head}</span>{" "}
         {!isOpen && current && <span className="nv-thinking__now">{current.title}</span>}
         <Icon name="chevron-down" className="nv-thinking__chev" />

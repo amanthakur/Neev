@@ -1,6 +1,6 @@
 .nv-skeleton {
   border-radius: var(--nv-radius-sm);
-  background: var(--nv-surface-2);
+  background: var(--nv-surface-pressed);
   animation: nv-pulse 1.6s ease-in-out infinite;
 }
 @keyframes nv-pulse {

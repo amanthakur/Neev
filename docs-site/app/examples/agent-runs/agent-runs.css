@@ -1,0 +1,127 @@
+/* Agent runs, built only from Neev tokens. */
+.ar {
+  display: grid;
+  align-items: start;
+  gap: var(--nv-space-2xl);
+}
+@media (min-width: 960px) {
+  .ar {
+    grid-template-columns: 18rem minmax(0, 1fr);
+  }
+}
+.ar__list {
+  display: grid;
+  gap: var(--nv-space-m);
+}
+.ar__list > .nv-segmented {
+  justify-self: start;
+}
+.ar__list ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ar__list button[aria-current],
+.ar__list li button {
+  display: grid;
+  width: 100%;
+  justify-items: start;
+  gap: 0.125rem;
+  padding: var(--nv-space-m);
+  border: 0;
+  border-radius: var(--nv-radius-menu);
+  background: none;
+  color: var(--nv-ink);
+  font: var(--nv-font-body);
+  text-align: left;
+  cursor: pointer;
+}
+.ar__list li button:hover {
+  background: var(--nv-hover);
+}
+.ar__list li button[aria-current] {
+  background: var(--nv-surface);
+  box-shadow: var(--nv-shadow-xs);
+}
+.ar__list li strong {
+  font-weight: 600;
+}
+.ar__list li button > span:not([class]) {
+  color: var(--nv-ink-2);
+}
+.ar__list .nv-lozenge {
+  margin-top: 0.375rem;
+}
+.ar__run {
+  display: grid;
+  gap: var(--nv-space-3xl);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: var(--nv-radius-xl);
+  background: var(--nv-surface);
+  box-shadow: var(--nv-shadow-xs);
+}
+.ar__run header {
+  display: grid;
+  gap: var(--nv-space-s);
+}
+.ar__run h2 {
+  margin: 0;
+  color: var(--nv-ink);
+  font: var(--nv-font-heading-xl);
+  letter-spacing: -0.02em;
+}
+.ar__run header p {
+  max-width: 38rem;
+  margin: 0;
+  color: var(--nv-ink-2);
+  line-height: 1.55;
+}
+.ar__run dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nv-space-m) var(--nv-space-3xl);
+  margin: var(--nv-space-m) 0 0;
+}
+.ar__run dt {
+  color: var(--nv-ink-3);
+  font-size: var(--nv-text-sm);
+}
+.ar__run dd {
+  margin: 0;
+  color: var(--nv-ink);
+  font-weight: 500;
+}
+.ar__decide {
+  display: grid;
+  gap: var(--nv-space-m);
+}
+.ar__sum,
+.ar__decide li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--nv-space-l);
+  font-variant-numeric: tabular-nums;
+}
+.ar__sum {
+  font-size: var(--nv-text-lg);
+}
+.ar__decide ul {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  color: var(--nv-ink-2);
+  list-style: none;
+}
+.ar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nv-space-s);
+}
+/* A failed run only needs its buttons, not a box around them. */
+.nv-run__decision:has(> .ar__actions) {
+  padding: 0;
+  background: none;
+}

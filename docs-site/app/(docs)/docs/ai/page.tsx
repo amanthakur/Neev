@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AiRules } from "neev";
+import { AiLabel, AiMark, AiRules, WorkMark } from "neev";
 import { CodeBlock } from "@/components/code-block";
 import { PageHeader, Section } from "@/components/prose";
 import { DoDont, SpecTable } from "@/components/spec";
@@ -15,20 +15,20 @@ const RULES: { title: string; body: string; how: string[]; slugs: string[] }[] =
   {
     title: "Say it is AI",
     body: "People trust what they can place. Mark what AI wrote, changed or suggested, at the point where they see it.",
-    how: ["An AI label beside anything AI wrote or edited.", "The AI mark next to the assistant’s name and on AI buttons.", "One line under the message box that answers can be wrong."],
+    how: ["An AI label beside anything AI wrote or edited.", "The assistant’s mark where a conversation starts, not beside every sentence.", "One line under the message box that answers can be wrong."],
     slugs: ["ai-indicators", "ai-button"],
   },
   {
     title: "Set expectations before the first question",
     body: "A blank box asks people to guess. Show what the AI does well and what it can’t do, so the first try works.",
-    how: ["Suggested prompts on an empty chat.", "A short list of limits: what it can’t see or change.", "Skill tags for the tools it can use."],
-    slugs: ["prompt-suggestions", "ai-skill-tag"],
+    how: ["What is already waiting for them, then a few suggested questions.", "A short list of limits: what it can’t see or change.", "Skill tags for the tools it can use."],
+    slugs: ["needs-you", "prompt-suggestions"],
   },
   {
     title: "Show the work",
     body: "Waiting is easier when you can see progress. Say exactly what the AI is doing, then show how it got the answer.",
-    how: ["A specific status line: “Reading 3 invoices”, never “Thinking…”.", "Agent steps for each tool call, and reasoning folded away.", "A generating border on whatever it is writing into."],
-    slugs: ["ai-indicators", "generating-border"],
+    how: ["A specific status line: “Reading 3 invoices”, never “Thinking…”.", "Agent steps for each tool call, and reasoning folded away.", "Text that arrives in place, with room held open for the rest."],
+    slugs: ["work-indicator", "writing-in-place"],
   },
   {
     title: "Point to the source",
@@ -39,7 +39,7 @@ const RULES: { title: string; body: string; how: string[]; slugs: string[] }[] =
   {
     title: "Be honest about doubt",
     body: "AI is sometimes wrong. Design for that day: say how sure it is when it matters, and how to check.",
-    how: ["A confidence level in words, with the reason.", "An action to check the source when confidence is low.", "Errors that say what failed and offer Try again."],
+    how: ["How sure it is in plain words, with the reason.", "An action to check the source when confidence is low.", "Errors that say what failed and offer Try again."],
     slugs: ["confidence"],
   },
   {
@@ -52,7 +52,7 @@ const RULES: { title: string; body: string; how: string[]; slugs: string[] }[] =
     title: "Keep people in charge",
     body: "People must be able to stop it, change their minds and fix its work, at any point.",
     how: ["Stop while it streams; Escape works too.", "Edit a question and get a new answer; retry any reply.", "Suggestions that change nothing until accepted."],
-    slugs: ["chat-composer", "ai-suggestion"],
+    slugs: ["change-review", "ai-suggestion"],
   },
   {
     title: "Learn in the open",
@@ -66,7 +66,7 @@ const WRITING: [string, string, string][] = [
   ["Say what it is doing", "“Reading 3 invoices”", "“Thinking…” or “Working on it”"],
   ["Name the action on the button", "“Send emails”", "“Confirm” or “OK”"],
   ["State limits plainly", "“Can’t see payments”", "“As an AI, I am unable to…”"],
-  ["Admit doubt with a reason", "“Low confidence: only one source says this”", "A confident tone with no source"],
+  ["Admit doubt with a reason", "“Not sure: only one source says this”", "A confident tone with no source"],
   ["Thank, then act on feedback", "“Thanks for the feedback”", "“I’m so sorry for the confusion!”"],
   ["Talk about results, not models", "“Summarise order notes”", "“Use our AI model”"],
 ];
@@ -114,25 +114,28 @@ export default function DesigningForAi() {
       </Section>
 
       <Section title="Colour, motion and elevation" id="look">
+        <p>
+          AI in Neev has no colour of its own. No gradients, sparkles, glowing edges or shimmering text: they say “AI” without saying anything useful, and
+          every other product uses them too. Three quiet signs do the work.
+        </p>
         <SpecTable
-          label="AI tokens"
-          head={["Token", "Use"]}
+          label="How AI shows itself"
+          head={["Sign", "Means", "Component"]}
           rows={[
-            [<code key="a">--nv-ai-gradient</code>, "Means AI and only AI: the mark, AI buttons, skill tags, the generating border. Never decoration."],
-            [<code key="b">--nv-ai-from / --nv-ai-to</code>, "The two ends of the gradient, chosen for each theme."],
-            [<code key="c">--nv-ai-glow</code>, "A soft glow under an AI surface while it works. Gone when it stops."],
-            [<code key="d">--nv-dur-ai</code>, "2.4 seconds: one turn of the generating border. Slow enough to read as calm work."],
+            [<WorkMark key="a" />, "AI is working. The words beside it say on what.", <Link key="al" href="/docs/work-indicator/">Work indicator</Link>],
+            [<AiMark key="b" size="sm" />, "You are talking to the assistant. Once per screen, at the start.", <Link key="bl" href="/docs/ai-indicators/">AI indicators</Link>],
+            [<AiLabel key="c" />, "AI wrote or changed this. Hover or focus it for the note.", <Link key="cl" href="/docs/ai-indicators/">AI indicators</Link>],
           ]}
         />
         <ul>
-          <li>Only one thing moves for AI at a time: the status orb, or the generating border, not both on the same thing.</li>
-          <li>AI motion stops the moment the work stops. A turning border on finished text says the wrong thing.</li>
-          <li>With reduced motion, the border and orb hold still and the words carry the message.</li>
-          <li>AI surfaces sit at the same elevation as everything else. AI is part of the product, not a layer above it.</li>
+          <li>Only one thing moves for AI at a time, and it stops the moment the work stops.</li>
+          <li>With reduced motion the blocks stand still and the words carry the message.</li>
+          <li>An answer uses the whole column, like a page. Keep bubbles for what people wrote.</li>
+          <li>AI buttons are ordinary buttons. AI is part of the product, not a layer above it.</li>
         </ul>
         <DoDont
-          doThis={<p>Use the gradient on the one AI entry point and on things AI made.</p>}
-          notThis={<p>Don’t put the gradient on features without AI, or use it to make something look new.</p>}
+          doThis={<p>Say what people get: “Summarise notes”, “Draft a reply”.</p>}
+          notThis={<p>Don’t decorate a button to show it uses AI, and don’t call it “Magic” or “Ask AI” when it does one clear thing.</p>}
         />
       </Section>
 
@@ -177,8 +180,12 @@ export default function DesigningForAi() {
             ["A help assistant on every page", "chatbot"],
             ["A full chat app, like a work assistant", "assistant-chat"],
             ["Your own chat layout", "chat-thread"],
-            ["AI that writes into a field or document", "generating-border"],
-            ["An AI rewrite people review first", "ai-suggestion"],
+            ["Text that arrives in a field or page", "writing-in-place"],
+            ["A document the chat works on", "document-canvas"],
+            ["Edits to text people already have", "change-review"],
+            ["A whole suggested reply", "ai-suggestion"],
+            ["What an agent did overnight", "run-history"],
+            ["A first screen for an assistant", "needs-you"],
             ["A button that starts AI work", "ai-button"],
             ["Any action with consequences", "approval-card"],
           ].map(([need, slug]) => [need, <Link key={slug} href={`/docs/${slug}/`}>{title(slug)}</Link>])}

@@ -31,7 +31,7 @@ export default function SettingsModalDemo() {
           {
             id: "ai",
             label: "Ask Neev",
-            icon: "spark",
+            icon: "arch",
             content: (
               <div className="demo-stack">
                 <Switch label="Use memories in new chats" defaultChecked />
