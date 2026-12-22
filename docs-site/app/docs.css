@@ -1679,6 +1679,11 @@ code {
   /* They stand on the ground of the screen below: this closes the space before it. */
   margin-bottom: calc(clamp(2.5rem, 5vw, 4rem) * -1 - 1px);
 }
+@media (min-width: 40rem) {
+  .lineup {
+    justify-self: end;
+  }
+}
 .lineup .nv-character {
   width: clamp(4rem, 9.5vw, 7.75rem);
   height: auto;
@@ -1881,7 +1886,7 @@ code {
 .brand-files a {
   padding: 0.75rem 0.375rem;
 }
-@media (min-width: 60rem) {
+@media (min-width: 88rem) {
   /* The characters stand on the edge of the screen below them. */
   .hero:has(.lineup) {
     align-items: end;
