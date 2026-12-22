@@ -1413,8 +1413,8 @@ code {
     grid-column: span 4;
   }
 }
-.bento__stat {
-  justify-content: space-between;
+.bento__stat .nv-stat__spark {
+  margin-top: auto;
 }
 .bento__voice {
   align-items: center;

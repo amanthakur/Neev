@@ -56,6 +56,18 @@ export function Showcase() {
         icon="rupee"
         trend={MONTHS.map((m) => m.revenue)}
       />
+      <Card className="bento__gauge">
+        <CardHeader title="December goals" />
+        <Gauge
+          label="December goals"
+          centre="3/4"
+          rings={[
+            { label: "Revenue", value: 0.88, display: "88%" },
+            { label: "Orders", value: 1, display: "Done" },
+            { label: "New customers", value: 0.62, display: "62%" },
+          ]}
+        />
+      </Card>
       <Card className="bento__chart">
         <CardHeader title="Revenue against target" description="Ahead of the plan since July." action={<Badge tone="success">On track</Badge>} />
         <LineChart
@@ -71,18 +83,6 @@ export function Showcase() {
           format={(v) => `₹${v}k`}
           height={390}
           area
-        />
-      </Card>
-      <Card className="bento__gauge">
-        <CardHeader title="December goals" />
-        <Gauge
-          label="December goals"
-          centre="3/4"
-          rings={[
-            { label: "Revenue", value: 0.88, display: "88%" },
-            { label: "Orders", value: 1, display: "Done" },
-            { label: "New customers", value: 0.62, display: "62%" },
-          ]}
         />
       </Card>
       <Card className="bento__agent">
