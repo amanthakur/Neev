@@ -252,7 +252,7 @@
   margin: 0;
   color: var(--nv-ink);
   font: var(--nv-font-heading-lg);
-  letter-spacing: -0.035em;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 .nv-page-header__title[data-truncate] {
@@ -380,10 +380,11 @@
 /* ---------- Table tree ---------- */
 .nv-table-tree {
   overflow-x: auto;
-  border: var(--nv-border-thin) solid var(--nv-line);
+  border: var(--nv-border-thin) solid var(--nv-card-line);
   border-radius: var(--nv-radius-lg);
   background: var(--nv-surface);
   font: var(--nv-font-body);
+  box-shadow: var(--nv-shadow-xs);
 }
 .nv-table-tree__row {
   display: grid;

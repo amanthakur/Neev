@@ -51,7 +51,7 @@
   border: 1px solid var(--nv-control-line);
   border-radius: var(--nv-radius-md);
   background: var(--nv-surface);
-  box-shadow: var(--nv-shadow-xs);
+  box-shadow: var(--nv-shadow-button);
 }
 .nv-number:focus-within {
   border-color: var(--nv-accent);
@@ -221,7 +221,7 @@
   border: 1px solid var(--nv-control-line);
   border-radius: var(--nv-radius-md);
   background: var(--nv-surface);
-  box-shadow: var(--nv-shadow-xs);
+  box-shadow: var(--nv-shadow-button);
   color: var(--nv-ink);
   font: 400 var(--nv-text-md)/1 var(--nv-font-sans);
   cursor: pointer;

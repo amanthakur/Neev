@@ -29,16 +29,9 @@
   color: var(--nv-ink-2);
 }
 .auth__logo {
-  display: grid;
   width: 3rem;
   height: 3rem;
-  place-items: center;
-  border-radius: var(--nv-radius-lg);
-  background: var(--nv-fill);
-  box-shadow: var(--nv-shadow-button-fill);
-  color: var(--nv-fill-ink);
-  font-size: var(--nv-text-xl);
-  font-weight: 700;
+  flex: none;
 }
 .auth__form {
   display: grid;

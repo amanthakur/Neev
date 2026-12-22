@@ -1,3 +1,4 @@
+import { BlockPrint } from "./block-print.tsx";
 import type { ComponentProps, ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
 import { Icon, type IconName } from "../lib/icons.tsx";
@@ -16,14 +17,17 @@ export type EmptyStateProps = Omit<ComponentProps<"div">, "title"> & {
   /** Usually one primary Button. */
   action?: ReactNode;
   headingLevel?: 2 | 3 | 4;
+  /** Shows a small strip of the Neev block print instead of the icon. For a whole empty screen, not a small panel. */
+  print?: boolean;
 };
 
 /** What to show when there is nothing yet, or a search finds nothing. Lead with what people can do. */
-export function EmptyState({ title, description, icon, action, headingLevel = 3, className, ...props }: EmptyStateProps) {
+export function EmptyState({ title, description, icon, action, headingLevel = 3, print = false, className, ...props }: EmptyStateProps) {
   const Heading = `h${headingLevel}` as "h3";
   return (
     <div className={cx("nv-empty", className)} {...props}>
-      {icon && (
+      {print && <BlockPrint className="nv-empty__print" columns={4} rows={1} />}
+      {icon && !print && (
         <span className="nv-empty__icon" aria-hidden="true">
           <Icon name={icon} />
         </span>

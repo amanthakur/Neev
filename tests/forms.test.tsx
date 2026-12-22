@@ -62,7 +62,7 @@ describe("DatePicker", () => {
       );
     }
     const { container } = render(<Demo />);
-    const input = screen.getByRole("textbox", { name: "Delivery date" });
+    const input = screen.getByRole("combobox", { name: "Delivery date" });
     await userEvent.type(input, "15/12/2026{Enter}");
     expect(screen.getByText("2026-12-15")).toBeInTheDocument();
     expect(input).toHaveValue("15 Dec 2026");
@@ -114,7 +114,7 @@ describe("DateTimePicker", () => {
     render(<DateTimePicker label="Delivery" onChange={onChange} locale="en-GB" />);
     expect(screen.getByRole("group", { name: "Delivery" })).toBeInTheDocument();
     expect(screen.getByRole("combobox", { name: "Delivery time" })).toBeDisabled();
-    await userEvent.type(screen.getByRole("textbox", { name: "Delivery date" }), "15/12/2026{Enter}");
+    await userEvent.type(screen.getByRole("combobox", { name: "Delivery date" }), "15/12/2026{Enter}");
     expect(onChange).toHaveBeenLastCalledWith("2026-12-15T00:00");
     const time = screen.getByRole("combobox", { name: "Delivery time" });
     await userEvent.clear(time);

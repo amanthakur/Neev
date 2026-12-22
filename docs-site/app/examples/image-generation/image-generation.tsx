@@ -121,7 +121,7 @@ export function ImageGeneration() {
 
       <main className="ig__results" aria-label="Your images">
         {batches.length === 0 ? (
-          <EmptyState icon="image" title="Your images appear here" description="Describe a picture on the left. Each one takes a few seconds; you can keep working while they’re made." />
+          <EmptyState print title="Your images appear here" description="Describe a picture on the left. Each one takes a few seconds; you can keep working while they’re made." />
         ) : (
           batches.map((b) => (
             <section key={b.id} className="ig__batch" aria-label={b.prompt}>

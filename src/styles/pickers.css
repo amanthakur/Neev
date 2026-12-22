@@ -14,7 +14,7 @@
   border: var(--nv-border-thin) solid var(--nv-control-line);
   border-radius: var(--nv-radius-md);
   background: var(--nv-surface);
-  box-shadow: var(--nv-shadow-xs);
+  box-shadow: var(--nv-shadow-button);
   color: var(--nv-ink);
   cursor: text;
   transition:
@@ -109,7 +109,7 @@ button.nv-picker__button:hover,
   margin: 0;
   padding: var(--nv-space-2xs);
   border: 0;
-  border-radius: var(--nv-radius-lg);
+  border-radius: var(--nv-radius-menu);
   background: var(--nv-surface-overlay);
   color: var(--nv-ink);
   box-shadow: var(--nv-shadow-overlay);

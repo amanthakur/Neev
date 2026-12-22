@@ -21,7 +21,7 @@
 .nv-badge[data-tone="success"] { background: var(--nv-success-soft); color: var(--nv-success); border-color: color-mix(in srgb, var(--nv-success) 22%, transparent); }
 .nv-badge[data-tone="warning"] { background: var(--nv-warning-soft); color: var(--nv-warning); border-color: color-mix(in srgb, var(--nv-warning) 22%, transparent); }
 .nv-badge[data-tone="danger"] { background: var(--nv-danger-soft); color: var(--nv-danger); border-color: color-mix(in srgb, var(--nv-danger) 22%, transparent); }
-.nv-badge[data-tone="outline"] { border-color: var(--nv-line-strong); background: var(--nv-surface); color: var(--nv-ink-2); box-shadow: var(--nv-shadow-xs); }
+.nv-badge[data-tone="outline"] { border-color: var(--nv-line-strong); background: var(--nv-surface); color: var(--nv-ink-2); box-shadow: var(--nv-shadow-button); }
 .nv-badge[data-tone="solid"] { border-color: var(--nv-fill); background: var(--nv-fill); color: var(--nv-fill-ink); }
 .nv-badge[data-shape="rounded"] { border-radius: var(--nv-radius-sm); }
 .nv-badge[data-size="sm"] { padding: 0 0.4rem; font-size: var(--nv-text-xs); }

@@ -1,6 +1,7 @@
 "use client";
 
 // The example dashboard. Copy this folder into your app to start from it.
+import { NeevMark } from "@/components/neev-mark";
 import { useState, type FormEvent } from "react";
 import {
   Badge,
@@ -272,7 +273,7 @@ export function Dashboard() {
     <SidebarLayout>
       <Sidebar label="Studio">
         <SidebarHeader>
-          <span className="logo" aria-hidden="true">n</span>
+          <NeevMark className="logo" />
           <span className="studio nv-sidebar__hide-on-rail">
             <strong>Neev</strong>
             <span>Jaipur studio</span>
@@ -311,7 +312,7 @@ export function Dashboard() {
 
         <main className="dash" aria-busy={loading}>
           <section className="stats" aria-label="Key numbers">
-            <StatCard featured label="Revenue" value={rupees(revenue)} change={((revenue - lastMonth) / lastMonth) * 100} changeLabel="vs November" icon="rupee" trend={monthly.map((m) => m.revenue)} loading={loading} footer={<Button variant="link" href="#">View report</Button>} />
+            <StatCard highlight featured label="Revenue" value={rupees(revenue)} change={((revenue - lastMonth) / lastMonth) * 100} changeLabel="vs November" icon="rupee" trend={monthly.map((m) => m.revenue)} loading={loading} footer={<Button variant="link" href="#">View report</Button>} />
             <StatCard featured label="Orders" value="1,204" change={6.2} changeLabel="vs November" icon="bag" trend={[820, 880, 910, 1010, 990, 1080, 1134, 1204]} loading={loading} footer={<Button variant="link" href="#">View orders</Button>} />
             <StatCard featured label="Returning customers" value="38%" change={2.4} changeLabel="vs November" icon="users" loading={loading} footer={<Button variant="link" href="#">View customers</Button>} />
             <StatCard featured label="Refund rate" value="1.8%" change={0.6} goodWhen="down" changeLabel="vs November" icon="undo" loading={loading} footer={<Button variant="link" href="#">View refunds</Button>} />
@@ -420,7 +421,7 @@ export function Dashboard() {
               <TabsPanel value="returns">
                 <div className="dashed">
                   <EmptyState
-                    icon="undo"
+                    print
                     title="No return requests"
                     description="When a customer asks to return an order, it shows up here with the reason they gave."
                     action={<Button onClick={() => toast("Return policy opened")}>View return policy</Button>}

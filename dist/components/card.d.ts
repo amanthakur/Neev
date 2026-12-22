@@ -4,9 +4,11 @@ export type CardProps = ComponentProps<"div"> & {
     elevation?: "rest" | "raised" | "flat";
     /** Lifts one step on hover. Use only when the whole card is a link or button. */
     interactive?: boolean;
+    /** The deep purple card with the block print in its corner. One on a screen, for what matters most. */
+    highlight?: boolean;
 };
-/** A surface for one group of content. A 1px ring draws its edge, so it needs no border. */
-export declare function Card({ elevation, interactive, className, ...props }: CardProps): import("react").JSX.Element;
+/** A surface for one group of content. A soft shadow draws its edge, so it needs no outline. */
+export declare function Card({ elevation, interactive, highlight, className, ...props }: CardProps): import("react").JSX.Element;
 /** Title, description and an optional action at the top right. */
 export declare function CardHeader({ title, description, action, level, className, children, ...props }: Omit<ComponentProps<"div">, "title"> & {
     title?: ReactNode;

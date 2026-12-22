@@ -26,14 +26,9 @@
   flex: 1;
 }
 .ma__logo {
-  display: grid;
   width: 1.75rem;
   height: 1.75rem;
-  place-items: center;
-  border-radius: var(--nv-radius-md);
-  background: var(--nv-fill);
-  color: var(--nv-fill-ink);
-  font-weight: 700;
+  flex: none;
 }
 .ma__convos {
   display: grid;

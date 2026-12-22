@@ -64,7 +64,7 @@ export function Finance() {
       )}
 
       <section className="ins__stats" aria-label="Key figures">
-        <StatCard featured label="Cash in the bank" value={lakh(1_842_000)} change={8.4} changeLabel="vs November" icon="rupee" trend={[12, 13, 13.6, 15.1, 17, 18.4]} />
+        <StatCard highlight featured label="Cash in the bank" value={lakh(1_842_000)} change={8.4} changeLabel="vs November" icon="rupee" trend={[12, 13, 13.6, 15.1, 17, 18.4]} />
         <StatCard featured label="Income in December" value={lakh(846_000)} change={-17.4} changeLabel="vs November" icon="trending-up" />
         <StatCard featured label="Spend in December" value={lakh(611_000)} change={-13} goodWhen="down" changeLabel="vs November" icon="credit" />
         <StatCard featured label="Owed to you" value={lakh(310_600)} change={4.1} goodWhen="down" changeLabel="vs November" icon="clock" />

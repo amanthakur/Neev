@@ -38,7 +38,7 @@
   border-radius: 50%;
   background: var(--nv-accent-soft);
   color: var(--nv-accent);
-  font: 600 var(--nv-text-sm) / 1 var(--nv-font-mono);
+  font: 600 var(--nv-text-sm) / 1 var(--nv-font-sans);
 }
 .ml-card {
   display: grid;

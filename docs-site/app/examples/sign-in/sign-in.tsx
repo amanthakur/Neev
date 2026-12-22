@@ -2,6 +2,7 @@
 
 // Example sign in: email and password, then a six-digit code. Nothing is sent anywhere;
 // any code works except 000000, which shows the error state.
+import { NeevMark } from "@/components/neev-mark";
 import { useState, type FormEvent } from "react";
 import { Button, Checkbox, CodeInput, Divider, FeaturedIcon, Field, Input, Link, ThemeToggle } from "neev";
 import "./sign-in.css";
@@ -36,7 +37,7 @@ export function SignIn() {
       <main className="auth__card">
         {step === "password" && (
           <>
-            <span className="auth__logo" aria-hidden="true">n</span>
+            <NeevMark className="auth__logo" />
             <h1>Sign in to Neev</h1>
             <p className="auth__lead">Welcome back. Your studio is where you left it.</p>
             <form onSubmit={submit} noValidate className="auth__form">

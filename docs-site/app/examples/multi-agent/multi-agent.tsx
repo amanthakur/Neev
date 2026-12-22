@@ -3,6 +3,7 @@
 // Example multi-agent chat. A crew of agents, each with its own face and voice, works in group
 // and one-to-one chats. Conversations and agent edits are kept in this browser. Every reply is
 // scripted with timers; connect your own agents where `runGroup` and `runDirect` are.
+import { NeevMark } from "@/components/neev-mark";
 import { useEffect, useRef, useState } from "react";
 import {
   AgentAvatar,
@@ -275,9 +276,7 @@ export function MultiAgent() {
     <div className="ma">
       <aside className="ma__side" aria-label="Chats">
         <div className="ma__brand">
-          <span className="ma__logo" aria-hidden="true">
-            n
-          </span>
+          <NeevMark className="ma__logo" />
           <strong>Studio crew</strong>
           <DropdownMenu>
             <DropdownMenuTrigger size="icon-sm" variant="ghost" icon="plus" aria-label="New chat" />

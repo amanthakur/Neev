@@ -34,24 +34,26 @@ export default function Typography() {
     <article>
       <PageHeader
         title="Typography"
-        lede="Neev sets text for people who work in an app all day: 14px body text, tight line heights, and a monospaced display face that makes titles and numbers easy to spot."
+        lede="Neev sets text for people who work in an app all day: 14px body text, tight line heights, and Anek, a warm Indian display face, for titles and big numbers."
       />
 
       <Section title="Typefaces" id="faces">
         <p>
-          Two families, both bundled with Neev so nothing loads from another site. <strong>Geist</strong> carries body text, labels and small headings.{" "}
-          <strong style={{ fontFamily: "var(--nv-font-mono)" }}>Geist Mono</strong> carries the large headings, big numbers and code. Its even widths make
-          figures line up and give the product its voice.
+          Three faces, all bundled with Neev so nothing loads from another site.{" "}
+          <strong style={{ fontFamily: "var(--nv-font-display)" }}>Anek</strong>, by Ek Type in Mumbai, carries headings and big numbers and gives the product
+          its voice. It draws Latin and Devanagari as one family, so <span lang="hi" style={{ fontFamily: "var(--nv-font-display)" }}>हिंदी</span> sits
+          naturally beside English. <strong>Geist</strong> carries body text, labels and small headings.{" "}
+          <strong style={{ fontFamily: "var(--nv-font-mono)" }}>Geist Mono</strong> is for code, and only code.
         </p>
         <p>
-          The faces are set with <code>--nv-font-sans</code> and <code>--nv-font-mono</code>. Change them in your CSS and every component follows.
+          The faces are set with <code>--nv-font-display</code>, <code>--nv-font-sans</code> and <code>--nv-font-mono</code>. Change them in your CSS and every component follows.
         </p>
       </Section>
 
       <Section title="Headings" id="headings">
         <p>
-          Use the <Link href="/docs/heading/">Heading</Link> component or the <code>--nv-font-heading-*</code> tokens. The four large sizes use Geist Mono; the
-          three small ones use Geist at semibold, because a monospaced face is hard to read at small sizes.
+          Use the <Link href="/docs/heading/">Heading</Link> component or the <code>--nv-font-heading-*</code> tokens. The five larger sizes use Anek at semibold; the
+          two small ones use Geist, which stays clearer below 16px.
         </p>
         <SpecTable
           label="Heading sizes"
@@ -93,7 +95,7 @@ export default function Typography() {
 
       <Section title="Metrics and code" id="metrics">
         <p>
-          Big numbers use <Link href="/docs/metric-text/">MetricText</Link>: Geist Mono, bold, with figures of equal width so a column of numbers lines up. Code uses{" "}
+          Big numbers use <Link href="/docs/metric-text/">MetricText</Link>: Anek at semibold, with figures of equal width so a column of numbers lines up. Code uses{" "}
           <code>--nv-font-code</code>, 12px on a 20px line.
         </p>
         <SpecTable
@@ -113,8 +115,8 @@ export default function Typography() {
           rows={[
             [<code key="a">weight-regular</code>, "400", "Body text."],
             [<code key="b">weight-medium</code>, "500", "Buttons, menu items, emphasis inside a line."],
-            [<code key="c">weight-semibold</code>, "600", "Small headings, labels, the current item."],
-            [<code key="d">weight-bold</code>, "700", "Large headings and metrics only."],
+            [<code key="c">weight-semibold</code>, "600", "Headings, big numbers, labels, the current item."],
+            [<code key="d">weight-bold</code>, "700", "Rare: strong emphasis inside body text."],
           ]}
         />
       </Section>

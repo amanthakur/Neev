@@ -151,6 +151,7 @@ import confidence from "./confidence";
 import promptSuggestions from "./prompt-suggestions";
 import aiIndicators from "./ai-indicators";
 import badge from "./badge";
+import blockPrint from "./block-print";
 import button from "./button";
 import card from "./card";
 import charts from "./charts";
@@ -176,7 +177,7 @@ import tooltip from "./tooltip";
 import topBar from "./top-bar";
 
 export const demos: Record<string, ComponentType> = {
-  badge, button, card, charts, checkbox, "data-table": dataTable, dialog, "dropdown-menu": dropdownMenu,
+  "block-print": blockPrint, badge, button, card, charts, checkbox, "data-table": dataTable, dialog, "dropdown-menu": dropdownMenu,
   "empty-state": emptyState, "form-layout": formLayout, input, "radio-group": radioGroup, select,
   "sidebar-layout": sidebarLayout, skeleton, "stat-card": statCard, switch: switchDemo, table, tabs,
   textarea, theme, toast, tooltip, "top-bar": topBar,

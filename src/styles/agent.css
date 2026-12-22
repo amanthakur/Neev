@@ -122,7 +122,7 @@
   display: grid;
   gap: var(--nv-space-m);
   padding: var(--nv-space-l);
-  border: var(--nv-border-thin) solid var(--nv-line);
+  border: var(--nv-border-thin) solid var(--nv-card-line);
   border-radius: var(--nv-radius-lg);
   background: var(--nv-surface);
   box-shadow: var(--nv-shadow-xs);
@@ -217,9 +217,10 @@
 
 /* ---------- Agent task list ---------- */
 .nv-tasks {
-  border: var(--nv-border-thin) solid var(--nv-line);
+  border: var(--nv-border-thin) solid var(--nv-card-line);
   border-radius: var(--nv-radius-lg);
   background: var(--nv-surface);
+  box-shadow: var(--nv-shadow-xs);
 }
 .nv-tasks__head {
   min-height: 2.5rem;
@@ -547,7 +548,7 @@
   max-width: 34rem;
   gap: var(--nv-space-m);
   padding: var(--nv-space-l);
-  border: var(--nv-border-thin) solid var(--nv-line);
+  border: var(--nv-border-thin) solid var(--nv-card-line);
   border-radius: var(--nv-radius-lg);
   background: var(--nv-surface);
   box-shadow: var(--nv-shadow-xs);
@@ -932,7 +933,7 @@
   margin: 0;
   overflow: auto;
   padding: var(--nv-space-xs);
-  border: var(--nv-border-thin) solid var(--nv-line);
+  border: var(--nv-border-thin) solid var(--nv-card-line);
   border-radius: var(--nv-radius-lg);
   background: var(--nv-surface);
   box-shadow: var(--nv-shadow-overlay);
@@ -1014,4 +1015,10 @@
 .nv-agent-progress__ring-fill {
   stroke: var(--nv-accent);
   stroke-linecap: round;
+}
+
+/* A task list inside a card is part of it: a line around it, not a second floating card. */
+.nv-card .nv-tasks {
+  border-color: var(--nv-line);
+  box-shadow: none;
 }

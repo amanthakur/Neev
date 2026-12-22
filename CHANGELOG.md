@@ -5,6 +5,34 @@ follow [Semantic Versioning](https://semver.org/). Pin a release with `npm insta
 
 ## Unreleased
 
+### Changed: a new look
+
+This changes how every app that uses Neev looks. No code changes are needed. To stay on the old look, pin the tag you
+use now.
+
+- **Neutrals** carry a trace of indigo instead of being plain grey, and dark mode is a deep indigo. The purple accent
+  is the same. The palette gains a `neutral` family: 27 families, 567 colours. `gray` is unchanged.
+- **Type:** headings and big numbers use Anek (Ek Type, SIL Open Font License) through the new `--nv-font-display`.
+  It includes Devanagari, which only loads on pages with Hindi or Marathi text. Geist Mono is now only for code.
+- **Depth:** cards lose their outline and get a soft indigo shadow. With `prefers-contrast: more` the outline returns
+  (`--nv-card-line`).
+- **Corners:** 8px on controls, 12px on menus (new `--nv-radius-menu`), 16px on cards, 20px on dialogs.
+- **Charts:** a thicker line, dotted grid lines, a richer area fill and a dot on the latest point. `StatCard` trends
+  are filled too.
+
+### Added: block print and highlighted cards
+
+- `BlockPrint`: Neev's signature pattern, in a print or a quiet tone, with an optional stamping entrance. Its six
+  colours are `--nv-print-1` to `--nv-print-6`.
+- `highlight` on `Card` and `StatCard`: a deep purple card for the one thing that matters most on a screen.
+- `print` on `EmptyState`: a strip of the block print for a whole empty screen.
+- Docs: a new home page with working components, and an index of every component.
+
+### Fixed
+
+- `DatePicker` and `DateTimePicker`: the date field is announced as a combobox that opens a calendar, so its
+  open and closed state is valid ARIA.
+
 ### Added: voice
 
 - Hooks: `useMicrophone` (asks only when called, plain errors, mute, device list, live level), `useRecorder`

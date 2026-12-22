@@ -2,6 +2,7 @@
 
 // Example sign in for an AI tool for developers. Providers come first, because most developers sign
 // in with one; the right panel explains the product in three short slides.
+import { NeevMark } from "@/components/neev-mark";
 import { useState } from "react";
 import { AgentAvatar, ProgressDots, ThemeToggle, type AgentAvatarProps } from "neev";
 import { AuthFlow } from "../_auth/flow";
@@ -36,9 +37,7 @@ export function NeevLabs() {
           <AuthFlow
             product="Neev Labs"
             mark={
-              <span className="nl-mark" aria-hidden="true">
-                n
-              </span>
+              <NeevMark className="nl-mark" />
             }
             align="center"
             providers={["Google", "GitHub"]}
@@ -80,7 +79,7 @@ export function NeevLabs() {
             </span>
           ))}
           <span className="nl__node nl__hub" style={{ left: "50%", top: "50%" }}>
-            <span className="nl-mark nl-mark--lg">n</span>
+            <NeevMark className="nl-mark nl-mark--lg" />
           </span>
         </div>
         <ProgressDots count={SLIDES.length} selected={slide} onSelect={setSlide} label="Slide" />

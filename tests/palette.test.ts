@@ -5,9 +5,9 @@ import { light } from "../scripts/tokens.mjs";
 const families = Object.keys(palette);
 
 describe("palette", () => {
-  it("has 26 families in A to Z order, each with 21 shades: 546 colours", () => {
-    expect(families).toHaveLength(26);
-    expect(families.length * SHADES.length).toBe(546);
+  it("has 27 families in A to Z order, each with 21 shades: 567 colours", () => {
+    expect(families).toHaveLength(27);
+    expect(families.length * SHADES.length).toBe(567);
     expect(CORE.every((c) => SHADES.includes(c))).toBe(true);
     expect([...families].sort()).toEqual(families);
     for (const f of families) expect(Object.keys(palette[f]).map(Number)).toEqual(SHADES);

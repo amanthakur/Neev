@@ -103,7 +103,7 @@
 .nv-radial__centre strong {
   color: var(--nv-ink);
   font: var(--nv-font-metric-md);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.015em;
 }
 .nv-radial__centre span {
   color: var(--nv-ink-2);
@@ -148,7 +148,7 @@
 .nv-stage-bars__total strong {
   color: var(--nv-ink);
   font: var(--nv-font-metric-md);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.015em;
 }
 .nv-stage-bars__bar {
   display: flex;

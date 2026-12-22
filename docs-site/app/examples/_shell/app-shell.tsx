@@ -1,6 +1,7 @@
 "use client";
 
 // The sidebar shell shared by the workspace, insight and AI profile examples.
+import { NeevMark } from "@/components/neev-mark";
 import type { ReactNode } from "react";
 import {
   Sidebar,
@@ -40,7 +41,7 @@ export function AppShell({ page, title, description, actions, children }: { page
     <SidebarLayout>
       <Sidebar label="Workspace">
         <SidebarHeader>
-          <span className="shell__logo" aria-hidden="true">n</span>
+          <NeevMark className="shell__logo" />
           <span className="shell__studio nv-sidebar__hide-on-rail">
             <strong>Neev</strong>
             <span>Jaipur studio</span>

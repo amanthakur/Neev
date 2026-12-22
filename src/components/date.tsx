@@ -274,6 +274,7 @@ export function DatePicker({
         <input
           ref={input}
           id={id}
+          role="combobox"
           className="nv-picker__input"
           value={draft ?? (date ? formatDate(date, locale) : "")}
           placeholder={placeholder ?? `e.g. ${example}`}

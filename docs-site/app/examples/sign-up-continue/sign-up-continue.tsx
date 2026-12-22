@@ -2,6 +2,7 @@
 
 // Example: sign up only when it's needed. People can look around the app; when they try to send
 // a message, a passwordless sign up appears over it, and the message goes once they're in.
+import { NeevMark } from "@/components/neev-mark";
 import { useEffect, useRef, useState } from "react";
 import { Button, Icon, Textarea, ThemeToggle, type IconName } from "neev";
 import { AuthFlow } from "../_auth/flow";
@@ -45,9 +46,7 @@ export function SignUpContinue() {
   return (
     <div className="su">
       <nav className="su__rail" aria-label="App">
-        <span className="su__logo" aria-hidden="true">
-          n
-        </span>
+        <NeevMark className="su__logo" />
         {RAIL.map(([icon, label]) => (
           <Button key={label} size="icon" icon={icon} aria-label={label} variant="ghost" onClick={() => !signedIn && setOpen(true)} />
         ))}

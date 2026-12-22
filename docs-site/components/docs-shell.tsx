@@ -17,6 +17,7 @@ import {
   ThemeToggle,
   Toaster,
 } from "neev";
+import { NeevMark } from "@/components/neev-mark";
 import { REPO, nav } from "@/lib/nav";
 
 /** The docs site runs on Neev's own sidebar layout. */
@@ -28,7 +29,7 @@ export function DocsShell({ children }: { children: ReactNode }) {
       <Sidebar label="Docs">
         <SidebarHeader>
           <Link href="/" className="brand">
-            <span className="brand__mark" aria-hidden="true">n</span>
+            <NeevMark className="brand__mark" />
             <span className="brand__text nv-sidebar__hide-on-rail">
               <strong>Neev</strong>
               <span>Design system 1.0</span>

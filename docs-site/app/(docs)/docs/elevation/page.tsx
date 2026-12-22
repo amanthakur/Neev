@@ -80,14 +80,14 @@ export default function Elevation() {
 
       <Section title="Edges and small shadows" id="edges">
         <p>
-          Cards in the page get a hairline and the faintest shadow, so they sit on the page rather than float. Things people press get a stronger edge and a
+          Cards have no outline. A wide, faint indigo shadow draws their edge, so they sit just above the page. Things people press get a real edge and a
           shadow that reads as a physical button.
         </p>
         <SpecTable
           label="Edge and small shadow tokens"
           head={["Token", "Use"]}
           rows={[
-            [<code key="a">--nv-shadow-xs</code>, "Cards, fields and pickers at rest."],
+            [<code key="a">--nv-shadow-xs</code>, "Cards and panels at rest. It also draws their edge."],
             [<code key="b">--nv-shadow-button</code>, "Secondary buttons, with --nv-line-strong as the edge."],
             [<code key="c">--nv-shadow-button-fill</code>, "Primary and danger buttons: a soft drop and an inner highlight."],
             [<code key="d">--nv-line-strong</code>, "The edge of anything pressable that has no fill."],
@@ -97,8 +97,8 @@ export default function Elevation() {
 
       <Section title="Guidelines" id="guidelines">
         <DoDont
-          doThis={<p>Raise only what people can pick up or open. Static content sits on the page with a hairline border.</p>}
-          notThis={<p>Don’t give every card a shadow. When everything floats, nothing does.</p>}
+          doThis={<p>Let cards rest on --nv-shadow-xs. Raise further only what people can pick up or open.</p>}
+          notThis={<p>Don’t give a resting card a bigger shadow for decoration, or an outline as well as its shadow.</p>}
         />
         <DoDont
           doThis={<p>Pair a surface with its own shadow: overlay background with the overlay shadow.</p>}

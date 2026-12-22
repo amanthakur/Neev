@@ -11,7 +11,7 @@
   background: var(--nv-surface-2);
   color: var(--nv-ink);
   font: 700 0.625rem/1 var(--nv-font-sans);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
 }
 .nv-ticker[data-size="sm"] {
   width: 1.5rem;

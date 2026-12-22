@@ -20,7 +20,9 @@ export type StatCardProps = Omit<ComponentProps<"div">, "children"> & {
     /** A few numbers drawn as a small line, oldest first. */
     trend?: number[];
     loading?: boolean;
+    /** The deep purple card with the block print in its corner. Use it for the one number that matters most. */
+    highlight?: boolean;
 };
 /** One number that matters, how it changed, and whether that change is good. The direction is also
  *  said in words, so it never depends on colour or the arrow alone. */
-export declare function StatCard({ label, value, change, changeLabel, goodWhen, icon, featured, actions, footer, trend, loading, className, ...props }: StatCardProps): import("react").JSX.Element;
+export declare function StatCard({ label, value, change, changeLabel, goodWhen, icon, featured, actions, footer, trend, loading, highlight, className, ...props }: StatCardProps): import("react").JSX.Element;

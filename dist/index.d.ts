@@ -15,6 +15,7 @@ export { Tabs, TabsList, TabsTrigger, TabsPanel, type TabsProps } from "./compon
 export { Tooltip, type TooltipProps } from "./components/tooltip.tsx";
 export { Toaster, toast, type ToastOptions, type ToastTone } from "./components/toast.tsx";
 export { SidebarLayout, Sidebar, SidebarHeader, SidebarNav, SidebarGroupLabel, SidebarItem, SidebarFooter, SidebarTrigger, SidebarInset, TopBar, TopBarTitle, TopBarActions, useSidebar, type SidebarItemProps, } from "./components/sidebar-layout.tsx";
+export { BlockPrint, type BlockPrintProps, type BlockPrintMotif } from "./components/block-print.tsx";
 export { StatCard, type StatCardProps } from "./components/stat-card.tsx";
 export { Skeleton, EmptyState, type EmptyStateProps } from "./components/feedback.tsx";
 export { Table, DataTable, type Column, type DataTableProps, type SortState } from "./components/data-table.tsx";

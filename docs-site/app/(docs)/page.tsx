@@ -1,10 +1,12 @@
 import Link from "next/link";
-import { Button, Card, CardHeader } from "neev";
+import { BlockPrint, Button } from "neev";
 import { CodeBlock } from "@/components/code-block";
-import { Section } from "@/components/prose";
+import { GroupStill } from "@/components/group-stills";
+import { Showcase } from "@/components/home";
 import { GROUPS, pages } from "@/lib/content";
 import { REPO } from "@/lib/nav";
 
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH;
 const START = `npm install github:amanthakur/Neev`;
 
 const USE = `import "neev/styles.css";
@@ -13,86 +15,131 @@ import { Button, StatCard } from "neev";
 export default function Page() {
   return (
     <>
-      <StatCard label="Revenue" value="₹4,82,300" change={8.4} changeLabel="vs November" />
+      <StatCard highlight label="Revenue" value="₹4,82,300" change={8.4} />
       <Button variant="primary" icon="plus">New report</Button>
     </>
   );
 }`;
 
+const EXAMPLES = [
+  { slug: "dashboard", title: "Dashboard", text: "Key numbers, charts and an orders table." },
+  { slug: "stocks-chat", title: "AI chat", text: "Answers with charts, sources and next questions." },
+  { slug: "voice-agent", title: "Voice agent", text: "Talk, listen back and record a message." },
+  { slug: "projects", title: "Project board", text: "Drag cards, or move them with the keyboard." },
+  { slug: "neev-labs", title: "Sign in", text: "One of four sign-in flows, with a one-time code." },
+  { slug: "marketing", title: "Marketing", text: "Visits, sign-ups and what they cost." },
+];
+
+const FACTS = [
+  { title: "Written from scratch", text: "Menus, tabs, the data table and the charts are Neev’s own code. The only thing it needs is React 19." },
+  { title: "Plain CSS you can change", text: "Everything runs on tokens like --nv-accent, in a cascade layer, so your own CSS always wins." },
+  { title: "Two chosen themes", text: "Light and dark each have their own values. Text meets WCAG AA contrast in both." },
+  { title: "Keyboard and screen reader", text: "Every component is tested with axe and works without a mouse. Motion stops for people who ask for less." },
+];
+
 export default function Home() {
   return (
-    <article>
-      <header className="page-header">
-        <p className="mono muted" style={{ margin: 0, fontSize: "0.75rem", fontWeight: 600 }}>
-          Version 1.0, MIT licence
-        </p>
-        <h1>Neev</h1>
-        <p className="lede">
-          A free design system for dashboards and apps, written from scratch in React. Install it from GitHub, import the components you need,
-          and change anything with CSS.
-        </p>
-        <p className="lede" style={{ fontSize: "1rem" }}>
-          Neev is Hindi for foundation. It grew out of the design system behind{" "}
-          <a href="https://www.amanux.online/design-system/">Aman’s portfolio</a>: neutral greys carry the interface, and one purple marks what you
-          can act on.
-        </p>
-        <div className="tags" style={{ marginTop: "0.5rem" }}>
-          <Button href={`${process.env.NEXT_PUBLIC_BASE_PATH}/docs/installation/`} variant="primary">
-            Install Neev
-          </Button>
-          <Button href={`${process.env.NEXT_PUBLIC_BASE_PATH}/examples/dashboard/`} icon="grid">
-            See the example dashboard
-          </Button>
+    <article className="home">
+      <header className="hero">
+        <div className="hero__words">
+          <p className="hero__name">
+            <span lang="hi">नीव</span> means foundation
+          </p>
+          <h1>Build on solid ground</h1>
+          <p className="lede">A React design system for dashboards and AI products. Every component is written from scratch, for light and dark.</p>
+          <div className="hero__actions">
+            <Button size="lg" href={`${BASE}/docs/installation/`} variant="primary">
+              Install Neev
+            </Button>
+            <Button size="lg" href={`${BASE}/examples/dashboard/`}>
+              See the dashboard
+            </Button>
+          </div>
         </div>
+        <BlockPrint className="hero__print" stamp />
       </header>
 
-      <Section title="Quick start" id="start">
-        <p>Install it straight from this repository. There is no other package to add: Neev only needs React 19.</p>
-        <CodeBlock lang="bash" code={START} />
-        <p>Import the styles once, then use any component.</p>
-        <CodeBlock code={USE} title="app/page.tsx" />
-      </Section>
-
-      <Section title="What you get" id="contents">
-        <div className="cards">
-          {GROUPS.filter((g) => pages.some((p) => p.group === g)).map((g) => (
-            <Card key={g}>
-              <CardHeader
-                title={g}
-                description={
-                  <>
-                    {pages
-                      .filter((p) => p.group === g)
-                      .map((p, i) => (
-                        <span key={p.slug}>
-                          {i > 0 && ", "}
-                          <Link href={`/docs/${p.slug}/`}>{p.title}</Link>
-                        </span>
-                      ))}
-                  </>
-                }
-              />
-            </Card>
-          ))}
+      <section className="home__part" aria-labelledby="showcase">
+        <div className="home__head">
+          <h2 id="showcase">These are the real components</h2>
+          <p>Hover the chart, change the voice, ship the order. They all share one set of tokens, so they look right together.</p>
         </div>
-      </Section>
+        <Showcase />
+      </section>
 
-      <Section title="How it is made" id="how">
-        <ul>
-          <li>Written by hand in React 19 and TypeScript. No UI library underneath: menus, tabs, tooltips, the data table and the charts are all Neev’s own code.</li>
-          <li>Plain CSS on design tokens like <code>--nv-accent</code>. It works with Tailwind, CSS modules or nothing at all, and your CSS always wins because Neev’s sits in a cascade layer.</li>
-          <li>Light and dark themes with chosen values, not inverted ones. Geist and Geist Mono are bundled.</li>
-          <li>Keyboard and screen reader support on every component, tested with axe. Text meets WCAG AA contrast in both themes.</li>
-          <li>Dense like a working tool: 14px text and 32px controls with a mouse, 44px controls on touch screens. Motion stops for people who ask for less.</li>
+      <section className="home__part" aria-labelledby="components">
+        <div className="home__head">
+          <h2 id="components">Find a component</h2>
+          <p>
+            {pages.length} pages in {GROUPS.length} groups, each with a live demo, its code and notes on accessibility.{" "}
+            <Link href="/docs/components/">See the full list</Link>
+          </p>
+        </div>
+        <ul className="stills">
+          {GROUPS.map((g) => {
+            const n = pages.filter((p) => p.group === g).length;
+            return (
+              <li key={g} className="still-card">
+                <GroupStill group={g} />
+                <Link href={`/docs/components/#${g.toLowerCase().replaceAll(" ", "-")}`} className="still-card__link">
+                  {g}
+                </Link>
+                <span className="still-card__count">{n} components</span>
+              </li>
+            );
+          })}
         </ul>
-      </Section>
+      </section>
 
-      <Section title="Use it at work" id="licence">
-        <p>
-          Neev is MIT licensed: use it in commercial products, change it and ship it without asking. Ideas and fixes are welcome on{" "}
-          <a href={REPO}>GitHub</a>.
+      <section className="home__part" aria-labelledby="examples">
+        <div className="home__head">
+          <h2 id="examples">Start from a finished screen</h2>
+          <p>Whole pages built only with Neev. Open one, then copy its code from GitHub.</p>
+        </div>
+        <ul className="shots">
+          {EXAMPLES.map((e) => (
+            <li key={e.slug} className="shot">
+              <span className="shot__frame" aria-hidden="true">
+                <img className="shot__light" src={`${BASE}/previews/${e.slug}-light.webp`} alt="" width={960} height={600} loading="lazy" />
+                <img className="shot__dark" src={`${BASE}/previews/${e.slug}-dark.webp`} alt="" width={960} height={600} loading="lazy" />
+              </span>
+              <a className="shot__link" href={`${BASE}/examples/${e.slug}/`}>
+                {e.title}
+              </a>
+              <span className="shot__text">{e.text}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="home__part home__start" aria-labelledby="start">
+        <div className="home__head">
+          <h2 id="start">Install it from GitHub</h2>
+          <p>Add the package, import the styles once, then use any component.</p>
+        </div>
+        <div className="home__code">
+          <CodeBlock lang="bash" code={START} />
+          <CodeBlock code={USE} title="app/page.tsx" />
+        </div>
+      </section>
+
+      <section className="home__part" aria-labelledby="how">
+        <div className="home__head">
+          <h2 id="how">How it is made</h2>
+        </div>
+        <dl className="facts">
+          {FACTS.map((f) => (
+            <div key={f.title}>
+              <dt>{f.title}</dt>
+              <dd>{f.text}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="home__foot">
+          Neev is MIT licensed: use it in commercial products, change it and ship it. It grew out of the design system behind{" "}
+          <a href="https://www.amanux.online/design-system/">Aman’s portfolio</a>, and fixes are welcome on <a href={REPO}>GitHub</a>.
         </p>
-      </Section>
+      </section>
     </article>
   );
 }

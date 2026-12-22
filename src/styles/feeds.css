@@ -265,8 +265,8 @@ li[data-unread] .nv-notifications__item-title {
   position: absolute;
   color: var(--nv-ink);
   max-width: 62%;
-  font: 700 calc(var(--size) * 0.2) / 1 var(--nv-font-mono);
-  letter-spacing: -0.03em;
+  font: 600 calc(var(--size) * 0.2) / 1 var(--nv-font-display);
+  letter-spacing: -0.015em;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
@@ -328,7 +328,7 @@ li[data-unread] .nv-notifications__item-title {
   font: var(--nv-font-metric-md);
   /* Long totals shrink to stay inside the hole. */
   font-size: clamp(0.875rem, 12cqi, 1.75rem);
-  letter-spacing: -0.04em;
+  letter-spacing: -0.015em;
 }
 .nv-donut__centre span {
   color: var(--nv-ink-3);

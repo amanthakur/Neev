@@ -30,26 +30,26 @@ const roles = (mode) =>
 
 export const light = {
   ...roles("light"),
-  bg: "#fafafa", // the page
+  bg: "#f5f4f9", // the page
   surface: "#ffffff", // cards, panels, menus
-  "surface-2": "#f3f3f3", // tracks, quiet fills
+  "surface-2": "#edebf4", // tracks, quiet fills
   // Three levels of text: primary for content, secondary for descriptions and labels, tertiary for
   // hints, timestamps and icons. All three pass 4.5:1 on every surface.
-  ink: "#2e2e2e",
-  "ink-2": "#525251",
-  "ink-3": "#6a6a69",
-  line: "#e6e6e6", // hairlines
-  "line-strong": "#d6d6d5", // edges of cards and secondary buttons
+  ink: "#1a1527",
+  "ink-2": "#4b465a",
+  "ink-3": "#645f73",
+  line: "#e4e1ec", // hairlines
+  "line-strong": "#d5d0e0", // edges of cards and secondary buttons
   rating: "#b47b00", // filled stars, 3:1 on light surfaces
-  "control-line": "#8a8a8a", // borders of fields and secondary buttons (3:1)
+  "control-line": "#857f96", // borders of fields and secondary buttons (3:1)
   accent: "#7a3fb8", // the one purple: links, checked, selected, focus
   "accent-ink": "#ffffff", // text on accent
-  "accent-soft": "#f5f3fc", // behind accent text
-  fill: "#2e2e2e", // primary buttons, tooltips
+  "accent-soft": "#f3effc", // behind accent text
+  fill: "#1f1833", // primary buttons, tooltips
   "fill-ink": "#ffffff",
-  "fill-hover": "#000000",
-  hover: "rgb(0 0 0 / 0.05)",
-  selected: "rgb(0 0 0 / 0.08)",
+  "fill-hover": "#120d20",
+  hover: "rgb(45 25 95 / 0.05)",
+  selected: "rgb(45 25 95 / 0.09)",
   danger: "#b3261e",
   "danger-ink": "#ffffff",
   "danger-soft": "#fdecea",
@@ -65,21 +65,21 @@ export const light = {
   "info-soft": "#eaf1fb",
   // Elevation. Sunken is a well for grouped content, raised is for cards that move, overlay is for
   // anything that floats above the page: menus, dialogs, drawers. Each has hover and pressed states.
-  "surface-sunken": "#f2f2f2",
+  "surface-sunken": "#eeecf4",
   "surface-raised": "#ffffff",
   "surface-overlay": "#ffffff",
-  "surface-hover": "#f2f2f2",
-  "surface-pressed": "#e9e9e9",
-  "raised-hover": "#f8f8f8",
-  "raised-pressed": "#f0f0f0",
-  "overlay-hover": "#f3f3f3",
-  "overlay-pressed": "#eaeaea",
+  "surface-hover": "#eeecf4",
+  "surface-pressed": "#e4e1ec",
+  "raised-hover": "#faf9fd",
+  "raised-pressed": "#f1eff7",
+  "overlay-hover": "#f1eff7",
+  "overlay-pressed": "#e8e5f0",
   // Shows that more content scrolls past an edge, like a wide table.
-  "shadow-overflow": "0 0 10px 2px rgb(0 0 0 / 0.12)",
-  "side-bg": "#f3f3f3", // the sidebar
+  "shadow-overflow": "0 0 10px 2px rgb(40 20 90 / 0.12)",
+  "side-bg": "#f5f4f9", // the sidebar
   "seg-on": "#ffffff", // the selected segment of a segmented control
-  glass: "rgb(250 250 250 / 0.84)", // the top bar
-  scrim: "rgb(8 9 16 / 0.5)", // behind dialogs and drawers
+  glass: "rgb(245 244 249 / 0.8)", // the top bar
+  scrim: "rgb(20 12 45 / 0.45)", // behind dialogs and drawers
   "chart-1": "#7a3fb8",
   "chart-2": "#d9609e",
   "chart-3": "#4752b6",
@@ -95,39 +95,39 @@ export const light = {
   "ai-panel-prompts": "#2f62a3",
   "ai-panel-ink": "#ffffff",
   // The user's own messages in a chat.
-  "bubble": "#2e2e2e",
+  "bubble": "#1f1833",
   "bubble-ink": "#ffffff",
   // Crisp edges for cards and buttons: a light drop and, on buttons, a soft shade along the bottom.
-  "shadow-xs": "0 1px 2px rgb(16 16 16 / 0.05)",
-  "shadow-button": "0 1px 2px rgb(16 16 16 / 0.05), inset 0 -2px 0 rgb(16 16 16 / 0.04)",
-  "shadow-button-fill": "0 1px 2px rgb(16 16 16 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.14), inset 0 -2px 0 rgb(0 0 0 / 0.18)",
+  "shadow-xs": "0 0 0 1px rgb(40 20 90 / 0.05), 0 1px 1px rgb(40 20 90 / 0.03), 0 3px 6px -2px rgb(40 20 90 / 0.05), 0 12px 24px -12px rgb(40 20 90 / 0.1)",
+  "shadow-button": "0 1px 2px rgb(40 20 90 / 0.07), inset 0 -1px 0 rgb(40 20 90 / 0.05)",
+  "shadow-button-fill": "0 1px 2px rgb(40 20 90 / 0.2), 0 4px 10px -4px rgb(40 20 90 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.16)",
   // Elevation: a 1px ring for the edge, then a tight contact shadow and a soft ambient one.
-  e1: "0 0 0 1px rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.04), 0 2px 8px -2px rgb(0 0 0 / 0.05)",
-  e2: "0 0 0 1px rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 24px -10px rgb(0 0 0 / 0.14)",
-  e3: "0 0 0 1px rgb(0 0 0 / 0.05), 0 4px 10px -4px rgb(0 0 0 / 0.08), 0 24px 48px -18px rgb(0 0 0 / 0.22)",
-  e4: "0 0 0 1px rgb(0 0 0 / 0.06), 0 12px 24px -8px rgb(0 0 0 / 0.14), 0 40px 80px -24px rgb(0 0 0 / 0.3)",
+  e1: "0 0 0 1px rgb(40 20 90 / 0.06), 0 1px 2px rgb(40 20 90 / 0.05), 0 4px 10px -3px rgb(40 20 90 / 0.08)",
+  e2: "0 0 0 1px rgb(40 20 90 / 0.06), 0 2px 4px rgb(40 20 90 / 0.05), 0 14px 32px -12px rgb(40 20 90 / 0.2)",
+  e3: "0 0 0 1px rgb(40 20 90 / 0.06), 0 4px 12px -4px rgb(40 20 90 / 0.1), 0 28px 56px -20px rgb(40 20 90 / 0.3)",
+  e4: "0 0 0 1px rgb(40 20 90 / 0.07), 0 12px 24px -8px rgb(40 20 90 / 0.16), 0 44px 88px -28px rgb(40 20 90 / 0.42)",
 };
 
 export const dark = {
   ...roles("dark"),
-  bg: "#141414",
-  surface: "#1e1e1e",
-  "surface-2": "#2a2a2a",
-  ink: "#fafafa",
-  "ink-2": "#c4c4c3",
-  "ink-3": "#a3a3a3",
-  line: "#2e2e2e",
-  "line-strong": "#3a3a3a",
+  bg: "#0f0c17",
+  surface: "#1a1626",
+  "surface-2": "#262136",
+  ink: "#f6f4fb",
+  "ink-2": "#c8c3d5",
+  "ink-3": "#a29cb4",
+  line: "#2b253b",
+  "line-strong": "#3a334d",
   rating: "#f2bd4b",
-  "control-line": "#7a7a7a",
+  "control-line": "#7c7590",
   accent: "#b6a2fa",
-  "accent-ink": "#141414",
-  "accent-soft": "#2a2236",
-  fill: "#fafafa",
-  "fill-ink": "#141414",
+  "accent-ink": "#150f24",
+  "accent-soft": "#2c2246",
+  fill: "#f6f4fb",
+  "fill-ink": "#150f24",
   "fill-hover": "#ffffff",
-  hover: "rgb(255 255 255 / 0.06)",
-  selected: "rgb(255 255 255 / 0.1)",
+  hover: "rgb(205 185 255 / 0.07)",
+  selected: "rgb(205 185 255 / 0.12)",
   danger: "#ffb4ab",
   "danger-ink": "#141414",
   "danger-soft": "#3a1f1d",
@@ -141,20 +141,20 @@ export const dark = {
   "info-ink": "#141414",
   "info-soft": "#1b2738",
   // In the dark, higher surfaces are lighter, because shadows barely show.
-  "surface-sunken": "#0e0e0e",
-  "surface-raised": "#1e1e1e",
-  "surface-overlay": "#262626",
-  "surface-hover": "#1b1b1b",
-  "surface-pressed": "#222222",
-  "raised-hover": "#242424",
-  "raised-pressed": "#2a2a2a",
-  "overlay-hover": "#2e2e2e",
-  "overlay-pressed": "#353535",
+  "surface-sunken": "#0a0810",
+  "surface-raised": "#1f1a2d",
+  "surface-overlay": "#241e35",
+  "surface-hover": "#171323",
+  "surface-pressed": "#1f1a2d",
+  "raised-hover": "#262037",
+  "raised-pressed": "#2c2540",
+  "overlay-hover": "#2e2743",
+  "overlay-pressed": "#372f4f",
   "shadow-overflow": "0 0 12px 2px rgb(0 0 0 / 0.6)",
-  "side-bg": "#1a1a1a",
-  "seg-on": "#333333",
-  glass: "rgb(20 20 20 / 0.82)",
-  scrim: "rgb(0 0 0 / 0.6)",
+  "side-bg": "#0f0c17",
+  "seg-on": "#3a3252",
+  glass: "rgb(15 12 23 / 0.8)",
+  scrim: "rgb(5 3 10 / 0.65)",
   "chart-1": "#b6a2fa",
   "chart-2": "#f3a6cc",
   "chart-3": "#9fb6f6",
@@ -167,20 +167,21 @@ export const dark = {
   "ai-panel-approve": "#323c8f",
   "ai-panel-prompts": "#22497c",
   "ai-panel-ink": "#ffffff",
-  "bubble": "#2f2f2f",
-  "bubble-ink": "#fafafa",
+  "bubble": "#332a4d",
+  "bubble-ink": "#f6f4fb",
   // A shadow barely shows on a dark page, so each step also gets a faint light ring and top edge.
-  "shadow-xs": "0 1px 2px rgb(0 0 0 / 0.4)",
-  "shadow-button": "0 1px 2px rgb(0 0 0 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.05)",
-  "shadow-button-fill": "0 1px 2px rgb(0 0 0 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.35), inset 0 -2px 0 rgb(0 0 0 / 0.12)",
-  e1: "0 0 0 1px rgb(255 255 255 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.03), 0 2px 6px rgb(0 0 0 / 0.35)",
-  e2: "0 0 0 1px rgb(255 255 255 / 0.07), inset 0 1px 0 rgb(255 255 255 / 0.05), 0 2px 4px rgb(0 0 0 / 0.4), 0 10px 28px -10px rgb(0 0 0 / 0.6)",
-  e3: "0 0 0 1px rgb(255 255 255 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.06), 0 6px 14px -4px rgb(0 0 0 / 0.5), 0 28px 56px -18px rgb(0 0 0 / 0.75)",
-  e4: "0 0 0 1px rgb(255 255 255 / 0.09), inset 0 1px 0 rgb(255 255 255 / 0.07), 0 16px 32px -8px rgb(0 0 0 / 0.6), 0 48px 96px -24px rgb(0 0 0 / 0.85)",
+  "shadow-xs": "0 0 0 1px rgb(210 195 255 / 0.07), inset 0 1px 0 rgb(220 205 255 / 0.08), 0 12px 28px -12px rgb(0 0 0 / 0.7)",
+  "shadow-button": "0 1px 2px rgb(0 0 0 / 0.4), inset 0 1px 0 rgb(220 205 255 / 0.08)",
+  "shadow-button-fill": "0 1px 2px rgb(0 0 0 / 0.4), inset 0 -1px 0 rgb(40 20 90 / 0.14)",
+  e1: "0 0 0 1px rgb(215 200 255 / 0.06), inset 0 1px 0 rgb(215 200 255 / 0.03), 0 2px 6px rgb(0 0 0 / 0.35)",
+  e2: "0 0 0 1px rgb(215 200 255 / 0.07), inset 0 1px 0 rgb(215 200 255 / 0.05), 0 2px 4px rgb(0 0 0 / 0.4), 0 10px 28px -10px rgb(0 0 0 / 0.6)",
+  e3: "0 0 0 1px rgb(215 200 255 / 0.08), inset 0 1px 0 rgb(215 200 255 / 0.06), 0 6px 14px -4px rgb(0 0 0 / 0.5), 0 28px 56px -18px rgb(0 0 0 / 0.75)",
+  e4: "0 0 0 1px rgb(215 200 255 / 0.09), inset 0 1px 0 rgb(215 200 255 / 0.07), 0 16px 32px -8px rgb(0 0 0 / 0.6), 0 48px 96px -24px rgb(0 0 0 / 0.85)",
 };
 
 // The same in both themes.
 const sans = "var(--nv-font-sans)";
+const display = "var(--nv-font-display)";
 const mono = "var(--nv-font-mono)";
 
 export const shared = {
@@ -195,6 +196,8 @@ export const shared = {
   "agent-face": "#1d1a2b",
   "agent-shine": "#ffffff",
   "font-sans": '"Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
+  // Headings and big numbers. Anek is by Ek Type in Mumbai, and has Devanagari in the same family.
+  "font-display": '"Anek", "Geist", ui-sans-serif, system-ui, sans-serif',
   "font-mono": '"Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
   "font-note": '"Newsreader", Georgia, "Times New Roman", serif',
 
@@ -216,18 +219,18 @@ export const shared = {
   "font-body-sm": `400 0.75rem/1rem ${sans}`,
   "font-body": `400 0.875rem/1.25rem ${sans}`,
   "font-body-lg": `400 1rem/1.5rem ${sans}`,
-  // Headings: the larger four use Geist Mono, Neev's display voice; the smaller three stay in Geist.
-  "font-heading-2xl": `700 2rem/2.25rem ${mono}`,
-  "font-heading-xl": `700 1.75rem/2rem ${mono}`,
-  "font-heading-lg": `700 1.5rem/1.75rem ${mono}`,
-  "font-heading-md": `700 1.25rem/1.5rem ${mono}`,
-  "font-heading-sm": `600 1rem/1.25rem ${sans}`,
+  // Headings and numbers use Anek, Neev's display voice. Code is the only thing set in mono.
+  "font-heading-2xl": `600 2.5rem/2.625rem ${display}`,
+  "font-heading-xl": `600 2rem/2.125rem ${display}`,
+  "font-heading-lg": `600 1.625rem/1.875rem ${display}`,
+  "font-heading-md": `600 1.375rem/1.625rem ${display}`,
+  "font-heading-sm": `600 1.125rem/1.375rem ${display}`,
   "font-heading-xs": `600 0.875rem/1.25rem ${sans}`,
   "font-heading-2xs": `600 0.75rem/1rem ${sans}`,
   // Big numbers in dashboards. Use with font-variant-numeric: tabular-nums.
-  "font-metric-lg": `700 1.75rem/2rem ${mono}`,
-  "font-metric-md": `700 1.5rem/1.75rem ${mono}`,
-  "font-metric-sm": `700 1rem/1.25rem ${mono}`,
+  "font-metric-lg": `600 2.25rem/2.375rem ${display}`,
+  "font-metric-md": `600 1.75rem/2rem ${display}`,
+  "font-metric-sm": `600 1.125rem/1.375rem ${display}`,
   "font-code": `400 0.75rem/1.25rem ${mono}`,
 
   // Spacing on a 4px grid with 8px as the main step. Small steps (2–8px) sit inside components,
@@ -257,16 +260,37 @@ export const shared = {
   "space-neg-2xl": "-1.5rem",
   "space-neg-3xl": "-2rem",
 
-  // Radius grows with the size of the thing. Corners are tight, so a screen full of controls reads
-  // as a tool, not a toy: 6px on every control, 12px on what holds them.
-  "radius-xs": "3px", // checkboxes, keyboard keys, small badges
-  "radius-sm": "4px", // lozenges, tags, menu items, tooltips, segments
-  "radius-md": "6px", // buttons, fields and every other control
-  "radius-lg": "12px", // cards, menus, popups
-  "radius-xl": "16px", // dialogs, drawers, page sections
+  // Radius grows with the size of the thing: 8px on every control, 16px on what holds them, so a
+  // control sits inside a card with both curves running side by side.
+  "radius-xs": "4px", // checkboxes, keyboard keys, small badges
+  "radius-sm": "6px", // lozenges, tags, menu items, tooltips, segments
+  "radius-md": "8px", // buttons, fields and every other control
+  "radius-menu": "12px", // menus, popups, pickers: small panels full of small rows
+  "radius-lg": "16px", // cards, panels
+  "radius-xl": "20px", // dialogs, drawers, page sections
   "radius-2xl": "24px", // large media
   "radius-pill": "999px", // badges, avatars, chips, switches
   "radius-tile": "25%", // tiles and object icons: scales with their size
+
+  // The highlighted card: a deep purple ground with the block print fading in from its far side.
+  // One per screen, for the thing that matters most. The same in both themes, like a photo.
+  "feature-from": "#2d1a5e",
+  "feature-to": "#5b2d9e",
+  "feature-ink": "#ffffff",
+  "feature-ink-2": "#e9e2fb",
+  "feature-accent": "#d9ccff",
+  "feature-line": "rgb(255 255 255 / 0.16)",
+
+  // The six inks of the Neev block print (BlockPrint). Change them and the print takes your colours.
+  "print-1": "#221a3d", // indigo
+  "print-2": "#7a3fb8", // purple
+  "print-3": "#e27aae", // pink
+  "print-4": "#cfc4f7", // lilac
+  "print-5": "#f0a73a", // marigold
+  "print-6": "#f7f4ff", // cloth
+
+  // The edge of a card. Its shadow draws the edge, so this is clear until someone asks for more contrast.
+  "card-line": "transparent",
 
   // Borders.
   "border-thin": "1px",

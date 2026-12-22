@@ -11,6 +11,8 @@ export type EmptyStateProps = Omit<ComponentProps<"div">, "title"> & {
     /** Usually one primary Button. */
     action?: ReactNode;
     headingLevel?: 2 | 3 | 4;
+    /** Shows a small strip of the Neev block print instead of the icon. For a whole empty screen, not a small panel. */
+    print?: boolean;
 };
 /** What to show when there is nothing yet, or a search finds nothing. Lead with what people can do. */
-export declare function EmptyState({ title, description, icon, action, headingLevel, className, ...props }: EmptyStateProps): import("react").JSX.Element;
+export declare function EmptyState({ title, description, icon, action, headingLevel, print, className, ...props }: EmptyStateProps): import("react").JSX.Element;

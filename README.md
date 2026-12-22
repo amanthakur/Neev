@@ -5,8 +5,8 @@ foundations and AI patterns with full guidelines. Install it from GitHub, import
 with CSS.
 
 Neev is Hindi for foundation. It grew out of the design system behind
-[Aman’s portfolio](https://www.amanux.online/design-system/): neutral greys carry the interface, and one purple marks
-what you can act on.
+[Aman’s portfolio](https://www.amanux.online/design-system/): indigo-tinted neutrals carry the interface, one purple
+marks what you can act on, and a hand-carved block print is its signature.
 
 **Docs and live examples: https://amanthakur.github.io/Neev/**
 
@@ -33,7 +33,7 @@ import { Button, StatCard } from "neev";
 export default function Page() {
   return (
     <>
-      <StatCard label="Revenue" value="₹4,82,300" change={8.4} changeLabel="vs November" />
+      <StatCard highlight label="Revenue" value="₹4,82,300" change={8.4} changeLabel="vs November" />
       <Button variant="primary" icon="plus">New report</Button>
     </>
   );
@@ -138,7 +138,7 @@ To try it without a model, use `createMockResponder({ text: "Hello" })`. The
 /* Anywhere in your own CSS */
 :root {
   --nv-accent: #0f766e;
-  --nv-radius-lg: 16px;
+  --nv-radius-lg: 8px;
 }
 .dark {
   --nv-accent: #5eead4;
@@ -173,5 +173,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 
 ## Licence
 
-[MIT](LICENSE). Use Neev in commercial work, change it and ship it without asking. The bundled Geist and Geist Mono
-fonts are © Vercel under the [SIL Open Font License](src/fonts/OFL.txt).
+[MIT](LICENSE). Use Neev in commercial work, change it and ship it without asking. The bundled fonts, Geist and
+Geist Mono (© Vercel) and Anek (© The Anek Project Authors), are under the [SIL Open Font License](src/fonts/OFL.txt).

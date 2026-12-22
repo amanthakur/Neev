@@ -24,6 +24,8 @@ export type StatCardProps = Omit<ComponentProps<"div">, "children"> & {
   /** A few numbers drawn as a small line, oldest first. */
   trend?: number[];
   loading?: boolean;
+  /** The deep purple card with the block print in its corner. Use it for the one number that matters most. */
+  highlight?: boolean;
 };
 
 function Sparkline({ points }: { points: number[] }) {
@@ -33,6 +35,7 @@ function Sparkline({ points }: { points: number[] }) {
   const d = points.map((p, i) => `${i ? "L" : "M"}${((i / (points.length - 1)) * 100).toFixed(2)} ${(28 - ((p - min) / span) * 24).toFixed(2)}`).join(" ");
   return (
     <svg className="nv-stat__spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
+      <path className="nv-stat__spark-area" d={`${d} L100 30 L0 30 Z`} />
       <path d={d} vectorEffect="non-scaling-stroke" />
     </svg>
   );
@@ -40,12 +43,12 @@ function Sparkline({ points }: { points: number[] }) {
 
 /** One number that matters, how it changed, and whether that change is good. The direction is also
  *  said in words, so it never depends on colour or the arrow alone. */
-export function StatCard({ label, value, change, changeLabel = "vs last period", goodWhen = "up", icon, featured, actions, footer, trend, loading = false, className, ...props }: StatCardProps) {
+export function StatCard({ label, value, change, changeLabel = "vs last period", goodWhen = "up", icon, featured, actions, footer, trend, loading = false, highlight = false, className, ...props }: StatCardProps) {
   const dir = change === undefined || change === 0 ? "flat" : change > 0 ? "up" : "down";
   const tone = dir === "flat" ? "neutral" : dir === goodWhen ? "good" : "bad";
   const amount = change === undefined ? "" : `${Math.abs(change).toLocaleString("en", { maximumFractionDigits: 1 })}%`;
   return (
-    <div className={cx("nv-stat", className)} aria-busy={loading || undefined} {...props}>
+    <div className={cx("nv-stat", highlight && "nv-highlight", className)} data-theme={highlight ? "dark" : undefined} aria-busy={loading || undefined} {...props}>
       {featured && icon && (
         <div className="nv-stat__head">
           <FeaturedIcon icon={icon} appearance="tile" size="md" />

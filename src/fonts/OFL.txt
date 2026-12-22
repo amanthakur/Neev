@@ -1,4 +1,5 @@
-Copyright (c) 2023 Vercel, in collaboration with basement.studio
+Geist and Geist Mono: Copyright (c) 2023 Vercel, in collaboration with basement.studio
+Anek Latin and Anek Devanagari: Copyright 2021 The Anek Project Authors (https://github.com/EkType/Anek)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

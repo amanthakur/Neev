@@ -34,22 +34,16 @@
   }
 }
 .logo {
-  display: grid;
   width: 2rem;
   height: 2rem;
   flex: none;
-  place-items: center;
-  border-radius: 9px;
-  background: var(--nv-fill);
-  color: var(--nv-fill-ink);
-  font: 800 0.875rem/1 var(--nv-font-mono);
 }
 .studio {
   display: grid;
   min-width: 0;
 }
 .studio strong {
-  font: 700 0.875rem/1.3 var(--nv-font-mono);
+  font: 600 1rem/1.2 var(--nv-font-display);
 }
 .studio span {
   color: var(--nv-ink-2);

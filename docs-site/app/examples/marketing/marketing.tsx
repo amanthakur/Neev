@@ -32,7 +32,7 @@ export function Marketing() {
       actions={<SegmentedControl size="sm" label="Period" value={range} onValueChange={setRange} options={[{ value: "6w", label: "6 weeks" }, { value: "q", label: "Quarter" }]} />}
     >
       <section className="ins__stats" aria-label="Key figures">
-        <StatCard featured label="Visits" value="48,210" change={12.6} changeLabel="vs last 6 weeks" icon="eye" trend={[6.1, 6.8, 7.4, 7.1, 9.6, 11.2]} />
+        <StatCard highlight featured label="Visits" value="48,210" change={12.6} changeLabel="vs last 6 weeks" icon="eye" trend={[6.1, 6.8, 7.4, 7.1, 9.6, 11.2]} />
         <StatCard featured label="Sign-ups" value="2,290" change={18.2} changeLabel="vs last 6 weeks" icon="users" />
         <StatCard featured label="Cost per sign-up" value="₹130" change={-6.4} goodWhen="down" changeLabel="vs last 6 weeks" icon="rupee" />
         <StatCard featured label="Orders from email" value="612" change={3.3} changeLabel="vs last 6 weeks" icon="mail" />

@@ -32,7 +32,7 @@ const GROUPS: { title: string; note: string; tokens: [string, string, string?][]
       ["ink", "Text and icons.", "bg"],
       ["ink-2", "Secondary text: descriptions, help, table headers.", "bg"],
       ["ink-3", "Tertiary text: placeholders, times, captions, meta.", "bg"],
-      ["line", "Hairlines between rows and around cards."],
+      ["line", "Lines between rows and around flat cards."],
       ["line-strong", "Edges of secondary buttons and things people press."],
       ["control-line", "Borders of fields and secondary buttons.", "bg"],
       ["side-bg", "The sidebar."],

@@ -1,4 +1,4 @@
-// Neev's full palette: 26 colour families, A to Z, with 21 shades each (25 to 975): 546 colours.
+// Neev's full palette: 27 colour families, A to Z, with 21 shades each (25 to 975): 567 colours.
 // scripts/build.mjs turns it into --nv-<family>-<shade> variables and puts it in tokens.json.
 //
 // Every scale is made in OKLCH, so lightness steps look even and the same shade number looks
@@ -31,6 +31,7 @@ const FAMILIES = {
   lime: { h: 128, c: 0.19, lift: 0.07 },
   magenta: { h: 338, c: 0.24 },
   mint: { h: 178, c: 0.11 },
+  neutral: { h: 292, c: 0.02, fixed: true, pin: ["#f5f4f9", "#edebf4", "#e4e1ec", "#d5d0e0", "#857f96", "#645f73", "#4b465a", "#1a1527"] },
   olive: { h: 110, c: 0.07, lift: 0.02 },
   orange: { h: 52, c: 0.18 },
   pink: { h: 355, c: 0.19, pin: ["#d9609e"] },

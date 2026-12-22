@@ -209,7 +209,7 @@ export function LineChart<T extends Datum>(props: LineChartProps<T>) {
             {area && (
               <defs>
                 <linearGradient id={gradient} x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor={colorOf(series[0], 0)} stopOpacity="0.22" />
+                  <stop offset="0%" stopColor={colorOf(series[0], 0)} stopOpacity="0.3" />
                   <stop offset="100%" stopColor={colorOf(series[0], 0)} stopOpacity="0" />
                 </linearGradient>
               </defs>
@@ -236,6 +236,12 @@ export function LineChart<T extends Datum>(props: LineChartProps<T>) {
                 <g key={s.key}>
                   {area && si === 0 && <path d={`${line} L${X(data.length - 1)} ${Y(0)} L${X(0)} ${Y(0)} Z`} fill={`url(#${gradient})`} />}
                   <path className="nv-chart__line" d={line} stroke={colorOf(s, si)} strokeDasharray={s.dashed ? "5 5" : undefined} />
+                  {area && si === 0 && active === null && data.length > 1 && (
+                    <>
+                      <circle cx={X(data.length - 1)} cy={Y(num(data[data.length - 1][s.key]))} r="8" fill={colorOf(s, si)} opacity="0.18" />
+                      <circle className="nv-chart__dot" cx={X(data.length - 1)} cy={Y(num(data[data.length - 1][s.key]))} r="4.5" fill={colorOf(s, si)} />
+                    </>
+                  )}
                   {active !== null && <circle className="nv-chart__dot" cx={X(active)} cy={Y(num(data[active][s.key]))} r="4.5" fill={colorOf(s, si)} />}
                 </g>
               );

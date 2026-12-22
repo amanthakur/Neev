@@ -1,0 +1,26 @@
+.nv-print {
+  --nv-print-quiet-1: var(--nv-accent-soft);
+  --nv-print-quiet-2: color-mix(in srgb, var(--nv-accent) 14%, var(--nv-surface));
+  --nv-print-quiet-3: color-mix(in srgb, var(--nv-accent) 42%, var(--nv-surface));
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--nv-radius-xl);
+}
+.nv-print__block {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+/* Pressed in from the top left, like a printer working across the cloth. Plays once. */
+@media (prefers-reduced-motion: no-preference) {
+  .nv-print[data-stamp] .nv-print__block {
+    animation: nv-print-stamp 520ms var(--nv-ease-arrive) backwards;
+    animation-delay: calc(var(--i) * 70ms + 80ms);
+  }
+}
+@keyframes nv-print-stamp {
+  from {
+    opacity: 0;
+    scale: 1.22;
+  }
+}

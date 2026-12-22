@@ -45,7 +45,7 @@
   background: var(--nv-seg-on);
   color: var(--nv-ink);
   font-weight: 600;
-  box-shadow: var(--nv-shadow-xs), inset 0 0 0 1px var(--nv-line);
+  box-shadow: var(--nv-shadow-button), inset 0 0 0 1px var(--nv-line);
 }
 .nv-segmented > button:disabled {
   cursor: not-allowed;

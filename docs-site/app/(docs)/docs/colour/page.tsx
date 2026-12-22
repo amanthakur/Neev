@@ -25,9 +25,9 @@ export default function Colour() {
 
       <Section title="Roles" id="roles">
         <ul>
-          <li><strong>Neutrals</strong> make the page: the background, surfaces, text and lines. Most of any screen is neutral.</li>
+          <li><strong>Neutrals</strong> make the page: the background, surfaces, text and lines. They carry a trace of indigo, so they belong with the purple. Most of any screen is neutral.</li>
           <li><strong>Accent purple</strong> marks what you can act on or what is selected: links, checked boxes, the focus ring, the current tab.</li>
-          <li><strong>Near-black fill</strong> is for the one primary button in an area, so it stands out without competing with the accent.</li>
+          <li><strong>Deep indigo fill</strong> is for the one primary button in an area, so it stands out without competing with the accent.</li>
           <li><strong>Status tones</strong> say how something went. Each has a strong colour for text and icons and a soft one for backgrounds.</li>
           <li><strong>The AI gradient</strong>, purple to pink, means AI and nothing else. See <Link href="/docs/ai/">Designing for AI</Link>.</li>
         </ul>
@@ -88,7 +88,7 @@ export default function Colour() {
 
       <Section title="Palette" id="palette">
         <p>
-          Every colour in Neev comes from this palette: 26 families from Amber to Yellow, each with 21 shades from 25 (lightest) to 975 (darkest), 546
+          Every colour in Neev comes from this palette: 27 families from Amber to Yellow, each with 21 shades from 25 (lightest) to 975 (darkest), 567
           colours in all. The shades are made in OKLCH, so each step looks evenly lighter or darker, and a 600 in one family is about as strong as a 600
           in any other. The 11 main shades are every hundred plus 50 and 950; the in-between shades are for fine steps like hover and pressed states.
         </p>

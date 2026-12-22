@@ -1,14 +1,8 @@
 /* The shared shell for the app examples, built only from Neev tokens. */
 .shell__logo {
-  display: grid;
   width: 2rem;
   height: 2rem;
   flex: none;
-  place-items: center;
-  border-radius: var(--nv-radius-md);
-  background: var(--nv-fill);
-  color: var(--nv-fill-ink);
-  font-weight: 700;
 }
 .shell__studio {
   display: grid;

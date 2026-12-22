@@ -5,10 +5,10 @@ export const metadata: Metadata = { title: "Principles" };
 
 const PRINCIPLES: [string, string, string][] = [
   ["Show the work", "Interfaces built with Neev say what they are doing. Labels say where a link goes, numbers say what they compare with, and nothing pretends to be live when it is not.", "A stat card names its comparison, “vs November”, not just an arrow."],
-  ["One loud thing per screen", "Each screen gets one place for colour. Everything around it stays neutral grey on near-white, so the important thing is easy to find.", "The primary button is a dark fill. Purple is saved for state: checked, selected, focused, live."],
-  ["Structure carries meaning", "Lines, numbers and type each have one job. Mono type marks a heading, a number or a code; never a paragraph.", "Amounts and order numbers are mono with tabular figures, so columns line up."],
+  ["One loud thing per screen", "Each screen gets one place for colour. Everything around it stays quiet, so the important thing is easy to find.", "The primary button is a dark fill. Purple is saved for state. The highlighted card and the block print appear once, or not at all."],
+  ["Structure carries meaning", "Lines, numbers and type each have one job. Anek marks a heading or a big number, Geist carries everything you read, and mono is only for code.", "Amounts use figures of equal width, so columns line up."],
   ["Motion explains a change", "Things move to show where something came from or went. Frequent motion is short; nothing eases in, so nothing waits to move.", "The tab selection slides to the chosen tab in 300ms. With reduced motion it just moves."],
-  ["Same in both modes, at every size", "Every token has a chosen dark value. Every component is checked at 320px, 390px and wide desktop. Touch targets grow on touch screens.", "Controls are 40px with a mouse and 44px on a phone."],
+  ["Same in both modes, at every size", "Every token has a chosen dark value. Every component is checked at 320px, 390px and wide desktop. Touch targets grow on touch screens.", "Controls are 32px with a mouse and 44px on a phone."],
 ];
 
 const VOICE: [string, string][] = [
@@ -26,7 +26,7 @@ export default function Principles() {
       <ol className="principles">
         {PRINCIPLES.map(([t, body, example], i) => (
           <li key={t}>
-            <span className="mono muted" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            <span className="principles__n" aria-hidden="true">{i + 1}</span>
             <div>
               <h2>{t}</h2>
               <p>{body}</p>

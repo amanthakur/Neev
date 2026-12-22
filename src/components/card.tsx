@@ -6,11 +6,13 @@ export type CardProps = ComponentProps<"div"> & {
   elevation?: "rest" | "raised" | "flat";
   /** Lifts one step on hover. Use only when the whole card is a link or button. */
   interactive?: boolean;
+  /** The deep purple card with the block print in its corner. One on a screen, for what matters most. */
+  highlight?: boolean;
 };
 
-/** A surface for one group of content. A 1px ring draws its edge, so it needs no border. */
-export function Card({ elevation = "rest", interactive = false, className, ...props }: CardProps) {
-  return <div className={cx("nv-card", className)} data-elevation={elevation} data-interactive={interactive || undefined} {...props} />;
+/** A surface for one group of content. A soft shadow draws its edge, so it needs no outline. */
+export function Card({ elevation = "rest", interactive = false, highlight = false, className, ...props }: CardProps) {
+  return <div className={cx("nv-card", highlight && "nv-highlight", className)} data-theme={highlight ? "dark" : undefined} data-elevation={elevation} data-interactive={interactive || undefined} {...props} />;
 }
 
 /** Title, description and an optional action at the top right. */

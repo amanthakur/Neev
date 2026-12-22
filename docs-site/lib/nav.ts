@@ -27,6 +27,7 @@ export const nav = [
       { href: "/", label: "Introduction" },
       { href: "/docs/installation/", label: "Installation" },
       { href: "/docs/principles/", label: "Principles" },
+      { href: "/docs/components/", label: "All components" },
     ],
   },
   { label: "Foundations", links: FOUNDATIONS.map((f) => ({ href: `/docs/${f.slug}/`, label: f.label })) },

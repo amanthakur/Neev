@@ -3,8 +3,8 @@
   min-width: 0;
   flex-direction: column;
   gap: var(--nv-space-s);
-  padding: var(--nv-space-l);
-  border: var(--nv-border-thin) solid var(--nv-line);
+  padding: var(--nv-space-xl);
+  border: var(--nv-border-thin) solid var(--nv-card-line);
   border-radius: var(--nv-radius-lg);
   background: var(--nv-surface);
   color: var(--nv-ink);
@@ -24,8 +24,8 @@
   display: flex;
   justify-content: flex-end;
   /* Sits at the bottom, so footers line up across a row of cards. */
-  margin: auto calc(var(--nv-space-l) * -1) calc(var(--nv-space-l) * -1);
-  padding: var(--nv-space-m) var(--nv-space-l);
+  margin: auto calc(var(--nv-space-xl) * -1) calc(var(--nv-space-xl) * -1);
+  padding: var(--nv-space-m) var(--nv-space-xl);
   border-top: var(--nv-border-thin) solid var(--nv-line);
 }
 .nv-stat__top {
@@ -50,7 +50,7 @@
 .nv-stat__value {
   margin: 0;
   font: var(--nv-font-metric-lg);
-  letter-spacing: -0.04em;
+  letter-spacing: -0.015em;
   font-variant-numeric: tabular-nums;
 }
 .nv-stat__change {
@@ -71,7 +71,7 @@
   border-radius: var(--nv-radius-pill);
   background: var(--nv-surface);
   color: var(--nv-ink-2);
-  box-shadow: var(--nv-shadow-xs);
+  box-shadow: var(--nv-shadow-button);
   font: 600 var(--nv-text-sm)/1.2 var(--nv-font-sans);
   font-variant-numeric: tabular-nums;
 }
@@ -91,6 +91,10 @@
   width: 100%;
   height: 2rem;
   overflow: visible;
+}
+.nv-stat__spark .nv-stat__spark-area {
+  fill: color-mix(in srgb, var(--nv-accent) 14%, transparent);
+  stroke: none;
 }
 .nv-stat__spark path {
   fill: none;

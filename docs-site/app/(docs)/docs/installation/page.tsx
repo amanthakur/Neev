@@ -36,7 +36,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 const OVERRIDE = `/* Your own CSS, anywhere after Neev. */
 :root {
   --nv-accent: #0f766e;      /* your brand colour */
-  --nv-radius-lg: 16px;      /* squarer cards */
+  --nv-radius-lg: 8px;       /* squarer cards */
 }
 .dark {
   --nv-accent: #5eead4;

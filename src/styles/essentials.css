@@ -242,7 +242,7 @@
   align-items: flex-start;
   gap: var(--nv-space-m);
   padding: var(--nv-space-m);
-  border: var(--nv-border-thin) solid var(--nv-line);
+  border: var(--nv-border-thin) solid var(--nv-card-line);
   border-radius: var(--nv-radius-lg);
   background: var(--nv-surface);
   box-shadow: var(--nv-shadow-xs);
@@ -365,7 +365,7 @@
   display: inline-flex;
   width: fit-content;
   border-radius: var(--nv-radius-md);
-  box-shadow: var(--nv-shadow-xs);
+  box-shadow: var(--nv-shadow-button);
 }
 .nv-button-group > .nv-button {
   border-radius: 0;
@@ -494,7 +494,7 @@
   border-radius: var(--nv-radius-md);
   background: var(--nv-surface);
   color: var(--nv-ink-3);
-  box-shadow: var(--nv-shadow-xs);
+  box-shadow: var(--nv-shadow-button);
 }
 .nv-filter-bar__search:focus-within {
   border-color: var(--nv-accent);
@@ -549,7 +549,7 @@
   border-radius: var(--nv-radius-pill);
   background: var(--nv-surface);
   color: var(--nv-ink-2);
-  box-shadow: var(--nv-shadow-xs);
+  box-shadow: var(--nv-shadow-button);
   font: var(--nv-font-body-sm);
   font-weight: var(--nv-weight-medium);
 }

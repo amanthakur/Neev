@@ -86,7 +86,7 @@
 }
 .nv-menu__shortcut {
   color: var(--nv-ink-3);
-  font: 500 var(--nv-text-sm)/1 var(--nv-font-mono);
+  font: 500 var(--nv-text-sm)/1 var(--nv-font-sans);
 }
 .nv-menu__group-label {
   padding: 0.5rem 0.625rem 0.25rem;
