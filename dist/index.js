@@ -89,3 +89,6 @@ export { formatDuration } from "./ai/duration.js";
 export { StepMark, WorkIndicator, WorkMark } from "./ai/work.js";
 export { WritingInPlace, DocumentCanvas, ChangeReview, RunHistory, NeedsYou } from "./ai/workspace.js";
 export { diffWords } from "./ai/diff.js";
+// The composer that changes shape, and the cards for an assistant's home page.
+export { AskComposer, MentionTag, MentionList, IdeaStrip, DropArea, RecordingBar, readLink } from "./ai/ask.js";
+export { CardBoard, RecentFiles, CallCard, SuggestedTask, TaskPanel } from "./ai/home.js";

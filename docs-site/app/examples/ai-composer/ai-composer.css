@@ -1,0 +1,106 @@
+/* Layout for the AI composer example, built only from Neev tokens. */
+.ac {
+  min-height: 100dvh;
+  background: var(--nv-bg);
+  color: var(--nv-ink);
+}
+.ac__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.875rem 1.25rem;
+}
+.ac__bar strong {
+  font-weight: 550;
+  letter-spacing: -0.02em;
+}
+.ac__bar > span {
+  flex: 1;
+}
+.ac main {
+  display: grid;
+  max-width: 72rem;
+  grid-template-columns: minmax(0, 1fr);
+  margin-inline: auto;
+  padding: 0 1.25rem 6rem;
+}
+.ac__live {
+  display: grid;
+  width: 100%;
+  max-width: 44rem;
+  min-height: min(62vh, 34rem);
+  align-content: center;
+  gap: 1.75rem;
+  grid-template-columns: minmax(0, 1fr);
+  margin-inline: auto;
+}
+.ac__live[data-talking] {
+  height: calc(100dvh - 6rem);
+  align-content: stretch;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.ac__live h1 {
+  margin: 0;
+  font: 550 clamp(2rem, 5vw, 2.75rem) / 1.08 var(--nv-font-sans);
+  letter-spacing: -0.038em;
+  text-align: center;
+  text-wrap: balance;
+}
+.ac__shapes {
+  display: grid;
+  gap: 3rem 2rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 5rem;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  border-radius: 1.75rem;
+  background: var(--nv-surface-2);
+}
+.ac__shapes > header {
+  grid-column: 1 / -1;
+}
+.ac__shapes h2,
+.ac__shapes h3,
+.ac__shapes p {
+  margin: 0;
+}
+.ac__shapes h2 {
+  font: 550 1.625rem/1.2 var(--nv-font-sans);
+  letter-spacing: -0.03em;
+}
+.ac__shapes > header p {
+  margin-top: 0.375rem;
+  color: var(--nv-ink-2);
+}
+.ac__shape {
+  display: grid;
+  align-content: start;
+  grid-template-rows: auto auto auto;
+}
+.ac__shape > div {
+  display: grid;
+  min-height: 8.25rem;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ac__shape h3 {
+  margin-top: 1rem;
+  font: 550 var(--nv-text-lg)/1.4 var(--nv-font-sans);
+}
+.ac__shape p {
+  color: var(--nv-ink-2);
+  text-wrap: pretty;
+}
+.ac__line {
+  min-height: 5rem;
+  grid-template: "one" / minmax(0, 1fr);
+}
+@media (max-width: 860px) {
+  .ac__shapes {
+    grid-template-columns: minmax(0, 1fr);
+    margin-inline: -0.25rem;
+    padding: 1.5rem 0.875rem 2rem;
+  }
+  .ac__shapes > :is(header, .ac__shape) > :is(h2, h3, p) {
+    padding-inline: 0.375rem;
+  }
+}

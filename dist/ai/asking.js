@@ -90,9 +90,11 @@ export function Questionnaire({ questions, title, onSubmit, onSkip, submitLabel 
                             onSkip();
                         }, children: "Skip, decide for me" })), _jsx("span", { className: "nv-quiz__spacer" }), index > 0 && (_jsx(Button, { size: "sm", onClick: () => go(index - 1), children: "Back" })), _jsx(Button, { size: "sm", variant: "primary", type: "submit", children: last ? submitLabel : value === undefined ? "Skip question" : "Next" })] })] }));
 }
-const kindIcon = (type = "", name = "") => {
+export const kindIcon = (type = "", name = "") => {
     if (type.startsWith("image/"))
         return "image";
+    if (type.startsWith("audio/"))
+        return "mic";
     if (/\.(csv|xlsx?)$/i.test(name) || type.includes("sheet") || type.includes("csv"))
         return "table";
     if (/\.(js|ts|tsx|py|json|html|css)$/i.test(name))
@@ -105,7 +107,7 @@ export function AttachmentTray({ items, onRemove, label = "Attached files", clas
     if (!items.length)
         return null;
     return (_jsx("ul", { className: cx("nv-tray", className), "aria-label": label, children: items.map((f) => {
-            const ext = f.name.includes(".") ? f.name.split(".").pop().toUpperCase() : "FILE";
+            const ext = f.name.includes(".") ? f.name.split(".").pop().toUpperCase() : f.type?.startsWith("audio/") ? "Recording" : "FILE";
             return (_jsxs("li", { className: "nv-tray__item", "data-status": f.status ?? "done", "data-image": f.previewUrl ? "" : undefined, children: [f.previewUrl ? (_jsx("img", { src: f.previewUrl, alt: f.name, className: "nv-tray__thumb" })) : (_jsxs(_Fragment, { children: [_jsx("span", { className: "nv-tray__icon", "aria-hidden": "true", children: _jsx(Icon, { name: kindIcon(f.type, f.name) }) }), _jsxs("span", { className: "nv-tray__text", children: [_jsx("span", { className: "nv-tray__name", children: f.name }), _jsx("span", { className: "nv-tray__meta", children: f.status === "error" ? f.error ?? "Upload failed" : f.status === "uploading" ? `Uploading ${Math.round((f.progress ?? 0) * 100)}%` : [ext, f.size !== undefined ? formatBytes(f.size) : ""].filter(Boolean).join(", ") })] })] })), f.status === "uploading" && (_jsx("span", { className: "nv-tray__bar", role: "progressbar", "aria-label": `Uploading ${f.name}`, "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": Math.round((f.progress ?? 0) * 100), children: _jsx("span", { style: { width: `${Math.round((f.progress ?? 0) * 100)}%` } }) })), onRemove && (_jsx("button", { type: "button", className: "nv-tray__remove", "aria-label": `Remove ${f.name}`, onClick: () => onRemove(f.id), children: _jsx(Icon, { name: "close" }) }))] }, f.id));
         }) }));
 }

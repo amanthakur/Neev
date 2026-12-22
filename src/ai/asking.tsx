@@ -297,8 +297,9 @@ export type AttachmentTrayProps = {
   className?: string;
 };
 
-const kindIcon = (type = "", name = ""): IconName => {
+export const kindIcon = (type = "", name = ""): IconName => {
   if (type.startsWith("image/")) return "image";
+  if (type.startsWith("audio/")) return "mic";
   if (/\.(csv|xlsx?)$/i.test(name) || type.includes("sheet") || type.includes("csv")) return "table";
   if (/\.(js|ts|tsx|py|json|html|css)$/i.test(name)) return "code";
   return "doc";
@@ -311,7 +312,7 @@ export function AttachmentTray({ items, onRemove, label = "Attached files", clas
   return (
     <ul className={cx("nv-tray", className)} aria-label={label}>
       {items.map((f) => {
-        const ext = f.name.includes(".") ? f.name.split(".").pop()!.toUpperCase() : "FILE";
+        const ext = f.name.includes(".") ? f.name.split(".").pop()!.toUpperCase() : f.type?.startsWith("audio/") ? "Recording" : "FILE";
         return (
           <li key={f.id} className="nv-tray__item" data-status={f.status ?? "done"} data-image={f.previewUrl ? "" : undefined}>
             {f.previewUrl ? (

@@ -1,0 +1,640 @@
+/* The composer that changes shape, and its parts. One box: the states share its corners, its shadow
+   and the place of the round button, so it reads as the same thing throughout. */
+.nv-ask {
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+  font-family: var(--nv-font-sans);
+  container-type: inline-size;
+}
+.nv-ask__box {
+  display: grid;
+  min-height: 8.25rem;
+  box-sizing: border-box;
+  align-items: center;
+  grid-template:
+    "field field field" 1fr
+    "first middle end" auto / auto minmax(0, 1fr) auto;
+  column-gap: 0.25rem;
+  row-gap: 0.75rem;
+  padding: 0.625rem;
+  border-radius: 1.625rem;
+  background: var(--nv-surface);
+  box-shadow: var(--nv-ask-shadow);
+  transition: box-shadow var(--nv-dur) var(--nv-ease);
+}
+.nv-ask,
+.nv-ask__box {
+  --nv-ask-shadow: 0 0 0 1px var(--nv-line-strong), 0 1px 2px rgb(18 18 20 / 0.04), 0 14px 34px -16px rgb(18 18 20 / 0.18);
+}
+.nv-ask__box:focus-within {
+  --nv-ask-shadow: 0 0 0 1px var(--nv-control-line), 0 1px 2px rgb(18 18 20 / 0.04), 0 16px 40px -16px rgb(18 18 20 / 0.26);
+}
+.nv-ask:not([data-wide]) .nv-ask__box {
+  min-height: 0;
+  grid-template: "first field end" auto / auto minmax(0, 1fr) auto;
+}
+.nv-ask__field {
+  display: flex;
+  min-width: 0;
+  align-self: start;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.5rem;
+  grid-area: field;
+  padding: 0.375rem 0.5rem 0;
+}
+.nv-ask:not([data-wide]) .nv-ask__field {
+  align-self: center;
+  padding: 0 0.25rem;
+}
+.nv-ask__field > .nv-tray {
+  flex-basis: 100%;
+}
+.nv-ask__field > textarea {
+  display: block;
+  min-width: min(12rem, 100%);
+  min-height: 1.75rem;
+  max-height: 12rem;
+  box-sizing: border-box;
+  flex: 1 1 12rem;
+  padding: 0.125rem 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--nv-ink);
+  font: 400 1rem/1.5 var(--nv-font-sans);
+  field-sizing: content;
+  resize: none;
+}
+/* Long text gets a line of its own under the mentions. */
+.nv-ask__field[data-long] > textarea {
+  flex-basis: 100%;
+}
+.nv-ask__field > textarea::placeholder {
+  color: var(--nv-ink-3);
+  opacity: 1;
+}
+.nv-ask:not([data-wide]) textarea {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.nv-ask__first {
+  grid-area: first;
+}
+.nv-ask__middle {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.25rem;
+  grid-area: middle;
+}
+.nv-ask__end {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  grid-area: end;
+}
+.nv-ask__icon,
+.nv-ask__send {
+  display: grid;
+  width: 2.375rem;
+  height: 2.375rem;
+  flex: none;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--nv-ink-2);
+  cursor: pointer;
+}
+.nv-ask__icon .nv-icon {
+  width: 1.1875rem;
+  height: 1.1875rem;
+}
+.nv-ask__icon:hover:not(:disabled) {
+  background: var(--nv-hover);
+  color: var(--nv-ink);
+}
+.nv-ask__icon:disabled {
+  color: var(--nv-ink-disabled, var(--nv-ink-3));
+  cursor: default;
+}
+.nv-ask__icon--line {
+  box-shadow: inset 0 0 0 1px var(--nv-line-strong);
+}
+.nv-ask__tool[aria-pressed="true"] {
+  background: var(--nv-accent-soft);
+  color: var(--nv-accent);
+}
+.nv-ask__send {
+  background: var(--nv-fill);
+  color: var(--nv-fill-ink);
+}
+.nv-ask__send .nv-icon {
+  width: 1.1875rem;
+  height: 1.1875rem;
+  stroke-width: 2;
+}
+.nv-ask__send:hover:not(:disabled) {
+  background: var(--nv-fill-hover);
+}
+.nv-ask__send:disabled {
+  background: var(--nv-surface-2);
+  color: var(--nv-ink-3);
+  cursor: default;
+}
+.nv-ask :is(button, summary):focus-visible,
+.nv-drop :is(button):focus-visible,
+.nv-recbar button:focus-visible,
+.nv-ideas button:focus-visible {
+  outline: var(--nv-border-thick) solid var(--nv-accent);
+  outline-offset: 2px;
+}
+/* The model is a pill, so it reads as a choice and not a setting. */
+.nv-ask .nv-ask__model .nv-button {
+  --nv-c-gap: 0.375rem;
+
+  height: 2.375rem;
+  min-height: 0;
+  padding: 0 0.875rem;
+  border-radius: var(--nv-radius-pill);
+  border: 1px solid var(--nv-line-strong);
+  color: var(--nv-ink);
+  font-size: var(--nv-text-md);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.nv-popup.nv-ask__menu {
+  width: min(19rem, calc(100vw - 2rem));
+  padding: var(--nv-space-xs);
+}
+/* All the tools are in the menu, so it only shows when some aren't in the bar. */
+.nv-ask__icon[data-few] {
+  display: none;
+}
+@container (max-width: 25rem) {
+  .nv-ask__middle > .nv-tooltip-anchor,
+  .nv-ask__middle > :has(> .nv-ask__tool) {
+    display: none;
+  }
+  .nv-ask__icon[data-few] {
+    display: grid;
+  }
+}
+
+/* ---------- Mention ---------- */
+.nv-mention {
+  display: inline-flex;
+  max-width: 100%;
+  min-height: 1.875rem;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0 0.625rem;
+  border-radius: 0.625rem;
+  background: var(--nv-surface-2);
+  color: var(--nv-ink);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+.nv-mention:has(.nv-mention__remove) {
+  padding-right: 0.25rem;
+}
+.nv-mention > .nv-icon {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  color: var(--nv-accent);
+}
+.nv-mention__label {
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nv-mention__meta {
+  flex: none;
+  color: var(--nv-ink-3);
+}
+.nv-mention__remove {
+  display: grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0.4375rem;
+  background: none;
+  color: var(--nv-ink-3);
+  cursor: pointer;
+}
+.nv-mention__remove:hover {
+  background: var(--nv-hover);
+  color: var(--nv-ink);
+}
+.nv-mention__remove .nv-icon {
+  width: 0.8125rem;
+  height: 0.8125rem;
+}
+.nv-mentions {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.5rem);
+  left: 0;
+  z-index: 5;
+  max-width: 26rem;
+  max-height: 24rem;
+  box-sizing: border-box;
+  overflow: auto;
+  margin: 0;
+  padding: 0.375rem;
+  border: 1px solid var(--nv-line);
+  border-radius: 1.125rem;
+  background: var(--nv-surface);
+  box-shadow: var(--nv-shadow-overlay);
+  transform-origin: 1.5rem bottom;
+}
+.nv-ask:has(.nv-composer__disclaimer) .nv-mentions[data-side="bottom"],
+.nv-mentions[data-side="bottom"] {
+  top: calc(100% + 0.5rem);
+  bottom: auto;
+  transform-origin: 1.5rem top;
+}
+.nv-mentions--none {
+  padding: 0.875rem 1rem;
+  color: var(--nv-ink-2);
+  font-size: var(--nv-text-md);
+}
+.nv-mentions__group {
+  margin: 0;
+  padding: 0.625rem 0.625rem 0.25rem;
+  color: var(--nv-ink-3);
+  font-size: var(--nv-text-sm);
+}
+.nv-mentions__item {
+  display: flex;
+  min-height: 2.5rem;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0 0.625rem;
+  border-radius: 0.75rem;
+  color: var(--nv-ink);
+  cursor: pointer;
+}
+.nv-mentions__item > .nv-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+  color: var(--nv-ink-3);
+}
+.nv-mentions__item > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nv-mentions__item > small {
+  flex: none;
+  margin-left: auto;
+  color: var(--nv-ink-3);
+  font-size: var(--nv-text-sm);
+}
+.nv-mentions__item:hover {
+  background: var(--nv-hover);
+}
+.nv-mentions__item[aria-selected="true"] {
+  background: var(--nv-surface-2);
+}
+.nv-mentions__item[aria-selected="true"] > .nv-icon {
+  color: var(--nv-accent);
+}
+
+/* ---------- Ideas ---------- */
+.nv-ideas {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 0.25rem;
+}
+.nv-ideas > ul {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  gap: 0.375rem;
+  overflow: auto hidden;
+  margin: 0;
+  /* Room for the focus ring, which the scroller would cut. */
+  padding: 0.25rem;
+  list-style: none;
+  mask: linear-gradient(to right, transparent, #000 var(--nv-fade-l, 0rem), #000 calc(100% - var(--nv-fade-r, 0rem)), transparent);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.nv-ideas:not([data-start]) {
+  --nv-fade-l: 2.5rem;
+}
+.nv-ideas:not([data-end]) {
+  --nv-fade-r: 2.5rem;
+}
+.nv-ideas li {
+  flex: none;
+  scroll-snap-align: start;
+  scroll-margin: 0.25rem;
+}
+.nv-ideas__idea,
+.nv-drop__way,
+.nv-recbar__cancel,
+.nv-ideas__go {
+  display: inline-flex;
+  height: 2.375rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.875rem;
+  border: 0;
+  border-radius: var(--nv-radius-pill);
+  background: var(--nv-surface);
+  box-shadow: inset 0 0 0 1px var(--nv-line-strong);
+  color: var(--nv-ink);
+  font: 500 var(--nv-text-md)/1 var(--nv-font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.nv-ideas__idea .nv-icon {
+  width: 1.0625rem;
+  height: 1.0625rem;
+  color: var(--nv-accent);
+}
+:is(.nv-ideas__idea, .nv-drop__way, .nv-ideas__go):hover {
+  background: var(--nv-surface-2);
+}
+.nv-ideas__go {
+  width: 2.375rem;
+  flex: none;
+  justify-content: center;
+  padding: 0;
+}
+.nv-ideas__go .nv-icon {
+  width: 1.0625rem;
+  height: 1.0625rem;
+}
+
+/* ---------- Drop area ---------- */
+.nv-drop {
+  display: flex;
+  min-height: 7rem;
+  box-sizing: border-box;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding: 1rem 0.875rem 1rem 1.25rem;
+  border: 1.5px dashed color-mix(in oklab, var(--nv-accent) 55%, transparent);
+  border-radius: 1.125rem;
+  background: var(--nv-accent-soft);
+  color: var(--nv-ink);
+  font-family: var(--nv-font-sans);
+  transition: border-color var(--nv-dur) var(--nv-ease);
+}
+.nv-ask__box > :is(.nv-drop, .nv-recbar) {
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+}
+.nv-drop[data-over] {
+  border-color: var(--nv-accent);
+  border-style: solid;
+}
+.nv-drop__arch {
+  width: 2.75rem;
+  flex: none;
+  overflow: visible;
+  fill: none;
+  stroke: var(--nv-accent);
+  stroke-linecap: round;
+  stroke-width: 2.25;
+}
+/* The inner arch is the door. It opens under what is being held. */
+.nv-drop__arch path {
+  transform-origin: 50% 100%;
+  transform-box: view-box;
+  transition: scale var(--nv-dur-spring) var(--nv-spring), stroke-width var(--nv-dur) var(--nv-ease);
+}
+.nv-drop[data-over] .nv-drop__arch path:first-child {
+  scale: 1.12;
+}
+.nv-drop[data-over] .nv-drop__arch path:last-child {
+  scale: 1.42 1.24;
+}
+.nv-drop__text {
+  display: grid;
+  min-width: 9rem;
+  flex: 1;
+  gap: 0.125rem;
+  margin: 0;
+}
+.nv-drop__text strong {
+  color: var(--nv-ink);
+  font-size: 1rem;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+}
+.nv-drop__text span {
+  color: var(--nv-ink-2);
+  font-size: var(--nv-text-sm);
+  line-height: 1.4;
+}
+.nv-drop__ways {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+.nv-drop__way {
+  box-shadow: 0 0 0 1px var(--nv-line);
+}
+/* Only things people hold have a camera pointing at the world. */
+.nv-drop__way--touch {
+  display: none;
+}
+@media (pointer: coarse) {
+  .nv-drop__way--touch {
+    display: inline-flex;
+  }
+}
+.nv-drop__link {
+  display: flex;
+  min-width: 12rem;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+.nv-drop__link .nv-field {
+  min-width: 9rem;
+  flex: 1;
+  border-radius: var(--nv-radius-pill);
+}
+.nv-drop__link p {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--nv-danger);
+  font-size: var(--nv-text-sm);
+}
+
+.nv-drop__close {
+  margin-left: auto;
+}
+@container (max-width: 34rem) {
+  .nv-drop {
+    position: relative;
+  }
+  .nv-drop:has(.nv-drop__close) .nv-drop__text {
+    padding-right: 2.5rem;
+  }
+  .nv-drop__close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+  }
+}
+
+/* ---------- Recording bar ---------- */
+.nv-recbar {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-width: 0;
+  font-family: var(--nv-font-sans);
+}
+.nv-ask[data-mode="record"] .nv-ask__box {
+  min-height: 5rem;
+}
+.nv-recbar > p {
+  flex: 1;
+  margin: 0;
+  color: var(--nv-ink-2);
+  font-size: var(--nv-text-md);
+  text-align: center;
+}
+.nv-recbar[data-state="error"] > p {
+  padding-left: 0.5rem;
+  color: var(--nv-ink);
+  text-align: start;
+}
+.nv-recbar__cancel {
+  flex: none;
+  background: var(--nv-surface-2);
+  box-shadow: none;
+}
+.nv-recbar__cancel:hover {
+  background: var(--nv-hover);
+}
+.nv-recbar__live {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0 0.75rem;
+}
+.nv-recbar__live .nv-wave {
+  max-width: 20rem;
+  height: 2rem;
+  color: var(--nv-ink);
+}
+.nv-recbar .nv-wave__bar {
+  background: currentColor;
+}
+.nv-recbar[data-state="paused"] .nv-wave {
+  opacity: 0.45;
+}
+.nv-recbar__live time {
+  min-width: 2.75rem;
+  color: var(--nv-ink);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+}
+.nv-recbar__dot {
+  width: 0.5625rem;
+  height: 0.5625rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--nv-danger);
+}
+.nv-recbar[data-state="recording"] .nv-recbar__dot {
+  animation: nv-rec-blink 1.6s ease-in-out infinite;
+}
+.nv-recbar[data-state="paused"] .nv-recbar__dot {
+  background: var(--nv-ink-3);
+}
+@keyframes nv-rec-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+@media (pointer: coarse) {
+  .nv-ask__icon,
+  .nv-ask__send,
+  .nv-ideas__go {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  /* Fingers swipe; the arrows would only take the room. */
+  .nv-ideas__go {
+    display: none;
+  }
+  .nv-ask .nv-ask__model .nv-button,
+  .nv-ideas__idea,
+  .nv-drop__way,
+  .nv-recbar__cancel {
+    height: 2.75rem;
+  }
+  .nv-mention {
+    min-height: 2.25rem;
+  }
+  .nv-mention__remove {
+    width: 2rem;
+    height: 2rem;
+  }
+  .nv-mentions__item {
+    min-height: 2.75rem;
+  }
+}
+
+/* ---------- What a press brings in ---------- */
+.nv-ask__swap {
+  animation: nv-act-pop 420ms var(--nv-spring);
+}
+.nv-mention[data-enter] {
+  animation: nv-ask-pop var(--nv-dur-spring) var(--nv-spring);
+}
+:is(.nv-drop, .nv-recbar)[data-enter] {
+  animation: nv-ask-in 320ms var(--nv-ease-arrive);
+}
+.nv-mentions[data-enter] {
+  animation: nv-popup-spring var(--nv-dur-spring) var(--nv-spring);
+}
+.nv-ideas[data-enter] li {
+  animation: nv-ask-idea 420ms var(--nv-spring-soft) backwards;
+}
+@keyframes nv-ask-pop {
+  from {
+    opacity: 0;
+    scale: 0.8;
+  }
+}
+@keyframes nv-ask-in {
+  from {
+    opacity: 0;
+    scale: 0.985;
+  }
+}
+@keyframes nv-ask-idea {
+  from {
+    opacity: 0;
+    translate: 12px 0;
+  }
+}

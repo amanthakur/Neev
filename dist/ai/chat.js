@@ -9,7 +9,7 @@ import { Tooltip } from "../components/tooltip.js";
 import { Markdown } from "./markdown.js";
 import { AgentSteps, AiStatus, Reasoning } from "./parts.js";
 import { SourceList } from "./sources.js";
-import { AttachmentTray } from "./asking.js";
+import { AttachmentTray, kindIcon } from "./asking.js";
 import { AgentProgress, AgentTaskList, ThinkingTrace, ToolCall } from "./agent.js";
 import { WebSearch } from "./asking.js";
 import { PlacesCard, StockCard, WeatherCard } from "./cards.js";
@@ -74,7 +74,7 @@ export function Message({ message, assistantName = "Assistant", avatar, activity
                     e.preventDefault();
                     setEditing(false);
                     onEdit?.(draft);
-                }, children: [_jsx("label", { htmlFor: editId, className: "nv-sr-only", children: "Edit your message" }), _jsx("textarea", { id: editId, className: "nv-field nv-textarea", value: draft, onChange: (e) => setDraft(e.target.value), autoFocus: true }), _jsxs("div", { className: "nv-msg__edit-actions", children: [_jsx(Button, { size: "sm", variant: "ghost", onClick: () => setEditing(false), children: "Cancel" }), _jsx(Button, { size: "sm", variant: "primary", type: "submit", disabled: !draft.trim(), children: "Send" })] })] })) : (_jsxs(_Fragment, { children: [message.attachments && message.attachments.length > 0 && (_jsx("ul", { className: "nv-msg__files", "aria-label": "Attached files", children: message.attachments.map((a) => (_jsxs("li", { children: [_jsx(Icon, { name: "doc" }), a.name] }, a.id))) })), message.content && _jsx("div", { className: "nv-msg__bubble", children: message.content }), onEdit && (_jsx("div", { className: "nv-msg-actions nv-msg-actions--user", children: _jsx(Tooltip, { content: "Edit", children: _jsx("button", { type: "button", "aria-label": "Edit message", onClick: () => {
+                }, children: [_jsx("label", { htmlFor: editId, className: "nv-sr-only", children: "Edit your message" }), _jsx("textarea", { id: editId, className: "nv-field nv-textarea", value: draft, onChange: (e) => setDraft(e.target.value), autoFocus: true }), _jsxs("div", { className: "nv-msg__edit-actions", children: [_jsx(Button, { size: "sm", variant: "ghost", onClick: () => setEditing(false), children: "Cancel" }), _jsx(Button, { size: "sm", variant: "primary", type: "submit", disabled: !draft.trim(), children: "Send" })] })] })) : (_jsxs(_Fragment, { children: [message.attachments && message.attachments.length > 0 && (_jsx("ul", { className: "nv-msg__files", "aria-label": "Attached files", children: message.attachments.map((a) => (_jsxs("li", { children: [_jsx(Icon, { name: a.icon ?? kindIcon(a.type, a.name) }), a.name] }, a.id))) })), message.content && _jsx("div", { className: "nv-msg__bubble", children: message.content }), onEdit && (_jsx("div", { className: "nv-msg-actions nv-msg-actions--user", children: _jsx(Tooltip, { content: "Edit", children: _jsx("button", { type: "button", "aria-label": "Edit message", onClick: () => {
                                     setDraft(message.content);
                                     setEditing(true);
                                 }, children: _jsx(Icon, { name: "pen" }) }) }) }))] })) }));
@@ -97,6 +97,17 @@ export function ChatThread({ messages, activity, assistantName = "Assistant", av
         if (el && pinned)
             el.scrollTop = el.scrollHeight;
     });
+    // The composer below can grow, which makes this shorter. The last line stays in view.
+    useEffect(() => {
+        const el = scroller.current;
+        if (!el || !pinned)
+            return;
+        const ro = new ResizeObserver(() => {
+            el.scrollTop = el.scrollHeight;
+        });
+        ro.observe(el);
+        return () => ro.disconnect();
+    }, [pinned]);
     useEffect(() => {
         if (last?.role !== "assistant")
             return;

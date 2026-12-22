@@ -5,6 +5,16 @@ follow [Semantic Versioning](https://semver.org/). Pin a release with `npm insta
 
 ## Unreleased
 
+### Added: a composer that changes shape, and an assistant's home
+
+- **`AskComposer`** is one box with four shapes. Type @ to add a call, order or file; drop files or paste a link; record a
+  note; and pick from ideas for what to ask next. What people were writing is kept throughout. `compact` rests as one line.
+- Its parts work alone: `MentionTag`, `MentionList`, `IdeaStrip`, `DropArea` and `RecordingBar`.
+- **Home page cards:** `CardBoard` (drag cards into your own order, also from the keyboard), `RecentFiles`, `CallCard`,
+  `SuggestedTask` and `TaskPanel`.
+- **Examples:** Assistant home is rebuilt, AI composer is new, and Chat starter uses the new composer.
+- `Attachment` takes an `icon`. `ChatThread` keeps the last line in view when the composer under it grows.
+
 ### Added: motion in every control
 
 - **Press:** everything you can press sinks fast and springs back, even on a quick tap. Small things sink more than big ones.

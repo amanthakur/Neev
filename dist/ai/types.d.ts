@@ -1,3 +1,4 @@
+import type { IconName } from "../lib/icons.tsx";
 /** Where an answer came from. Shown as a numbered citation and in the source list. */
 export type Source = {
     id: string;
@@ -34,7 +35,8 @@ export type Attachment = {
     name: string;
     size?: number;
     type?: string;
-    file?: File;
+    file?: File; /** Instead of one chosen from the type. */
+    icon?: IconName;
 };
 export type ChatMessage = {
     id: string;

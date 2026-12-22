@@ -19,7 +19,7 @@ import { Tooltip } from "../components/tooltip.tsx";
 import { Markdown } from "./markdown.tsx";
 import { AgentSteps, AiStatus, Reasoning } from "./parts.tsx";
 import { SourceList } from "./sources.tsx";
-import { AttachmentTray } from "./asking.tsx";
+import { AttachmentTray, kindIcon } from "./asking.tsx";
 import type { Attachment, ChatMessage, MessagePart } from "./types.ts";
 import { AgentProgress, AgentTaskList, ThinkingTrace, ToolCall } from "./agent.tsx";
 import { WebSearch } from "./asking.tsx";
@@ -192,7 +192,7 @@ export function Message({ message, assistantName = "Assistant", avatar, activity
               <ul className="nv-msg__files" aria-label="Attached files">
                 {message.attachments.map((a) => (
                   <li key={a.id}>
-                    <Icon name="doc" />
+                    <Icon name={a.icon ?? kindIcon(a.type, a.name)} />
                     {a.name}
                   </li>
                 ))}
@@ -293,6 +293,16 @@ export function ChatThread({ messages, activity, assistantName = "Assistant", av
     const el = scroller.current;
     if (el && pinned) el.scrollTop = el.scrollHeight;
   });
+  // The composer below can grow, which makes this shorter. The last line stays in view.
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el || !pinned) return;
+    const ro = new ResizeObserver(() => {
+      el.scrollTop = el.scrollHeight;
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [pinned]);
 
   useEffect(() => {
     if (last?.role !== "assistant") return;

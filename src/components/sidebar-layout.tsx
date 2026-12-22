@@ -58,8 +58,8 @@ export function Sidebar({ label = "Main", className, children }: { label?: strin
         onClose={() => setDrawer(false)}
         onClick={(e) => {
           if (e.target === e.currentTarget) setDrawer(false);
-          // Choosing a link closes the drawer.
-          if ((e.target as HTMLElement).closest("a")) setDrawer(false);
+          // Choosing a page closes the drawer.
+          if ((e.target as HTMLElement).closest("a, .nv-sidebar__item")) setDrawer(false);
         }}
       >
         {drawer && (

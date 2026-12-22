@@ -1,43 +1,137 @@
-/* The assistant's home, built only from Neev tokens. */
-.shell__main:has(.ah) {
-  max-width: calc(43rem + 6.5rem);
-  min-height: calc(100dvh - 4rem);
+/* Layout for the assistant home example, built only from Neev tokens. */
+.ah__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  border-radius: var(--nv-radius-md);
+  color: var(--nv-ink);
+  text-decoration: none;
+}
+.ah__brand strong {
+  font: 550 1rem/1 var(--nv-font-sans);
+  letter-spacing: -0.02em;
+}
+.ah button.nv-sidebar__item {
+  width: 100%;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.ah button.nv-sidebar__item:hover {
+  background: var(--nv-hover);
+}
+.ah button.nv-sidebar__item[aria-current="page"] {
+  background: var(--nv-selected, var(--nv-surface-2));
+}
+.ah__limit {
+  padding: 0.875rem;
+  border-radius: 0.875rem;
+  background: var(--nv-surface);
+  box-shadow: 0 0 0 1px var(--nv-line);
+}
+.ah__limit a {
+  color: var(--nv-ink);
+}
+.ah__theme {
+  padding: 0.5rem 0 0;
+}
+.ah__inset {
+  display: grid;
+  height: 100dvh;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.ah__main {
+  overflow: auto;
+  scrollbar-gutter: stable both-edges;
+}
+.ah__page,
+.ah__ask > * {
+  width: 100%;
+  max-width: 50rem;
+  box-sizing: border-box;
+  margin-inline: auto;
+}
+.ah__page {
+  padding: clamp(1rem, 7vh, 4rem) 1.25rem 5rem;
+}
+.ah__ask > * {
+  max-width: 47.5rem;
+}
+.ah__past {
+  margin-top: 1rem;
+}
+/* The chat scrolls by itself, so it can follow an answer as it is written. */
+.ah__main[data-view="chat"] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.ah__page--chat {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  padding-top: 0;
   padding-bottom: 0;
 }
-.ah {
-  display: grid;
-  align-content: start;
-  gap: var(--nv-space-5xl);
-  padding-top: clamp(1rem, 5vh, 3rem);
+.ah__page--chat > .ah__hello {
+  margin: auto 0 1rem;
 }
-.ah[data-talking] {
-  grid-template-rows: minmax(0, 1fr) auto;
-  gap: 0;
-  height: calc(100dvh - 6rem);
-  padding-top: 0;
+.ah__thread {
+  min-height: 0;
+  flex: 1;
 }
-.ah__now {
-  display: grid;
-  gap: var(--nv-space-2xl);
-}
-.ah__now h2 {
-  margin: 0;
+.ah__hello,
+.ah__title {
+  margin: 0 0 2rem;
   color: var(--nv-ink);
-  font: 550 clamp(1.875rem, 4.5vw, 2.5rem) / 1.12 var(--nv-font-display);
-  letter-spacing: -0.032em;
+  font: 550 clamp(1.75rem, 4.4vw, 2.375rem) / 1.18 var(--nv-font-sans);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
-.ah__night {
+.ah__hello span {
+  display: block;
+  color: var(--nv-ink-3);
+}
+.ah__calls {
   display: grid;
-  gap: var(--nv-space-l);
+  gap: 0.875rem;
 }
-.ah__night h3 {
-  margin: 0;
-  color: var(--nv-ink);
-  font: var(--nv-font-heading-sm);
+.ah__bar {
+  display: none;
+  padding: 0.75rem 1rem 0;
 }
+/* The page fades out under the composer, so the text never runs into it. */
 .ah__ask {
-  position: sticky;
-  bottom: 0;
-  padding: var(--nv-space-s) 0 var(--nv-space-m);
-  background: var(--nv-bg);
+  position: relative;
+  padding: 0 1.25rem 0.875rem;
+}
+.ah__ask::before {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 100%;
+  left: 0;
+  height: 3.5rem;
+  background: linear-gradient(transparent, var(--nv-bg));
+  content: "";
+  pointer-events: none;
+}
+.ah__back:focus-visible {
+  position: static !important;
+}
+@media (max-width: 1023px) {
+  .ah__bar {
+    display: block;
+  }
+  .ah__page {
+    padding-top: 1rem;
+  }
+}
+@media (max-width: 640px) {
+  .ah__page,
+  .ah__ask {
+    padding-inline: 1rem;
+  }
 }

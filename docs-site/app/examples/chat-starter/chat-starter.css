@@ -47,10 +47,3 @@
   margin: 0 auto;
   padding: var(--nv-space-s) var(--nv-space-m) var(--nv-space-m);
 }
-.starter__foot kbd {
-  padding: 0 0.25rem;
-  border: 1px solid var(--nv-line-strong);
-  border-radius: var(--nv-radius-xs);
-  font: inherit;
-  font-size: var(--nv-text-xs);
-}

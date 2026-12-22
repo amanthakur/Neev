@@ -72,6 +72,7 @@ export type AttachmentTrayProps = {
     label?: string;
     className?: string;
 };
+export declare const kindIcon: (type?: string, name?: string) => IconName;
 /** Files waiting to go with a message: pictures as thumbnails, other files as cards with their
  *  type and size, each with upload progress and a remove button. */
 export declare function AttachmentTray({ items, onRemove, label, className }: AttachmentTrayProps): import("react").JSX.Element | null;

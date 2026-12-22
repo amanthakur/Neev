@@ -34,8 +34,8 @@ export function Sidebar({ label = "Main", className, children }) {
     return (_jsxs(_Fragment, { children: [_jsx("aside", { className: cx("nv-sidebar", className), "aria-label": label, children: _jsx("div", { className: "nv-sidebar__inner", children: children }) }), _jsx("dialog", { ref: ref, className: cx("nv-sidebar-drawer", className), "aria-label": `${label} menu`, onClose: () => setDrawer(false), onClick: (e) => {
                     if (e.target === e.currentTarget)
                         setDrawer(false);
-                    // Choosing a link closes the drawer.
-                    if (e.target.closest("a"))
+                    // Choosing a page closes the drawer.
+                    if (e.target.closest("a, .nv-sidebar__item"))
                         setDrawer(false);
                 }, children: drawer && (_jsxs("div", { className: "nv-sidebar__inner", children: [_jsx("button", { type: "button", className: "nv-sidebar-drawer__close", "aria-label": "Close menu", onClick: () => setDrawer(false), children: _jsx(Icon, { name: "close" }) }), children] })) })] }));
 }

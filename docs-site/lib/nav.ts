@@ -44,6 +44,7 @@ export const nav = [
       { href: "/examples/projects/", label: "Project board" },
       { href: "/examples/ai-workspace/", label: "AI workspace" },
       { href: "/examples/assistant-home/", label: "Assistant home" },
+      { href: "/examples/ai-composer/", label: "AI composer" },
       { href: "/examples/agent-runs/", label: "Agent runs" },
       { href: "/examples/ai-chat/", label: "AI chat" },
       { href: "/examples/chat-starter/", label: "Chat starter" },

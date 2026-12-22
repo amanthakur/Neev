@@ -2,13 +2,23 @@
 
 // The smallest complete AI chat: one file to copy and point at your own model.
 // Replace `respond` with a call to your API; everything else stays.
-import { useState } from "react";
-import { AiMark, ChatComposer, ChatThread, ComposerPanel, ComposerTool, ModelPicker, PromptSuggestions, ThemeToggle, createMockResponder, useChat, type Responder } from "neev";
+import { AiMark, AskComposer, ChatThread, PromptSuggestions, ThemeToggle, createMockResponder, useChat, type Mention, type Responder } from "neev";
 import "./chat-starter.css";
 
 const MODELS = [
   { id: "fast", label: "Neev Fast", description: "Quick answers for everyday questions" },
   { id: "deep", label: "Neev Deep", description: "Thinks first. Better for numbers and plans", badge: "Slower" },
+];
+
+const TOOLS = [
+  { id: "web", label: "Search the web", icon: "globe" as const },
+  { id: "think", label: "Think longer", icon: "clock" as const },
+];
+// What “@” offers. Load these from your own data.
+const MENTIONS: Mention[] = [
+  { id: "quilt", label: "Kantha quilt", meta: "Product", icon: "tag" },
+  { id: "o-2291", label: "Order 2291", meta: "Kabir Mehta", icon: "box" },
+  { id: "week", label: "This week’s orders", meta: "38 orders", icon: "table" },
 ];
 
 const mock = createMockResponder(
@@ -19,9 +29,6 @@ const mock = createMockResponder(
 );
 
 export function ChatStarter() {
-  const [model, setModel] = useState("fast");
-  const [web, setWeb] = useState(false);
-  const [showTip, setShowTip] = useState(true);
   // Your responder gets the history and the options you pass, and streams text back.
   const respond: Responder = (messages, options) => mock(messages, options);
   const chat = useChat({ respond });
@@ -32,7 +39,6 @@ export function ChatStarter() {
       <header className="starter__bar">
         <AiMark size="sm" />
         <strong>Neev</strong>
-        <ModelPicker models={MODELS} value={model} onChange={setModel} />
         <span className="starter__spacer" />
         <ThemeToggle />
       </header>
@@ -55,18 +61,17 @@ export function ChatStarter() {
         )}
       </main>
       <footer className="starter__foot">
-        {showTip && (
-          <ComposerPanel title="Tip" icon="info" onClose={() => setShowTip(false)}>
-            Drop a file onto the box, or use the paperclip, to ask about it. <kbd>Shift</kbd> + <kbd>Enter</kbd> starts a new line.
-          </ComposerPanel>
-        )}
-        <ChatComposer
-          onSend={chat.send}
+        <AskComposer
+          // `extras` also has the model, the tools that are on, and any files or recordings.
+          onSend={(text, extras) => chat.send(text, [...extras.mentions.map((m) => ({ id: m.id, name: m.label, icon: m.icon })), ...extras.files])}
           busy={chat.status === "streaming"}
           onStop={chat.stop}
+          mentions={MENTIONS}
+          models={MODELS}
+          tools={TOOLS}
           attachments
-          placeholder="Message Neev"
-          tools={<ComposerTool label="Web search" icon="globe" pressed={web} onPressedChange={setWeb} />}
+          voice
+          placeholder="Message Neev. Type @ to add something."
           disclaimer="Neev can make mistakes. Check facts and numbers."
           autoFocus
         />

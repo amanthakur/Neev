@@ -84,3 +84,5 @@ export { formatDuration } from "./ai/duration.ts";
 export { StepMark, WorkIndicator, WorkMark, type WorkIndicatorProps } from "./ai/work.tsx";
 export { WritingInPlace, DocumentCanvas, ChangeReview, RunHistory, NeedsYou, type WritingInPlaceProps, type DocumentCanvasProps, type ChangeReviewProps, type ChangeState, type RunEvent, type NeedsYouItem } from "./ai/workspace.tsx";
 export { diffWords, type DiffPart } from "./ai/diff.ts";
+export { AskComposer, MentionTag, MentionList, IdeaStrip, DropArea, RecordingBar, readLink, type AskComposerProps, type AskExtras, type AskTool, type Mention, type Idea, type DropAreaProps, type RecordingBarProps } from "./ai/ask.tsx";
+export { CardBoard, RecentFiles, CallCard, SuggestedTask, TaskPanel, type CardBoardProps, type BoardCard, type RecentFilesProps, type RecentFile, type CallCardProps, type SuggestedTaskProps, type TaskPanelProps, type PanelTask } from "./ai/home.tsx";
