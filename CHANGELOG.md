@@ -30,6 +30,8 @@ use now.
 
 ### Fixed
 
+- `ChatComposer` no longer takes focus when it first appears, which scrolled long pages down to it. Pass `autoFocus` on
+  pages that are only a chat.
 - `DatePicker` and `DateTimePicker`: the date field is announced as a combobox that opens a calendar, so its
   open and closed state is valid ARIA.
 

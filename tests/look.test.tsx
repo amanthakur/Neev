@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { BlockPrint, Card, EmptyState, StatCard } from "../src";
+import { BlockPrint, Card, ChatComposer, EmptyState, StatCard } from "../src";
 import { axeViolations } from "./a11y";
 import { shared } from "../scripts/tokens.mjs";
 
@@ -49,4 +49,12 @@ it("EmptyState shows the print instead of its icon", () => {
   const { container } = render(<EmptyState print icon="box" title="No products yet" />);
   expect(container.querySelector(".nv-print")).toBeInTheDocument();
   expect(container.querySelector(".nv-empty__icon")).toBeNull();
+});
+
+it("ChatComposer leaves focus alone on first show, and takes it when a new draft arrives", () => {
+  const { rerender } = render(<ChatComposer onSend={() => {}} />);
+  expect(document.body).toHaveFocus();
+  rerender(<ChatComposer onSend={() => {}} draft="How did December go?" draftKey={1} />);
+  expect(screen.getByRole("textbox")).toHaveFocus();
+  expect(screen.getByRole("textbox")).toHaveValue("How did December go?");
 });

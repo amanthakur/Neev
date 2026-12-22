@@ -434,7 +434,12 @@ export function ChatComposer({
     return () => map.forEach((url) => URL.revokeObjectURL(url));
   }, []);
 
+  const lastDraft = useRef(draftKey);
   useEffect(() => {
+    // Only a change counts. Taking focus on first show would scroll a page down to the composer;
+    // a page that is only a chat can ask for that with autoFocus.
+    if (draftKey === lastDraft.current) return;
+    lastDraft.current = draftKey;
     // A new draft from outside, such as a picked suggestion, replaces the text.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (draftKey !== undefined) setText(draft);
