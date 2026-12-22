@@ -5,20 +5,21 @@ import { cx } from "../lib/cx.ts";
 import { useHeightMotion } from "../lib/motion.ts";
 import { Icon, type IconName } from "../lib/icons.tsx";
 import { Button } from "../components/button.tsx";
+import { NeevIconArt } from "../components/brand.tsx";
 import { Tooltip } from "../components/tooltip.tsx";
 import { StepMark, WorkMark } from "./work.tsx";
 import type { AgentStep } from "./types.ts";
 
 /* ---------- Disclosure ---------- */
 
-/** The assistant's mark: a small n that is also a doorway. Pass your own mark as children. Use it
+/** The assistant's mark: Neev's arch on its black tile. Pass your own mark as children. Use it
  *  where people need to know who they are talking to, not beside every sentence. */
 export function AiMark({ size = "md", className, label, children }: { size?: "sm" | "md" | "lg"; className?: string; label?: string; children?: ReactNode }) {
   return (
-    <span className={cx("nv-ai-mark", className)} data-size={size} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
+    <span className={cx("nv-ai-mark", className)} data-size={size} data-neev={children ? undefined : ""} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
       {children ?? (
-        <svg viewBox="0 0 32 32">
-          <path d="M8 24.5V15.5a8 8 0 0 1 16 0v9h-5.2v-9a2.8 2.8 0 0 0-5.6 0v9z" fill="currentColor" />
+        <svg viewBox="0 0 170 170">
+          <NeevIconArt detailed={size === "lg"} />
         </svg>
       )}
     </span>

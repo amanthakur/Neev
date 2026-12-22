@@ -1,11 +1,12 @@
 // The page every sign-in example shares: the form on one side, a real piece of the product on the other.
 import type { CSSProperties, ReactNode } from "react";
-import { ThemeToggle } from "neev";
+import { NeevWordmark, ThemeToggle } from "neev";
 import "./auth.css";
 
 export function AuthFrame({ product, mark, art, artLabel, side = "start", tint, note = true, children }: {
   product: string;
-  mark: ReactNode;
+  /** Beside the product's name. Neev itself shows its wordmark. */
+  mark?: ReactNode;
   /** What the product looks like. Hidden on small screens. */
   art: ReactNode;
   artLabel: string;
@@ -22,8 +23,14 @@ export function AuthFrame({ product, mark, art, artLabel, side = "start", tint, 
       <div className="af__form">
         <header className="af__top">
           <span className="af__brand">
-            {mark}
-            {product}
+            {product === "Neev" ? (
+              <NeevWordmark size={17} />
+            ) : (
+              <>
+                {mark}
+                {product}
+              </>
+            )}
           </span>
           <ThemeToggle />
         </header>

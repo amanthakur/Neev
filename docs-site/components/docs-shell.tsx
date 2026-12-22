@@ -4,6 +4,8 @@ import { Fragment, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  NeevWordmark,
+  NeevIcon,
   Button,
   Sidebar,
   SidebarFooter,
@@ -17,7 +19,6 @@ import {
   ThemeToggle,
   Toaster,
 } from "neev";
-import { NeevMark } from "@/components/neev-mark";
 import { REPO, nav } from "@/lib/nav";
 
 /** The docs site runs on Neev's own sidebar layout. */
@@ -28,9 +29,9 @@ export function DocsShell({ children }: { children: ReactNode }) {
     <SidebarLayout>
       <Sidebar label="Docs">
         <SidebarHeader>
-          <Link href="/" className="brand">
-            <NeevMark className="brand__mark" />
-            <strong className="brand__text nv-sidebar__hide-on-rail">Neev</strong>
+          <Link href="/" className="brand" aria-label="Neev, home">
+            <NeevIcon size={28} />
+            <NeevWordmark size={14} className="nv-sidebar__hide-on-rail" />
           </Link>
           <SidebarTrigger />
         </SidebarHeader>
@@ -53,7 +54,9 @@ export function DocsShell({ children }: { children: ReactNode }) {
       <SidebarInset>
         <header className="docs-bar">
           <SidebarTrigger />
-          <span className="docs-bar__name">Neev</span>
+          <span className="docs-bar__name">
+            <NeevWordmark size={14} />
+          </span>
           <Button href={REPO} variant="ghost" size="sm">
             GitHub
           </Button>

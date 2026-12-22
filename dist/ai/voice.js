@@ -7,6 +7,7 @@ import { cx } from "../lib/cx.js";
 import { Icon } from "../lib/icons.js";
 import { useReducedMotion } from "../lib/hooks.js";
 import { formatClock, getPeaks, readLevel, useRecorder } from "../lib/voice.js";
+import { NeevCharacterArt } from "../components/brand.js";
 import { Button } from "../components/button.js";
 const STATE_TEXT = {
     idle: "Ready",
@@ -16,9 +17,9 @@ const STATE_TEXT = {
     muted: "Muted",
     off: "Not connected",
 };
-/** The agent's presence in a voice conversation: a doorway with arches that light up with the
- *  sound, so the picture is also a level meter. The name is kept from the earlier, round version. */
-export function VoiceOrb({ state, analyser, level, size = "lg", name = "Agent", showLabel = false, className }) {
+/** The agent's presence in a voice conversation: Neev, with arches that light up with the sound. While
+ *  it speaks the door opens like a mouth, so the picture is also a level meter. The name is kept from the earlier, round version. */
+export function VoiceOrb({ state, analyser, level, size = "lg", kind = "round", name = "Agent", showLabel = false, className }) {
     const el = useRef(null);
     const reduced = useReducedMotion();
     // Write the level straight to a CSS variable each frame: no re-renders.
@@ -46,10 +47,10 @@ export function VoiceOrb({ state, analyser, level, size = "lg", name = "Agent", 
         raf = requestAnimationFrame(frame);
         return () => cancelAnimationFrame(raf);
     }, [analyser, level, state, reduced]);
-    return (_jsxs("div", { className: cx("nv-orb", className), "data-state": state, "data-size": size, "data-reduced": reduced || undefined, children: [_jsx("div", { ref: el, className: "nv-orb__body", role: "img", "aria-label": `${name}, ${STATE_TEXT[state].toLowerCase()}`, children: _jsxs("svg", { viewBox: "0 0 360 184", "aria-hidden": "true", children: [[1, 2, 3, 4].map((n) => {
-                            const r = 50 + n * 30;
-                            return _jsx("path", { className: "nv-orb__arch", style: { "--n": n }, d: `M${180 - r} 184V178a${r} ${r} 0 0 1 ${r * 2} 0V184` }, n);
-                        }), _jsx("path", { className: "nv-orb__door", d: "M128 184v-6a52 52 0 0 1 104 0v6z" })] }) }), (showLabel || reduced) && (_jsx("p", { className: "nv-orb__label", "aria-hidden": "true", children: STATE_TEXT[state] }))] }));
+    return (_jsxs("div", { className: cx("nv-orb", className), "data-state": state, "data-size": size, "data-reduced": reduced || undefined, children: [_jsx("div", { ref: el, className: "nv-orb__body", role: "img", "aria-label": `${name}, ${STATE_TEXT[state].toLowerCase()}`, children: _jsxs("svg", { viewBox: "0 0 360 250", "aria-hidden": "true", children: [[1, 2, 3, 4].map((n) => {
+                            const r = 62 + n * 24;
+                            return _jsx("path", { className: "nv-orb__arch", style: { "--n": n }, d: `M${180 - r} 250V178a${r} ${r} 0 0 1 ${r * 2} 0V250` }, n);
+                        }), _jsx("g", { transform: "translate(180 250)", children: _jsx(NeevCharacterArt, { kind: kind, mood: state === "muted" || state === "off" ? "asleep" : "calm" }) })] }) }), (showLabel || reduced) && (_jsx("p", { className: "nv-orb__label", "aria-hidden": "true", children: STATE_TEXT[state] }))] }));
 }
 export function Waveform({ analyser, peaks, progress = 0, duration = 0, onSeek, bars = 48, label = "Recording", className }) {
     const canvas = useRef(null);

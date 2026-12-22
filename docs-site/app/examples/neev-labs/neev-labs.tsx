@@ -2,9 +2,8 @@
 
 // Example sign in for an AI tool for developers. Providers come first, because most developers sign
 // in with one. The right side runs a small agent job, and stops where a person has to decide.
-import { NeevMark } from "@/components/neev-mark";
 import { useState } from "react";
-import { AgentProgress, ApprovalCard, useStepRunner, type ApprovalState } from "neev";
+import { NeevCharacter, NeevIcon, AgentProgress, ApprovalCard, useStepRunner, type ApprovalState } from "neev";
 import { AuthFlow } from "../_auth/flow";
 import { AuthFrame } from "../_auth/frame";
 import "./neev-labs.css";
@@ -39,9 +38,10 @@ function Job() {
 
 export function NeevLabs() {
   return (
-    <AuthFrame product="Neev Labs" mark={<NeevMark />} artLabel="An agent at work" art={<Job />}>
+    <AuthFrame product="Neev Labs" mark={<NeevIcon size={24} />} artLabel="An agent at work" art={<Job />}>
       <AuthFlow
         product="Neev Labs"
+        emblem={<NeevCharacter kind="pointed" look="pointer" size={80} />}
         align="center"
         providers={["Google", "GitHub"]}
         providersFirst

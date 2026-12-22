@@ -5,13 +5,14 @@ import { cx } from "../lib/cx.js";
 import { useHeightMotion } from "../lib/motion.js";
 import { Icon } from "../lib/icons.js";
 import { Button } from "../components/button.js";
+import { NeevIconArt } from "../components/brand.js";
 import { Tooltip } from "../components/tooltip.js";
 import { StepMark, WorkMark } from "./work.js";
 /* ---------- Disclosure ---------- */
-/** The assistant's mark: a small n that is also a doorway. Pass your own mark as children. Use it
+/** The assistant's mark: Neev's arch on its black tile. Pass your own mark as children. Use it
  *  where people need to know who they are talking to, not beside every sentence. */
 export function AiMark({ size = "md", className, label, children }) {
-    return (_jsx("span", { className: cx("nv-ai-mark", className), "data-size": size, role: label ? "img" : undefined, "aria-label": label, "aria-hidden": label ? undefined : true, children: children ?? (_jsx("svg", { viewBox: "0 0 32 32", children: _jsx("path", { d: "M8 24.5V15.5a8 8 0 0 1 16 0v9h-5.2v-9a2.8 2.8 0 0 0-5.6 0v9z", fill: "currentColor" }) })) }));
+    return (_jsx("span", { className: cx("nv-ai-mark", className), "data-size": size, "data-neev": children ? undefined : "", role: label ? "img" : undefined, "aria-label": label, "aria-hidden": label ? undefined : true, children: children ?? (_jsx("svg", { viewBox: "0 0 170 170", children: _jsx(NeevIconArt, { detailed: size === "lg" }) })) }));
 }
 /** Says that something was made with AI, and that it can be wrong. Put it next to AI output. */
 export function AiLabel({ children = "AI", note = "Made with AI. It can make mistakes, so check anything important.", className, }) {

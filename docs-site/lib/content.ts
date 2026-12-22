@@ -594,7 +594,7 @@ export const pages: DocPage[] = [
     group: "Messages",
     description: "What to show when there is nothing yet, or a search finds nothing. Lead with what people can do.",
     imports: ["EmptyState"],
-    props: [{ component: "EmptyState", extends: "<div>", rows: [{ name: "title", type: "ReactNode", description: "Required." }, { name: "description", type: "ReactNode", description: "Why it is empty and what to do next." }, { name: "icon", type: "IconName", description: "In a soft grey circle." }, { name: "print", type: "boolean", default: "false", description: "A strip of the block print instead of the icon, for a whole empty screen." }, { name: "action", type: "ReactNode", description: "Usually one button." }, { name: "headingLevel", type: "2 | 3 | 4", default: "3", description: "Heading level." }] }],
+    props: [{ component: "EmptyState", extends: "<div>", rows: [{ name: "title", type: "ReactNode", description: "Required." }, { name: "description", type: "ReactNode", description: "Why it is empty and what to do next." }, { name: "icon", type: "IconName", description: "In a soft grey circle." }, { name: "art", type: "ReactNode", description: "A drawing instead of the icon, like a NeevCharacter, for a whole empty screen." }, { name: "print", type: "boolean", default: "false", description: "A strip of the block print instead of the icon, for a whole empty screen." }, { name: "action", type: "ReactNode", description: "Usually one button." }, { name: "headingLevel", type: "2 | 3 | 4", default: "3", description: "Heading level." }] }],
   },
   {
     slug: "skeleton",
@@ -803,6 +803,41 @@ export const pages: DocPage[] = [
   },
 
   // ---------- Phase 3: images, labels, loading, status ----------
+  {
+    slug: "neev-logo",
+    title: "Neev logo",
+    group: "Images and icons",
+    description: "The app icon, the mark and the wordmark, drawn as components.",
+    imports: ["NeevIcon", "NeevWordmark", "NeevMark"],
+    props: [
+      { component: "NeevIcon", rows: [{ name: "size", type: "number", default: "28", description: "In pixels. Below 44 the eyes become dots." }, { name: "label", type: "string", description: "Names it for screen readers. Leave it out when “Neev” is written beside it." }, className] },
+      { component: "NeevWordmark", rows: [{ name: "size", type: "number", default: "16", description: "Its height in pixels." }, { name: "label", type: "string", default: '"Neev"', description: "Its name for screen readers." }, className] },
+      { component: "NeevMark", rows: [{ name: "size", type: "number", default: "56", description: "Its height in pixels. Use 40 or more." }, { name: "label", type: "string", description: "Names it for screen readers." }, className] },
+    ],
+    notes: ["This is Neev’s own logo. In your product, use yours: AiMark, AssistantChat and Chatbot all take one.", "Rules, spacing and files to download are on the Brand page."],
+    accessibility: ["The icon and mark are hidden from screen readers unless you give them a label, so a link with the wordmark is read once."],
+  },
+  {
+    slug: "neev-character",
+    title: "Neev character",
+    group: "Images and icons",
+    description: "One of four arches with a face, for empty pages, finished steps, lost pages and agents that talk.",
+    imports: ["NeevCharacter", "NEEV_CHARACTERS"],
+    props: [
+      { component: "NeevCharacter", rows: [
+        { name: "kind", type: '"round" | "pointed" | "cusped" | "stepped"', default: '"round"', description: "Which one." },
+        { name: "mood", type: '"calm" | "happy" | "focused" | "surprised" | "asleep"', default: '"calm"', description: "What the eyes show." },
+        { name: "state", type: '"idle" | "thinking" | "speaking"', default: '"idle"', description: "Thinking looks up and sways. Speaking opens and closes the door." },
+        { name: "look", type: '"ahead" | "left" | "right" | "up" | "down" | "pointer"', default: '"ahead"', description: "Where the eyes point. With pointer they follow the mouse." },
+        { name: "size", type: "number", default: "96", description: "Its height in pixels." },
+        { name: "color", type: "string", description: "A body colour of your own. The door becomes a light tint of it." },
+        { name: "label", type: "string", description: "Names it for screen readers. Leave it out when it is only there for warmth." },
+        className,
+      ] },
+    ],
+    notes: ["One on a page is enough. Don’t use one beside a serious error or a payment."],
+    accessibility: ["Hidden from screen readers unless it has a label. Blinking, swaying and following stop with reduced motion."],
+  },
   {
     slug: "avatar",
     title: "Avatar",
@@ -1885,7 +1920,7 @@ export const pages: DocPage[] = [
     description: "Small parts that say AI is involved and what it is doing: the mark, the label, the status line, reasoning and agent steps.",
     imports: ["AiMark", "AiLabel", "AiStatus", "Reasoning", "AgentSteps"],
     props: [
-      { component: "AiMark", rows: [{ name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "The assistant's mark. Decorative unless you give it a label. Pass your own mark as children." }, { name: "label", type: "string", description: "An accessible name, when the mark stands alone." }] },
+      { component: "AiMark", rows: [{ name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "The assistant's mark: Neev's icon. Decorative unless you give it a label. Pass your own mark as children." }, { name: "label", type: "string", description: "An accessible name, when the mark stands alone." }] },
       { component: "AiLabel", rows: [{ name: "children", type: "ReactNode", default: '"AI"', description: "Put it next to anything AI wrote or changed." }, { name: "note", type: "string", default: '"Made with AI. It can make mistakes…"', description: "Explains it, in a tooltip and to screen readers." }] },
       { component: "AiStatus", rows: [{ name: "children", type: "ReactNode", default: '"Thinking"', description: "Say exactly what is happening: “Reading 3 invoices”, not “Loading”." }] },
       { component: "Reasoning", rows: [{ name: "children", type: "string", description: "The model's reasoning, folded by default." }, { name: "durationMs / streaming", type: "number / boolean", description: "Shows “Thought for 4s”, or “Thinking” while it streams." }] },
@@ -2543,12 +2578,12 @@ export const pages: DocPage[] = [
     slug: "agent-avatar",
     title: "Agent avatar",
     group: "AI",
-    description: "A soft drawn character for each agent, so people can tell a crew apart at a glance. Nine shapes, six faces and six colours.",
+    description: "A soft drawn character for each agent, so people can tell a crew apart at a glance. Thirteen shapes, four of them Neev’s own characters, with six faces and six colours.",
     imports: ["AgentAvatar", "AgentAvatarGroup"],
     props: [
       { component: "AgentAvatar", rows: [
         { name: "name", type: "string", description: "Required. Read out by screen readers." },
-        { name: "shape", type: "pebble | petal | bloom | square | spark | cloud | leaf | gem | moon", default: "pebble", description: "The outline." },
+        { name: "shape", type: "pebble | petal | bloom | square | spark | cloud | leaf | gem | moon | round | pointed | cusped | stepped", default: "pebble", description: "The outline." },
         { name: "expression", type: "calm | happy | curious | focused | sleepy | surprised", default: "calm", description: "The face." },
         { name: "color", type: "indigo | rose | sky | jade | amber | slate", default: "indigo", description: "From the agent colour tokens." },
         { name: "size", type: "xs | sm | md | lg | xl", default: "md", description: "24, 32, 48, 72 or 112px." },
@@ -3265,10 +3300,11 @@ export const pages: DocPage[] = [
     slug: "voice-orb",
     title: "Voice presence",
     group: "AI",
-    description: "The agent's presence in a voice conversation: a doorway whose arches light up with the sound, nearest first, so it is also a level meter. The component is called VoiceOrb.",
+    description: "The agent's presence in a voice conversation: Neev, with arches that light up around it as the sound grows. While it speaks, its door opens like a mouth. The component is called VoiceOrb.",
     imports: ["VoiceOrb"],
     props: [{ component: "VoiceOrb", rows: [
       { name: "state", type: "idle | listening | thinking | speaking | muted | off", description: "Required." },
+      { name: "kind", type: "round | pointed | cusped | stepped", default: "round", description: "Which character it is." },
       { name: "analyser", type: "AnalyserNode | null", description: "The live mic from useMicrophone, so it follows your voice while listening." },
       { name: "level", type: "number", description: "0 to 1, to follow another sound, like the agent's own voice." },
       { name: "size", type: "sm | md | lg | xl", default: "lg", description: "64, 120, 200 or 280px." },
@@ -3276,7 +3312,7 @@ export const pages: DocPage[] = [
       { name: "showLabel", type: "boolean", description: "Show the state in words. Always shown with reduced motion." },
       className] }],
     notes: ["Use one per conversation, as the single moving thing on screen. The arches light up with the sound. Pair it with captions.", "It never stands in for the Microphone on indicator: say that in words too."],
-    accessibility: ["An image named by the agent and its state.", "With reduced motion the arches stand still and the state is always shown in words."],
+    accessibility: ["An image named by the agent and its state.", "With reduced motion Neev and the arches stand still and the state is always shown in words."],
   },
   {
     slug: "voice-recorder",

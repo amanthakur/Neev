@@ -3,6 +3,7 @@
 // Example team page. People and activity are made up.
 import { useState } from "react";
 import {
+  NeevCharacter,
   Avatar,
   Button,
   ChipGroup,
@@ -179,7 +180,7 @@ export function Team() {
           </Table>
         ) : (
           <EmptyState
-            icon="users"
+            art={<NeevCharacter kind="pointed" look="down" size={88} />}
             title="Nobody matches"
             description="Try another name, or clear the role filters."
             action={

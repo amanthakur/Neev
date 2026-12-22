@@ -14,6 +14,8 @@ export type EmptyStateProps = Omit<ComponentProps<"div">, "title"> & {
   /** Why it is empty and what to do next. */
   description?: ReactNode;
   icon?: IconName;
+  /** A drawing in place of the icon, like a NeevCharacter. For a whole empty screen, not a small panel. */
+  art?: ReactNode;
   /** Usually one primary Button. */
   action?: ReactNode;
   headingLevel?: 2 | 3 | 4;
@@ -22,12 +24,13 @@ export type EmptyStateProps = Omit<ComponentProps<"div">, "title"> & {
 };
 
 /** What to show when there is nothing yet, or a search finds nothing. Lead with what people can do. */
-export function EmptyState({ title, description, icon, action, headingLevel = 3, print = false, className, ...props }: EmptyStateProps) {
+export function EmptyState({ title, description, icon, art, action, headingLevel = 3, print = false, className, ...props }: EmptyStateProps) {
   const Heading = `h${headingLevel}` as "h3";
   return (
     <div className={cx("nv-empty", className)} {...props}>
-      {print && <BlockPrint className="nv-empty__print" columns={4} rows={1} />}
-      {icon && !print && (
+      {art && <div className="nv-empty__art">{art}</div>}
+      {print && !art && <BlockPrint className="nv-empty__print" columns={4} rows={1} />}
+      {icon && !print && !art && (
         <span className="nv-empty__icon" aria-hidden="true">
           <Icon name={icon} />
         </span>

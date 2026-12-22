@@ -3,9 +3,9 @@
 // Example multi-agent chat. A crew of agents, each with its own face and voice, works in group
 // and one-to-one chats. Conversations and agent edits are kept in this browser. Every reply is
 // scripted with timers; connect your own agents where `runGroup` and `runDirect` are.
-import { NeevMark } from "@/components/neev-mark";
 import { useEffect, useRef, useState } from "react";
 import {
+  NeevIcon,
   AgentAvatar,
   AgentAvatarGroup,
   AgentCreator,
@@ -38,12 +38,12 @@ import "./multi-agent.css";
 
 const base = { language: "auto", voice: "system", speed: 1, notify: true };
 const ROSTER: Record<string, AgentProfile> = {
-  research: { ...base, name: "Ira", label: "Researcher", description: "Finds facts and numbers in orders, reviews and the web.", shape: "pebble", expression: "curious", color: "sky" },
-  writer: { ...base, name: "Kavi", label: "Writer", description: "Drafts newsletters, product copy and replies.", shape: "petal", expression: "happy", color: "rose" },
-  review: { ...base, name: "Tara", label: "Reviewer", description: "Checks facts, tone and spelling before anything goes out.", shape: "gem", expression: "focused", color: "jade" },
-  analyst: { ...base, name: "Mehul", label: "Analyst", description: "Works out prices, margins and forecasts.", shape: "square", expression: "calm", color: "indigo" },
-  translator: { ...base, name: "Noor", label: "Translator", description: "Translates between English, Hindi and Marathi.", shape: "cloud", expression: "calm", color: "amber" },
-  designer: { ...base, name: "Zia", label: "Designer", description: "Suggests layouts, photos and colours for campaigns.", shape: "bloom", expression: "surprised", color: "slate" },
+  research: { ...base, name: "Ira", label: "Researcher", description: "Finds facts and numbers in orders, reviews and the web.", shape: "round", expression: "curious", color: "sky" },
+  writer: { ...base, name: "Kavi", label: "Writer", description: "Drafts newsletters, product copy and replies.", shape: "cusped", expression: "happy", color: "rose" },
+  review: { ...base, name: "Tara", label: "Reviewer", description: "Checks facts, tone and spelling before anything goes out.", shape: "stepped", expression: "focused", color: "jade" },
+  analyst: { ...base, name: "Mehul", label: "Analyst", description: "Works out prices, margins and forecasts.", shape: "round", expression: "calm", color: "indigo" },
+  translator: { ...base, name: "Noor", label: "Translator", description: "Translates between English, Hindi and Marathi.", shape: "pointed", expression: "calm", color: "amber" },
+  designer: { ...base, name: "Zia", label: "Designer", description: "Suggests layouts, photos and colours for campaigns.", shape: "cusped", expression: "surprised", color: "slate" },
 };
 type AgentId = keyof typeof ROSTER;
 
@@ -276,7 +276,7 @@ export function MultiAgent() {
     <div className="ma">
       <aside className="ma__side" aria-label="Chats">
         <div className="ma__brand">
-          <NeevMark className="ma__logo" />
+          <NeevIcon size={28} label="Neev" />
           <strong>Studio crew</strong>
           <DropdownMenu>
             <DropdownMenuTrigger size="icon-sm" variant="ghost" icon="plus" aria-label="New chat" />

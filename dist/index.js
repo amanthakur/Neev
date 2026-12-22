@@ -92,3 +92,6 @@ export { diffWords } from "./ai/diff.js";
 // The composer that changes shape, and the cards for an assistant's home page.
 export { AskComposer, MentionTag, MentionList, IdeaStrip, DropArea, RecordingBar, readLink } from "./ai/ask.js";
 export { CardBoard, RecentFiles, CallCard, SuggestedTask, TaskPanel } from "./ai/home.js";
+// Neev's own brand.
+export { NeevIcon, NeevMark, NeevWordmark, NEEV_CHARACTERS } from "./components/brand.js";
+export { NeevCharacter } from "./components/character.js";

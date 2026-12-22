@@ -5,6 +5,8 @@ import { useEffect, useId, useState, useSyncExternalStore, type CSSProperties, t
 import { cx } from "../lib/cx.ts";
 import { useHeightMotion } from "../lib/motion.ts";
 import { Icon } from "../lib/icons.tsx";
+import { NeevCharacter } from "../components/character.tsx";
+import { NEEV_CHARACTERS, type NeevCharacterKind, type NeevMood } from "../components/brand.tsx";
 import { Button } from "../components/button.tsx";
 import { Input, Select, Textarea } from "../components/field.tsx";
 import { Switch } from "../components/choice.tsx";
@@ -13,7 +15,7 @@ import { ProgressBar } from "../components/progress.tsx";
 
 /* ---------- Agent avatar ---------- */
 
-export const AGENT_SHAPES = ["pebble", "petal", "bloom", "square", "spark", "cloud", "leaf", "gem", "moon"] as const;
+export const AGENT_SHAPES = ["pebble", "petal", "bloom", "square", "spark", "cloud", "leaf", "gem", "moon", "round", "pointed", "cusped", "stepped"] as const;
 export const AGENT_EXPRESSIONS = ["calm", "happy", "curious", "focused", "sleepy", "surprised"] as const;
 export const AGENT_COLORS = ["indigo", "rose", "sky", "jade", "amber", "slate"] as const;
 export type AgentShape = (typeof AGENT_SHAPES)[number];
@@ -21,7 +23,7 @@ export type AgentExpression = (typeof AGENT_EXPRESSIONS)[number];
 export type AgentColor = (typeof AGENT_COLORS)[number];
 
 // Each shape is a radius around the centre, by angle. Drawn as a closed path of 96 points.
-const RADIUS: Record<AgentShape, (t: number) => number> = {
+const RADIUS: Record<Exclude<AgentShape, NeevCharacterKind>, (t: number) => number> = {
   pebble: (t) => 1 + 0.05 * Math.cos(3 * t) + 0.03 * Math.sin(2 * t),
   petal: (t) => 1 + 0.1 * Math.cos(6 * t),
   bloom: (t) => 0.93 + 0.1 * Math.abs(Math.cos(2.5 * t)),
@@ -33,7 +35,7 @@ const RADIUS: Record<AgentShape, (t: number) => number> = {
   moon: (t) => 1 + 0.06 * Math.cos(t + 0.6),
 };
 
-function shapePath(shape: AgentShape, r = 40, cx = 50, cy = 52) {
+function shapePath(shape: keyof typeof RADIUS, r = 40, cx = 50, cy = 52) {
   const f = RADIUS[shape];
   const pts = Array.from({ length: 96 }, (_, i) => {
     const t = (i / 96) * Math.PI * 2;
@@ -52,6 +54,10 @@ const FACE: Record<AgentExpression, { eyes: ReactNode; mouth: string }> = {
   surprised: { eyes: <><circle cx="38" cy="47" r="6" /><circle cx="62" cy="47" r="6" /></>, mouth: "M50 61 a4 5 0 1 0 0.01 0" },
 };
 
+/** How an agent's expression looks on one of Neev's characters. */
+const MOOD: Record<AgentExpression, NeevMood> = { calm: "calm", happy: "happy", curious: "calm", focused: "focused", sleepy: "asleep", surprised: "surprised" };
+const isCharacter = (shape: AgentShape): shape is NeevCharacterKind => (NEEV_CHARACTERS as readonly string[]).includes(shape);
+
 const SIZES = { xs: 24, sm: 32, md: 48, lg: 72, xl: 112 };
 
 export type AgentAvatarProps = {
@@ -67,7 +73,7 @@ export type AgentAvatarProps = {
   className?: string;
 };
 
-/** A drawn face for an AI agent: a soft paper shape, a fold of shadow, and eyes that blink.
+/** A drawn face for an AI agent: a soft paper shape or one of Neev's four characters, with eyes that blink.
  *  Give each agent its own shape and colour, so people tell them apart without reading. */
 export function AgentAvatar({ name, shape = "pebble", expression = "calm", color = "indigo", size = "md", state = "idle", decorative, className }: AgentAvatarProps) {
   const id = useId();
@@ -84,6 +90,9 @@ export function AgentAvatar({ name, shape = "pebble", expression = "calm", color
       aria-label={decorative ? undefined : `${name}${state === "thinking" ? ", thinking" : state === "speaking" ? ", speaking" : ""}`}
       aria-hidden={decorative || undefined}
     >
+      {isCharacter(shape) ? (
+        <NeevCharacter kind={shape} mood={MOOD[expression]} look={expression === "curious" ? "right" : "ahead"} state={state} size={SIZES[size]} color="var(--paper)" />
+      ) : (
       <svg viewBox="0 0 100 100">
         <defs>
           <clipPath id={`${id}-clip`}>
@@ -101,6 +110,7 @@ export function AgentAvatar({ name, shape = "pebble", expression = "calm", color
           </g>
         </g>
       </svg>
+      )}
     </span>
   );
 }

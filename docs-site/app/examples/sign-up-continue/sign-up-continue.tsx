@@ -2,9 +2,8 @@
 
 // Example: sign up only when it's needed. People can look around the app; when they try to send
 // a message, a passwordless sign up appears over it, and the message goes once they're in.
-import { NeevMark } from "@/components/neev-mark";
 import { useEffect, useRef, useState } from "react";
-import { Button, ChatComposer, ThemeToggle, type IconName } from "neev";
+import { NeevCharacter, NeevIcon, Button, ChatComposer, ThemeToggle, type IconName } from "neev";
 import { AuthFlow } from "../_auth/flow";
 import "../_auth/auth.css";
 import "./sign-up-continue.css";
@@ -49,7 +48,7 @@ export function SignUpContinue() {
   return (
     <div className="su">
       <nav className="su__rail" aria-label="App">
-        <NeevMark className="su__logo" />
+        <NeevIcon size={28} label="Neev" className="su__logo" />
         {RAIL.map(([icon, label]) => (
           <Button key={label} size="icon" icon={icon} aria-label={label} variant="ghost" onClick={() => !signedIn && setOpen(true)} />
         ))}
@@ -93,6 +92,7 @@ export function SignUpContinue() {
       <dialog ref={dialog} className="su__dialog" aria-labelledby="su-title" onClose={() => setOpen(false)}>
         <AuthFlow
           product="Neev"
+          emblem={<NeevCharacter kind="round" size={76} />}
           mode="passwordless"
           align="center"
           headingId="su-title"

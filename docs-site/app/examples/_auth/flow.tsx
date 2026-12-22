@@ -8,6 +8,7 @@
 // and the code 000000 shows the code error.
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
+  NeevCharacter,
   Button,
   Checkbox,
   CodeInput,
@@ -41,6 +42,8 @@ export type AuthFlowProps = {
   align?: "start" | "center";
   signIn?: Copy;
   signUp?: Copy;
+  /** The mark or a character above the heading, on the first step only. */
+  emblem?: ReactNode;
   /** Where "done" leads, and what its button says. */
   doneHref?: string;
   doneLabel?: string;
@@ -70,6 +73,7 @@ export function AuthFlow({
   align = "start",
   signIn,
   signUp,
+  emblem,
   doneHref = "../dashboard/",
   doneLabel = "Continue",
   onDone,
@@ -213,6 +217,7 @@ export function AuthFlow({
 
   const head = ({ title, lead }: { title: string; lead?: ReactNode }) => (
     <header className="au-head">
+      {view === "done" ? <NeevCharacter kind="cusped" mood="happy" size={88} className="au-face" /> : (view === "sign-in" || view === "sign-up") && emblem ? <div className="au-face">{emblem}</div> : null}
       {mark && <span className="au-brand">{mark}</span>}
       <h1 ref={heading} tabIndex={-1} id={headingId}>
         {title}

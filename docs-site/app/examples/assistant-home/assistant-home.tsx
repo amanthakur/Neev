@@ -5,6 +5,8 @@
 // the chat in the same place. Answers are scripted; replace `respond` with your own AI.
 import { useEffect, useRef, useState } from "react";
 import {
+  NeevWordmark,
+  NeevIcon,
   AskComposer,
   Button,
   CallCard,
@@ -31,7 +33,6 @@ import {
   type PanelTask,
   type RecentFile,
 } from "neev";
-import { NeevMark } from "@/components/neev-mark";
 import { MENTIONS, MODELS, NEXT, TOOLS, pack, respond } from "../_shell/ask-data";
 import "./assistant-home.css";
 
@@ -178,9 +179,9 @@ export function AssistantHome() {
     <SidebarLayout className="ah">
       <Sidebar label="Assistant">
         <SidebarHeader>
-          <a className="ah__brand" href="../dashboard/" aria-label="Neev Studio, overview">
-            <NeevMark size={28} />
-            <strong className="nv-sidebar__hide-on-rail">Neev Studio</strong>
+          <a className="ah__brand" href="../dashboard/" aria-label="Neev, overview">
+            <NeevIcon size={28} />
+            <NeevWordmark size={14} className="nv-sidebar__hide-on-rail" />
           </a>
           <SidebarTrigger />
         </SidebarHeader>

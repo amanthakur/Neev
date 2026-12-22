@@ -24,11 +24,6 @@
 .ma__brand strong {
   flex: 1;
 }
-.ma__logo {
-  width: 1.75rem;
-  height: 1.75rem;
-  flex: none;
-}
 .ma__convos {
   display: grid;
   gap: 2px;

@@ -2,8 +2,7 @@
 
 // Example sign in. The form and all its steps live in ../_auth; the right side is a piece of the
 // product. Nothing is sent anywhere.
-import { NeevMark } from "@/components/neev-mark";
-import { LineChart, Table } from "neev";
+import { NeevMark, LineChart, Table } from "neev";
 import { AuthFlow } from "../_auth/flow";
 import { AuthFrame } from "../_auth/frame";
 import { daily, rupees } from "../dashboard/data";
@@ -55,8 +54,8 @@ function Product() {
 
 export function SignIn() {
   return (
-    <AuthFrame product="Neev" mark={<NeevMark />} artLabel="What Neev looks like inside" art={<Product />}>
-      <AuthFlow product="Neev" providers={["Google"]} providersFirst passkey signIn={{ title: "Welcome back", lead: "Sign in to your studio." }} doneLabel="Open the overview" />
+    <AuthFrame product="Neev" artLabel="What Neev looks like inside" art={<Product />}>
+      <AuthFlow product="Neev" emblem={<NeevMark size={56} />} providers={["Google"]} providersFirst passkey signIn={{ title: "Welcome back", lead: "Sign in to your studio." }} doneLabel="Open the overview" />
     </AuthFrame>
   );
 }

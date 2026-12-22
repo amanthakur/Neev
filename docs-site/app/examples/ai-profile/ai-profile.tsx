@@ -4,6 +4,7 @@
 // Memories are made up and nothing is stored.
 import { useState } from "react";
 import {
+  NeevCharacter,
   Button,
   Card,
   CardBody,
@@ -85,7 +86,7 @@ export function AiProfile() {
           />
           {memories.length > 0 && <SearchField value={query} onChange={setQuery} label="Search memories" placeholder="Search memories" />}
           {memories.length === 0 ? (
-            <EmptyState icon="bot" title="Nothing remembered yet" description="Tell Neev “remember that…” in a chat, and it shows up here." action={<Button href="../ai-chat/">Open a chat</Button>} />
+            <EmptyState art={<NeevCharacter kind="round" mood="asleep" size={88} />} title="Nothing remembered yet" description="Tell Neev “remember that…” in a chat, and it shows up here." action={<Button href="../ai-chat/">Open a chat</Button>} />
           ) : shown.length === 0 ? (
             <p className="aip__none">No memory mentions “{query}”.</p>
           ) : (

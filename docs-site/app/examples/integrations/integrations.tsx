@@ -2,7 +2,7 @@
 
 // Example integrations page. The services are generic, made-up ones.
 import { useState } from "react";
-import { Button, ChipGroup, EmptyState, Icon, RelativeTime, SearchField, Switch, toast, type IconName } from "neev";
+import { NeevCharacter, Button, ChipGroup, EmptyState, Icon, RelativeTime, SearchField, Switch, toast, type IconName } from "neev";
 import { AppShell } from "../_shell/app-shell";
 import "./integrations.css";
 
@@ -79,7 +79,7 @@ export function Integrations() {
           ))}
         </ul>
       ) : (
-        <EmptyState icon="plug" title="No app matches" description="Try another word, or clear the filters." />
+        <EmptyState art={<NeevCharacter kind="pointed" look="down" size={88} />} title="No app matches" description="Try another word, or clear the filters." />
       )}
     </AppShell>
   );

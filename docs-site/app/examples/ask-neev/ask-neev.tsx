@@ -3,7 +3,7 @@
 // Example sign in for an AI product. Before signing in, people can try it: pick a question on the
 // left and read a real answer with its sources.
 import { useState } from "react";
-import { AiMark, Markdown, PromptSuggestions, SourceList, type Source } from "neev";
+import { NeevCharacter, AiMark, Markdown, PromptSuggestions, SourceList, type Source } from "neev";
 import { AuthFlow } from "../_auth/flow";
 import { AuthFrame } from "../_auth/frame";
 import "./ask-neev.css";
@@ -55,6 +55,7 @@ export function AskNeev() {
     <AuthFrame product="Ask Neev" mark={<AiMark size="sm" />} side="end" artLabel="Try Ask Neev" art={<TryIt />}>
       <AuthFlow
         product="Ask Neev"
+        emblem={<NeevCharacter kind="round" look="pointer" size={76} />}
         providers={["Google"]}
         signIn={{ title: "Ask your studio", lead: "Sign in to ask about your own sales and stock." }}
         doneHref="../ai-chat/"

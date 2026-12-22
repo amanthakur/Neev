@@ -2,7 +2,7 @@
 
 // Example sign in for a plain business app: invoicing, no AI. The same page and steps as the others;
 // the words, the picture and one tint from the teal palette change.
-import { Icon, Lozenge } from "neev";
+import { NeevIcon, NeevCharacter, Icon, Lozenge } from "neev";
 import { AuthFlow } from "../_auth/flow";
 import { AuthFrame } from "../_auth/frame";
 import "./neev-books.css";
@@ -49,12 +49,12 @@ export function NeevBooks() {
   return (
     <AuthFrame
       product="Neev Books"
-      mark={<span className="nb-mark" aria-hidden="true"><Icon name="book" /></span>}
+      mark={<NeevIcon size={24} />}
       tint="color-mix(in oklab, var(--nv-teal-500) 14%, var(--nv-surface))"
       artLabel="An invoice in Neev Books"
       art={<Invoice />}
     >
-      <AuthFlow product="Neev Books" providers={["Google", "Apple"]} signIn={{ title: "Get paid on time", lead: "Sign in to your invoices." }} signUp={{ title: "Start your free account" }} doneHref="../finance/" doneLabel="Go to your invoices" />
+      <AuthFlow product="Neev Books" emblem={<NeevCharacter kind="stepped" look="pointer" size={80} />} providers={["Google", "Apple"]} signIn={{ title: "Get paid on time", lead: "Sign in to your invoices." }} signUp={{ title: "Start your free account" }} doneHref="../finance/" doneLabel="Go to your invoices" />
     </AuthFrame>
   );
 }

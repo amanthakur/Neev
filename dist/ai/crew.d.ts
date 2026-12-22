@@ -1,4 +1,4 @@
-export declare const AGENT_SHAPES: readonly ["pebble", "petal", "bloom", "square", "spark", "cloud", "leaf", "gem", "moon"];
+export declare const AGENT_SHAPES: readonly ["pebble", "petal", "bloom", "square", "spark", "cloud", "leaf", "gem", "moon", "round", "pointed", "cusped", "stepped"];
 export declare const AGENT_EXPRESSIONS: readonly ["calm", "happy", "curious", "focused", "sleepy", "surprised"];
 export declare const AGENT_COLORS: readonly ["indigo", "rose", "sky", "jade", "amber", "slate"];
 export type AgentShape = (typeof AGENT_SHAPES)[number];
@@ -23,7 +23,7 @@ export type AgentAvatarProps = {
     decorative?: boolean;
     className?: string;
 };
-/** A drawn face for an AI agent: a soft paper shape, a fold of shadow, and eyes that blink.
+/** A drawn face for an AI agent: a soft paper shape or one of Neev's four characters, with eyes that blink.
  *  Give each agent its own shape and colour, so people tell them apart without reading. */
 export declare function AgentAvatar({ name, shape, expression, color, size, state, decorative, className }: AgentAvatarProps): import("react").JSX.Element;
 export type AgentAvatarGroupProps = {

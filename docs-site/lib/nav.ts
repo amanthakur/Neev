@@ -4,6 +4,7 @@ export const REPO = "https://github.com/amanthakur/Neev";
 
 /** Guideline pages that sit outside the component list. */
 export const FOUNDATIONS = [
+  { slug: "brand", label: "Brand" },
   { slug: "tokens", label: "Tokens" },
   { slug: "colour", label: "Colour" },
   { slug: "typography", label: "Typography" },

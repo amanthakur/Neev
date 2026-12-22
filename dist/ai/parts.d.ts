@@ -1,7 +1,7 @@
 import { type ComponentProps, type ReactNode } from "react";
 import { type IconName } from "../lib/icons.tsx";
 import type { AgentStep } from "./types.ts";
-/** The assistant's mark: a small n that is also a doorway. Pass your own mark as children. Use it
+/** The assistant's mark: Neev's arch on its black tile. Pass your own mark as children. Use it
  *  where people need to know who they are talking to, not beside every sentence. */
 export declare function AiMark({ size, className, label, children }: {
     size?: "sm" | "md" | "lg";

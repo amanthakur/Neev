@@ -1,5 +1,6 @@
 import { type ReactNode } from "react";
 import { type Recording } from "../lib/voice.ts";
+import { type NeevCharacterKind } from "../components/brand.tsx";
 export type VoiceState = "idle" | "listening" | "thinking" | "speaking" | "muted" | "off";
 export type VoiceOrbProps = {
     state: VoiceState;
@@ -8,15 +9,17 @@ export type VoiceOrbProps = {
     /** A level from 0 to 1 to follow instead, such as the agent's own voice while speaking. */
     level?: number;
     size?: "sm" | "md" | "lg" | "xl";
+    /** Which of the four characters it is. */
+    kind?: NeevCharacterKind;
     /** The agent's name, read out with its state: "Neev, listening". */
     name?: string;
     /** Show the state in words under the orb. Always on with reduced motion. */
     showLabel?: boolean;
     className?: string;
 };
-/** The agent's presence in a voice conversation: a doorway with arches that light up with the
- *  sound, so the picture is also a level meter. The name is kept from the earlier, round version. */
-export declare function VoiceOrb({ state, analyser, level, size, name, showLabel, className }: VoiceOrbProps): import("react").JSX.Element;
+/** The agent's presence in a voice conversation: Neev, with arches that light up with the sound. While
+ *  it speaks the door opens like a mouth, so the picture is also a level meter. The name is kept from the earlier, round version. */
+export declare function VoiceOrb({ state, analyser, level, size, kind, name, showLabel, className }: VoiceOrbProps): import("react").JSX.Element;
 export type WaveformProps = {
     /** Live mode: draws the microphone's level as it happens. */
     analyser?: AnalyserNode | null;

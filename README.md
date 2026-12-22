@@ -1,4 +1,9 @@
-# Neev
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/neev-dark.png" />
+    <img alt="Neev" src=".github/assets/neev-light.png" width="235" height="60" />
+  </picture>
+</h1>
 
 A free, open-source design system for AI-native work apps, written from scratch in React. About 140 components,
 foundations and AI patterns with full guidelines. Install it from GitHub, import what you need, and change anything

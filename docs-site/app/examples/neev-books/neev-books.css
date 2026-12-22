@@ -1,17 +1,4 @@
-/* The invoice, and the one teal mark. */
-.nb-mark {
-  display: inline-grid;
-  width: 1.75rem;
-  height: 1.75rem;
-  place-items: center;
-  border-radius: 28%;
-  background: var(--nv-teal-700);
-  color: #fff;
-}
-.nb-mark .nv-icon {
-  width: 1rem;
-  height: 1rem;
-}
+/* The invoice. */
 .nb {
   gap: 1.75rem;
 }

@@ -1,7 +1,7 @@
 "use client";
 
 // Example 404 page: say what happened, then give the likely next steps.
-import { Button, Icon, Input, type IconName } from "neev";
+import { NeevCharacter, Button, Icon, Input, type IconName } from "neev";
 import "./missing.css";
 
 const places: { href: string; icon: IconName; title: string; text: string }[] = [
@@ -13,6 +13,7 @@ const places: { href: string; icon: IconName; title: string; text: string }[] = 
 export function NotFound() {
   return (
     <main className="nf">
+      <NeevCharacter kind="stepped" look="pointer" size={136} />
       <p className="nf__code">Error 404</p>
       <h1>We can’t find that page</h1>
       <p className="nf__lead">The link may be old, or the page has moved. Search for it, or start from one of these.</p>

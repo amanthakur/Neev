@@ -8,6 +8,8 @@ export type EmptyStateProps = Omit<ComponentProps<"div">, "title"> & {
     /** Why it is empty and what to do next. */
     description?: ReactNode;
     icon?: IconName;
+    /** A drawing in place of the icon, like a NeevCharacter. For a whole empty screen, not a small panel. */
+    art?: ReactNode;
     /** Usually one primary Button. */
     action?: ReactNode;
     headingLevel?: 2 | 3 | 4;
@@ -15,4 +17,4 @@ export type EmptyStateProps = Omit<ComponentProps<"div">, "title"> & {
     print?: boolean;
 };
 /** What to show when there is nothing yet, or a search finds nothing. Lead with what people can do. */
-export declare function EmptyState({ title, description, icon, action, headingLevel, print, className, ...props }: EmptyStateProps): import("react").JSX.Element;
+export declare function EmptyState({ title, description, icon, art, action, headingLevel, print, className, ...props }: EmptyStateProps): import("react").JSX.Element;

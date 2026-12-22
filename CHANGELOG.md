@@ -5,6 +5,16 @@ follow [Semantic Versioning](https://semver.org/). Pin a release with `npm insta
 
 ## Unreleased
 
+### Added: Neev’s own logo and characters
+
+- **`NeevIcon`, `NeevMark` and `NeevWordmark`** draw the new logo. The icon swaps its lettered eyes for dots below 44px.
+- **`NeevCharacter`** is one of four arches: round, pointed, cusped and stepped. They blink, look around or follow the
+  pointer, change mood, think and talk. With reduced motion they stand still.
+- `AiMark` shows the new icon unless you pass your own mark. The `arch` icon matches it.
+- **`VoiceOrb`** is now Neev itself: its door opens like a mouth as it speaks. `kind` picks another character.
+- `AgentAvatar` gains the four characters as shapes, and `EmptyState` takes `art`.
+- **Docs:** a Brand page with rules, the film and files to download, and a new share picture and home-screen icon.
+
 ### Added: a composer that changes shape, and an assistant's home
 
 - **`AskComposer`** is one box with four shapes. Type @ to add a call, order or file; drop files or paste a link; record a

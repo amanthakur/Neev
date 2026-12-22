@@ -1,9 +1,10 @@
 "use client";
 
 // The shell every example app page shares: one menu, one search, one account button.
-import { NeevMark } from "@/components/neev-mark";
 import { useEffect, useState, type ReactNode } from "react";
 import {
+  NeevWordmark,
+  NeevIcon,
   Avatar,
   Button,
   CommandMenu,
@@ -119,8 +120,8 @@ export function AppShell({ page, title, description, actions, bare, children }: 
       <Sidebar label="Studio">
         <SidebarHeader>
           <a className="shell__home" href="../dashboard/" aria-label="Neev, overview">
-            <NeevMark size={28} />
-            <strong className="nv-sidebar__hide-on-rail">Neev</strong>
+            <NeevIcon size={28} />
+            <NeevWordmark size={14} className="nv-sidebar__hide-on-rail" />
           </a>
           <SidebarTrigger />
         </SidebarHeader>

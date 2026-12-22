@@ -86,3 +86,5 @@ export { WritingInPlace, DocumentCanvas, ChangeReview, RunHistory, NeedsYou, typ
 export { diffWords, type DiffPart } from "./ai/diff.ts";
 export { AskComposer, MentionTag, MentionList, IdeaStrip, DropArea, RecordingBar, readLink, type AskComposerProps, type AskExtras, type AskTool, type Mention, type Idea, type DropAreaProps, type RecordingBarProps } from "./ai/ask.tsx";
 export { CardBoard, RecentFiles, CallCard, SuggestedTask, TaskPanel, type CardBoardProps, type BoardCard, type RecentFilesProps, type RecentFile, type CallCardProps, type SuggestedTaskProps, type TaskPanelProps, type PanelTask } from "./ai/home.tsx";
+export { NeevIcon, NeevMark, NeevWordmark, NEEV_CHARACTERS, type NeevIconProps, type NeevCharacterKind, type NeevMood } from "./components/brand.tsx";
+export { NeevCharacter, type NeevCharacterProps } from "./components/character.tsx";

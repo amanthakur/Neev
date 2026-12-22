@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Film } from "@/components/film";
+import { Lineup } from "@/components/lineup";
 import { Button } from "neev";
 import { CodeBlock } from "@/components/code-block";
 import { GroupStill } from "@/components/group-stills";
@@ -44,19 +46,32 @@ export default function Home() {
   return (
     <article className="home">
       <header className="hero">
-        <h1>Build on solid ground</h1>
-        <p className="lede">Neev is a React design system for dashboards and AI products. The name is Hindi for foundation.</p>
-        <div className="hero__actions">
-          <Button size="lg" href={`${BASE}/docs/installation/`} variant="primary">
-            Install Neev
-          </Button>
-          <Button size="lg" href={`${BASE}/docs/components/`}>
-            Browse components
-          </Button>
+        <div className="hero__say">
+          <h1>Build on solid ground</h1>
+          <p className="lede">Neev is a React design system for dashboards and AI products. The name is Hindi for foundation.</p>
+          <div className="hero__actions">
+            <Button size="lg" href={`${BASE}/docs/installation/`} variant="primary">
+              Install Neev
+            </Button>
+            <Button size="lg" href={`${BASE}/docs/components/`}>
+              Browse components
+            </Button>
+          </div>
         </div>
+        <Lineup />
       </header>
 
       <Stage />
+
+      <section className="home__part" aria-labelledby="film">
+        <div className="home__head">
+          <h2 id="film">Every door opens another</h2>
+          <p>
+            Neev is an arch with two letters for eyes and a door for a mouth. Meet its family in 18 seconds, then see the <Link href="/docs/brand/">brand page</Link>.
+          </p>
+        </div>
+        <Film />
+      </section>
 
       <section className="home__part" aria-labelledby="ai">
         <div className="home__head">

@@ -4,6 +4,7 @@
 // your app to start from it.
 import { useState, type CSSProperties, type FormEvent } from "react";
 import {
+  NeevCharacter,
   ActivityFeed,
   BarChart,
   Button,
@@ -278,7 +279,7 @@ export function Dashboard() {
             />
           </TabsPanel>
           <TabsPanel value="returns">
-            <EmptyState title="No return requests" description="When a customer asks to return an order, it shows up here with the reason they gave." action={<Button onClick={() => toast("Return policy opened")}>View return policy</Button>} />
+            <EmptyState art={<NeevCharacter kind="cusped" mood="happy" size={88} />} title="No return requests" description="When a customer asks to return an order, it shows up here with the reason they gave." action={<Button onClick={() => toast("Return policy opened")}>View return policy</Button>} />
           </TabsPanel>
         </Tabs>
       </Section>

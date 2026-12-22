@@ -27,17 +27,18 @@
 .nv-orb__arch {
   fill: none;
   stroke: var(--nv-accent);
-  stroke-width: 15;
+  stroke-width: 11;
   opacity: 0.2;
-}
-.nv-orb__door {
-  fill: var(--nv-accent);
 }
 .nv-orb:is([data-state="listening"], [data-state="speaking"]) .nv-orb__arch {
   opacity: clamp(0.16, calc(var(--lvl) * 6 - var(--n) + 1.2), 1);
 }
-.nv-orb[data-state="listening"] .nv-orb__door {
-  fill: var(--nv-accent);
+.nv-orb[data-state="speaking"] .nv-orb__body {
+  --open: min(1, calc(var(--lvl) * 1.5));
+}
+.nv-orb[data-state="thinking"] {
+  --look-x: 2px;
+  --look-y: -6px;
 }
 .nv-orb__label {
   margin: 0;
@@ -46,9 +47,6 @@
 }
 .nv-orb[data-state="muted"] .nv-orb__arch {
   stroke: var(--nv-ink-3);
-}
-.nv-orb[data-state="muted"] .nv-orb__door {
-  fill: var(--nv-ink-3);
 }
 @media (prefers-reduced-motion: no-preference) {
   .nv-orb:not([data-reduced])[data-state="thinking"] .nv-orb__arch {

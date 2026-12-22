@@ -47,7 +47,7 @@ declare const PATHS: {
     readonly inbox: "<path d=\"M3.5 13.5l2.5-8h12l2.5 8v5a1.5 1.5 0 01-1.5 1.5h-14a1.5 1.5 0 01-1.5-1.5z\"/><path d=\"M3.5 13.5H8l1.5 2.5h5l1.5-2.5h4.5\"/>";
     readonly link: "<path d=\"M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1\"/>";
     readonly spark: "<path d=\"M12 3.5c.7 4.6 3.9 7.8 8.5 8.5-4.6.7-7.8 3.9-8.5 8.5-.7-4.6-3.9-7.8-8.5-8.5 4.6-.7 7.8-3.9 8.5-8.5z\"/>";
-    readonly arch: "<path d=\"M5 20.5V11a7 7 0 0 1 14 0v9.500h-4.200V11a2.800 2.800 0 0 0-5.600 0v9.500z\"/>";
+    readonly arch: "<path d=\"M5 20.5V11a7 7 0 0 1 14 0v9.5z\"/><path d=\"M10 20.5v-2a2 2 0 0 1 4 0v2M9.300 11.300v.01M14.700 11.300v.01\"/>";
     readonly "thumb-up": "<path d=\"M7.5 10.5v9h-3v-9zM7.5 10.5l3.5-6.5a2 2 0 012.5 1.9V9h4.8a2 2 0 012 2.3l-1.2 6.5a2 2 0 01-2 1.7H7.5\"/>";
     readonly "thumb-down": "<path d=\"M7.5 13.5v-9h-3v9zM7.5 13.5L11 20a2 2 0 002.5-1.9V15h4.8a2 2 0 002-2.3l-1.2-6.5a2 2 0 00-2-1.7H7.5\"/>";
     readonly stop: "<rect x=\"6.5\" y=\"6.5\" width=\"11\" height=\"11\" rx=\"2.5\" fill=\"currentColor\" stroke=\"none\"/>";

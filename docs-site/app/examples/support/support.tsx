@@ -12,6 +12,7 @@ import {
   Field,
   Input,
   Markdown,
+  NeevCharacter,
   SearchField,
   SectionHeader,
   Select,
@@ -80,6 +81,7 @@ export function Support() {
       {answer !== "idle" && (
         <section className="sup__answer" aria-labelledby="sup-ans" aria-busy={answer === "thinking"}>
           <div className="sup__answer-head">
+            <NeevCharacter kind="round" size={44} state={answer === "thinking" ? "thinking" : "idle"} mood={helped === "yes" ? "happy" : "calm"} />
             <h2 id="sup-ans">Answer</h2>
             <AiLabel />
           </div>

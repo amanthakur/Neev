@@ -7,6 +7,7 @@ import { cx } from "../lib/cx.ts";
 import { Icon } from "../lib/icons.tsx";
 import { useReducedMotion } from "../lib/hooks.ts";
 import { formatClock, getPeaks, readLevel, useRecorder, type Recording } from "../lib/voice.ts";
+import { NeevCharacterArt, type NeevCharacterKind } from "../components/brand.tsx";
 import { Button } from "../components/button.tsx";
 
 /* ---------- VoiceOrb ---------- */
@@ -29,6 +30,8 @@ export type VoiceOrbProps = {
   /** A level from 0 to 1 to follow instead, such as the agent's own voice while speaking. */
   level?: number;
   size?: "sm" | "md" | "lg" | "xl";
+  /** Which of the four characters it is. */
+  kind?: NeevCharacterKind;
   /** The agent's name, read out with its state: "Neev, listening". */
   name?: string;
   /** Show the state in words under the orb. Always on with reduced motion. */
@@ -36,9 +39,9 @@ export type VoiceOrbProps = {
   className?: string;
 };
 
-/** The agent's presence in a voice conversation: a doorway with arches that light up with the
- *  sound, so the picture is also a level meter. The name is kept from the earlier, round version. */
-export function VoiceOrb({ state, analyser, level, size = "lg", name = "Agent", showLabel = false, className }: VoiceOrbProps) {
+/** The agent's presence in a voice conversation: Neev, with arches that light up with the sound. While
+ *  it speaks the door opens like a mouth, so the picture is also a level meter. The name is kept from the earlier, round version. */
+export function VoiceOrb({ state, analyser, level, size = "lg", kind = "round", name = "Agent", showLabel = false, className }: VoiceOrbProps) {
   const el = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
 
@@ -67,12 +70,14 @@ export function VoiceOrb({ state, analyser, level, size = "lg", name = "Agent", 
   return (
     <div className={cx("nv-orb", className)} data-state={state} data-size={size} data-reduced={reduced || undefined}>
       <div ref={el} className="nv-orb__body" role="img" aria-label={`${name}, ${STATE_TEXT[state].toLowerCase()}`}>
-        <svg viewBox="0 0 360 184" aria-hidden="true">
+        <svg viewBox="0 0 360 250" aria-hidden="true">
           {[1, 2, 3, 4].map((n) => {
-            const r = 50 + n * 30;
-            return <path key={n} className="nv-orb__arch" style={{ "--n": n } as CSSProperties} d={`M${180 - r} 184V178a${r} ${r} 0 0 1 ${r * 2} 0V184`} />;
+            const r = 62 + n * 24;
+            return <path key={n} className="nv-orb__arch" style={{ "--n": n } as CSSProperties} d={`M${180 - r} 250V178a${r} ${r} 0 0 1 ${r * 2} 0V250`} />;
           })}
-          <path className="nv-orb__door" d="M128 184v-6a52 52 0 0 1 104 0v6z" />
+          <g transform="translate(180 250)">
+            <NeevCharacterArt kind={kind} mood={state === "muted" || state === "off" ? "asleep" : "calm"} />
+          </g>
         </svg>
       </div>
       {(showLabel || reduced) && (

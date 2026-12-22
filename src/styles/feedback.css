@@ -24,6 +24,9 @@
   color: var(--nv-ink);
   text-align: center;
 }
+.nv-empty__art {
+  margin-bottom: 0.5rem;
+}
 .nv-empty__icon {
   display: grid;
   width: 3rem;

@@ -5,13 +5,15 @@ import { useEffect, useId, useState, useSyncExternalStore } from "react";
 import { cx } from "../lib/cx.js";
 import { useHeightMotion } from "../lib/motion.js";
 import { Icon } from "../lib/icons.js";
+import { NeevCharacter } from "../components/character.js";
+import { NEEV_CHARACTERS } from "../components/brand.js";
 import { Button } from "../components/button.js";
 import { Input, Select, Textarea } from "../components/field.js";
 import { Switch } from "../components/choice.js";
 import { SegmentedControl } from "../components/choosers.js";
 import { ProgressBar } from "../components/progress.js";
 /* ---------- Agent avatar ---------- */
-export const AGENT_SHAPES = ["pebble", "petal", "bloom", "square", "spark", "cloud", "leaf", "gem", "moon"];
+export const AGENT_SHAPES = ["pebble", "petal", "bloom", "square", "spark", "cloud", "leaf", "gem", "moon", "round", "pointed", "cusped", "stepped"];
 export const AGENT_EXPRESSIONS = ["calm", "happy", "curious", "focused", "sleepy", "surprised"];
 export const AGENT_COLORS = ["indigo", "rose", "sky", "jade", "amber", "slate"];
 // Each shape is a radius around the centre, by angle. Drawn as a closed path of 96 points.
@@ -43,15 +45,18 @@ const FACE = {
     sleepy: { eyes: _jsxs(_Fragment, { children: [_jsx("path", { d: "M33 49 Q38 53 43 49" }), _jsx("path", { d: "M57 49 Q62 53 67 49" })] }), mouth: "M46 65 Q50 67 54 65" },
     surprised: { eyes: _jsxs(_Fragment, { children: [_jsx("circle", { cx: "38", cy: "47", r: "6" }), _jsx("circle", { cx: "62", cy: "47", r: "6" })] }), mouth: "M50 61 a4 5 0 1 0 0.01 0" },
 };
+/** How an agent's expression looks on one of Neev's characters. */
+const MOOD = { calm: "calm", happy: "happy", curious: "calm", focused: "focused", sleepy: "asleep", surprised: "surprised" };
+const isCharacter = (shape) => NEEV_CHARACTERS.includes(shape);
 const SIZES = { xs: 24, sm: 32, md: 48, lg: 72, xl: 112 };
-/** A drawn face for an AI agent: a soft paper shape, a fold of shadow, and eyes that blink.
+/** A drawn face for an AI agent: a soft paper shape or one of Neev's four characters, with eyes that blink.
  *  Give each agent its own shape and colour, so people tell them apart without reading. */
 export function AgentAvatar({ name, shape = "pebble", expression = "calm", color = "indigo", size = "md", state = "idle", decorative, className }) {
     const id = useId();
     const face = FACE[expression];
     // A stable offset per name, so a row of agents doesn't blink in step.
     const delay = [...name].reduce((t, c) => t + c.charCodeAt(0), 0) % 40;
-    return (_jsx("span", { className: cx("nv-agent-avatar", className), "data-color": color, "data-state": state, style: { "--size": `${SIZES[size]}px`, "--blink-delay": `${delay / 10}s` }, role: decorative ? undefined : "img", "aria-label": decorative ? undefined : `${name}${state === "thinking" ? ", thinking" : state === "speaking" ? ", speaking" : ""}`, "aria-hidden": decorative || undefined, children: _jsxs("svg", { viewBox: "0 0 100 100", children: [_jsx("defs", { children: _jsx("clipPath", { id: `${id}-clip`, children: _jsx("path", { d: shapePath(shape) }) }) }), _jsxs("g", { className: "nv-agent-avatar__body", children: [_jsx("path", { d: shapePath(shape), className: "nv-agent-avatar__paper" }), _jsx("g", { clipPath: `url(#${id}-clip)`, children: _jsx("path", { d: "M0 70 C 30 58, 70 96, 100 70 L100 100 L0 100 Z", className: "nv-agent-avatar__fold" }) }), _jsxs("g", { className: "nv-agent-avatar__face", children: [_jsx("g", { className: "nv-agent-avatar__eyes", children: face.eyes }), _jsx("path", { d: face.mouth, className: "nv-agent-avatar__mouth" })] })] })] }) }));
+    return (_jsx("span", { className: cx("nv-agent-avatar", className), "data-color": color, "data-state": state, style: { "--size": `${SIZES[size]}px`, "--blink-delay": `${delay / 10}s` }, role: decorative ? undefined : "img", "aria-label": decorative ? undefined : `${name}${state === "thinking" ? ", thinking" : state === "speaking" ? ", speaking" : ""}`, "aria-hidden": decorative || undefined, children: isCharacter(shape) ? (_jsx(NeevCharacter, { kind: shape, mood: MOOD[expression], look: expression === "curious" ? "right" : "ahead", state: state, size: SIZES[size], color: "var(--paper)" })) : (_jsxs("svg", { viewBox: "0 0 100 100", children: [_jsx("defs", { children: _jsx("clipPath", { id: `${id}-clip`, children: _jsx("path", { d: shapePath(shape) }) }) }), _jsxs("g", { className: "nv-agent-avatar__body", children: [_jsx("path", { d: shapePath(shape), className: "nv-agent-avatar__paper" }), _jsx("g", { clipPath: `url(#${id}-clip)`, children: _jsx("path", { d: "M0 70 C 30 58, 70 96, 100 70 L100 100 L0 100 Z", className: "nv-agent-avatar__fold" }) }), _jsxs("g", { className: "nv-agent-avatar__face", children: [_jsx("g", { className: "nv-agent-avatar__eyes", children: face.eyes }), _jsx("path", { d: face.mouth, className: "nv-agent-avatar__mouth" })] })] })] })) }));
 }
 /** Overlapping agent faces for a group chat or a team of agents. */
 export function AgentAvatarGroup({ agents, max = 4, size = "sm", className }) {
