@@ -5,6 +5,14 @@ follow [Semantic Versioning](https://semver.org/). Pin a release with `npm insta
 
 ## Unreleased
 
+### Added: two templates for a team of agents
+
+- **Agent house:** each agent has a room. They work, talk to each other in speech bubbles, and carry their reports up to
+  Neev, who decides what happens next and writes the final report.
+- **Agent timeline:** the same team as rows. Bars fill as the work moves, lines join the agents who talked, and Neev's
+  decisions sit on top. Press a task to read its talk and report.
+- In both, Neev makes the big choice after a few seconds, or waits if you say that you will decide.
+
 ### Changed: agents are Neev characters
 
 - `AgentAvatar` is Neev's round character in its own colours unless you say otherwise. `color="own"` is new.

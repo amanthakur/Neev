@@ -1,0 +1,325 @@
+/* Layout for the agent house example, built only from Neev tokens. */
+.ah {
+  display: grid;
+  height: 100dvh;
+  min-height: 44rem;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: var(--nv-bg);
+}
+.ah p {
+  margin: 0;
+}
+.ah__main {
+  display: grid;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr) 24rem;
+}
+.ah__stage {
+  display: grid;
+  min-width: 0;
+  overflow: hidden;
+  align-items: end;
+  margin: 0 0 var(--nv-space-l) var(--nv-space-l);
+  border-radius: 1.75rem;
+  background: color-mix(in oklab, #8f73ee 5%, var(--nv-surface-2));
+  container-type: inline-size;
+}
+.ah__house {
+  --wall: var(--nv-bg);
+  position: relative;
+  width: min(52rem, 100% - 3rem);
+  margin-inline: auto;
+}
+.ah__tower {
+  position: relative;
+  display: grid;
+  width: 19rem;
+  height: 17.5rem;
+  align-content: end;
+  justify-items: center;
+  margin-inline: auto;
+  border-radius: 9.5rem 9.5rem 0 0;
+  background: var(--wall);
+}
+.ah__room {
+  position: relative;
+  display: grid;
+  height: 11rem;
+  place-items: end center;
+  border-bottom: 3px solid var(--nv-ink);
+  border-radius: 99rem 99rem 0 0;
+  background: color-mix(in oklab, var(--tone) 15%, var(--wall));
+  transition: background-color 0.5s;
+}
+.ah__room[data-busy] {
+  background: color-mix(in oklab, var(--tone) 27%, var(--wall));
+}
+.ah__room--neev {
+  width: 11rem;
+  height: 12.25rem;
+}
+.ah__lead {
+  margin-top: var(--nv-space-s) !important;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.ah__lead-status {
+  height: 1.25rem;
+  color: var(--nv-ink-2);
+  font-size: var(--nv-text-sm);
+  line-height: 1.25rem;
+}
+.ah__floor {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--nv-space-l);
+  padding: 2.75rem 1.75rem 1.25rem;
+  border-radius: 1.75rem 1.75rem 0 0;
+  background: var(--wall);
+}
+.ah__cell {
+  min-width: 0;
+}
+.ah__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: var(--nv-space-s);
+  padding-top: var(--nv-space-s);
+}
+.ah__name strong {
+  font-weight: 600;
+}
+.ah__name span,
+.ah__status {
+  color: var(--nv-ink-2);
+  font-size: var(--nv-text-sm);
+}
+.ah__status {
+  height: 2.5rem;
+  line-height: 1.25rem;
+}
+.ah__sheet {
+  position: absolute;
+  right: 5%;
+  bottom: 0;
+  width: 1.75rem;
+}
+.ah__sheet rect,
+.ah__paper {
+  fill: #fff;
+  background: #fff;
+}
+.ah__sheet rect {
+  background: none;
+}
+.ah__sheet path {
+  fill: none;
+  stroke: color-mix(in oklab, var(--tone) 80%, #121214);
+  stroke-width: 2;
+}
+.ah__paper {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  display: grid;
+  width: 2.125rem;
+  height: 2.75rem;
+  align-content: center;
+  gap: 5px;
+  padding: 0 7px;
+  border-radius: 7px;
+  box-shadow: 0 1px 2px rgb(18 18 20 / 0.16), 0 10px 22px -8px rgb(18 18 20 / 0.4);
+}
+.ah__paper i {
+  height: 2px;
+  background: color-mix(in oklab, var(--tone) 80%, #121214);
+}
+.ah__paper i:last-child {
+  width: 60%;
+}
+/* What an agent is saying. It floats over the wall, and its tail points at who is speaking. */
+.ah__bubble {
+  position: absolute;
+  z-index: 2;
+  bottom: 7.35rem;
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% + 1rem);
+  padding: var(--nv-space-s) var(--nv-space-m);
+  border-radius: 1rem;
+  background: var(--nv-surface-overlay, var(--nv-surface));
+  box-shadow: var(--nv-e3);
+  color: var(--nv-ink);
+  font-size: var(--nv-text-sm);
+  line-height: 1.4;
+  text-wrap: pretty;
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
+}
+.ah__bubble::after {
+  position: absolute;
+  bottom: -0.3rem;
+  left: calc(50% - 0.4rem);
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 0.2rem;
+  background: inherit;
+  content: "";
+  rotate: 45deg;
+}
+.ah__bubble--neev {
+  bottom: 8rem;
+  left: calc(50% + 5.9rem);
+  max-width: 15.5rem;
+  transform: none;
+  transform-origin: 0 80%;
+}
+.ah__bubble--neev::after {
+  bottom: 1.4rem;
+  left: -0.3rem;
+}
+.ah__bubble--decided {
+  background: var(--nv-fill);
+  color: var(--nv-fill-ink);
+}
+.ah__bubble--decided strong {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.ah__side {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: var(--nv-space-l);
+  padding: 0 var(--nv-space-xl) var(--nv-space-xl);
+}
+.ah__side h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.ah__log {
+  display: flex;
+  min-height: 7rem;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--nv-space-l);
+  margin-inline: calc(var(--nv-space-s) * -1);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--nv-space-2xs) var(--nv-space-s) var(--nv-space-s);
+  border-radius: var(--nv-radius-md);
+}
+.ah__log:focus-visible {
+  outline: none;
+  box-shadow: var(--nv-focus-ring);
+}
+.ah__quiet {
+  color: var(--nv-ink-2);
+  font-size: var(--nv-text-sm);
+}
+/* A narrow stage: two rooms on each floor, and Neev speaks from above. */
+@container (max-width: 43.99rem) {
+  .ah__house {
+    width: min(24rem, 100% - 1.5rem);
+    padding-top: 4.75rem;
+  }
+  .ah__tower {
+    width: 13rem;
+    height: 12.75rem;
+    border-radius: 6.5rem 6.5rem 0 0;
+  }
+  .ah__room {
+    height: 7.25rem;
+  }
+  .ah__room--neev {
+    width: 7.75rem;
+    height: 8rem;
+  }
+  .ah__face {
+    width: 5rem;
+    height: 5rem;
+  }
+  .ah__room--neev .ah__face {
+    width: 6rem;
+    height: 6rem;
+  }
+  .ah__status {
+    height: 1.25rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ah__bubble--neev {
+    bottom: 9.6rem;
+    left: 50%;
+    max-width: min(19rem, 100cqi - 1.5rem);
+    transform: translateX(-50%);
+    transform-origin: 50% 100%;
+  }
+  .ah__bubble--neev::after {
+    bottom: -0.3rem;
+    left: calc(50% - 0.4rem);
+  }
+  .ah__floor {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--nv-space-m);
+    padding: 1.5rem 1rem 0.75rem;
+  }
+  .ah__cell .ah__bubble {
+    bottom: 5.6rem;
+    max-width: calc(100% + 0.5rem);
+  }
+}
+/* A big screen: a bigger house. */
+@media (min-width: 100rem) and (min-height: 56rem) {
+  .ah__house {
+    zoom: 1.3;
+  }
+}
+@media (max-width: 63.99rem) {
+  .ah {
+    height: auto;
+    min-height: 100dvh;
+  }
+  .ah__main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--nv-space-xl);
+  }
+  .ah__stage {
+    margin: 0 var(--nv-space-m);
+  }
+  .ah__side {
+    padding-inline: var(--nv-space-l);
+  }
+  .ah__log {
+    max-height: 28rem;
+  }
+  /* The choice waits only a few seconds, so it comes to where people are looking. */
+  .ah__ask {
+    position: fixed;
+    z-index: 5;
+    right: var(--nv-space-m);
+    bottom: calc(var(--nv-space-m) + env(safe-area-inset-bottom));
+    left: var(--nv-space-m);
+    max-width: 30rem;
+    border-radius: 1.25rem;
+    box-shadow: var(--nv-e4);
+    margin-inline: auto;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ah__bubble {
+    animation: ah-bubble 0.42s var(--nv-spring) backwards;
+  }
+  @keyframes ah-bubble {
+    from {
+      opacity: 0;
+      scale: 0.7;
+    }
+  }
+}

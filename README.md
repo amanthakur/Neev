@@ -81,7 +81,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 | Overlays | Dialog (5 sizes, warning and danger), SettingsModal, Drawer, Popup, InlineDialog, DropdownMenu, ContextMenu, CommandMenu (⌘K), ConfirmationDialog and useConfirm, Tooltip, Spotlight tour |
 | Text and data | DataTable (search, sort, pages, row selection, bulk actions), Table, TableTree, SortableList, StatCard, LineChart, BarChart, DonutChart, ActivityFeed, RelativeTime, Truncate, Code, CodeBlock, Comment, AreaChart, ComboChart, ScatterChart, RadarChart, BarList, FunnelChart, Heatmap, SankeyChart, RadialBarChart, StageBars, EventCalendar, DataGrid (edit in place) |
 | AI | Chatbot, AssistantChat, ChatThread, Message, ChatComposer, useChat, Markdown, SourceList, Citation, ApprovalCard, Confidence, PromptSuggestions, AiMark, AiLabel, AiStatus, Reasoning, AgentSteps, GeneratingBorder, AiButton, AiSkillTag, AiSuggestion, AiRules and AiRulePanel, generative UI in messages (MessagePart), ThinkingTrace, AgentProgress, AgentTaskList, ToolCall, WebSearch, Questionnaire, AttachmentTray, WorkingIndicator, PromptLibrary, slash commands, UsageLimit, AgentBuilder, WeatherCard, StockCard, PlacesCard, ComposerPanel, ComposerTool, ModelPicker, VoiceOrb, Waveform, AudioMessage, VoiceRecorder, PushToTalk, AgentAvatar and AgentAvatarGroup, AgentCreator, AgentLimitsCard, AgentThinking, useStepRunner, StockCompareCard, Watchlist, MarketSummary |
-| Example pages | Dashboard, Finance dashboard, Marketing dashboard, Project board, AI chat, Chat starter, AI profile, Multi-agent chat, AI image generation, Agent builder, AI assistant, Settings, Workspace settings (company, team, notifications), Billing, Team members, Integrations, Help and support, Sign in, Page not found |
+| Example pages | Dashboard, Finance dashboard, Marketing dashboard, Project board, AI chat, Chat starter, AI profile, Agent house, Agent timeline, Multi-agent chat, AI image generation, Agent builder, AI assistant, Settings, Workspace settings (company, team, notifications), Billing, Team members, Integrations, Help and support, Sign in, Page not found |
 | Also | ThemeProvider, ThemeScript, useTheme, tokens as CSS (`neev/tokens.css`) and JSON (`neev/tokens.json`) |
 
 The [example dashboard](https://amanthakur.github.io/Neev/examples/dashboard/) uses the basic and dashboard
@@ -92,7 +92,9 @@ is a full chat app built with `AssistantChat`; its source is in
 The dashboard's source is in
 [`docs-site/app/examples/dashboard`](docs-site/app/examples/dashboard): copy the folder into your app to start from it.
 
-More examples: a [multi-agent chat](https://amanthakur.github.io/Neev/examples/multi-agent/), a
+More examples: an [agent house](https://amanthakur.github.io/Neev/examples/agent-house/) and an
+[agent timeline](https://amanthakur.github.io/Neev/examples/agent-timeline/), where agents work, talk and report to a lead
+agent, a [multi-agent chat](https://amanthakur.github.io/Neev/examples/multi-agent/), a
 [stocks chat](https://amanthakur.github.io/Neev/examples/stocks-chat/), and a [voice agent](https://amanthakur.github.io/Neev/examples/voice-agent/), sign-in examples for
 [AI products](https://amanthakur.github.io/Neev/examples/ask-neev/) and
 [simple apps](https://amanthakur.github.io/Neev/examples/neev-books/), and settings pages for

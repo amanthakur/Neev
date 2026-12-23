@@ -1,0 +1,283 @@
+/* Layout for the agent timeline example, built only from Neev tokens. */
+.at {
+  min-height: 100dvh;
+  background: var(--nv-bg);
+}
+.at p {
+  margin: 0;
+}
+.at__main {
+  display: grid;
+  gap: var(--nv-space-xl);
+  padding: 0 var(--nv-space-xl) var(--nv-space-xl);
+}
+.at__board {
+  --row: 5.25rem;
+  --who: 10.5rem;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 1.5rem 1.5rem 0.5rem;
+  border-radius: 1.75rem;
+  background: var(--nv-surface-2);
+}
+.at__board:focus-visible {
+  outline: none;
+  box-shadow: var(--nv-focus-ring);
+}
+.at__rows {
+  position: relative;
+  min-width: 72rem;
+}
+.at__row {
+  display: grid;
+  height: var(--row);
+  grid-template-columns: var(--who) minmax(0, 1fr);
+}
+.at__row + .at__row {
+  border-top: 1px solid var(--nv-line);
+}
+.at__who {
+  position: sticky;
+  z-index: 3;
+  left: -1.5rem;
+  display: flex;
+  align-items: center;
+  gap: var(--nv-space-m);
+  margin-left: -1.5rem;
+  padding-left: 1.5rem;
+  background: var(--nv-surface-2);
+  box-shadow: 0 -1px 0 var(--nv-line);
+  line-height: 1.35;
+}
+.at__who strong {
+  display: block;
+  font-weight: 600;
+}
+.at__who span {
+  color: var(--nv-ink-2);
+  font-size: var(--nv-text-sm);
+}
+.at__row:first-child .at__who {
+  box-shadow: none;
+}
+.at__track {
+  position: relative;
+}
+.at__bar {
+  position: absolute;
+  z-index: 1;
+  top: calc(50% - 1.375rem);
+  display: flex;
+  height: 2.75rem;
+  align-items: center;
+  padding: 0 0.625rem;
+  border: 0;
+  border-radius: 0.875rem;
+  background: linear-gradient(90deg, color-mix(in oklab, var(--tone) 38%, var(--nv-surface-2)) var(--p), color-mix(in oklab, var(--tone) 15%, var(--nv-surface-2)) var(--p));
+  color: var(--nv-ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--nv-text-sm);
+  font-weight: 500;
+  text-align: start;
+}
+.at__bar-text {
+  display: flex;
+  align-items: center;
+  gap: var(--nv-space-xs);
+  white-space: nowrap;
+}
+.at__bar .nv-icon {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+.at__bar:hover {
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--tone) 45%, transparent);
+}
+.at__bar[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--nv-ink);
+}
+.at__bar:focus-visible {
+  outline: none;
+  box-shadow: var(--nv-focus-ring);
+}
+/* A decision is a doorway: round on top, flat below. */
+.at__decision {
+  position: absolute;
+  z-index: 1;
+  top: calc(50% - 1.25rem);
+  display: flex;
+  height: 2.5rem;
+  align-items: center;
+  padding: 0 1.1rem;
+  border-radius: 1.25rem 1.25rem 0.375rem 0.375rem;
+  background: var(--nv-fill);
+  color: var(--nv-fill-ink);
+  font-size: var(--nv-text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.at__decision[data-late] {
+  transform: translateX(-100%);
+}
+.at__decision--next {
+  border: 1.5px dashed var(--nv-control-line);
+  background: var(--nv-surface-2);
+  color: var(--nv-ink);
+}
+.at__over {
+  position: absolute;
+  inset: 0 0 0 var(--who);
+  pointer-events: none;
+}
+.at__now {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--nv-accent);
+}
+.at__now b {
+  position: absolute;
+  top: -1.1rem;
+  left: 50%;
+  padding: 0.1rem 0.6rem;
+  border-radius: 99px;
+  background: var(--nv-accent);
+  color: var(--nv-accent-ink);
+  font-size: var(--nv-text-xs);
+  font-weight: 500;
+  transform: translateX(-50%);
+}
+/* Two agents talking: a line from one row to the other. */
+.at__talk {
+  position: absolute;
+  top: calc((var(--a) + 0.5) * var(--row) + 1.875rem);
+  width: 2px;
+  height: calc((var(--b) - var(--a)) * var(--row) - 3.75rem);
+  margin-left: -1px;
+  background: color-mix(in oklab, var(--nv-ink) 42%, var(--nv-surface-2));
+}
+.at__talk::before,
+.at__talk::after {
+  position: absolute;
+  left: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: inherit;
+  content: "";
+}
+.at__talk::before {
+  top: -5px;
+}
+.at__talk::after {
+  bottom: -5px;
+}
+.at__talk[data-live] {
+  background: var(--nv-accent);
+}
+.at__below {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--nv-space-2xl, 2rem);
+}
+.at__part {
+  display: grid;
+  gap: var(--nv-space-m);
+}
+.at__part-head {
+  display: flex;
+  min-height: 1.875rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nv-space-s);
+}
+.at h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.at__lines {
+  display: grid;
+  gap: var(--nv-space-l);
+}
+.at__quiet {
+  color: var(--nv-ink-2);
+  font-size: var(--nv-text-sm);
+}
+.at__reports {
+  display: grid;
+  gap: var(--nv-space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.at__reports button {
+  display: grid;
+  width: 100%;
+  gap: 0.1rem;
+  padding: var(--nv-space-m);
+  border: 0;
+  border-radius: var(--nv-radius-lg);
+  background: var(--nv-surface-2);
+  color: var(--nv-ink-2);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--nv-text-sm);
+  line-height: 1.5;
+  text-align: start;
+}
+.at__reports button:hover {
+  background: var(--nv-surface-pressed);
+}
+.at__reports button:focus-visible {
+  outline: none;
+  box-shadow: var(--nv-focus-ring);
+}
+.at__reports strong {
+  color: var(--nv-ink);
+  font-weight: 600;
+}
+@media (max-width: 63.99rem) {
+  .at__below {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* What needs an answer comes first. */
+  .at__ask,
+  .at__below > .crew-card--report {
+    order: -1;
+  }
+}
+@media (max-width: 47.99rem) {
+  .at__main {
+    padding-inline: var(--nv-space-m);
+  }
+  .at__board {
+    --who: 5.25rem;
+    padding: 1.5rem 1rem 0.5rem;
+    border-radius: 1.25rem;
+  }
+  .at__rows {
+    min-width: 68rem;
+  }
+  .at__who {
+    left: -1rem;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.1rem;
+    margin-left: -1rem;
+    padding-left: 1rem;
+  }
+  .at__who .nv-character {
+    width: 2rem;
+    height: 2rem;
+  }
+  .at__who span {
+    display: none;
+  }
+}
