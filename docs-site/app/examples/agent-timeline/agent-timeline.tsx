@@ -159,18 +159,20 @@ function Reports({ run, onOpen }: { run: Run; onOpen: (id: string) => void }) {
       <div className="at__part-head">
         <h2>Reports to Neev</h2>
       </div>
-      <ul className="at__reports">
-        {reports.map((e) => (
-          <li key={`${run.job.id}-${e.key}`}>
-            <button type="button" onClick={() => e.type === "report" && onOpen(e.task)}>
-              <strong>
-                {TEAM[e.type === "report" ? e.from : "neev"].name}: {run.job.tasks.find((k) => e.type === "report" && k.id === e.task)?.title}
-              </strong>
-              <span>{e.text}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
+      {reports.length > 0 && (
+        <ul className="at__reports">
+          {reports.map((e) => (
+            <li key={`${run.job.id}-${e.key}`}>
+              <button type="button" onClick={() => e.type === "report" && onOpen(e.task)}>
+                <strong>
+                  {TEAM[e.type === "report" ? e.from : "neev"].name}: {run.job.tasks.find((k) => e.type === "report" && k.id === e.task)?.title}
+                </strong>
+                <span>{e.text}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
       {!reports.length && <p className="at__quiet">The first report comes when a task is done.</p>}
     </section>
   );
