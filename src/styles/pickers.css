@@ -132,7 +132,7 @@ button.nv-picker__button:hover,
   min-width: 10rem;
   max-width: min(24rem, calc(100vw - 1rem));
   max-height: min(18rem, calc(100dvh - 2rem));
-  overflow-y: auto;
+  overflow: hidden auto;
   list-style: none;
   overscroll-behavior: contain;
 }

@@ -1,3 +1,7 @@
+:where(.preview, .code__body, .props__scroll, .table-scroll, .pal__scroll) {
+  scrollbar-color: var(--nv-line-strong) transparent;
+  scrollbar-width: thin;
+}
 /* The docs site's own styles. Built only from Neev tokens, like an app using Neev would be. */
 /* Only plain links in the docs' own text. Neev components style their own links. */
 a:not([class]) {

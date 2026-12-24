@@ -5,6 +5,12 @@ follow [Semantic Versioning](https://semver.org/). Pin a release with `npm insta
 
 ## Unreleased
 
+### Fixed: scrollbars that should not be there
+
+- Menus no longer show a sideways scrollbar. The separator line was 1px too long on each side.
+- The colour picker's popup and tables with a hidden heading no longer overflow by a pixel or three.
+- Where a menu, list, dialog or table does need to scroll, its scrollbar is now thin and quiet.
+
 ### Added: two templates for a team of agents
 
 - **Agent house:** each agent has a room. They work, talk to each other in speech bubbles, and carry their reports up to

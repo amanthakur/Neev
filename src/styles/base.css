@@ -22,9 +22,22 @@ body {
   position: absolute !important;
   width: 1px;
   height: 1px;
+  margin: -1px;
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* Where something does need to scroll, a thin, quiet bar in place of the system's wide one. */
+:where(
+  .nv-menu, .nv-popup, .nv-dialog, .nv-sheet__body, .nv-drawer__body, .nv-panel__body, .nv-listbox, .nv-select-panel__list,
+  .nv-command__list, .nv-mentions, .nv-composer__cmds, .nv-menu-group, .nv-sidebar__inner, .nv-thread__scroll,
+  .nv-assistant__side, .nv-assistant__rail, .nv-agent-creator__body, .nv-canvas__scroll, .nv-tool__code, .nv-code pre,
+  .nv-markdown__table, .nv-table-wrap, .nv-table-tree, .nv-data-grid, .nv-heatmap__scroll, .nv-notify-matrix__scroll,
+  .nv-weather__hours, .nv-overflow-shadow
+) {
+  scrollbar-color: var(--nv-line-strong) transparent;
+  scrollbar-width: thin;
 }
 
 .nv-spin {

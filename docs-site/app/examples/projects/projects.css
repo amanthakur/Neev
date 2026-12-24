@@ -10,9 +10,11 @@
   margin: 0 -8px;
   padding: 8px;
   gap: var(--nv-space-xl);
-  grid-auto-columns: minmax(14rem, 1fr);
+  grid-auto-columns: minmax(13rem, 1fr);
   grid-auto-flow: column;
   overflow-x: auto;
+  scrollbar-color: var(--nv-line-strong) transparent;
+  scrollbar-width: thin;
   padding-bottom: var(--nv-space-s);
 }
 .pb__col {
