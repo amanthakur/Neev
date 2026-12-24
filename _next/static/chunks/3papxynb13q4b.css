@@ -1,0 +1,1 @@
+.dash__soft{color:var(--nv-ink-2)}.bell{display:inline-flex;position:relative}.bell__dot{border:2px solid var(--nv-bg);background:var(--nv-danger);pointer-events:none;border-radius:50%;width:.5rem;height:.5rem;position:absolute;top:.5rem;right:.5rem}.notes{width:min(22rem,100vw - 2rem)}

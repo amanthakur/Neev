@@ -1,0 +1,1 @@
+.nl{align-content:center;justify-self:center;gap:1rem;width:min(100% - 4rem,25rem);display:grid}.nl__ask{opacity:0;transition:opacity .36s var(--nv-ease-arrive), translate .36s var(--nv-ease-arrive);translate:0 10px}.nl__ask[data-on]{opacity:1;translate:0}@media (prefers-reduced-motion:reduce){.nl__ask{transition:none;translate:none}}

@@ -1,0 +1,38 @@
+1:"$Sreact.fragment"
+2:"/Neev/_next/static/chunks/24qo7hsreukcw.js"
+3:I[6413,["$2"],"ThemeScript"]
+4:I[6413,["$2"],"ThemeProvider"]
+5:"/Neev/_next/static/chunks/1odu-bjjjg69u.js"
+6:I[62639,["$5"],"default"]
+7:I[37563,["$5"],"default"]
+8:"/Neev/_next/static/chunks/3tc4et6ilhl5x.js"
+9:I[58083,["$2","$8"],"NeevCharacter"]
+a:I[17982,["$2","$8"],""]
+f:"/Neev/_next/static/chunks/2-nf3zb0wuwh2.js"
+10:"/Neev/_next/static/chunks/187ykvcqsak4b.js"
+11:"/Neev/_next/static/chunks/1d732-zw6v5zd.js"
+12:"/Neev/_next/static/chunks/3bnze5qb548ku.js"
+13:"WorkspaceSettings"
+14:I[18473,["$2","$f","$10","$11","$12"],"$13"]
+15:I[97075,["$5"],"OutletBoundary"]
+16:"$Sreact.suspense"
+18:"ViewportBoundary"
+19:I[97075,["$5"],"$18"]
+1b:"MetadataBoundary"
+1c:I[97075,["$5"],"$1b"]
+1e:I[65356,["$2"],"default",1]
+:HL["/Neev/_next/static/chunks/3vgmphmkubqvl.css","style"]
+:HL["/Neev/_next/static/chunks/0irv--fqf8kx7.css","style"]
+:HC["/",""]
+:HL["/Neev/_next/static/chunks/3bk6hmsg1z4y_.css","style"]
+:HL["/Neev/_next/static/chunks/2lm5b672dl29k.css","style"]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$L14",null,{}],[["$","link","0",{"rel":"stylesheet","href":"/Neev/_next/static/chunks/3bk6hmsg1z4y_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/Neev/_next/static/chunks/2lm5b672dl29k.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/Neev/_next/static/chunks/2-nf3zb0wuwh2.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/Neev/_next/static/chunks/187ykvcqsak4b.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/Neev/_next/static/chunks/1d732-zw6v5zd.js","async":true,"nonce":"$undefined"}],["$","script","script-3",{"src":"/Neev/_next/static/chunks/3bnze5qb548ku.js","async":true,"nonce":"$undefined"}]],["$","$L15",null,{"children":["$","$16",null,{"name":"Next.MetadataOutlet","children":"$@17"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":"workspace-settings","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L7",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"examples","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L7",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","examples","workspace-settings",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/Neev/_next/static/chunks/3vgmphmkubqvl.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/Neev/_next/static/chunks/0irv--fqf8kx7.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/Neev/_next/static/chunks/24qo7hsreukcw.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","$L3",null,{}]}],["$","body",null,{"children":["$","$L4",null,{"children":["$","$L6",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L7",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","main",null,{"className":"lost","children":[["$","$L9",null,{"kind":"stepped","look":"pointer","size":136}],["$","h1",null,{"children":"We can’t find that page"}],["$","p",null,{"children":"The link may be old, or the page has moved."}],["$","p",null,{"children":[["$","$La",null,{"href":"/","children":"Go to the Neev home page"}]," or ",["$","$La",null,{"href":"/docs/components/","children":"see all components"}]]}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":"$L1d"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1e",[["$","link","0",{"rel":"stylesheet","href":"/Neev/_next/static/chunks/3vgmphmkubqvl.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/Neev/_next/static/chunks/0irv--fqf8kx7.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"z0wuP6GhP6WcWiJMBem3N"}
+c:C
+1a:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+1f:I[68976,["$5"],"IconMark"]
+17:null
+1d:[["$","title","0",{"children":"Example workspace settings · Neev"}],["$","meta","1",{"name":"description","content":"Company, team and notification settings built with Neev, plus the same settings in a modal."}],["$","link","2",{"rel":"manifest","href":"/Neev/manifest.webmanifest","crossOrigin":"$undefined"}],["$","meta","3",{"property":"og:title","content":"Example workspace settings · Neev"}],["$","meta","4",{"property":"og:description","content":"Company, team and notification settings built with Neev, plus the same settings in a modal."}],["$","meta","5",{"property":"og:site_name","content":"Neev"}],["$","meta","6",{"property":"og:image","content":"https://amanthakur.github.io/Neev/opengraph-image.png?opengraph-image.042qc-f4mczul.png"}],["$","meta","7",{"property":"og:image:type","content":"image/png"}],["$","meta","8",{"property":"og:image:width","content":"1200"}],["$","meta","9",{"property":"og:image:height","content":"630"}],["$","meta","10",{"property":"og:image:alt","content":"Neev, a React design system for dashboards and AI products, with its four arch characters.\n"}],["$","meta","11",{"property":"og:type","content":"website"}],["$","meta","12",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","13",{"name":"twitter:title","content":"Example workspace settings · Neev"}],["$","meta","14",{"name":"twitter:description","content":"Company, team and notification settings built with Neev, plus the same settings in a modal."}],["$","meta","15",{"name":"twitter:image","content":"https://amanthakur.github.io/Neev/opengraph-image.png?opengraph-image.042qc-f4mczul.png"}],["$","meta","16",{"name":"twitter:image:alt","content":"Neev, a React design system for dashboards and AI products, with its four arch characters.\n"}],["$","meta","17",{"name":"twitter:image:type","content":"image/png"}],["$","meta","18",{"name":"twitter:image:width","content":"1200"}],["$","meta","19",{"name":"twitter:image:height","content":"630"}],["$","link","20",{"rel":"icon","href":"/Neev/icon.svg?icon.3u67iq_e0pp_i.svg","sizes":"any","type":"image/svg+xml"}],["$","link","21",{"rel":"apple-touch-icon","href":"/Neev/apple-icon.png?apple-icon.0ck03rq-b45vj.png","sizes":"180x180","type":"image/png"}],["$","$L1f","22",{}]]
