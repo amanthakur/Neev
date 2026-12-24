@@ -25,9 +25,9 @@ export default function Page() {
 
 const EXAMPLES = [
   { slug: "dashboard", title: "Overview", text: "One number, one chart, then the orders." },
+  { slug: "neev-ai-native", title: "Neev-AI-Native", text: "The front door of an AI app: ask, talk or start from an idea." },
   { slug: "agent-house", title: "Agent house", text: "Agents talk, work and report to Neev, who decides." },
   { slug: "assistant-home", title: "Assistant home", text: "Files, calls and tasks to start from, in the order you like." },
-  { slug: "ai-composer", title: "AI composer", text: "One box to write in, drop files on and talk to." },
   { slug: "ai-chat", title: "AI chat", text: "An answer with its table, its sources and what to ask next." },
   { slug: "sign-in", title: "Sign in", text: "One of five pages, with codes, passkeys and a reset." },
   { slug: "ai-workspace", title: "AI workspace", text: "A chat beside the document it is working on." },

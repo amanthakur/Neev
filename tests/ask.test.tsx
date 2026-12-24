@@ -39,6 +39,17 @@ describe("AskComposer", () => {
     expect(box()).toHaveValue("meera@call @call");
   });
 
+  it("offers talking while the box is empty, and Send once there are words", async () => {
+    const onTalk = vi.fn();
+    const user = userEvent.setup();
+    render(<AskComposer onSend={() => {}} onTalk={onTalk} />);
+    await user.click(screen.getByRole("button", { name: "Talk instead of writing" }));
+    expect(onTalk).toHaveBeenCalledOnce();
+    await user.type(box(), "hello");
+    expect(screen.queryByRole("button", { name: "Talk instead of writing" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Send" })).toBeEnabled();
+  });
+
   it("Backspace at the start removes the last mention", async () => {
     const user = userEvent.setup();
     render(<AskComposer onSend={() => {}} mentions={MENTIONS} defaultMentions={[MENTIONS[0], MENTIONS[1]]} />);

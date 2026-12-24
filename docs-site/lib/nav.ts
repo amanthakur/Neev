@@ -43,6 +43,7 @@ export const nav = [
       { href: "/examples/finance/", label: "Finance dashboard" },
       { href: "/examples/marketing/", label: "Marketing dashboard" },
       { href: "/examples/projects/", label: "Project board" },
+      { href: "/examples/neev-ai-native/", label: "Neev-AI-Native" },
       { href: "/examples/ai-workspace/", label: "AI workspace" },
       { href: "/examples/assistant-home/", label: "Assistant home" },
       { href: "/examples/ai-composer/", label: "AI composer" },

@@ -120,6 +120,8 @@ export type AskComposerProps = {
     /** Turns a recording into words. The words land in the box, where people can change them. */
     transcribe?: (recording: Recording) => Promise<string>;
     maxSeconds?: number;
+    /** Starts a spoken conversation. While the box is empty, Send becomes the button for it. */
+    onTalk?: () => void;
     /** One line until somebody uses it. Good at the foot of a page. */
     compact?: boolean;
     /** Start with this in the box. */
@@ -135,4 +137,4 @@ export type AskComposerProps = {
 };
 /** One box that changes shape. People write in it, point at things with “@”, drop files on it, and
  *  talk to it, and what they were doing is still there when it changes back. */
-export declare function AskComposer({ onSend, busy, onStop, placeholder, label, mentions, models, defaultModel, tools, defaultTools, ideas, attachments, voice, transcribe, maxSeconds, compact, defaultText, defaultMentions, defaultMode, disclaimer, disabled, autoFocus, className, }: AskComposerProps): import("react").JSX.Element;
+export declare function AskComposer({ onSend, busy, onStop, placeholder, label, mentions, models, defaultModel, tools, defaultTools, ideas, attachments, voice, transcribe, maxSeconds, onTalk, compact, defaultText, defaultMentions, defaultMode, disclaimer, disabled, autoFocus, className, }: AskComposerProps): import("react").JSX.Element;

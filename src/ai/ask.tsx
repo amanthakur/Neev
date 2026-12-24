@@ -7,6 +7,7 @@ import { Popup } from "../components/overlays.tsx";
 import { Tooltip } from "../components/tooltip.tsx";
 import { cx } from "../lib/cx.ts";
 import { useIsoLayoutEffect } from "../lib/hooks.ts";
+import { waveform } from "../icons/media.ts";
 import { Icon, type IconSource } from "../lib/icons.tsx";
 import { reducedMotion, useHeightMotion } from "../lib/motion.ts";
 import { useEntrance } from "../lib/press.tsx";
@@ -402,6 +403,8 @@ export type AskComposerProps = {
   /** Turns a recording into words. The words land in the box, where people can change them. */
   transcribe?: (recording: Recording) => Promise<string>;
   maxSeconds?: number;
+  /** Starts a spoken conversation. While the box is empty, Send becomes the button for it. */
+  onTalk?: () => void;
   /** One line until somebody uses it. Good at the foot of a page. */
   compact?: boolean;
   /** Start with this in the box. */
@@ -438,6 +441,7 @@ export function AskComposer({
   voice = false,
   transcribe,
   maxSeconds = 300,
+  onTalk,
   compact = false,
   defaultText = "",
   defaultMentions = [],
@@ -846,6 +850,10 @@ export function AskComposer({
               {busy ? (
                 <button key="stop" type="button" className="nv-ask__send" aria-label="Stop answering" onClick={onStop}>
                   <SwapIcon name="stop" />
+                </button>
+              ) : onTalk && !filled ? (
+                <button key="talk" type="button" className="nv-ask__send nv-ask__talk" aria-label="Talk instead of writing" disabled={disabled} onClick={onTalk}>
+                  <SwapIcon name={waveform} />
                 </button>
               ) : (
                 <button key="send" type="submit" className="nv-ask__send" aria-label="Send" disabled={!canSend}>

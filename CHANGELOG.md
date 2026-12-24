@@ -5,6 +5,12 @@ follow [Semantic Versioning](https://semver.org/). Pin a release with `npm insta
 
 ## Unreleased
 
+### Added: Neev-AI-Native
+
+- **A new template**, the front door of an AI app: a hello, one box, five quick starts, spoken chat, saved chats and
+  history, behind a large doorway of light. It works in light, dark and on phones.
+- `AskComposer` takes `onTalk`. While the box is empty, Send becomes the button that starts a spoken conversation.
+
 ### Fixed: accessibility
 
 - **High contrast:** switches, progress bars and everything selected now show in Windows contrast themes, in the

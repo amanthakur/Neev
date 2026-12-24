@@ -1660,6 +1660,7 @@ export const pages: DocPage[] = [
           { name: "attachments", type: "boolean | string", default: "false", description: "Lets people add files and links. A string like \"image/*,.pdf\" limits the types." },
           { name: "voice / maxSeconds", type: "boolean / number", default: "false / 300", description: "Shows the microphone. The note goes with the message as a file." },
           { name: "transcribe", type: "(recording) => Promise<string>", description: "Turns a note into words with your own service. They land in the box to be checked." },
+          { name: "onTalk", type: "() => void", description: "Starts a spoken conversation. While the box is empty, Send becomes the button for it." },
           { name: "compact", type: "boolean", default: "false", description: "One line until somebody uses it. Good at the foot of a page." },
           { name: "defaultText / defaultMentions / defaultMode", type: "string / Mention[] / \"write\" | \"add\"", description: "What it starts with." },
           { name: "placeholder / label / disclaimer", type: "string / string / ReactNode", description: "The hint, the name for screen readers, and the line under the box." },
