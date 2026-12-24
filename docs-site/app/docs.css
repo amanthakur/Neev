@@ -2018,6 +2018,7 @@ code {
 }
 .lost {
   display: grid;
+  box-sizing: border-box;
   min-height: 100dvh;
   align-content: center;
   justify-items: center;
