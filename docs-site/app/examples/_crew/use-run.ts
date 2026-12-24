@@ -6,6 +6,8 @@ import { DONE, JOBS, TEAM, read, type AgentId, type Answer, type Job, type Task 
 /** How long a report takes to reach Neev, and how long Neev reads it. */
 export const CARRY = 1.4;
 const READS = 1.6;
+/** The clock stands still this long before Neev decides alone. With the seconds before it, people get at least 20. */
+const WAIT = 13.5;
 const talkTime = (text: string) => Math.min(5.4, 1.5 + text.length * 0.032);
 
 export type Entry =
@@ -21,20 +23,29 @@ export function useRun() {
   const [playing, setPlaying] = useState(true);
   const [mine, setMine] = useState(false);
   const [picked, setPicked] = useState<Answer | null>(null);
+  const [waited, setWaited] = useState(0);
 
   const holding = mine && picked === null;
   const running = playing && !holding && t < DONE;
+  // Everyone waits for the decision: the work stands still, and only the time left to answer runs.
+  const standing = picked === null && t >= job.choice.until - 0.4 && t < job.choice.until && waited < WAIT;
   useEffect(() => {
     if (!running) return;
-    const timer = setInterval(() => !document.hidden && setT((now) => Math.min(DONE, Math.round((now + 0.1) * 10) / 10)), 100);
+    const step = (now: number) => Math.round((now + 0.1) * 10) / 10;
+    const timer = setInterval(() => {
+      if (document.hidden) return;
+      if (standing) setWaited(step);
+      else setT((now) => Math.min(DONE, step(now)));
+    }, 100);
     return () => clearInterval(timer);
-  }, [running]);
+  }, [running, standing]);
 
   const start = useCallback((next: Job) => {
     setJob(next);
     setT(0);
     setMine(false);
     setPicked(null);
+    setWaited(0);
     setPlaying(true);
   }, []);
   /** "yes" and "no" are your answer; "neev" leaves it to Neev. Either way the team goes on at once. */
@@ -43,6 +54,7 @@ export function useRun() {
       setMine(a !== "neev");
       if (a !== "neev") setPicked(a);
       setPlaying(true);
+      setWaited(WAIT);
       setT((now) => Math.max(now, job.choice.until - 0.4));
     },
     [job],
@@ -84,6 +96,7 @@ export function useRun() {
     const task = taskOf(id);
     if (task && t >= task.end) return "Taking the report to Neev";
     if (said && said.to !== "all") return `Talking to ${TEAM[said.to].name}`;
+    if (task && standing && t >= task.start) return "Waiting for Neev";
     if (task && t >= task.start) return task.title;
     if (task?.waitsFor) return `Waiting for ${task.waitsFor}`;
     if (task) return "Getting ready";
@@ -97,8 +110,9 @@ export function useRun() {
     done,
     holding,
     asking,
+    standing,
     /** Seconds until Neev decides without you. */
-    left: Math.max(0, Math.ceil(choice.until - t)),
+    left: Math.max(0, Math.ceil(choice.until - t + (picked === null ? WAIT - waited : 0))),
     chosen,
     byYou: picked !== null,
     log,

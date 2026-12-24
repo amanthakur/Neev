@@ -2006,3 +2006,26 @@ code {
     grid-template-columns: minmax(0, 1fr) auto;
   }
 }
+.skip-demo {
+  position: relative;
+  display: grid;
+  width: 100%;
+  gap: var(--nv-space-m);
+  padding: var(--nv-space-3xl, 4rem) var(--nv-space-l) var(--nv-space-l);
+}
+.skip-demo p {
+  margin: 0;
+}
+.lost {
+  display: grid;
+  min-height: 100dvh;
+  align-content: center;
+  justify-items: center;
+  gap: var(--nv-space-l);
+  padding: var(--nv-space-xl);
+  text-align: center;
+}
+.lost h1,
+.lost p {
+  margin: 0;
+}

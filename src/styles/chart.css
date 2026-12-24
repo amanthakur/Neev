@@ -177,6 +177,7 @@
 /* ---------- Bar list ---------- */
 .nv-barlist {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--nv-space-s);
   margin: 0;
 }
@@ -204,7 +205,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--nv-space-m);
-  padding: 0 var(--nv-space-s);
+  padding: 0.25rem var(--nv-space-s);
 }
 /* The bar sits behind the text, so the name is never cut by a short bar. */
 .nv-barlist__list li::before {
@@ -223,10 +224,8 @@
 }
 .nv-barlist__label {
   min-width: 0;
-  overflow: hidden;
   color: var(--nv-ink);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .nv-barlist__label a {
   color: inherit;

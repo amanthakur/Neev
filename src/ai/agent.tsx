@@ -108,6 +108,8 @@ export type AgentProgressProps = {
   /** Lets people fold the steps away. Progress keeps going while folded. */
   collapsible?: boolean;
   defaultCollapsed?: boolean;
+  /** h3 by default. */
+  headingLevel?: 2 | 3 | 4;
   className?: string;
 };
 
@@ -121,7 +123,8 @@ const PROGRESS_WORD: Record<AgentProgressStep["status"], string> = {
 
 /** A plan an agent works through, step by step, with how far it has got and a way to stop it.
  *  For a quick list of what happened while answering, AgentSteps is lighter. */
-export function AgentProgress({ title, steps, startedAt, onStop, actions, collapsible, defaultCollapsed, className }: AgentProgressProps) {
+export function AgentProgress({ title, steps, startedAt, onStop, actions, collapsible, defaultCollapsed, headingLevel = 3, className }: AgentProgressProps) {
+  const H = `h${headingLevel}` as "h3";
   const listId = useId();
   const [collapsed, setCollapsed] = useState(!!defaultCollapsed);
   const finished = steps.filter((s) => s.status === "done" || s.status === "skipped").length;
@@ -136,7 +139,7 @@ export function AgentProgress({ title, steps, startedAt, onStop, actions, collap
     <section ref={fold} className={cx("nv-agent-progress", className)} aria-label={title} data-state={failed ? "error" : running ? "running" : "idle"}>
       <header className="nv-agent-progress__head">
         <div>
-          <h3 className="nv-agent-progress__title">{title}</h3>
+          <H className="nv-agent-progress__title">{title}</H>
           <p className="nv-agent-progress__meta">
             {running || (left > 0 && !failed) ? `${left} ${left === 1 ? "step" : "steps"} left` : `${state}, ${finished} of ${steps.length} steps`}
             {seconds !== undefined && `, ${formatDuration(seconds)}`}

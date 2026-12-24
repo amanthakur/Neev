@@ -75,13 +75,13 @@ export type AgentAvatarProps = {
   className?: string;
 };
 
-/** A drawn face for an AI agent: one of Neev's four characters, or a soft paper shape, with eyes that blink.
+/** A drawn face for an AI agent: one of Neev's four characters, or a soft paper shape, with eyes that blink hello.
  *  Give each agent its own shape and colour, so people tell them apart without reading. */
 export function AgentAvatar({ name, shape = "round", expression = "calm", color = "own", size = "md", state = "idle", decorative, className }: AgentAvatarProps) {
   const id = useId();
   const face = FACE[expression];
   // A stable offset per name, so a row of agents doesn't blink in step.
-  const delay = [...name].reduce((t, c) => t + c.charCodeAt(0), 0) % 40;
+  const delay = [...name].reduce((t, c) => t + c.charCodeAt(0), 0) % 25;
   return (
     <span
       className={cx("nv-agent-avatar", className)}

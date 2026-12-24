@@ -134,7 +134,7 @@ function Notifications() {
 
 export function Settings() {
   return (
-    <div className="set">
+    <main className="set">
       <PageHeader
         title="Settings"
         description="Manage your profile and how Neev keeps you posted."
@@ -152,6 +152,6 @@ export function Settings() {
         </TabsPanel>
       </Tabs>
       <Toaster />
-    </div>
+    </main>
   );
 }

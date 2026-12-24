@@ -44,11 +44,13 @@ export type AgentBuilderProps = {
     knowledge?: ReactNode;
     onSave?: () => void;
     saveLabel?: string;
+    /** The level of each part's heading. h3 by default. */
+    headingLevel?: 2 | 3 | 4;
     className?: string;
 };
 /** A form to set up an AI agent: who it is, what it should do, which model and tools it may use,
  *  and what it knows. Pair it with a chat preview so people can try it as they change it. */
-export declare function AgentBuilder({ value, onChange, models, tools, knowledge, onSave, saveLabel, className }: AgentBuilderProps): import("react").JSX.Element;
+export declare function AgentBuilder({ value, onChange, models, tools, knowledge, onSave, saveLabel, headingLevel, className }: AgentBuilderProps): import("react").JSX.Element;
 export type WeatherKind = "sun" | "cloud-sun" | "cloud" | "cloud-rain" | "snow" | "wind";
 export type WeatherCardProps = {
     location: string;

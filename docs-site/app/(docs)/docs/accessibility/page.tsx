@@ -21,8 +21,9 @@ export default function Accessibility() {
             ["Focus", "A 2px ring with a gap shows on any background. Dialogs and drawers keep focus inside and return it when they close."],
             ["Screen readers", "Roles, names and states are set. Live regions announce toasts, flags and finished AI replies."],
             ["Contrast", "Text 4.5:1 and controls 3:1, checked by tests in both themes. Increased contrast is supported."],
+            ["High contrast", "With Windows contrast themes, controls keep a border and everything selected uses the person’s own highlight colour."],
             ["Touch", "Controls grow to 44px on touch screens."],
-            ["Motion", "Sliding, scaling and looping stop with reduced motion."],
+            ["Motion", "Sliding, scaling and looping stop with reduced motion. Motion that starts by itself ends within five seconds, unless it shows that work is going on."],
             ["Zoom", "Sizes are in rem and layouts reflow at 320px and 200% zoom."],
           ]}
         />
@@ -31,6 +32,8 @@ export default function Accessibility() {
       <Section title="What you handle" id="you">
         <ul>
           <li>Give every page one h1 and keep heading levels in order.</li>
+          <li>Put a SkipLink first on pages with a menu, so keyboard users can go straight to the content.</li>
+          <li>Give a question with a time limit at least 20 seconds, announce it, and offer a way to stop the clock.</li>
           <li>Label every field, and every icon-only button.</li>
           <li>Write link and button text that makes sense on its own: “Download invoice”, not “Click here”.</li>
           <li>Give images alt text that says what matters in them, or an empty alt when they are decoration.</li>

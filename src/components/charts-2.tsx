@@ -54,7 +54,7 @@ export function AreaChart<T extends Datum>(props: AreaChartProps<T>) {
               </g>
             ))}
             {data.map((d, i) =>
-              i % every === 0 || i === data.length - 1 ? (
+              (i % every === 0 && data.length - 1 - i >= every) || i === data.length - 1 ? (
                 <text key={i} className="nv-chart__x" x={X(i)} y={height - 8} textAnchor="middle">
                   {String(d[props.x])}
                 </text>
@@ -141,7 +141,7 @@ export function ComboChart<T extends Datum>(props: ComboChartProps<T>) {
                   const x0 = cx(i) - (bar * bars.length) / 2 + bi * bar;
                   return <rect key={s.key} className="nv-chart__bar" x={x0 + 1} y={Y(v)} width={Math.max(1, bar - 2)} height={Math.max(0, Y(0) - Y(v))} rx={Math.min(5, bar / 3)} fill={colorOf(s, series.indexOf(s))} />;
                 })}
-                {(i % every === 0 || i === n - 1) && (
+                {((i % every === 0 && n - 1 - i >= every) || i === n - 1) && (
                   <text className="nv-chart__x" x={cx(i)} y={height - 8} textAnchor="middle">
                     {String(d[props.x])}
                   </text>

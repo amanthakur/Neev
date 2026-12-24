@@ -21,6 +21,8 @@ export type DividerProps = {
 export declare function Divider({ children, orientation, align, className }: DividerProps): import("react").JSX.Element;
 export type SectionHeaderProps = {
     title: ReactNode;
+    /** An id for the heading, so a section can take its name from it with aria-labelledby. */
+    titleId?: string;
     description?: ReactNode;
     /** Buttons or links on the right. */
     actions?: ReactNode;
@@ -33,7 +35,7 @@ export type SectionHeaderProps = {
     className?: string;
 };
 /** The heading of a section inside a page, like "Team members" in settings, with its actions. */
-export declare function SectionHeader({ title, description, actions, children, headingLevel, divider, className }: SectionHeaderProps): import("react").JSX.Element;
+export declare function SectionHeader({ title, titleId, description, actions, children, headingLevel, divider, className }: SectionHeaderProps): import("react").JSX.Element;
 export type AppliedFilter = {
     id: string;
     label: ReactNode;

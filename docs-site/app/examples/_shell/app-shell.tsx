@@ -18,6 +18,7 @@ import {
   SidebarLayout,
   SidebarNav,
   SidebarTrigger,
+  SkipLink,
   ThemeToggle,
   Toaster,
   TopBar,
@@ -118,6 +119,7 @@ export function AppShell({ page, title, description, actions, bare, children }: 
   const inSettings = SETTINGS.some((x) => x.page === page);
   return (
     <SidebarLayout>
+      <SkipLink />
       <Sidebar label="Studio">
         <SidebarHeader>
           <a className="shell__home" href="../dashboard/" aria-label="Neev, overview">
@@ -153,7 +155,7 @@ export function AppShell({ page, title, description, actions, bare, children }: 
                 {actions}
               </TopBarActions>
             </TopBar>
-            <main className="shell__main">
+            <main id="content" tabIndex={-1} className="shell__main">
               {inSettings && <UnderlineNav label="Settings" items={SETTINGS.map((x) => ({ label: x.label, href: x.href, current: x.page === page }))} />}
               {children}
             </main>

@@ -49,13 +49,13 @@ const FACE = {
 const MOOD = { calm: "calm", happy: "happy", curious: "calm", focused: "focused", sleepy: "asleep", surprised: "surprised" };
 const isCharacter = (shape) => NEEV_CHARACTERS.includes(shape);
 const SIZES = { xs: 24, sm: 32, md: 48, lg: 72, xl: 112 };
-/** A drawn face for an AI agent: one of Neev's four characters, or a soft paper shape, with eyes that blink.
+/** A drawn face for an AI agent: one of Neev's four characters, or a soft paper shape, with eyes that blink hello.
  *  Give each agent its own shape and colour, so people tell them apart without reading. */
 export function AgentAvatar({ name, shape = "round", expression = "calm", color = "own", size = "md", state = "idle", decorative, className }) {
     const id = useId();
     const face = FACE[expression];
     // A stable offset per name, so a row of agents doesn't blink in step.
-    const delay = [...name].reduce((t, c) => t + c.charCodeAt(0), 0) % 40;
+    const delay = [...name].reduce((t, c) => t + c.charCodeAt(0), 0) % 25;
     return (_jsx("span", { className: cx("nv-agent-avatar", className), "data-color": color, "data-state": state, style: { "--size": `${SIZES[size]}px`, "--blink-delay": `${delay / 10}s` }, role: decorative ? undefined : "img", "aria-label": decorative ? undefined : `${name}${state === "thinking" ? ", thinking" : state === "speaking" ? ", speaking" : ""}`, "aria-hidden": decorative || undefined, children: isCharacter(shape) ? (_jsx(NeevCharacter, { kind: shape, mood: MOOD[expression], look: expression === "curious" ? "right" : "ahead", state: state, size: SIZES[size], color: color === "own" ? undefined : "var(--paper)" })) : (_jsxs("svg", { viewBox: "0 0 100 100", children: [_jsx("defs", { children: _jsx("clipPath", { id: `${id}-clip`, children: _jsx("path", { d: shapePath(shape) }) }) }), _jsxs("g", { className: "nv-agent-avatar__body", children: [_jsx("path", { d: shapePath(shape), className: "nv-agent-avatar__paper" }), _jsx("g", { clipPath: `url(#${id}-clip)`, children: _jsx("path", { d: "M0 70 C 30 58, 70 96, 100 70 L100 100 L0 100 Z", className: "nv-agent-avatar__fold" }) }), _jsxs("g", { className: "nv-agent-avatar__face", children: [_jsx("g", { className: "nv-agent-avatar__eyes", children: face.eyes }), _jsx("path", { d: face.mouth, className: "nv-agent-avatar__mouth" })] })] })] })) }));
 }
 /** Overlapping agent faces for a group chat or a team of agents. */

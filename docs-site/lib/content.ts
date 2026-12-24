@@ -244,6 +244,15 @@ export const pages: DocPage[] = [
     props: [{ component: "VisuallyHidden", extends: "<span>", rows: [{ name: "as", type: "ElementType", default: '"span"', description: "Use h2 for a hidden heading that names a region." }] }],
   },
   {
+    slug: "skip-link",
+    title: "Skip link",
+    group: "Primitives",
+    description: "The first link on a page. It appears on Tab, and takes people past the menu to the content.",
+    imports: ["SkipLink"],
+    props: [{ component: "SkipLink", extends: "<a>", rows: [{ name: "href", type: "string", default: '"#content"', description: "The id of the page's content." }, { name: "children", type: "ReactNode", default: '"Skip to content"', description: "The words on the link." }] }],
+    notes: ["Put it before everything else in the page, and give the content its id and focus: <main id=\"content\" tabIndex={-1}>.", "Every page with a menu needs one. Without it, keyboard users press Tab through the whole menu on every page."],
+  },
+  {
     slug: "portal",
     title: "Portal",
     group: "Primitives",
@@ -1606,7 +1615,7 @@ export const pages: DocPage[] = [
         extends: "<div>",
         rows: [
           { name: "messages", type: "ChatMessage[]", description: "The conversation. useChat gives you this." },
-          { name: "activity", type: "string", description: "What the AI is doing while it streams, like “Reading 3 files”." },
+          { name: "headingLevel", type: "2 | 3 | 4", default: "3", description: "The level of the largest heading in an answer." }, { name: "activity", type: "string", description: "What the AI is doing while it streams, like “Reading 3 files”." },
           { name: "assistantName / avatar", type: "string / ReactNode", description: "The assistant's name, and a picture to show beside each reply. Leave the picture out when only one assistant answers." },
           { name: "onRetry / onEdit / onFeedback", type: "function", description: "Turn on retry for the last reply, editing your own messages, and thumbs up or down." },
           { name: "empty", type: "ReactNode", description: "Shown before the first message: a greeting and suggestions." },
@@ -1824,7 +1833,7 @@ export const pages: DocPage[] = [
         component: "Markdown",
         rows: [
           { name: "children", type: "string", description: "The markdown. It renders while it streams, including an unfinished code block." },
-          { name: "sources", type: "Source[]", description: "Turns [1], [2]… in the text into citations that point at these sources." },
+          { name: "headingLevel", type: "2 | 3 | 4 | 5", default: "3", description: "The level of the largest heading in the text, so your page's outline has no gaps." }, { name: "sources", type: "Source[]", description: "Turns [1], [2]… in the text into citations that point at these sources." },
           className,
         ],
       },
@@ -2102,7 +2111,7 @@ export const pages: DocPage[] = [
     imports: ["SectionHeader"],
     props: [{ component: "SectionHeader", rows: [
       { name: "title", type: "ReactNode", description: "Required. A heading." },
-      { name: "description", type: "ReactNode", description: "One line under it." },
+      { name: "titleId", type: "string", description: "An id for the heading, so a section can take its name from it with aria-labelledby." }, { name: "description", type: "ReactNode", description: "One line under it." },
       { name: "actions", type: "ReactNode", description: "Buttons on the right. They wrap below on phones." },
       { name: "children", type: "ReactNode", description: "Tabs or filters under the title." },
       { name: "headingLevel", type: "2 | 3 | 4", default: "2", description: "Fit your page outline." },
@@ -2564,7 +2573,7 @@ export const pages: DocPage[] = [
     imports: ["AgentProgress"],
     props: [{ component: "AgentProgress", rows: [
       { name: "title", type: "string", description: "Required. The job, in a sentence." },
-      { name: "steps", type: "{ id, label, status, detail? }[]", description: "Required. Status: pending, running, done, error or skipped." },
+      { name: "headingLevel", type: "2 | 3 | 4", default: "3", description: "The level of the title." }, { name: "steps", type: "{ id, label, status, detail? }[]", description: "Required. Status: pending, running, done, error or skipped." },
       { name: "startedAt", type: "number", description: "Shows a live timer while a step runs." },
       { name: "onStop", type: "() => void", description: "Shows Stop while it works. Always offer it for long runs." },
       { name: "actions", type: "ReactNode", description: "Buttons for when it finishes, like Open report." },
@@ -2845,7 +2854,7 @@ export const pages: DocPage[] = [
     imports: ["AgentBuilder", "type AgentConfig"],
     props: [{ component: "AgentBuilder", rows: [
       { name: "value / onChange", type: "AgentConfig / (value) => void", description: "Required. { name, description, instructions, model, tools, starters }." },
-      { name: "models", type: "{ id, label }[]", description: "Required." },
+      { name: "headingLevel", type: "2 | 3 | 4", default: "3", description: "The level of each part's heading." }, { name: "models", type: "{ id, label }[]", description: "Required." },
       { name: "tools", type: "{ id, label, description?, icon? }[]", description: "Required. What the agent may use." },
       { name: "knowledge", type: "ReactNode", description: "A slot for knowledge files, such as a FileUploader." },
       { name: "onSave", type: "() => void", description: "Shows the save button. It asks for a name and instructions first." },

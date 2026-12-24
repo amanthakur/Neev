@@ -148,6 +148,8 @@ export type MessageProps = {
   onRetry?: () => void;
   onEdit?: (text: string) => void;
   onFeedback?: (value: "up" | "down" | undefined) => void;
+  /** The level of the largest heading in an answer. h3 by default. */
+  headingLevel?: 2 | 3 | 4;
   /** Draws part kinds Neev doesn't know. */
   renderPart?: RenderPart;
   className?: string;
@@ -155,7 +157,7 @@ export type MessageProps = {
 
 /** One turn of a conversation. People's messages sit on the right in a quiet bubble. Replies use the
  *  whole column, like a page, with their steps, sources and actions. */
-export function Message({ message, assistantName = "Assistant", avatar, activity, isLast, onRetry, onEdit, onFeedback, renderPart, className }: MessageProps) {
+export function Message({ message, assistantName = "Assistant", avatar, activity, isLast, onRetry, onEdit, onFeedback, renderPart, headingLevel, className }: MessageProps) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(message.content);
   const editId = useId();
@@ -237,7 +239,9 @@ export function Message({ message, assistantName = "Assistant", avatar, activity
         {streaming && !message.content && <AiStatus>{activity ?? "Thinking"}</AiStatus>}
         {message.content && (
           <div className="nv-msg__answer" data-streaming={streaming || undefined}>
-            <Markdown sources={message.sources}>{message.content}</Markdown>
+            <Markdown sources={message.sources} headingLevel={headingLevel}>
+              {message.content}
+            </Markdown>
           </div>
         )}
         <Parts message={message} where="after" render={renderPart} />
@@ -274,6 +278,8 @@ export type ChatThreadProps = Omit<ComponentProps<"div">, "children"> & {
   empty?: ReactNode;
   /** Names the conversation for screen readers. */
   label?: string;
+  /** The level of the largest heading in an answer. h3 by default. */
+  headingLevel?: 2 | 3 | 4;
   /** Draws part kinds Neev doesn't know. */
   renderPart?: RenderPart;
 };
@@ -281,7 +287,7 @@ export type ChatThreadProps = Omit<ComponentProps<"div">, "children"> & {
 /** The scrolling conversation. It follows a streaming reply while you are at the bottom, leaves you
  *  alone when you scroll up, and offers a button back to the latest message. Screen readers hear
  *  each reply once, when it is complete, instead of every word as it streams. */
-export function ChatThread({ messages, activity, assistantName = "Assistant", avatar, onRetry, onEdit, onFeedback, renderPart, empty, label = "Conversation", className, ...props }: ChatThreadProps) {
+export function ChatThread({ messages, activity, assistantName = "Assistant", avatar, onRetry, onEdit, onFeedback, renderPart, empty, label = "Conversation", headingLevel, className, ...props }: ChatThreadProps) {
   const scroller = useRef<HTMLDivElement>(null);
   const [pinned, setPinned] = useState(true);
   const [announce, setAnnounce] = useState("");
@@ -342,6 +348,7 @@ export function ChatThread({ messages, activity, assistantName = "Assistant", av
                   onRetry={onRetry}
                   onEdit={onEdit && m.role === "user" ? (text) => onEdit(m.id, text) : undefined}
                   onFeedback={onFeedback && m.role === "assistant" ? (v) => onFeedback(m.id, v) : undefined}
+                  headingLevel={headingLevel}
                   renderPart={renderPart}
                 />
               ))}

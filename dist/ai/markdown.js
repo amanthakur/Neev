@@ -126,14 +126,16 @@ function parse(src) {
 }
 /** Renders an AI answer: paragraphs, headings, lists, quotes, tables, code blocks with copy, links and
  *  citations. It builds React elements, never HTML, so model output cannot run script. */
-export function Markdown({ children, sources, className }) {
-    return (_jsx("div", { className: cx("nv-markdown", className), children: parse(children).map((b, i) => {
+export function Markdown({ children, sources, headingLevel = 3, className }) {
+    const blocks = parse(children);
+    const largest = Math.min(...blocks.map((b) => (b.kind === "h" ? b.level : 9)));
+    return (_jsx("div", { className: cx("nv-markdown", className), children: blocks.map((b, i) => {
             const k = `b${i}`;
             switch (b.kind) {
                 case "code":
                     return _jsx(CodeBlock, { code: b.text, language: b.lang }, k);
                 case "h": {
-                    const H = `h${Math.min(6, b.level + 2)}`;
+                    const H = `h${Math.min(6, b.level - largest + headingLevel)}`;
                     return _jsx(H, { children: inline(b.text, sources, k) }, k);
                 }
                 case "ul":

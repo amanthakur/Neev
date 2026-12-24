@@ -116,6 +116,7 @@ export {
   type Surface,
   type Tone,
 } from "./components/primitives.tsx";
+export { SkipLink } from "./components/skip-link.tsx";
 export { breakpoints, useMediaQuery, useBreakpoint, mediaAbove, mediaBelow, type Breakpoint, type Responsive } from "./lib/responsive.ts";
 
 // Forms: dates, times, searchable select, range, inline edit.

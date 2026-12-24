@@ -108,6 +108,9 @@
   font: 500 var(--nv-text-sm)/1 var(--nv-font-sans);
   font-variant-numeric: tabular-nums;
 }
+.nv-sidebar__item[aria-current="page"] > .nv-sidebar__end {
+  color: var(--nv-ink-2);
+}
 .nv-sidebar__footer {
   display: flex;
   flex-direction: column;

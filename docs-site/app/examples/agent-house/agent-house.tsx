@@ -86,7 +86,7 @@ function Room({ id, run }: { id: AgentId; run: Run }) {
             {said.text}
           </p>
         )}
-        <Face id={id} size={104} className="ah__face" mood={run.done ? "happy" : working && !said ? "focused" : "calm"} state={said ? "speaking" : working && run.playing && !run.holding ? "thinking" : "idle"} look={look} />
+        <Face id={id} size={104} className="ah__face" mood={run.done ? "happy" : working && !said ? "focused" : "calm"} state={said ? "speaking" : working && run.playing && !run.holding && !run.standing ? "thinking" : "idle"} look={look} />
         {working && (
           <svg className="ah__sheet" viewBox="0 0 30 38" aria-hidden="true">
             <rect width="30" height="38" rx="5" />

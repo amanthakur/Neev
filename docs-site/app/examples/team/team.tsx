@@ -63,7 +63,7 @@ export function Team() {
   return (
     <AppShell page="team" title="Team" description={`${people.length} people, ${pending.length} invited`}>
       <section className="team__invite" aria-labelledby="invite-h">
-        <SectionHeader title="Invite people" description="They get an email with a link. Invites last 7 days." headingLevel={2} divider={false} />
+        <SectionHeader titleId="invite-h" title="Invite people" description="They get an email with a link. Invites last 7 days." headingLevel={2} divider={false} />
         <form
           className="team__invite-form"
           onSubmit={(e) => {
@@ -114,7 +114,7 @@ export function Team() {
       </section>
 
       <section className="team__list" aria-labelledby="members-h">
-        <SectionHeader title="Members" headingLevel={2} divider={false} />
+        <SectionHeader titleId="members-h" title="Members" headingLevel={2} divider={false} />
         <div className="team__filters">
           <SearchField label="Search people" placeholder="Search by name or email" value={query} onChange={setQuery} shortcut="/" />
           <ChipGroup

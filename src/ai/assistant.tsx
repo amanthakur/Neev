@@ -66,6 +66,7 @@ function Thread({
   disclaimer,
   tools,
   renderPart,
+  answerLevel,
   commands,
 }: {
   conversation: Conversation;
@@ -81,6 +82,7 @@ function Thread({
   disclaimer?: ReactNode;
   tools: ReactNode;
   renderPart?: RenderPart;
+  answerLevel: 2 | 3;
   commands?: SlashCommand[];
 }) {
   const modelRef = useRef(model);
@@ -117,6 +119,7 @@ function Thread({
           onEdit={chat.edit}
           onFeedback={chat.setFeedback}
           renderPart={renderPart}
+          headingLevel={answerLevel}
           label={conversation.title}
           empty={
             <div className="nv-assistant__empty">
@@ -299,6 +302,7 @@ export function AssistantChat({
           onChange={save}
           assistantName={assistantName}
           greeting={greeting}
+          answerLevel={headingLevel === 2 ? 3 : 2}
           start={start}
           suggestions={suggestions}
           limits={limits}

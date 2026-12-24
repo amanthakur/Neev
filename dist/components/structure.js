@@ -18,9 +18,9 @@ export function Divider({ children, orientation = "horizontal", align = "center"
     return (_jsx("div", { role: "separator", className: cx("nv-divider nv-divider--text", className), "data-align": align, children: _jsx("span", { children: children }) }));
 }
 /** The heading of a section inside a page, like "Team members" in settings, with its actions. */
-export function SectionHeader({ title, description, actions, children, headingLevel = 2, divider = true, className }) {
+export function SectionHeader({ title, titleId, description, actions, children, headingLevel = 2, divider = true, className }) {
     const H = `h${headingLevel}`;
-    return (_jsxs("header", { className: cx("nv-section-header", className), "data-divider": divider ? "" : undefined, children: [_jsxs("div", { className: "nv-section-header__row", children: [_jsxs("div", { className: "nv-section-header__titles", children: [_jsx(H, { className: "nv-section-header__title", children: title }), description && _jsx("p", { className: "nv-section-header__description", children: description })] }), actions && _jsx("div", { className: "nv-section-header__actions", children: actions })] }), children] }));
+    return (_jsxs("header", { className: cx("nv-section-header", className), "data-divider": divider ? "" : undefined, children: [_jsxs("div", { className: "nv-section-header__row", children: [_jsxs("div", { className: "nv-section-header__titles", children: [_jsx(H, { id: titleId, className: "nv-section-header__title", children: title }), description && _jsx("p", { className: "nv-section-header__description", children: description })] }), actions && _jsx("div", { className: "nv-section-header__actions", children: actions })] }), children] }));
 }
 /** Search and filters above a list or table, with the filters in use shown as chips people can
  *  remove one at a time or all at once. */

@@ -137,7 +137,7 @@ export function AgentBuilderExample() {
   const chat = useChat({ respond });
 
   return (
-    <div className="ab">
+    <main className="ab">
       <section className="ab__form" aria-labelledby="ab-title">
         <header className="ab__head">
           <div>
@@ -150,6 +150,7 @@ export function AgentBuilderExample() {
           <ThemeToggle />
         </header>
         <AgentBuilder
+          headingLevel={2}
           value={config}
           onChange={setConfig}
           models={MODELS}
@@ -223,6 +224,6 @@ export function AgentBuilderExample() {
         />
       </section>
       <Toaster />
-    </div>
+    </main>
   );
 }

@@ -5,6 +5,27 @@ follow [Semantic Versioning](https://semver.org/). Pin a release with `npm insta
 
 ## Unreleased
 
+### Fixed: accessibility
+
+- **High contrast:** switches, progress bars and everything selected now show in Windows contrast themes, in the
+  person's own highlight colour. Chart colours, swatches and heatmaps keep their real colours.
+- **Focus on sliders** is Neev's full 2px ring. It was a faint glow.
+- **Characters and agent faces** blink when they appear and when you point at them. They used to blink for ever.
+- **Agent house and Agent timeline:** the question to you is announced to screen readers and stays open for 20 seconds
+  instead of 7. "Let Neev decide now" moves on at once.
+- **Small screens:** charts, image generation and marketing no longer scroll sideways at 320px.
+- **Headings:** `Markdown`, `ChatThread`, `AgentProgress` and `AgentBuilder` take `headingLevel`, and `SectionHeader`
+  takes `titleId`. Headings inside `Markdown` start at that level, whatever the text itself starts with.
+- Long names in `BarList` wrap instead of being cut, and the last two labels under a chart no longer overlap.
+- `ProgressDots`: the current dot you can press is a dot again, not a tall pill.
+- Filter bar hints and counts on a selected sidebar row have more contrast.
+- The site has its own "page not found" page.
+
+### Added: `SkipLink`
+
+- The first link on a page. It appears on Tab and takes people past the menu to the content. The docs and the studio
+  templates use it.
+
 ### Fixed: scrollbars that should not be there
 
 - Menus no longer show a sideways scrollbar. The separator line was 1px too long on each side.

@@ -145,29 +145,31 @@ function ChartFrame<T extends Datum>({
           {reading}
         </p>
       </div>
-      <table className="nv-sr-only">
-        <caption>{title}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{x}</th>
-            {series.map((s) => (
-              <th key={s.key} scope="col">
-                {s.label}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {data.map((d, i) => (
-            <tr key={i}>
-              <th scope="row">{String(d[x])}</th>
+      <div className="nv-sr-only">
+        <table>
+          <caption>{title}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{x}</th>
               {series.map((s) => (
-                <td key={s.key}>{has(d[s.key]) ? format(num(d[s.key])) : "No data"}</td>
+                <th key={s.key} scope="col">
+                  {s.label}
+                </th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {data.map((d, i) => (
+              <tr key={i}>
+                <th scope="row">{String(d[x])}</th>
+                {series.map((s) => (
+                  <td key={s.key}>{has(d[s.key]) ? format(num(d[s.key])) : "No data"}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </figure>
   );
 }
@@ -385,7 +387,7 @@ export function BarChart<T extends Datum>(props: BarChartProps<T>) {
                     const v = num(d[s.key]);
                     return <rect key={s.key} className="nv-chart__bar" style={{ "--i": i } as CSSProperties} x={x0 + si * bar + 1} y={Y(v)} width={Math.max(1, bar - 2)} height={Math.max(0, Y(0) - Y(v))} rx={Math.max(0, Math.min(5, bar / 3))} fill={fillOf(d, s, si)} />;
                   })}
-                  {(i % every === 0 || i === n - 1) && (
+                  {((i % every === 0 && n - 1 - i >= every) || i === n - 1) && (
                     <text className="nv-chart__x" x={left + i * band + band / 2} y={height - 8} textAnchor="middle">
                       {String(d[props.x])}
                     </text>

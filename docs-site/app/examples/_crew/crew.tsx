@@ -2,7 +2,7 @@
 
 // The parts both agent templates share: the bar on top, one message, the choice, the final report and the goal picker.
 import { useState } from "react";
-import { Button, CopyButton, Dialog, DialogClose, DialogContent, DialogFooter, NeevCharacter, NeevIcon, Radio, RadioGroup, ThemeToggle, type NeevCharacterProps } from "neev";
+import { Button, CopyButton, Dialog, DialogClose, DialogContent, DialogFooter, NeevCharacter, NeevIcon, Radio, RadioGroup, ThemeToggle, VisuallyHidden, type NeevCharacterProps } from "neev";
 import { JOBS, TEAM, read, type AgentId } from "./jobs";
 import type { Entry, Run } from "./use-run";
 import "./crew.css";
@@ -17,6 +17,10 @@ export function CrewBar({ run }: { run: Run }) {
   return (
     <header className="crew-bar">
       <NeevIcon size={36} label="Neev" />
+      {/* Always here, so that screen readers hear the question the moment it comes. */}
+      <VisuallyHidden role="status">
+        {run.asking && !run.holding ? `${run.job.choice.question} ${run.job.choice.detail} Neev decides in 20 seconds. To answer yourself, press I will decide.` : ""}
+      </VisuallyHidden>
       <div className="crew-bar__title">
         <h1>{run.job.goal}</h1>
         <p>
@@ -124,6 +128,9 @@ export function ChoiceCard({ run }: { run: Run }) {
           <>
             <Button variant="primary" onClick={run.decideMyself}>
               I will decide
+            </Button>
+            <Button variant="ghost" onClick={() => run.answer("neev")}>
+              Let Neev decide now
             </Button>
             <span className="crew-card__left">{run.playing ? `Neev decides in ${run.left} ${run.left === 1 ? "second" : "seconds"}` : "Paused"}</span>
           </>

@@ -467,10 +467,10 @@ button.nv-picker__button:hover,
   transform: scale(1.15);
 }
 .nv-range__input:focus-visible::-webkit-slider-thumb {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--nv-accent) 35%, transparent);
+  box-shadow: var(--nv-focus-ring);
 }
 .nv-range__input:focus-visible::-moz-range-thumb {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--nv-accent) 35%, transparent);
+  box-shadow: var(--nv-focus-ring);
 }
 .nv-range__input:disabled {
   cursor: not-allowed;

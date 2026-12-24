@@ -103,7 +103,7 @@ export function Projects() {
               <section
                 key={status}
                 className="pb__col"
-                aria-labelledby={`col-${status}`}
+                aria-labelledby={`col-${STATUSES.indexOf(status)}`}
                 data-over={over === status || undefined}
                 onDragOver={(e) => {
                   e.preventDefault();
@@ -113,8 +113,8 @@ export function Projects() {
                 onDrop={(e) => drop(e, status)}
               >
                 <header className="pb__col-head">
-                  <h2 id={`col-${status}`}>{status}</h2>
-                  <span className="pb__label" aria-label={`${cards.length} tasks`}>{cards.length}</span>
+                  <h2 id={`col-${STATUSES.indexOf(status)}`}>{status}</h2>
+                  <span className="pb__label" aria-label={`${cards.length} ${cards.length === 1 ? "task" : "tasks"}`}>{cards.length}</span>
                   <Button size="icon-xs" variant="ghost" icon="plus" aria-label={`Add a task to ${status}`} onClick={() => setAdding(status)} />
                 </header>
                 <ul className="pb__cards">

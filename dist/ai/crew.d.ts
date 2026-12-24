@@ -25,7 +25,7 @@ export type AgentAvatarProps = {
     decorative?: boolean;
     className?: string;
 };
-/** A drawn face for an AI agent: one of Neev's four characters, or a soft paper shape, with eyes that blink.
+/** A drawn face for an AI agent: one of Neev's four characters, or a soft paper shape, with eyes that blink hello.
  *  Give each agent its own shape and colour, so people tell them apart without reading. */
 export declare function AgentAvatar({ name, shape, expression, color, size, state, decorative, className }: AgentAvatarProps): import("react").JSX.Element;
 export type AgentAvatarGroupProps = {

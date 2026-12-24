@@ -55,6 +55,7 @@
 }
 .ig__batch {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--nv-space-m);
 }
 .ig__batch header {
@@ -69,14 +70,14 @@
 }
 .ig__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
   gap: var(--nv-space-m);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .ig__grid[data-shape="wide"] {
-  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
 }
 .ig__grid li {
   position: relative;

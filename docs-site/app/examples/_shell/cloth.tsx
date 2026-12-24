@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 // Small squares of printed cloth, so the products in the examples look like what the studio sells.
 const PRINTS = {
   indigo: { ground: "#24356b", ink: "#e9edf7", d: <><circle cx="6" cy="6" r="2.2" /><circle cx="0" cy="0" r="1.2" /><circle cx="12" cy="0" r="1.2" /><circle cx="0" cy="12" r="1.2" /><circle cx="12" cy="12" r="1.2" /></> },
@@ -14,7 +16,7 @@ export const printFor = (item: string): ClothPrint =>
 
 export function Cloth({ print, size = 40 }: { print: ClothPrint; size?: number | string }) {
   const p = PRINTS[print];
-  const id = `cloth-${print}`;
+  const id = useId();
   return (
     <svg className="cloth" width={size} height={size} aria-hidden="true" focusable="false">
       <defs>

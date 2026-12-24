@@ -59,7 +59,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .nv-agent-avatar__eyes {
-    animation: nv-blink 5s var(--blink-delay, 0s) infinite;
+    animation: nv-blink 0.24s calc(0.9s + var(--blink-delay, 0s)) 2;
   }
   .nv-agent-avatar[data-state="thinking"] .nv-agent-avatar__face {
     animation: nv-ponder 2.4s ease-in-out infinite;
@@ -76,10 +76,7 @@
   translate: 3px -3px;
 }
 @keyframes nv-blink {
-  0%, 94%, 100% {
-    scale: 1 1;
-  }
-  97% {
+  50% {
     scale: 1 0.1;
   }
 }

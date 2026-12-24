@@ -4631,18 +4631,23 @@ td[data-today] .nv-event-cal__day {
   stroke-linecap: round;
   stroke-width: 7;
 }
+/* Motion that starts by itself ends within five seconds. Thinking and speaking go on, because they show that work is. */
 @media (prefers-reduced-motion: no-preference) {
   .nv-character__eye {
-    animation: nv-character-blink 5.2s var(--blink-delay, 0s) infinite;
+    animation: nv-character-blink 0.24s calc(0.9s + var(--blink-delay, 0s)) 2;
+  }
+  /* The same blink under another name, so that pointing at a character plays it again. */
+  .nv-character:hover .nv-character__eye {
+    animation: nv-character-blink-again 0.24s 1;
   }
   .nv-character[data-kind="pointed"] {
-    --blink-delay: 1.3s;
+    --blink-delay: 0.7s;
   }
   .nv-character[data-kind="cusped"] {
-    --blink-delay: 2.9s;
+    --blink-delay: 1.5s;
   }
   .nv-character[data-kind="stepped"] {
-    --blink-delay: 4.1s;
+    --blink-delay: 2.2s;
   }
   .nv-character[data-state="speaking"] .nv-character__door {
     animation: nv-character-talk 0.3s ease-in-out infinite alternate;
@@ -4652,12 +4657,12 @@ td[data-today] .nv-event-cal__day {
   }
 }
 @keyframes nv-character-blink {
-  0%,
-  95.5%,
-  100% {
-    scale: 1 1;
+  50% {
+    scale: 1 0.06;
   }
-  97.7% {
+}
+@keyframes nv-character-blink-again {
+  50% {
     scale: 1 0.06;
   }
 }
@@ -5033,6 +5038,7 @@ td[data-today] .nv-event-cal__day {
 /* ---------- Bar list ---------- */
 .nv-barlist {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--nv-space-s);
   margin: 0;
 }
@@ -5060,7 +5066,7 @@ td[data-today] .nv-event-cal__day {
   align-items: center;
   justify-content: space-between;
   gap: var(--nv-space-m);
-  padding: 0 var(--nv-space-s);
+  padding: 0.25rem var(--nv-space-s);
 }
 /* The bar sits behind the text, so the name is never cut by a short bar. */
 .nv-barlist__list li::before {
@@ -5079,10 +5085,8 @@ td[data-today] .nv-event-cal__day {
 }
 .nv-barlist__label {
   min-width: 0;
-  overflow: hidden;
   color: var(--nv-ink);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .nv-barlist__label a {
   color: inherit;
@@ -6935,7 +6939,7 @@ a.nv-comment__author:hover {
 }
 @media (prefers-reduced-motion: no-preference) {
   .nv-agent-avatar__eyes {
-    animation: nv-blink 5s var(--blink-delay, 0s) infinite;
+    animation: nv-blink 0.24s calc(0.9s + var(--blink-delay, 0s)) 2;
   }
   .nv-agent-avatar[data-state="thinking"] .nv-agent-avatar__face {
     animation: nv-ponder 2.4s ease-in-out infinite;
@@ -6952,10 +6956,7 @@ a.nv-comment__author:hover {
   translate: 3px -3px;
 }
 @keyframes nv-blink {
-  0%, 94%, 100% {
-    scale: 1 1;
-  }
-  97% {
+  50% {
     scale: 1 0.1;
   }
 }
@@ -7994,6 +7995,10 @@ a.nv-comment__author:hover {
   background: none;
   color: var(--nv-ink);
   font: inherit;
+}
+.nv-filter-bar__input::placeholder {
+  color: var(--nv-ink-3);
+  opacity: 1;
 }
 .nv-filter-bar__controls {
   display: flex;
@@ -9737,6 +9742,9 @@ li[data-unread] .nv-notifications__item-title {
   color: var(--nv-ink-3);
   font: 500 var(--nv-text-sm)/1 var(--nv-font-sans);
   font-variant-numeric: tabular-nums;
+}
+.nv-sidebar__item[aria-current="page"] > .nv-sidebar__end {
+  color: var(--nv-ink-2);
 }
 .nv-sidebar__footer {
   display: flex;
@@ -12455,10 +12463,10 @@ button.nv-picker__button:hover,
   transform: scale(1.15);
 }
 .nv-range__input:focus-visible::-webkit-slider-thumb {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--nv-accent) 35%, transparent);
+  box-shadow: var(--nv-focus-ring);
 }
 .nv-range__input:focus-visible::-moz-range-thumb {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--nv-accent) 35%, transparent);
+  box-shadow: var(--nv-focus-ring);
 }
 .nv-range__input:disabled {
   cursor: not-allowed;
@@ -12943,7 +12951,7 @@ p.nv-text + p.nv-text {
 }
 .nv-dots__dot[data-current] {
   width: 1.25rem;
-  background: var(--nv-accent);
+  background-color: var(--nv-accent);
 }
 .nv-dots[data-size="sm"] .nv-dots__dot[data-current] {
   width: 0.875rem;
@@ -12963,7 +12971,7 @@ button.nv-dots__dot {
   padding: calc((1.5rem - 0.375rem) / 2) 0.5625rem;
 }
 button.nv-dots__dot:hover:not([data-current]) {
-  background: var(--nv-ink-3);
+  background-color: var(--nv-ink-3);
 }
 button.nv-dots__dot:focus-visible {
   outline: var(--nv-border-thick) solid var(--nv-accent);
@@ -13288,6 +13296,33 @@ button.nv-dots__dot:focus-visible {
   --nv-c-gap: var(--nv-control-gap-xl);
   --nv-c-icon: var(--nv-control-icon-xl);
   --nv-c-text: var(--nv-control-text-xl);
+}
+
+/* skip-link.css */
+.nv-skip-link {
+  position: fixed;
+  z-index: 100;
+  top: var(--nv-space-s);
+  left: var(--nv-space-s);
+  padding: var(--nv-space-s) var(--nv-space-l);
+  border-radius: var(--nv-radius-md);
+  background: var(--nv-fill);
+  box-shadow: var(--nv-e4);
+  color: var(--nv-fill-ink);
+  font: 500 var(--nv-text-md)/1.4 var(--nv-font-sans);
+  text-decoration: none;
+}
+.nv-skip-link:not(:focus) {
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+.nv-skip-link:focus-visible {
+  outline: none;
+  box-shadow: var(--nv-focus-ring), var(--nv-e4);
+}
+/* The content takes focus from the link. It is not a control, so it needs no ring. */
+main[tabindex="-1"]:focus {
+  outline: none;
 }
 
 /* small-inputs.css */
@@ -15005,6 +15040,214 @@ button.nv-dots__dot:focus-visible {
   .nv-switch__thumb { width: 1.25rem !important; }
   .nv-switch[data-size="sm"] .nv-switch__thumb { width: 1rem !important; }
   .nv-icon, .nv-icon path { animation-duration: 0.01ms !important; animation-delay: 0s !important; }
+}
+
+/* z-z-forced.css */
+/* Windows contrast themes. The browser swaps every colour for the person's own few and drops shadows, so
+   anything drawn with a background alone disappears. Selected things take their Highlight colour, tracks get an
+   edge, and marks whose colour is the information keep it. Focus stays an outline, so nothing here uses one. */
+@media (forced-colors: active) {
+  .nv-switch[aria-checked="true"]:not(:disabled),
+  .nv-checkbox > input:is(:checked, :indeterminate):not(:disabled),
+  .nv-chip[aria-pressed="true"],
+  .nv-segmented > button:is([aria-checked="true"], [aria-pressed="true"]),
+  .nv-segmented[data-slide] > button:is([aria-checked="true"], [aria-pressed="true"]),
+  .nv-tabs__tab[aria-selected="true"],
+  .nv-settings-modal__tab[aria-selected="true"],
+  .nv-sidebar__item[aria-current="page"],
+  .nv-nav-list__item[aria-current="page"],
+  .nv-underline-nav__item[aria-current="page"],
+  .nv-pagination__item[aria-current="page"],
+  .nv-assistant__history li button[aria-current="page"],
+  .nv-calendar [aria-selected="true"] > .nv-calendar__day,
+  .nv-listbox__option:is([aria-selected="true"], [data-active]),
+  .nv-command__item[aria-selected="true"],
+  .nv-composer__cmds li[aria-selected="true"],
+  .nv-mentions__item[aria-selected="true"],
+  .nv-menu-item[data-selected],
+  .nv-tree__item[aria-selected="true"] > .nv-tree__row,
+  .nv-data-table tr[data-selected] > td,
+  .nv-event-cal__grid td[data-selected],
+  .nv-button-group > .nv-button[aria-pressed="true"],
+  .nv-action-bar .nv-button[aria-pressed="true"],
+  .nv-board__grip[aria-pressed="true"],
+  .nv-ask__tool[aria-pressed="true"],
+  .nv-composer-tool[aria-pressed="true"],
+  .nv-comment__action[aria-pressed="true"],
+  .nv-msg-actions button[aria-pressed="true"],
+  .nv-ptt[data-active] {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+  /* What sits inside follows, also where a part has its own quieter colour. */
+  :is(
+    .nv-chip[aria-pressed="true"],
+    .nv-segmented > button:is([aria-checked="true"], [aria-pressed="true"]),
+    .nv-tabs__tab[aria-selected="true"],
+    .nv-settings-modal__tab[aria-selected="true"],
+    .nv-sidebar__item[aria-current="page"],
+    .nv-nav-list__item[aria-current="page"],
+    .nv-underline-nav__item[aria-current="page"],
+    .nv-calendar [aria-selected="true"] > .nv-calendar__day,
+    .nv-listbox__option:is([aria-selected="true"], [data-active]),
+    .nv-command__item[aria-selected="true"],
+    .nv-composer__cmds li[aria-selected="true"],
+    .nv-mentions__item[aria-selected="true"],
+    .nv-menu-item[data-selected],
+    .nv-tree__item[aria-selected="true"] > .nv-tree__row,
+    .nv-data-table tr[data-selected] > td,
+    .nv-event-cal__grid td[data-selected],
+    .nv-ask__tool[aria-pressed="true"],
+    .nv-msg-actions button[aria-pressed="true"]
+  )
+    *:not(input, .nv-checkbox *, .nv-switch *) {
+    background-color: transparent;
+    color: inherit;
+  }
+
+  /* Form controls */
+  .nv-switch {
+    forced-color-adjust: none;
+    background: Canvas;
+    box-shadow: inset 0 0 0 1px ButtonText;
+  }
+  .nv-switch__thumb {
+    background: ButtonText;
+    box-shadow: inset 0 0 0 2px Canvas;
+  }
+  .nv-switch[aria-checked="true"] .nv-switch__thumb {
+    background: HighlightText;
+    box-shadow: none;
+  }
+  .nv-switch:disabled {
+    background: Canvas;
+    box-shadow: inset 0 0 0 1px GrayText;
+    opacity: 1;
+  }
+  .nv-switch:disabled .nv-switch__thumb {
+    background: GrayText;
+    box-shadow: inset 0 0 0 2px Canvas;
+  }
+  .nv-checkbox > .nv-icon {
+    forced-color-adjust: none;
+    color: HighlightText;
+  }
+  .nv-checkbox > input:disabled ~ .nv-icon {
+    color: GrayText;
+  }
+  .nv-radio > input:checked {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    box-shadow: inset 0 0 0 0.25rem Canvas;
+  }
+  .nv-radio > input:checked:disabled {
+    border-color: GrayText;
+    background: GrayText;
+  }
+  .nv-range__input::-webkit-slider-thumb {
+    forced-color-adjust: none;
+    border: 1px solid ButtonText;
+    background: ButtonText;
+    box-shadow: none;
+  }
+  .nv-range__input::-moz-range-thumb {
+    border: 1px solid ButtonText;
+    background: ButtonText;
+  }
+  .nv-range__input::-webkit-slider-runnable-track {
+    forced-color-adjust: none;
+    background: linear-gradient(to right, Highlight var(--nv-range-fill), GrayText var(--nv-range-fill));
+  }
+  .nv-range__input::-moz-range-track {
+    background: GrayText;
+  }
+  .nv-range__input::-moz-range-progress {
+    background: Highlight;
+  }
+  .nv-range__input:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  /* A mark on the picked one, where its own picture has to stay. */
+  .nv-agent-creator__option:has(input:checked),
+  .nv-color__preset[aria-checked="true"] {
+    forced-color-adjust: none;
+    box-shadow:
+      0 0 0 2px Canvas,
+      0 0 0 5px Highlight;
+  }
+  .nv-carousel__dots button::before {
+    forced-color-adjust: none;
+    border: 1px solid ButtonText;
+    background: Canvas;
+  }
+  .nv-carousel__dots button[aria-current="true"]::before {
+    border-color: Highlight;
+    background: Highlight;
+  }
+
+  .nv-dots .nv-dots__dot {
+    forced-color-adjust: none;
+    background-color: GrayText;
+  }
+  .nv-dots .nv-dots__dot[data-current] {
+    background-color: Highlight;
+  }
+
+  /* Bars that show how far something is */
+  .nv-progress .nv-progress__track,
+  .nv-meter__bar,
+  .nv-usage__bar,
+  .nv-tray__bar,
+  .nv-limits__bar,
+  .nv-funnel__bar {
+    forced-color-adjust: none;
+    background: Canvas;
+    box-shadow: 0 0 0 1px CanvasText;
+  }
+  .nv-progress .nv-progress__track > .nv-progress__fill,
+  [data-tone] > .nv-meter__bar > span,
+  .nv-meter__bar > span,
+  [data-tone] > .nv-usage__bar > span,
+  .nv-usage__bar > span,
+  .nv-tray__bar > span,
+  .nv-funnel__bar > span {
+    background: Highlight;
+    opacity: 1;
+  }
+
+  .nv-barlist__list li::before {
+    border: 1px solid Highlight;
+  }
+  .nv-nav-list__item[aria-current="page"]::before {
+    content: none;
+  }
+
+  /* Marks whose colour says something */
+  .nv-swatch,
+  .nv-chart__legend i,
+  .nv-chart__tip-row i,
+  .nv-gauge__swatch,
+  .nv-limits__swatch,
+  .nv-compare__swatch,
+  .nv-color__swatch,
+  .nv-color__preset,
+  .nv-heatmap__cell,
+  .nv-stage-bars__bar > span,
+  .nv-limits__bar > span,
+  .nv-lozenge::before,
+  .nv-badge__dot,
+  .nv-confidence__label::before,
+  .nv-event-cal__agenda li::before,
+  .nv-agent-creator__dot,
+  .nv-notifications__dot,
+  .nv-recbar__dot {
+    forced-color-adjust: none;
+  }
 }
 
 }

@@ -37,6 +37,7 @@ export { AssistantChat } from "./ai/assistant.js";
 export { AiRulePanel, AiRules } from "./ai/rules.js";
 // Foundations: layout and type primitives, responsive helpers.
 export { Box, Stack, Inline, Flex, Grid, GridItem, Bleed, Text, Heading, MetricText, Pressable, Link, FocusRing, VisuallyHidden, Portal, Show, Hide, } from "./components/primitives.js";
+export { SkipLink } from "./components/skip-link.js";
 export { breakpoints, useMediaQuery, useBreakpoint, mediaAbove, mediaBelow } from "./lib/responsive.js";
 // Forms: dates, times, searchable select, range, inline edit.
 export { Calendar, DatePicker, TimePicker, DateTimePicker } from "./components/date.js";

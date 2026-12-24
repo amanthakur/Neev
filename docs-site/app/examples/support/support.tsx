@@ -129,7 +129,7 @@ export function Support() {
       )}
 
       <section aria-labelledby="topics-h" className="sup__section">
-        <SectionHeader title="Browse by topic" headingLevel={2} divider={false} />
+        <SectionHeader titleId="topics-h" title="Browse by topic" headingLevel={2} divider={false} />
         <ul className="sup__topics">
           {TOPICS.map((t) => (
             <li key={t.title}>
@@ -144,7 +144,7 @@ export function Support() {
       </section>
 
       <section aria-labelledby="faq-h" className="sup__section">
-        <SectionHeader title="Common questions" headingLevel={2} divider={false} />
+        <SectionHeader titleId="faq-h" title="Common questions" headingLevel={2} divider={false} />
         <div>
           {FAQ.map((f, i) => (
             <Details key={f.q} name="faq" summary={f.q} defaultOpen={i === 0}>

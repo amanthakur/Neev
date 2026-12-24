@@ -19,7 +19,7 @@ function Job() {
   ];
   return (
     <div className="nl">
-      <AgentProgress title="Restock check" steps={steps} startedAt={run.startedAt} />
+      <AgentProgress headingLevel={2} title="Restock check" steps={steps} startedAt={run.startedAt} />
       <div className="nl__ask" data-on={run.done || undefined} inert={!run.done}>
         <ApprovalCard
           title="Order 40 bedsheets from Bagru?"

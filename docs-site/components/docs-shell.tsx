@@ -16,6 +16,7 @@ import {
   SidebarLayout,
   SidebarNav,
   SidebarTrigger,
+  SkipLink,
   ThemeToggle,
   Toaster,
 } from "neev";
@@ -27,6 +28,7 @@ export function DocsShell({ children }: { children: ReactNode }) {
   const here = (href: string) => (path.endsWith("/") ? path : `${path}/`) === href || (href === "/" && path === "/");
   return (
     <SidebarLayout>
+      <SkipLink />
       <Sidebar label="Docs">
         <SidebarHeader>
           <Link href="/" className="brand" aria-label="Neev, home">
@@ -61,7 +63,7 @@ export function DocsShell({ children }: { children: ReactNode }) {
             GitHub
           </Button>
         </header>
-        <main id="content" className="docs-main">
+        <main id="content" tabIndex={-1} className="docs-main">
           {children}
         </main>
       </SidebarInset>

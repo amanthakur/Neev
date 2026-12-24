@@ -128,25 +128,27 @@ export function SankeyChart({ hideCaption, nodes, links, title, description, for
           </p>
         )}
       </div>
-      <table className="nv-sr-only">
-        <caption>{title}</caption>
-        <thead>
-          <tr>
-            <th scope="col">From</th>
-            <th scope="col">To</th>
-            <th scope="col">Amount</th>
-          </tr>
-        </thead>
-        <tbody>
-          {links.map((l, i) => (
-            <tr key={i}>
-              <td>{placed.get(l.source)?.label ?? l.source}</td>
-              <td>{placed.get(l.target)?.label ?? l.target}</td>
-              <td>{format(l.value)}</td>
+      <div className="nv-sr-only">
+        <table>
+          <caption>{title}</caption>
+          <thead>
+            <tr>
+              <th scope="col">From</th>
+              <th scope="col">To</th>
+              <th scope="col">Amount</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {links.map((l, i) => (
+              <tr key={i}>
+                <td>{placed.get(l.source)?.label ?? l.source}</td>
+                <td>{placed.get(l.target)?.label ?? l.target}</td>
+                <td>{format(l.value)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </figure>
   );
 }

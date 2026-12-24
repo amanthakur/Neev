@@ -124,7 +124,7 @@ export function AiWorkspace() {
           <h1>January restock plan</h1>
           <ThemeToggle />
         </header>
-        <ChatThread className="aw__thread" messages={chat.messages} activity={doing ?? chat.activity} assistantName="Neev" onRetry={chat.retry} onFeedback={chat.setFeedback} label="Chat about the plan" />
+        <ChatThread headingLevel={2} className="aw__thread" messages={chat.messages} activity={doing ?? chat.activity} assistantName="Neev" onRetry={chat.retry} onFeedback={chat.setFeedback} label="Chat about the plan" />
         <div className="aw__ask">
           <PromptSuggestions layout="chips" label="Try" onPick={ask} suggestions={[{ prompt: "Make the note shorter" }, { prompt: "Put it in Hindi" }, { prompt: "Leave out the stoles" }]} />
           <ChatComposer onSend={ask} busy={chat.status === "streaming"} onStop={chat.stop} attachments placeholder="Ask for a change" disclaimer="Neev can make mistakes. Answers are scripted in this example." />

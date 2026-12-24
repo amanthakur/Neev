@@ -1,0 +1,206 @@
+/* Windows contrast themes. The browser swaps every colour for the person's own few and drops shadows, so
+   anything drawn with a background alone disappears. Selected things take their Highlight colour, tracks get an
+   edge, and marks whose colour is the information keep it. Focus stays an outline, so nothing here uses one. */
+@media (forced-colors: active) {
+  .nv-switch[aria-checked="true"]:not(:disabled),
+  .nv-checkbox > input:is(:checked, :indeterminate):not(:disabled),
+  .nv-chip[aria-pressed="true"],
+  .nv-segmented > button:is([aria-checked="true"], [aria-pressed="true"]),
+  .nv-segmented[data-slide] > button:is([aria-checked="true"], [aria-pressed="true"]),
+  .nv-tabs__tab[aria-selected="true"],
+  .nv-settings-modal__tab[aria-selected="true"],
+  .nv-sidebar__item[aria-current="page"],
+  .nv-nav-list__item[aria-current="page"],
+  .nv-underline-nav__item[aria-current="page"],
+  .nv-pagination__item[aria-current="page"],
+  .nv-assistant__history li button[aria-current="page"],
+  .nv-calendar [aria-selected="true"] > .nv-calendar__day,
+  .nv-listbox__option:is([aria-selected="true"], [data-active]),
+  .nv-command__item[aria-selected="true"],
+  .nv-composer__cmds li[aria-selected="true"],
+  .nv-mentions__item[aria-selected="true"],
+  .nv-menu-item[data-selected],
+  .nv-tree__item[aria-selected="true"] > .nv-tree__row,
+  .nv-data-table tr[data-selected] > td,
+  .nv-event-cal__grid td[data-selected],
+  .nv-button-group > .nv-button[aria-pressed="true"],
+  .nv-action-bar .nv-button[aria-pressed="true"],
+  .nv-board__grip[aria-pressed="true"],
+  .nv-ask__tool[aria-pressed="true"],
+  .nv-composer-tool[aria-pressed="true"],
+  .nv-comment__action[aria-pressed="true"],
+  .nv-msg-actions button[aria-pressed="true"],
+  .nv-ptt[data-active] {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+  /* What sits inside follows, also where a part has its own quieter colour. */
+  :is(
+    .nv-chip[aria-pressed="true"],
+    .nv-segmented > button:is([aria-checked="true"], [aria-pressed="true"]),
+    .nv-tabs__tab[aria-selected="true"],
+    .nv-settings-modal__tab[aria-selected="true"],
+    .nv-sidebar__item[aria-current="page"],
+    .nv-nav-list__item[aria-current="page"],
+    .nv-underline-nav__item[aria-current="page"],
+    .nv-calendar [aria-selected="true"] > .nv-calendar__day,
+    .nv-listbox__option:is([aria-selected="true"], [data-active]),
+    .nv-command__item[aria-selected="true"],
+    .nv-composer__cmds li[aria-selected="true"],
+    .nv-mentions__item[aria-selected="true"],
+    .nv-menu-item[data-selected],
+    .nv-tree__item[aria-selected="true"] > .nv-tree__row,
+    .nv-data-table tr[data-selected] > td,
+    .nv-event-cal__grid td[data-selected],
+    .nv-ask__tool[aria-pressed="true"],
+    .nv-msg-actions button[aria-pressed="true"]
+  )
+    *:not(input, .nv-checkbox *, .nv-switch *) {
+    background-color: transparent;
+    color: inherit;
+  }
+
+  /* Form controls */
+  .nv-switch {
+    forced-color-adjust: none;
+    background: Canvas;
+    box-shadow: inset 0 0 0 1px ButtonText;
+  }
+  .nv-switch__thumb {
+    background: ButtonText;
+    box-shadow: inset 0 0 0 2px Canvas;
+  }
+  .nv-switch[aria-checked="true"] .nv-switch__thumb {
+    background: HighlightText;
+    box-shadow: none;
+  }
+  .nv-switch:disabled {
+    background: Canvas;
+    box-shadow: inset 0 0 0 1px GrayText;
+    opacity: 1;
+  }
+  .nv-switch:disabled .nv-switch__thumb {
+    background: GrayText;
+    box-shadow: inset 0 0 0 2px Canvas;
+  }
+  .nv-checkbox > .nv-icon {
+    forced-color-adjust: none;
+    color: HighlightText;
+  }
+  .nv-checkbox > input:disabled ~ .nv-icon {
+    color: GrayText;
+  }
+  .nv-radio > input:checked {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    box-shadow: inset 0 0 0 0.25rem Canvas;
+  }
+  .nv-radio > input:checked:disabled {
+    border-color: GrayText;
+    background: GrayText;
+  }
+  .nv-range__input::-webkit-slider-thumb {
+    forced-color-adjust: none;
+    border: 1px solid ButtonText;
+    background: ButtonText;
+    box-shadow: none;
+  }
+  .nv-range__input::-moz-range-thumb {
+    border: 1px solid ButtonText;
+    background: ButtonText;
+  }
+  .nv-range__input::-webkit-slider-runnable-track {
+    forced-color-adjust: none;
+    background: linear-gradient(to right, Highlight var(--nv-range-fill), GrayText var(--nv-range-fill));
+  }
+  .nv-range__input::-moz-range-track {
+    background: GrayText;
+  }
+  .nv-range__input::-moz-range-progress {
+    background: Highlight;
+  }
+  .nv-range__input:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  /* A mark on the picked one, where its own picture has to stay. */
+  .nv-agent-creator__option:has(input:checked),
+  .nv-color__preset[aria-checked="true"] {
+    forced-color-adjust: none;
+    box-shadow:
+      0 0 0 2px Canvas,
+      0 0 0 5px Highlight;
+  }
+  .nv-carousel__dots button::before {
+    forced-color-adjust: none;
+    border: 1px solid ButtonText;
+    background: Canvas;
+  }
+  .nv-carousel__dots button[aria-current="true"]::before {
+    border-color: Highlight;
+    background: Highlight;
+  }
+
+  .nv-dots .nv-dots__dot {
+    forced-color-adjust: none;
+    background-color: GrayText;
+  }
+  .nv-dots .nv-dots__dot[data-current] {
+    background-color: Highlight;
+  }
+
+  /* Bars that show how far something is */
+  .nv-progress .nv-progress__track,
+  .nv-meter__bar,
+  .nv-usage__bar,
+  .nv-tray__bar,
+  .nv-limits__bar,
+  .nv-funnel__bar {
+    forced-color-adjust: none;
+    background: Canvas;
+    box-shadow: 0 0 0 1px CanvasText;
+  }
+  .nv-progress .nv-progress__track > .nv-progress__fill,
+  [data-tone] > .nv-meter__bar > span,
+  .nv-meter__bar > span,
+  [data-tone] > .nv-usage__bar > span,
+  .nv-usage__bar > span,
+  .nv-tray__bar > span,
+  .nv-funnel__bar > span {
+    background: Highlight;
+    opacity: 1;
+  }
+
+  .nv-barlist__list li::before {
+    border: 1px solid Highlight;
+  }
+  .nv-nav-list__item[aria-current="page"]::before {
+    content: none;
+  }
+
+  /* Marks whose colour says something */
+  .nv-swatch,
+  .nv-chart__legend i,
+  .nv-chart__tip-row i,
+  .nv-gauge__swatch,
+  .nv-limits__swatch,
+  .nv-compare__swatch,
+  .nv-color__swatch,
+  .nv-color__preset,
+  .nv-heatmap__cell,
+  .nv-stage-bars__bar > span,
+  .nv-limits__bar > span,
+  .nv-lozenge::before,
+  .nv-badge__dot,
+  .nv-confidence__label::before,
+  .nv-event-cal__agenda li::before,
+  .nv-agent-creator__dot,
+  .nv-notifications__dot,
+  .nv-recbar__dot {
+    forced-color-adjust: none;
+  }
+}

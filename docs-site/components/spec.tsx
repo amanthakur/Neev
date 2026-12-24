@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 /** A plain table for foundation pages: the first column names the row. */
 export function SpecTable({ label, head, rows }: { label: string; head: string[]; rows: ReactNode[][] }) {
   return (
-    <div className="props__scroll" role="region" aria-label={label} tabIndex={0}>
+    <div className="props__scroll" role="region" aria-label={`${label}, table`} tabIndex={0}>
       <table className="token-table spec-table">
         <thead>
           <tr>

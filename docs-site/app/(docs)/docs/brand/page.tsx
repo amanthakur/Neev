@@ -92,7 +92,7 @@ export default function Brand() {
       <Section title="Characters" id="characters">
         <p>
           Four arches, four jobs. Use one where a page needs a face, and only one on a page. In the product they are{" "}
-          <Link href="/docs/neev-character/">NeevCharacter</Link>, and they blink, look around, smile and talk.
+          <Link href="/docs/neev-character/">NeevCharacter</Link>, and they look around, smile and talk.
         </p>
         <ul className="brand-people">
           {NEEV_CHARACTERS.map((k) => (

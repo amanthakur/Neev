@@ -119,7 +119,7 @@ export function Billing() {
       </Section>
 
       <Section title="Invoices">
-        <Table label="Invoices">
+        <Table label="Invoice list">
           <thead>
             <tr>
               <th scope="col">Invoice</th>

@@ -148,6 +148,7 @@ import pressable from "./pressable";
 import linkDemo from "./link";
 import focusRing from "./focus-ring";
 import visuallyHidden from "./visually-hidden";
+import skipLink from "./skip-link";
 import portal from "./portal";
 import responsive from "./responsive";
 import aiRules from "./ai-rules";
@@ -199,7 +200,7 @@ export const demos: Record<string, ComponentType> = {
   "empty-state": emptyState, "form-layout": formLayout, input, "radio-group": radioGroup, select,
   "sidebar-layout": sidebarLayout, skeleton, "stat-card": statCard, switch: switchDemo, table, tabs,
   textarea, theme, toast, tooltip, "top-bar": topBar,
-  "box": box, "stack": stack, "inline": inlineDemo, "flex": flex, "grid": gridDemo, "bleed": bleed, "text": textDemo, "heading": heading, "metric-text": metricText, "pressable": pressable, "link": linkDemo, "focus-ring": focusRing, "visually-hidden": visuallyHidden, "portal": portal, "responsive": responsive,
+  "box": box, "stack": stack, "inline": inlineDemo, "flex": flex, "grid": gridDemo, "bleed": bleed, "text": textDemo, "heading": heading, "metric-text": metricText, "pressable": pressable, "link": linkDemo, "focus-ring": focusRing, "visually-hidden": visuallyHidden, "skip-link": skipLink, "portal": portal, "responsive": responsive,
   "calendar": calendarDemo, "date-picker": datePicker, "time-picker": timePicker, "date-time-picker": dateTimePicker, "combobox": combobox, "range": rangeDemo, "inline-edit": inlineEdit,
   "avatar": avatar, "avatar-group": avatarGroup, "image": imageDemo, "tile": tile, "object-icon": objectIcon, "lozenge": lozenge, "tag": tagDemo, "date-label": dateLabel, "spinner": spinner, "progress-bar": progressBar, "progress-dots": progressDots, "progress-tracker": progressTracker, "comment": commentDemo,
   "banner": banner, "section-message": sectionMessage, "inline-message": inlineMessage, "popup": popup, "inline-dialog": inlineDialog, "drawer": drawer, "spotlight": spotlight,

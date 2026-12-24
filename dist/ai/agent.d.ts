@@ -43,11 +43,13 @@ export type AgentProgressProps = {
     /** Lets people fold the steps away. Progress keeps going while folded. */
     collapsible?: boolean;
     defaultCollapsed?: boolean;
+    /** h3 by default. */
+    headingLevel?: 2 | 3 | 4;
     className?: string;
 };
 /** A plan an agent works through, step by step, with how far it has got and a way to stop it.
  *  For a quick list of what happened while answering, AgentSteps is lighter. */
-export declare function AgentProgress({ title, steps, startedAt, onStop, actions, collapsible, defaultCollapsed, className }: AgentProgressProps): import("react").JSX.Element;
+export declare function AgentProgress({ title, steps, startedAt, onStop, actions, collapsible, defaultCollapsed, headingLevel, className }: AgentProgressProps): import("react").JSX.Element;
 export type StepRunnerOptions = {
     /** Time each step takes, in milliseconds. */
     stepDuration?: number;

@@ -42,7 +42,7 @@ function TryIt() {
     <div className="an">
       <div className="an__chat" key={i} aria-live="polite">
         <p className="af__you">{x.q}</p>
-        <Markdown sources={x.sources}>{x.a}</Markdown>
+        <Markdown headingLevel={2} sources={x.sources}>{x.a}</Markdown>
         <SourceList sources={x.sources} />
       </div>
       <PromptSuggestions layout="chips" label="Try a question" suggestions={ANSWERS.filter((_, n) => n !== i).map((a) => ({ prompt: a.q }))} onPick={(q) => setI(ANSWERS.findIndex((a) => a.q === q))} />

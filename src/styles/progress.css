@@ -125,7 +125,7 @@
 }
 .nv-dots__dot[data-current] {
   width: 1.25rem;
-  background: var(--nv-accent);
+  background-color: var(--nv-accent);
 }
 .nv-dots[data-size="sm"] .nv-dots__dot[data-current] {
   width: 0.875rem;
@@ -145,7 +145,7 @@ button.nv-dots__dot {
   padding: calc((1.5rem - 0.375rem) / 2) 0.5625rem;
 }
 button.nv-dots__dot:hover:not([data-current]) {
-  background: var(--nv-ink-3);
+  background-color: var(--nv-ink-3);
 }
 button.nv-dots__dot:focus-visible {
   outline: var(--nv-border-thick) solid var(--nv-accent);

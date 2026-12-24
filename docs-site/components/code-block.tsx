@@ -14,7 +14,7 @@ export async function CodeBlock({ code, lang = "tsx", title }: { code: string; l
     <div className="code">
       {title && <p className="code__title">{title}</p>}
       <CopyButton text={code.trimEnd()} />
-      <div className="code__body" role="region" aria-label={title ?? "Code"} tabIndex={0} dangerouslySetInnerHTML={{ __html: html }} />
+      <div className="code__body" role="region" aria-label={title ? `${title} code` : "Code"} tabIndex={0} dangerouslySetInnerHTML={{ __html: html }} />
     </div>
   );
 }

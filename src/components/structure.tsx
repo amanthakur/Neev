@@ -46,6 +46,8 @@ export function Divider({ children, orientation = "horizontal", align = "center"
 
 export type SectionHeaderProps = {
   title: ReactNode;
+  /** An id for the heading, so a section can take its name from it with aria-labelledby. */
+  titleId?: string;
   description?: ReactNode;
   /** Buttons or links on the right. */
   actions?: ReactNode;
@@ -59,13 +61,13 @@ export type SectionHeaderProps = {
 };
 
 /** The heading of a section inside a page, like "Team members" in settings, with its actions. */
-export function SectionHeader({ title, description, actions, children, headingLevel = 2, divider = true, className }: SectionHeaderProps) {
+export function SectionHeader({ title, titleId, description, actions, children, headingLevel = 2, divider = true, className }: SectionHeaderProps) {
   const H = `h${headingLevel}` as "h2";
   return (
     <header className={cx("nv-section-header", className)} data-divider={divider ? "" : undefined}>
       <div className="nv-section-header__row">
         <div className="nv-section-header__titles">
-          <H className="nv-section-header__title">{title}</H>
+          <H id={titleId} className="nv-section-header__title">{title}</H>
           {description && <p className="nv-section-header__description">{description}</p>}
         </div>
         {actions && <div className="nv-section-header__actions">{actions}</div>}

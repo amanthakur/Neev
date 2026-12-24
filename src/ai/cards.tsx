@@ -86,6 +86,8 @@ export type AgentBuilderProps = {
   knowledge?: ReactNode;
   onSave?: () => void;
   saveLabel?: string;
+  /** The level of each part's heading. h3 by default. */
+  headingLevel?: 2 | 3 | 4;
   className?: string;
 };
 
@@ -93,7 +95,8 @@ const INSTRUCTIONS_MAX = 4000;
 
 /** A form to set up an AI agent: who it is, what it should do, which model and tools it may use,
  *  and what it knows. Pair it with a chat preview so people can try it as they change it. */
-export function AgentBuilder({ value, onChange, models, tools, knowledge, onSave, saveLabel = "Save agent", className }: AgentBuilderProps) {
+export function AgentBuilder({ value, onChange, models, tools, knowledge, onSave, saveLabel = "Save agent", headingLevel = 3, className }: AgentBuilderProps) {
+  const H = `h${headingLevel}` as "h3";
   const id = useId();
   const set = <K extends keyof AgentConfig>(key: K, v: AgentConfig[K]) => onChange({ ...value, [key]: v });
   const missing = !value.name.trim() ? "Give the agent a name." : !value.instructions.trim() ? "Write what the agent should do." : "";
@@ -109,7 +112,7 @@ export function AgentBuilder({ value, onChange, models, tools, knowledge, onSave
       }}
     >
       <section className="nv-agent-builder__section" aria-labelledby={`${id}-who`}>
-        <h3 id={`${id}-who`}>Who it is</h3>
+        <H id={`${id}-who`}>Who it is</H>
         <Field label="Name" error={tried && !value.name.trim() ? "Give the agent a name." : undefined}>
           <Input value={value.name} placeholder="Stock helper" onChange={(e) => set("name", e.target.value)} />
         </Field>
@@ -118,7 +121,7 @@ export function AgentBuilder({ value, onChange, models, tools, knowledge, onSave
         </Field>
       </section>
       <section className="nv-agent-builder__section" aria-labelledby={`${id}-what`}>
-        <h3 id={`${id}-what`}>What it does</h3>
+        <H id={`${id}-what`}>What it does</H>
         <Field
           label="Instructions"
           description={`Say what it should do, what it must never do, and how it should sound. ${value.instructions.length.toLocaleString()} of ${INSTRUCTIONS_MAX.toLocaleString()} characters.`}
@@ -147,7 +150,7 @@ export function AgentBuilder({ value, onChange, models, tools, knowledge, onSave
         </div>
       </section>
       <section className="nv-agent-builder__section" aria-labelledby={`${id}-how`}>
-        <h3 id={`${id}-how`}>Model and tools</h3>
+        <H id={`${id}-how`}>Model and tools</H>
         <Field label="Model">
           <Select value={value.model} onChange={(e) => set("model", e.target.value)}>
             {models.map((m) => (
@@ -178,7 +181,7 @@ export function AgentBuilder({ value, onChange, models, tools, knowledge, onSave
       </section>
       {knowledge && (
         <section className="nv-agent-builder__section" aria-labelledby={`${id}-know`}>
-          <h3 id={`${id}-know`}>What it knows</h3>
+          <H id={`${id}-know`}>What it knows</H>
           {knowledge}
         </section>
       )}

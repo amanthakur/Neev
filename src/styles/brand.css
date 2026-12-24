@@ -59,18 +59,23 @@
   stroke-linecap: round;
   stroke-width: 7;
 }
+/* Motion that starts by itself ends within five seconds. Thinking and speaking go on, because they show that work is. */
 @media (prefers-reduced-motion: no-preference) {
   .nv-character__eye {
-    animation: nv-character-blink 5.2s var(--blink-delay, 0s) infinite;
+    animation: nv-character-blink 0.24s calc(0.9s + var(--blink-delay, 0s)) 2;
+  }
+  /* The same blink under another name, so that pointing at a character plays it again. */
+  .nv-character:hover .nv-character__eye {
+    animation: nv-character-blink-again 0.24s 1;
   }
   .nv-character[data-kind="pointed"] {
-    --blink-delay: 1.3s;
+    --blink-delay: 0.7s;
   }
   .nv-character[data-kind="cusped"] {
-    --blink-delay: 2.9s;
+    --blink-delay: 1.5s;
   }
   .nv-character[data-kind="stepped"] {
-    --blink-delay: 4.1s;
+    --blink-delay: 2.2s;
   }
   .nv-character[data-state="speaking"] .nv-character__door {
     animation: nv-character-talk 0.3s ease-in-out infinite alternate;
@@ -80,12 +85,12 @@
   }
 }
 @keyframes nv-character-blink {
-  0%,
-  95.5%,
-  100% {
-    scale: 1 1;
+  50% {
+    scale: 1 0.06;
   }
-  97.7% {
+}
+@keyframes nv-character-blink-again {
+  50% {
     scale: 1 0.06;
   }
 }

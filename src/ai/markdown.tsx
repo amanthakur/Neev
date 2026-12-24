@@ -140,21 +140,25 @@ export type MarkdownProps = {
   children: string;
   /** Turns [1], [2]… into citations that point at these sources. */
   sources?: Source[];
+  /** The level of the largest heading in the text, so the page's outline has no gaps. h3 by default. */
+  headingLevel?: 2 | 3 | 4 | 5;
   className?: string;
 };
 
 /** Renders an AI answer: paragraphs, headings, lists, quotes, tables, code blocks with copy, links and
  *  citations. It builds React elements, never HTML, so model output cannot run script. */
-export function Markdown({ children, sources, className }: MarkdownProps) {
+export function Markdown({ children, sources, headingLevel = 3, className }: MarkdownProps) {
+  const blocks = parse(children);
+  const largest = Math.min(...blocks.map((b) => (b.kind === "h" ? b.level : 9)));
   return (
     <div className={cx("nv-markdown", className)}>
-      {parse(children).map((b, i) => {
+      {blocks.map((b, i) => {
         const k = `b${i}`;
         switch (b.kind) {
           case "code":
             return <CodeBlock key={k} code={b.text} language={b.lang} />;
           case "h": {
-            const H = `h${Math.min(6, b.level + 2)}` as "h3";
+            const H = `h${Math.min(6, b.level - largest + headingLevel)}` as "h3";
             return <H key={k}>{inline(b.text, sources, k)}</H>;
           }
           case "ul":

@@ -118,7 +118,7 @@ function Row({ id, run, children }: { id: AgentId; run: Run; children: ReactNode
   return (
     <div className="at__row" style={{ "--tone": agent.tone } as CSSProperties}>
       <div className="at__who">
-        <Face id={id} size={44} state={talking ? "speaking" : (working && run.playing && !run.holding) || (id === "neev" && run.asking) ? "thinking" : "idle"} mood={run.done ? "happy" : "calm"} look={working ? "right" : "ahead"} />
+        <Face id={id} size={44} state={talking ? "speaking" : (working && run.playing && !run.holding && !run.standing) || (id === "neev" && run.asking) ? "thinking" : "idle"} mood={run.done ? "happy" : "calm"} look={working ? "right" : "ahead"} />
         <div>
           <strong>{agent.name}</strong>
           <span>{agent.role}</span>
