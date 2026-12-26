@@ -211,6 +211,48 @@ export function DropdownMenuCheckboxItem({
   );
 }
 
+export type DropdownMenuRadioGroupProps<T extends string> = {
+  /** What is being chosen, like "Theme". */
+  label: string;
+  value: T | undefined;
+  onValueChange: (value: T) => void;
+  options: { value: T; label: string; icon?: IconSource }[];
+  /** "row" puts two to four short choices side by side. */
+  layout?: "list" | "row";
+  className?: string;
+};
+
+/** One choice out of a few, inside a menu. The menu stays open, so people see what they picked. */
+export function DropdownMenuRadioGroup<T extends string>({ label, value, onValueChange, options, layout = "list", className }: DropdownMenuRadioGroupProps<T>) {
+  const move = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const all = items(e.currentTarget);
+    const at = all.indexOf(document.activeElement as HTMLElement);
+    e.preventDefault();
+    all[(at + (e.key === "ArrowRight" ? 1 : -1) + all.length) % all.length]?.focus();
+  };
+  return (
+    <div role="group" aria-label={label} data-layout={layout} className={cx("nv-menu__choice", className)} onKeyDown={layout === "row" ? move : undefined}>
+      {options.map((o) => (
+        <RadioItem key={o.value} checked={value === o.value} onSelect={() => onValueChange(o.value)} icon={o.icon} row={layout === "row"}>
+          {o.label}
+        </RadioItem>
+      ))}
+    </div>
+  );
+}
+
+function RadioItem({ checked, onSelect, icon, row, children }: { checked: boolean; onSelect: () => void; icon?: IconSource; row: boolean; children: ReactNode }) {
+  const activate = useActivate(onSelect, false, true);
+  return (
+    <div role="menuitemradio" aria-checked={checked} tabIndex={-1} className="nv-menu__item" {...activate}>
+      {!row && <span className="nv-menu__mark">{checked && <Icon name="check" />}</span>}
+      {icon && <Icon name={icon} />}
+      <span className="nv-menu__label">{children}</span>
+    </div>
+  );
+}
+
 export function DropdownMenuLabel({ className, ...props }: ComponentProps<"div">) {
   return <div role="presentation" className={cx("nv-menu__group-label", className)} {...props} />;
 }

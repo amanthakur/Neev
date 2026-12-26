@@ -398,11 +398,12 @@ export const pages: DocPage[] = [
     title: "Dropdown menu",
     group: "Overlays",
     description: "A list of actions behind a button, such as the actions for one table row.",
-    imports: ["DropdownMenu", "DropdownMenuTrigger", "DropdownMenuContent", "DropdownMenuItem", "DropdownMenuCheckboxItem", "DropdownMenuLabel", "DropdownMenuSeparator"],
+    imports: ["DropdownMenu", "DropdownMenuTrigger", "DropdownMenuContent", "DropdownMenuItem", "DropdownMenuCheckboxItem", "DropdownMenuRadioGroup", "DropdownMenuLabel", "DropdownMenuSeparator"],
     props: [
       { component: "DropdownMenuContent", extends: "<div>", rows: [{ name: "align", type: '"start" | "center" | "end"', default: '"start"', description: "Which edge of the button the menu lines up with." }, { name: "side", type: '"top" | "bottom"', default: '"bottom"', description: "Preferred side. It flips when there is no room." }, className] },
       { component: "DropdownMenuItem", extends: "<div>", rows: [{ name: "onSelect", type: "() => void", description: "Runs the action; the menu then closes." }, { name: "icon", type: "IconSource", description: "An icon before the text." }, { name: "shortcut", type: "string", description: "A hint on the right. Visual only." }, { name: "tone", type: '"default" | "danger"', default: '"default"', description: "Danger is red, for delete and refund." }, { name: "disabled", type: "boolean", description: "Skipped by the keyboard." }] },
       { component: "DropdownMenuCheckboxItem", rows: [{ name: "checked", type: "boolean", description: "Required." }, { name: "onCheckedChange", type: "(checked: boolean) => void", description: "Required. The menu stays open." }] },
+      { component: "DropdownMenuRadioGroup", rows: [{ name: "label", type: "string", description: "Required. What is being chosen, like Theme." }, { name: "value", type: "string", description: "Required. The one that is picked." }, { name: "onValueChange", type: "(value: string) => void", description: "Required. The menu stays open." }, { name: "options", type: "{ value, label, icon? }[]", description: "Required." }, { name: "layout", type: '"list" | "row"', default: '"list"', description: "Row puts two to four short choices side by side." }] },
     ],
     notes: ["DropdownMenuTrigger takes every Button prop. The menu opens in the browser's top layer, so a scrolling table or a card edge never clips it."],
     accessibility: ["Enter, Space or Arrow Down opens it on the first item; Arrow Up on the last. Arrows, Home and End move; typing a letter jumps to an item. Escape closes and returns focus to the button."],

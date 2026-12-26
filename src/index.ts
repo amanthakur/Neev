@@ -21,9 +21,11 @@ export {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuCheckboxItem,
+  DropdownMenuRadioGroup,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   type DropdownMenuContentProps,
+  type DropdownMenuRadioGroupProps,
 } from "./components/dropdown-menu.tsx";
 export { Tabs, TabsList, TabsTrigger, TabsPanel, type TabsProps } from "./components/tabs.tsx";
 export { Tooltip, type TooltipProps } from "./components/tooltip.tsx";

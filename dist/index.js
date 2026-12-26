@@ -14,7 +14,7 @@ export { Checkbox, RadioGroup, Radio, Switch } from "./components/choice.js";
 export { Badge } from "./components/badge.js";
 export { Card, CardHeader, CardBody, CardFooter } from "./components/card.js";
 export { Dialog, DialogTrigger, DialogContent, DialogFooter, DialogClose } from "./components/dialog.js";
-export { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuLabel, DropdownMenuSeparator, } from "./components/dropdown-menu.js";
+export { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuRadioGroup, DropdownMenuLabel, DropdownMenuSeparator, } from "./components/dropdown-menu.js";
 export { Tabs, TabsList, TabsTrigger, TabsPanel } from "./components/tabs.js";
 export { Tooltip } from "./components/tooltip.js";
 export { Toaster, toast } from "./components/toast.js";

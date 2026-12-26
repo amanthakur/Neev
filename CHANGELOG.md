@@ -11,6 +11,11 @@ follow [Semantic Versioning](https://semver.org/). Pin a release with `npm insta
   history, behind a large doorway of light. It works in light, dark and on phones.
 - `AskComposer` takes `onTalk`. While the box is empty, Send becomes the button that starts a spoken conversation.
 
+- Its hello follows the time of day. The person's profile sits at the foot of the side bar, with a menu for the account,
+  plan, settings, theme, help and signing out.
+- The doorway's colours follow Light and Dark when they are picked by hand, not only the device.
+- `DropdownMenuRadioGroup`: one choice out of a few inside a menu, as a list or in a row.
+
 ### Fixed: accessibility
 
 - **High contrast:** switches, progress bars and everything selected now show in Windows contrast themes, in the

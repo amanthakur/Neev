@@ -13,7 +13,7 @@ export { Checkbox, RadioGroup, Radio, Switch, type CheckboxProps, type RadioGrou
 export { Badge, type BadgeTone, type BadgeProps } from "./components/badge.tsx";
 export { Card, CardHeader, CardBody, CardFooter, type CardProps } from "./components/card.tsx";
 export { Dialog, DialogTrigger, DialogContent, DialogFooter, DialogClose, type DialogProps, type DialogContentProps } from "./components/dialog.tsx";
-export { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuLabel, DropdownMenuSeparator, type DropdownMenuContentProps, } from "./components/dropdown-menu.tsx";
+export { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuRadioGroup, DropdownMenuLabel, DropdownMenuSeparator, type DropdownMenuContentProps, type DropdownMenuRadioGroupProps, } from "./components/dropdown-menu.tsx";
 export { Tabs, TabsList, TabsTrigger, TabsPanel, type TabsProps } from "./components/tabs.tsx";
 export { Tooltip, type TooltipProps } from "./components/tooltip.tsx";
 export { Toaster, toast, type ToastOptions, type ToastTone } from "./components/toast.tsx";

@@ -32,6 +32,22 @@ export declare function DropdownMenuCheckboxItem({ checked, onCheckedChange, dis
     onCheckedChange: (checked: boolean) => void;
     disabled?: boolean;
 }): import("react").JSX.Element;
+export type DropdownMenuRadioGroupProps<T extends string> = {
+    /** What is being chosen, like "Theme". */
+    label: string;
+    value: T | undefined;
+    onValueChange: (value: T) => void;
+    options: {
+        value: T;
+        label: string;
+        icon?: IconSource;
+    }[];
+    /** "row" puts two to four short choices side by side. */
+    layout?: "list" | "row";
+    className?: string;
+};
+/** One choice out of a few, inside a menu. The menu stays open, so people see what they picked. */
+export declare function DropdownMenuRadioGroup<T extends string>({ label, value, onValueChange, options, layout, className }: DropdownMenuRadioGroupProps<T>): import("react").JSX.Element;
 export declare function DropdownMenuLabel({ className, ...props }: ComponentProps<"div">): import("react").JSX.Element;
 export declare function DropdownMenuSeparator({ className, ...props }: ComponentProps<"div">): import("react").JSX.Element;
 export {};

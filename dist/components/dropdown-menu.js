@@ -134,6 +134,22 @@ export function DropdownMenuCheckboxItem({ checked, onCheckedChange, disabled, c
     const activate = useActivate(() => onCheckedChange(!checked), disabled, true);
     return (_jsxs("div", { role: "menuitemcheckbox", "aria-checked": checked, tabIndex: -1, "aria-disabled": disabled || undefined, className: cx("nv-menu__item", className), ...activate, ...props, children: [_jsx("span", { className: "nv-menu__mark", children: checked && _jsx(Icon, { name: "check" }) }), _jsx("span", { className: "nv-menu__label", children: children })] }));
 }
+/** One choice out of a few, inside a menu. The menu stays open, so people see what they picked. */
+export function DropdownMenuRadioGroup({ label, value, onValueChange, options, layout = "list", className }) {
+    const move = (e) => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft")
+            return;
+        const all = items(e.currentTarget);
+        const at = all.indexOf(document.activeElement);
+        e.preventDefault();
+        all[(at + (e.key === "ArrowRight" ? 1 : -1) + all.length) % all.length]?.focus();
+    };
+    return (_jsx("div", { role: "group", "aria-label": label, "data-layout": layout, className: cx("nv-menu__choice", className), onKeyDown: layout === "row" ? move : undefined, children: options.map((o) => (_jsx(RadioItem, { checked: value === o.value, onSelect: () => onValueChange(o.value), icon: o.icon, row: layout === "row", children: o.label }, o.value))) }));
+}
+function RadioItem({ checked, onSelect, icon, row, children }) {
+    const activate = useActivate(onSelect, false, true);
+    return (_jsxs("div", { role: "menuitemradio", "aria-checked": checked, tabIndex: -1, className: "nv-menu__item", ...activate, children: [!row && _jsx("span", { className: "nv-menu__mark", children: checked && _jsx(Icon, { name: "check" }) }), icon && _jsx(Icon, { name: icon }), _jsx("span", { className: "nv-menu__label", children: children })] }));
+}
 export function DropdownMenuLabel({ className, ...props }) {
     return _jsx("div", { role: "presentation", className: cx("nv-menu__group-label", className), ...props });
 }

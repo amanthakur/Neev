@@ -17,6 +17,7 @@ import {
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuRadioGroup,
   DropdownMenuTrigger,
   Input,
   Label,
@@ -162,6 +163,23 @@ describe("DropdownMenu", () => {
       </DropdownMenu>
     );
   }
+
+  it("a row of choices moves sideways, picks one and stays open", async () => {
+    const pick = vi.fn();
+    render(
+      <DropdownMenu>
+        <DropdownMenuTrigger>You</DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuRadioGroup label="Theme" layout="row" value="light" onValueChange={pick} options={[{ value: "light", label: "Light" }, { value: "dark", label: "Dark" }]} />
+        </DropdownMenuContent>
+      </DropdownMenu>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "You" }));
+    expect(screen.getByRole("menuitemradio", { name: "Light" })).toBeChecked();
+    await userEvent.keyboard("{ArrowRight}{Enter}");
+    expect(pick).toHaveBeenCalledExactlyOnceWith("dark");
+    expect(screen.getByRole("menu")).toBeVisible();
+  });
 
   it("opens with the keyboard, moves with arrows and typing, and selects", async () => {
     const onRename = vi.fn();

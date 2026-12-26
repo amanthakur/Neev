@@ -3,7 +3,7 @@
 // Neev-AI-Native: the front door of an AI app. A hello, one box and five quick starts, in front of a
 // doorway of light. Asking moves the box to the foot of the page and the light with it. Answers are
 // ready-made; swap `respond` in data.ts for your own AI.
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import {
   ActionList,
   AskComposer,
@@ -11,6 +11,13 @@ import {
   Button,
   ChatThread,
   Drawer,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
   EmptyState,
   Icon,
   ModelPicker,
@@ -26,15 +33,17 @@ import {
   SidebarTrigger,
   SkipLink,
   Switch,
-  ThemeToggle,
   Tooltip,
   UsageLimit,
   useChat,
   useReducedMotion,
+  useSidebar,
+  useTheme,
   type Attachment,
   type ChatMessage,
 } from "neev";
 import { heart, sparkles } from "neev/icons";
+import { GREETING_ID, greeting } from "./greeting";
 import { ALL, MODELS, MORE, PAST, STARTS, nextIdeas, respond, type Chat, type Start } from "./data";
 import { Talk } from "./talk";
 import "./neev-ai-native.css";
@@ -88,7 +97,73 @@ function Chats({ chats, saved, onOpen, onSave }: { chats: Chat[]; saved?: boolea
   });
 }
 
+const never = () => () => {};
+
+/** The person, at the foot of the side bar, and everything that is about them. */
+function Profile({ onSettings }: { onSettings: () => void }) {
+  const { setDrawer } = useSidebar();
+  const { theme, setTheme } = useTheme();
+  const go = (href: string) => () => window.location.assign(href);
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger variant="ghost" className="nat-me" title="Your account">
+        <Avatar name="Meera Iyer" decorative />
+        <span className="nat-me__who">
+          <strong>Meera Iyer</strong>
+          <span>Neev Plus</span>
+        </span>
+        <Icon name="chevron-up" className="nat-me__sign" />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent side="top" label="Your account" className="nat-menu">
+        <DropdownMenuLabel className="nat-menu__top">
+          <Avatar name="Meera Iyer" size="lg" decorative />
+          <span className="nat-me__who">
+            <strong>Meera Iyer</strong>
+            <span>meera@neevstudio.in</span>
+          </span>
+        </DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem icon="user" onSelect={go("../account/")}>
+          Your account
+        </DropdownMenuItem>
+        <DropdownMenuItem icon={sparkles} onSelect={go("../billing/")}>
+          Your plan
+        </DropdownMenuItem>
+        <DropdownMenuItem
+          icon="settings"
+          onSelect={() => {
+            setDrawer(false);
+            onSettings();
+          }}
+        >
+          Settings
+        </DropdownMenuItem>
+        <DropdownMenuItem icon="help" onSelect={go("../support/")}>
+          Help and support
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuRadioGroup
+          label="Theme"
+          layout="row"
+          value={theme}
+          onValueChange={setTheme}
+          options={[
+            { value: "system", label: "Device", icon: "auto" },
+            { value: "light", label: "Light", icon: "sun" },
+            { value: "dark", label: "Dark", icon: "moon" },
+          ]}
+        />
+        <DropdownMenuSeparator />
+        <DropdownMenuItem icon="logout" onSelect={go("../sign-in/")}>
+          Sign out
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
 export function NeevAiNative() {
+  const hello = useSyncExternalStore(never, () => greeting(new Date().getHours()), () => "Hello");
   const [chats, setChats] = useState<Chat[]>(PAST);
   const [keep, setKeep] = useState(true);
   const put = (messages: ChatMessage[], change?: Partial<Chat>) => {
@@ -157,9 +232,7 @@ export function NeevAiNative() {
           </SidebarItem>
         </SidebarNav>
         <SidebarFooter>
-          <SidebarItem as="button" icon="settings" onClick={() => setPanel("settings")}>
-            Settings
-          </SidebarItem>
+          <Profile onSettings={() => setPanel("settings")} />
         </SidebarFooter>
       </Sidebar>
 
@@ -195,9 +268,6 @@ export function NeevAiNative() {
               <a href="../billing/">See your plan</a>
             </div>
           </Popup>
-          <a className="nat-me" href="../account/" aria-label="MI, Meera Iyer, your account">
-            <Avatar name="Meera Iyer" size="sm" decorative />
-          </a>
         </header>
 
         <main id="content" tabIndex={-1} className="nat-main">
@@ -208,7 +278,13 @@ export function NeevAiNative() {
             </>
           ) : (
             <div className="nat-hello">
-              <h1>Hello, Meera</h1>
+              <h1>
+                {/* page.tsx sets the same words before the first paint, so they never change in front of you. */}
+                <span id={GREETING_ID} suppressHydrationWarning>
+                  {hello}
+                </span>
+                , Meera
+              </h1>
               <p>What are we making today?</p>
               <NeevCharacter kind="round" look={looking ? "down" : "pointer"} size={92} className="nat-hello__neev" />
             </div>
@@ -322,10 +398,6 @@ export function NeevAiNative() {
       </Drawer>
       <Drawer open={panel === "settings"} onOpenChange={(o) => !o && setPanel(null)} side="left" size="sm" title="Settings">
         <div className="nat-settings">
-          <div>
-            <h3>Theme</h3>
-            <ThemeToggle />
-          </div>
           <Switch label="Light in the doorway" checked={!calm} onCheckedChange={(on) => setCalm(!on)} />
           <Switch label="Keep new chats in History" checked={keep} onCheckedChange={setKeep} />
         </div>

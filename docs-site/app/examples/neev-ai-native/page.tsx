@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GREETING_ID, greeting } from "./greeting";
 import { NeevAiNative } from "./neev-ai-native";
 
 export const metadata: Metadata = {
@@ -7,5 +8,11 @@ export const metadata: Metadata = {
 };
 
 export default function NeevAiNativePage() {
-  return <NeevAiNative />;
+  return (
+    <>
+      <NeevAiNative />
+      {/* Only the visitor's browser knows their time of day. This runs before the first paint. */}
+      <script dangerouslySetInnerHTML={{ __html: `document.getElementById("${GREETING_ID}").textContent=(${greeting.toString()})(new Date().getHours())` }} />
+    </>
+  );
 }
