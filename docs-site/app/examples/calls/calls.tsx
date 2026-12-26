@@ -132,7 +132,7 @@ export function Calls() {
             </ul>
           </section>
         </div>
-        <p className="cs-small">Your camera, microphone and screen stay in this browser. The people and what they say are made up. For real calls, connect your own call service.</p>
+        <p className="cs-small">Your camera, microphone and screen stay in this browser. The people are AI-made photos, and what they say is made up. For real calls, connect your own call service.</p>
       </main>
     </div>
   );

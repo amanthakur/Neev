@@ -1,24 +1,46 @@
 /* Neev Calls. People sit in arched windows, the shape of Neev's own door. The window of whoever speaks lights up.
    The call is always dark, like a room where you watch other rooms; the pages before and after it follow the theme. */
 
-/* ---------- Portraits ---------- */
+/* ---------- Photos ---------- */
 .cl-face {
+  position: relative;
   display: block;
+  overflow: hidden;
   width: 100%;
   height: 100%;
 }
-.cl-face__mouth,
-.cl-face[data-talking] .cl-face__smile {
-  opacity: 0;
+.cl-face > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% var(--eyes);
+  user-select: none;
 }
-.cl-face[data-talking] .cl-face__mouth {
-  opacity: 1;
+.cl-face[data-frame="close"] > img {
+  scale: 1.25;
+  transform-origin: 50% var(--eyes);
 }
-.cl-face__mouth {
-  transform-box: fill-box;
-  transform-origin: 50% 0;
+.cl-face > .cl-face__soft {
+  position: absolute;
+  filter: blur(2rem);
+  inset: 0;
+  scale: 1.2;
+}
+.cl-face > .cl-face__soft + img {
+  position: relative;
+}
+/* In a wide window a square photo would fill it with one face. It keeps its size and melts into its own colours. */
+@container (min-aspect-ratio: 5 / 4) {
+  .cl-face > .cl-face__soft + img {
+    width: auto;
+    aspect-ratio: 1.12;
+    margin: 0 auto;
+    mask: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent);
+  }
 }
 .cl-round {
+  position: relative;
   display: inline-block;
   flex: none;
   overflow: hidden;
@@ -166,7 +188,7 @@
   inset: 0;
   border-radius: min(50cqw, 58cqh) min(50cqw, 58cqh) 1.25rem 1.25rem;
   background: #1c1c21;
-  filter: brightness(0.8) saturate(0.92);
+  filter: brightness(0.86);
   transition:
     filter 400ms ease,
     box-shadow 400ms ease;
@@ -205,6 +227,22 @@
   width: 0.875rem;
   height: 0.875rem;
   flex: none;
+}
+.cl-voice {
+  display: flex;
+  height: 0.75rem;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+}
+.cl-voice > b {
+  width: 2.5px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--glow);
+}
+.cl-voice > b:nth-child(2) {
+  height: 70%;
 }
 @container (max-height: 90px) {
   .cl-window__pane {
@@ -898,16 +936,16 @@
     box-shadow 300ms ease,
     translate 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.cs-door__pane > svg {
-  filter: saturate(0.35) brightness(0.93);
+.cs-door__pane > .cl-face {
+  filter: saturate(0.72) brightness(0.94);
   transition: filter 300ms ease;
 }
-.dark .cs-door__pane > svg {
-  filter: saturate(0.35) brightness(0.6);
+.dark .cs-door__pane > .cl-face {
+  filter: saturate(0.75) brightness(0.62);
 }
 @media (prefers-color-scheme: dark) {
-  :root:not(.light) .cs-door__pane > svg {
-    filter: saturate(0.35) brightness(0.6);
+  :root:not(.light) .cs-door__pane > .cl-face {
+    filter: saturate(0.75) brightness(0.62);
   }
 }
 .cs-door:hover .cs-door__pane {
@@ -919,7 +957,7 @@
     0 0 0 6px var(--glow),
     0 1rem 2.5rem -0.5rem color-mix(in oklab, var(--glow) 70%, transparent);
 }
-.cs-door:is(:hover, :has(:checked)) .cs-door__pane > svg {
+.cs-door:is(:hover, :has(:checked)) .cs-door__pane > .cl-face {
   filter: none !important;
 }
 .cs-door > input:focus-visible ~ .cs-door__pane {
@@ -1305,11 +1343,14 @@
 
 /* ---------- Motion: only while somebody speaks ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .cl-face[data-talking] .cl-face__mouth {
-    animation: cl-talk 0.42s ease-in-out infinite alternate;
+  .cl-voice > b {
+    animation: cl-voice 0.5s ease-in-out infinite alternate;
   }
-  .cl-face[data-talking] .cl-face__body {
-    animation: cl-nod 1.6s ease-in-out infinite alternate;
+  .cl-voice > b:nth-child(2) {
+    animation-duration: 0.36s;
+  }
+  .cl-voice > b:nth-child(3) {
+    animation-duration: 0.62s;
   }
   .cl-note,
   .cl-ask,
@@ -1317,17 +1358,9 @@
     animation: cl-come 420ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
 }
-@keyframes cl-talk {
+@keyframes cl-voice {
   from {
-    scale: 0.8 0.35;
-  }
-  to {
-    scale: 1 1;
-  }
-}
-@keyframes cl-nod {
-  to {
-    translate: 1px 3px;
+    scale: 1 0.35;
   }
 }
 @keyframes cl-come {

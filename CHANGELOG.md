@@ -9,6 +9,7 @@ follow [Semantic Versioning](https://semver.org/). Pin a release with `npm insta
 
 - **Four new templates that belong together:** choosing who to call, a one-to-one call, a group call, and the notes
   afterwards. Camera, microphone and screen sharing are real and stay in the browser; the other people are a script.
+- The people are photo portraits made by AI and in the public domain, so nobody's real face is used.
 - **Lekha, the agent who takes notes,** asks before she records, waits until everyone agrees, shows that she is
   recording, and can be paused. Every note leads back to the words it came from.
 

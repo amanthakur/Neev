@@ -121,7 +121,7 @@ export function useCamera() {
       setStream(s);
     } catch (e) {
       const name = e instanceof DOMException ? e.name : "";
-      setError(name === "NotAllowedError" ? "Camera blocked. Allow it in your browser’s site settings, then try again." : name === "NotFoundError" ? "No camera found. Your drawing is shown instead." : "The camera couldn’t start. Close other apps that use it and try again.");
+      setError(name === "NotAllowedError" ? "Camera blocked. Allow it in your browser’s site settings, then try again." : name === "NotFoundError" ? "No camera found. Your picture is shown instead." : "The camera couldn’t start. Close other apps that use it and try again.");
     }
     setAsking(false);
   }, []);

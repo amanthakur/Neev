@@ -20,9 +20,16 @@ export function Window({ id, speaking, big, camera, micOff, children, className 
   const name = id === "you" ? "You" : PEOPLE[id].name;
   return (
     <figure className={`cl-window ${className ?? ""}`} data-id={id} data-speaking={speaking || undefined} data-big={big || undefined} style={{ "--glow": glowOf(id) } as CSSProperties}>
-      <div className="cl-window__pane">{camera ? <Video stream={camera} mirror label="Your camera" /> : <Portrait id={id} talking={speaking} frame={big ? "far" : "near"} />}</div>
+      <div className="cl-window__pane">{camera ? <Video stream={camera} mirror label="Your camera" /> : <Portrait id={id} frame={big ? "far" : "near"} />}</div>
       <figcaption>
         {micOff && <Icon name="mic-off" />}
+        {speaking && (
+          <i className="cl-voice" aria-hidden="true">
+            <b />
+            <b />
+            <b />
+          </i>
+        )}
         <span>{name}</span>
         <span className="nv-sr-only">{[speaking && "speaking", micOff && "microphone off"].filter(Boolean).map((x) => `, ${x}`)}</span>
       </figcaption>
