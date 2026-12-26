@@ -1,0 +1,1494 @@
+/* Neev Calls. People sit in arched windows, the shape of Neev's own door. The window of whoever speaks lights up.
+   The call is always dark, like a room where you watch other rooms; the pages before and after it follow the theme. */
+
+/* ---------- Portraits ---------- */
+.cl-face {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.cl-face__mouth,
+.cl-face[data-talking] .cl-face__smile {
+  opacity: 0;
+}
+.cl-face[data-talking] .cl-face__mouth {
+  opacity: 1;
+}
+.cl-face__mouth {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+.cl-round {
+  display: inline-block;
+  flex: none;
+  overflow: hidden;
+  border-radius: 50%;
+}
+.cl-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cl-video[data-mirror] {
+  transform: scaleX(-1);
+}
+
+/* ---------- The room ---------- */
+.cl {
+  --cl-gap: 0.75rem;
+  min-height: 100dvh;
+  background: #101013;
+  color: var(--nv-ink);
+  font: var(--nv-font-body);
+}
+.cl-room {
+  display: grid;
+  height: 100dvh;
+  box-sizing: border-box;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.cl-top {
+  display: flex;
+  min-height: 4.5rem;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.5rem;
+}
+.cl-top > div:first-child {
+  min-width: 0;
+  flex: 1;
+}
+.cl-top h1 {
+  overflow: hidden;
+  margin: 0;
+  font: 600 1.125rem/1.35 var(--nv-font-sans);
+  letter-spacing: -0.02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cl-top p {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0;
+  color: var(--nv-ink-2);
+  font: 400 var(--nv-text-sm)/1.45 var(--nv-font-sans);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cl-top .cl-rec {
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 99px;
+  background: #4a1613;
+  color: #ffd9d4;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.cl-rec::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #ff6b5e;
+  content: "";
+}
+.cl-top .cl-rec[data-paused] {
+  background: #2a2a30;
+  color: var(--nv-ink-2);
+}
+.cl-rec[data-paused]::before {
+  background: none;
+  box-shadow: inset 0 0 0 2px currentcolor;
+}
+
+.cl-main {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.25rem 1.5rem 2.5rem;
+}
+.cl-house {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+}
+.cl-stage {
+  display: grid;
+  height: 100%;
+  gap: var(--cl-gap);
+}
+.cl-stage[data-layout="all"] {
+  grid-auto-rows: minmax(0, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.cl-stage[data-layout="all"][data-count="1"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.cl-stage[data-layout="all"][data-count="4"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cl-stage[data-layout="all"][data-count="5"] {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.cl-stage[data-layout="all"][data-count="5"] > * {
+  grid-column: span 2;
+}
+.cl-stage[data-layout="all"][data-count="5"] > :nth-child(4) {
+  grid-column: 2 / span 2;
+}
+.cl-stage:is([data-layout="speaker"], [data-layout="screen"]) {
+  grid-template-columns: minmax(0, 1fr) clamp(7rem, 15vw, 11rem);
+  grid-template-rows: repeat(var(--n), minmax(0, 1fr));
+}
+.cl-stage[data-layout="speaker"] > [data-big],
+.cl-stage[data-layout="screen"] > .cl-screen {
+  grid-area: 1 / 1 / -1 / 2;
+}
+.cl-stage:is([data-layout="speaker"], [data-layout="screen"]) > .cl-window:not([data-big]) {
+  grid-column: 2;
+}
+
+/* ---------- A window ---------- */
+.cl-window {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  container-type: size;
+}
+.cl-window__pane {
+  position: absolute;
+  overflow: hidden;
+  inset: 0;
+  border-radius: min(50cqw, 58cqh) min(50cqw, 58cqh) 1.25rem 1.25rem;
+  background: #1c1c21;
+  filter: brightness(0.8) saturate(0.92);
+  transition:
+    filter 400ms ease,
+    box-shadow 400ms ease;
+}
+.cl-window[data-speaking] > .cl-window__pane {
+  box-shadow:
+    0 0 0 3px #101013,
+    0 0 0 6px var(--glow),
+    0 0 3.5rem -0.25rem color-mix(in oklab, var(--glow) 62%, transparent);
+  filter: none;
+}
+.cl-window[data-speaking] {
+  z-index: 1;
+}
+.cl-window figcaption {
+  position: absolute;
+  bottom: 0.625rem;
+  left: 0.625rem;
+  display: flex;
+  max-width: calc(100% - 1.25rem);
+  box-sizing: border-box;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 99px;
+  background: rgb(16 16 19 / 0.82);
+  color: #fff;
+  font: 500 var(--nv-text-sm)/1.4 var(--nv-font-sans);
+}
+.cl-window figcaption > span:not(.nv-sr-only) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cl-window figcaption .nv-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+  flex: none;
+}
+@container (max-height: 90px) {
+  .cl-window__pane {
+    border-radius: 45cqh 45cqh 0.75rem 0.75rem;
+  }
+}
+.cl-window--ringing > .cl-window__pane {
+  filter: brightness(0.5) saturate(0.7);
+}
+
+.cl-stage:is([data-layout="speaker"], [data-layout="screen"]) > .cl-window:not([data-big]) figcaption {
+  bottom: 0.25rem;
+  left: 0.25rem;
+  max-width: calc(100% - 0.5rem);
+  padding: 0.0625rem 0.5rem;
+  font-size: 0.75rem;
+}
+
+/* A shared page is the one thing that stays square: people have to read its corners. */
+.cl-screen {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  margin: 0;
+  border-radius: 1.25rem;
+  background: #1c1c21;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.cl-screen__pane {
+  display: grid;
+  min-height: 0;
+  place-items: center;
+  padding: 1rem 1rem 0;
+}
+.cl-screen .cl-video {
+  border-radius: 0.75rem;
+  object-fit: contain;
+}
+.cl-screen figcaption {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 1rem;
+  color: var(--nv-ink-2);
+  font: 500 var(--nv-text-sm)/1.4 var(--nv-font-sans);
+}
+.cl-screen figcaption button {
+  min-height: 2rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 99px;
+  background: #f4f4f6;
+  color: #121214;
+  font: inherit;
+  cursor: pointer;
+}
+.cl-page {
+  display: grid;
+  width: min(44rem, 100%);
+  max-height: 100%;
+  box-sizing: border-box;
+  align-content: center;
+  overflow: hidden;
+  padding: clamp(1rem, 4cqw, 2.5rem);
+  border-radius: 0.875rem;
+  background: #fffdf8;
+  color: #1d1a16;
+  container-type: inline-size;
+}
+.cl-page p {
+  margin: 0;
+}
+.cl-page__title {
+  font: 500 1rem/1.4 var(--nv-font-sans);
+}
+.cl-page__sum {
+  margin-bottom: 1.25rem !important;
+  color: #5d564b;
+  font: 400 1rem/1.4 var(--nv-font-sans);
+}
+.cl-page__sum strong {
+  display: block;
+  color: #1d1a16;
+  font: 600 clamp(2rem, 9cqw, 3.5rem) / 1.1 var(--nv-font-sans);
+  letter-spacing: -0.045em;
+}
+.cl-page table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 400 0.9375rem/1.3 var(--nv-font-sans);
+}
+.cl-page :is(th, td) {
+  padding: 0.5rem 0;
+  text-align: left;
+}
+.cl-page th {
+  width: 8.5rem;
+  font-weight: 500;
+}
+.cl-page td:last-child {
+  width: 4.5rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.cl-page i {
+  display: block;
+  height: 1.125rem;
+  border-radius: 0.3rem;
+  background: #e0705a;
+}
+.cl-page tr:nth-child(2) i {
+  background: #2d8a80;
+}
+.cl-page tr:nth-child(3) i {
+  background: #e6b24a;
+}
+
+/* Your own window on a one-to-one call. */
+.cl-corner {
+  position: absolute;
+  z-index: 2;
+  width: clamp(6.5rem, 17vw, 11.5rem);
+  aspect-ratio: 5 / 6;
+  cursor: grab;
+  touch-action: none;
+  transition:
+    inset 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cl-corner:active {
+  cursor: grabbing;
+}
+.cl-corner > .cl-window {
+  height: 100%;
+}
+.cl-corner .cl-window__pane {
+  box-shadow:
+    0 0 0 4px #101013,
+    0 1.25rem 2.5rem -0.75rem #000;
+  filter: none;
+}
+.cl-corner .cl-window[data-speaking] .cl-window__pane {
+  box-shadow:
+    0 0 0 4px #101013,
+    0 0 0 7px var(--glow);
+}
+.cl-corner[data-corner="bottom right"] {
+  inset: auto 1.25rem 1.25rem auto;
+}
+.cl-corner[data-corner="bottom left"] {
+  inset: auto auto 3.25rem 1.25rem;
+}
+.cl-corner[data-corner="top left"] {
+  inset: 1.25rem auto auto 1.25rem;
+}
+.cl-corner[data-corner="top right"] {
+  inset: 1.25rem 1.25rem auto auto;
+}
+.cl-corner__move {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(16 16 19 / 0.82);
+  color: #fff;
+  cursor: pointer;
+}
+.cl-corner__move .nv-icon {
+  width: 1rem;
+  height: 1rem;
+}
+.cl-corner figcaption {
+  max-width: calc(100% - 3.5rem);
+}
+
+/* ---------- Captions ---------- */
+.cl-caption {
+  min-height: 2.875rem;
+  max-width: 44rem;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 0.625rem 1.125rem;
+  border-radius: 1.125rem;
+  background: #212126;
+  color: #fff;
+  font: 450 1.0625rem/1.5 var(--nv-font-sans);
+  text-wrap: pretty;
+}
+/* Where the side panel is closed, the question comes to you instead. */
+.cl-askbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.cl-askbar > span {
+  margin-right: 0.5rem;
+}
+@media (min-width: 1100px) {
+  .cl-askbar[data-panel],
+  .cl-caption[data-asking]:not([data-panel]) {
+    display: none;
+  }
+}
+@media (max-width: 1099.9px) {
+  .cl-caption[data-asking] {
+    display: none !important;
+  }
+}
+/* It keeps its place while nobody speaks, so the windows don't jump. */
+.cl-caption:empty {
+  visibility: hidden;
+}
+.cl-caption strong {
+  margin-right: 0.5rem;
+  color: #c9bcff;
+  font-weight: 600;
+}
+
+/* ---------- The bar ---------- */
+.cl-bottom {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 0 1rem max(1.25rem, env(safe-area-inset-bottom));
+}
+.cl-problem {
+  max-width: 34rem;
+  margin: 0 0 1rem;
+  color: #ffd9d4;
+  font: 450 var(--nv-text-md)/1.45 var(--nv-font-sans);
+  text-align: center;
+}
+.cl-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem;
+  border-radius: 1.75rem;
+  background: #212126;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
+}
+.cl .cl-tool {
+  position: relative;
+  display: inline-flex;
+  min-width: 3rem;
+  height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 1.25rem;
+  background: none;
+  color: #f4f4f6;
+  font: 550 var(--nv-text-md)/1 var(--nv-font-sans);
+  cursor: pointer;
+  transition:
+    background-color var(--nv-motion-hover),
+    scale var(--nv-motion-press);
+}
+.cl .cl-tool:hover {
+  background: rgb(255 255 255 / 0.09);
+}
+.cl .cl-tool:active {
+  scale: 0.95;
+}
+.cl :is(.cl-tool, .cl-corner__move, .cl-quick button, .cl-screen button, .cl-lekha__list):focus-visible {
+  outline: 2px solid #c9bcff;
+  outline-offset: 2px;
+}
+.cl-tool .nv-icon {
+  width: 1.3125rem;
+  height: 1.3125rem;
+}
+.cl .cl-tool[data-tone="off"] {
+  background: #4a1613;
+  color: #ffd9d4;
+}
+.cl .cl-tool:is([aria-pressed="true"], [data-tone="live"]) {
+  background: #f4f4f6;
+  color: #121214;
+}
+.cl .cl-tool--leave {
+  padding: 0 1.125rem;
+  background: #d8392c;
+  color: #fff;
+}
+.cl .cl-tool--leave:hover {
+  background: #c22f23;
+}
+/* Lekha stands on her own button. */
+.cl-bar__lekha {
+  position: relative;
+}
+.cl-bar__face {
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 50%;
+  translate: -50% 0;
+  pointer-events: none;
+}
+.cl .cl-tool--lekha {
+  background: #ffb59e;
+  color: #2b120a;
+}
+.cl .cl-tool--lekha:hover {
+  background: #ffc4b1;
+}
+.cl-bar__count {
+  min-width: 1.375rem;
+  padding: 0.25rem 0.3125rem;
+  box-sizing: border-box;
+  border-radius: 99px;
+  background: #2b120a;
+  color: #ffd9cd;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Lekha ---------- */
+.cl-side {
+  display: none;
+}
+@media (min-width: 1100px) {
+  .cl-room[data-panel] {
+    grid-template-columns: minmax(0, 1fr) 23rem;
+  }
+  .cl-room[data-panel] > .cl-side {
+    display: grid;
+    min-height: 0;
+    margin: 0.75rem 0.75rem 0.75rem 0;
+    border-radius: 1.5rem;
+    background: #1a1a1e;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
+    grid-area: 1 / 2 / -1 / 3;
+  }
+}
+.cl-lekha {
+  display: grid;
+  min-height: 0;
+  height: 100%;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.cl-lekha > .cl-lekha__head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.125rem 0.75rem;
+}
+.cl-lekha > .cl-lekha__head > div {
+  min-width: 0;
+  flex: 1;
+}
+.cl-lekha :is(h2, h3, p) {
+  margin: 0;
+}
+.cl-lekha h2 {
+  font: 600 1.0625rem/1.35 var(--nv-font-sans);
+  letter-spacing: -0.015em;
+}
+.cl-lekha > .cl-lekha__head p {
+  color: var(--nv-ink-2);
+  font: 400 var(--nv-text-sm)/1.4 var(--nv-font-sans);
+}
+.cl-lekha__list {
+  position: relative;
+  overflow: auto;
+  padding: 0.25rem 1.125rem 1rem;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--nv-line-strong) transparent;
+  scrollbar-width: thin;
+}
+.cl-lekha__list:focus-visible {
+  outline-offset: -3px !important;
+}
+.cl-lekha ol {
+  display: grid;
+  gap: 1.125rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cl-lekha__quiet {
+  color: var(--nv-ink-2);
+}
+.cl-ask {
+  display: grid;
+  gap: 0.625rem;
+  margin-bottom: 1.25rem;
+  padding: 1.125rem;
+  border-radius: 1.25rem;
+  background: #ffb59e;
+  color: #2b120a;
+}
+.cl-ask h3 {
+  font: 600 1.25rem/1.25 var(--nv-font-sans);
+  letter-spacing: -0.025em;
+}
+.cl-ask p {
+  font: 400 var(--nv-text-md)/1.45 var(--nv-font-sans);
+}
+.cl-ask > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+.cl .cl-ask .nv-button {
+  background: rgb(43 18 10 / 0.1);
+  box-shadow: none;
+  color: #2b120a;
+}
+.cl .cl-ask .nv-button:hover {
+  background: rgb(43 18 10 / 0.17);
+}
+.cl .cl-ask .nv-button[data-variant="primary"] {
+  background: #2b120a;
+  color: #fff;
+}
+.cl .cl-ask .nv-button:focus-visible {
+  outline: 2px solid #2b120a;
+  outline-offset: 2px;
+}
+.cl-ask ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cl-ask li {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 1px rgb(43 18 10 / 0.35);
+  font: 500 var(--nv-text-sm)/1.4 var(--nv-font-sans);
+}
+.cl-ask li[data-yes] {
+  background: #2b120a;
+  color: #fff;
+}
+.cl-ask li .nv-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+.cl-note {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: auto minmax(0, 1fr);
+}
+.cl-note__mark {
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+  border-radius: 50% 50% 0.375rem 0.375rem;
+  background: #1f4a35;
+  color: #a9ebc8;
+}
+.cl-note[data-kind="task"] .cl-note__mark {
+  background: #3b2f66;
+  color: #d3c7ff;
+}
+.cl-note[data-kind="question"] .cl-note__mark {
+  background: #553a10;
+  color: #ffdc9c;
+}
+.cl-note[data-kind="mark"] .cl-note__mark {
+  background: #33333a;
+  color: #f4f4f6;
+}
+.cl-note__mark .nv-icon {
+  width: 1rem;
+  height: 1rem;
+}
+.cl-note__kind {
+  display: flex;
+  justify-content: space-between;
+  color: var(--nv-ink-2);
+  font: 400 var(--nv-text-sm)/1.4 var(--nv-font-sans);
+}
+.cl-note__kind time {
+  font-variant-numeric: tabular-nums;
+}
+.cl-note__text {
+  font: 550 1rem/1.4 var(--nv-font-sans);
+  letter-spacing: -0.01em;
+}
+.cl-note__who {
+  color: var(--nv-ink-2);
+  font: 400 var(--nv-text-md)/1.4 var(--nv-font-sans);
+}
+.cl-talk > div {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+.cl-talk__q {
+  width: fit-content;
+  max-width: 85%;
+  padding: 0.5rem 0.875rem;
+  border-radius: 1rem;
+  margin-left: auto !important;
+  background: #2b2b31;
+}
+.cl-talk__a {
+  white-space: pre-line;
+}
+.cl-lekha > .cl-lekha__foot {
+  display: grid;
+  gap: 0.625rem;
+  padding: 0.75rem 1.125rem 1.125rem;
+}
+.cl-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+.cl-quick button {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 99px;
+  background: #2b2b31;
+  color: var(--nv-ink);
+  font: 450 var(--nv-text-sm)/1 var(--nv-font-sans);
+  cursor: pointer;
+}
+.cl-quick button:hover {
+  background: #37373e;
+}
+.cl-quick .nv-icon {
+  width: 0.9375rem;
+  height: 0.9375rem;
+}
+.cl-lekha form {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.cl-sheet .cl-lekha > .cl-lekha__head {
+  padding-inline: 0;
+}
+.cl-sheet .cl-lekha__list {
+  padding-inline: 0.25rem;
+}
+.cl-sheet .cl-lekha > .cl-lekha__foot {
+  padding-inline: 0;
+  padding-bottom: 0;
+}
+.cl-sheet .nv-drawer__body {
+  display: grid;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ---------- After leaving ---------- */
+.cl-over {
+  display: grid;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  align-content: center;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+.cs .cl-over {
+  min-height: calc(100dvh - 4.5rem);
+}
+.cl-over h1 {
+  margin: 1rem 0 0;
+  font: 600 clamp(2rem, 6vw, 3.25rem) / 1.08 var(--nv-font-sans);
+  letter-spacing: -0.045em;
+  outline: none;
+  text-wrap: balance;
+}
+.cl-over p {
+  max-width: 32rem;
+  margin: 0 0 1rem;
+  color: var(--nv-ink-2);
+  font: 400 1.125rem/1.5 var(--nv-font-sans);
+  text-wrap: balance;
+}
+.cl-over > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* ---------- Before and after: the light pages ---------- */
+.cs {
+  min-height: 100dvh;
+  background: var(--nv-bg);
+  color: var(--nv-ink);
+  font: var(--nv-font-body);
+}
+.cs-top {
+  display: flex;
+  min-height: 4.5rem;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem clamp(1rem, 3vw, 2rem);
+}
+.cs-top > strong {
+  flex: 1;
+  font: 600 1.0625rem/1.3 var(--nv-font-sans);
+  letter-spacing: -0.02em;
+}
+.cs-top > a:last-child:not(.nv-button) {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 50%;
+  text-decoration: none;
+}
+.cs-main {
+  display: grid;
+  width: min(72rem, 100%);
+  box-sizing: border-box;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 2.5rem) clamp(1rem, 3vw, 2rem) 3rem;
+}
+.cs-pick {
+  text-align: center;
+}
+.cs-pick h1,
+.cn-head h1 {
+  margin: 0;
+  font: 600 clamp(2.125rem, 5.4vw, 3.625rem) / 1.07 var(--nv-font-sans);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.cs-pick > p {
+  margin: 0.75rem 0 2.25rem;
+  color: var(--nv-ink-2);
+  font: 400 1.125rem/1.5 var(--nv-font-sans);
+}
+.cs-house {
+  display: grid;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-door {
+  position: relative;
+  display: grid;
+  gap: 0.125rem;
+  cursor: pointer;
+}
+.cs-door > input {
+  position: absolute;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+  opacity: 0;
+}
+.cs-door__pane {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 5 / 6;
+  margin-bottom: 0.625rem;
+  border-radius: 50cqw 50cqw 1.25rem 1.25rem;
+  border-radius: 12rem 12rem 1.25rem 1.25rem / 9rem 9rem 1.25rem 1.25rem;
+  transition:
+    box-shadow 300ms ease,
+    translate 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cs-door__pane > svg {
+  filter: saturate(0.35) brightness(0.93);
+  transition: filter 300ms ease;
+}
+.dark .cs-door__pane > svg {
+  filter: saturate(0.35) brightness(0.6);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) .cs-door__pane > svg {
+    filter: saturate(0.35) brightness(0.6);
+  }
+}
+.cs-door:hover .cs-door__pane {
+  translate: 0 -4px;
+}
+.cs-door > input:checked ~ .cs-door__pane {
+  box-shadow:
+    0 0 0 3px var(--nv-bg),
+    0 0 0 6px var(--glow),
+    0 1rem 2.5rem -0.5rem color-mix(in oklab, var(--glow) 70%, transparent);
+}
+.cs-door:is(:hover, :has(:checked)) .cs-door__pane > svg {
+  filter: none !important;
+}
+.cs-door > input:focus-visible ~ .cs-door__pane {
+  outline: 2px solid var(--nv-accent);
+  outline-offset: 8px;
+}
+.cs-door__check {
+  position: absolute;
+  right: 0.625rem;
+  bottom: 0.625rem;
+  display: grid;
+  width: 1.875rem;
+  height: 1.875rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #121214;
+  color: #fff;
+  opacity: 0;
+  scale: 0.6;
+  transition:
+    opacity 150ms ease,
+    scale 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cs-door__check .nv-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+.cs-door > input:checked ~ .cs-door__pane .cs-door__check {
+  opacity: 1;
+  scale: 1;
+}
+.cs-door > strong {
+  font: 600 1.0625rem/1.35 var(--nv-font-sans);
+  letter-spacing: -0.015em;
+}
+.cs-door > span:last-child {
+  color: var(--nv-ink-2);
+  font: 400 var(--nv-text-sm)/1.4 var(--nv-font-sans);
+}
+
+.cs-me {
+  display: grid;
+  align-items: center;
+  gap: 1.25rem;
+  grid-template-columns: auto minmax(0, 1fr);
+  padding: 1.25rem;
+  border-radius: 1.75rem;
+  background: var(--nv-surface-2);
+}
+.cs-me__pane {
+  overflow: hidden;
+  width: clamp(6.5rem, 18vw, 10rem);
+  aspect-ratio: 5 / 6;
+  border-radius: 5rem 5rem 1.125rem 1.125rem;
+}
+.cs-me__side {
+  display: grid;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.cs-me__say {
+  margin: 0;
+  font: 550 1.125rem/1.4 var(--nv-font-sans);
+  grid-column: 1 / -1;
+  letter-spacing: -0.015em;
+}
+.cs-me__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.cs-me__problem {
+  margin: 0;
+  color: var(--nv-danger);
+  grid-column: 1 / -1;
+  grid-row: 3;
+}
+.cs-lists {
+  display: grid;
+  gap: 2rem 3rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cs-lists h2 {
+  margin: 0 0 0.5rem;
+  font: 600 1.25rem/1.3 var(--nv-font-sans);
+  letter-spacing: -0.025em;
+}
+.cs-lists ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-lists li {
+  position: relative;
+  display: flex;
+  min-height: 4rem;
+  align-items: center;
+  gap: 0.875rem;
+  border-top: 1px solid var(--nv-line);
+}
+.cs-lists time {
+  width: 4rem;
+  flex: none;
+  color: var(--nv-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.cs-lists li > div {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+}
+.cs-lists li > div > :first-child {
+  color: var(--nv-ink);
+  font-weight: 550;
+  text-decoration: none;
+}
+.cs-lists li > div > a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+.cs-lists li > div > span {
+  color: var(--nv-ink-2);
+  font-size: var(--nv-text-sm);
+}
+.cs-lists li:has(a):hover a {
+  text-decoration: underline;
+}
+.cs-lists li > .nv-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--nv-ink-3);
+}
+.cs-faces {
+  display: inline-flex;
+}
+.cs-faces > * + * {
+  margin-left: -0.5rem;
+}
+.cs-faces > * {
+  box-shadow: 0 0 0 2px var(--nv-bg);
+}
+.cs-small {
+  max-width: 46rem;
+  margin: 0;
+  color: var(--nv-ink-2);
+  font: 400 var(--nv-text-sm)/1.5 var(--nv-font-sans);
+}
+
+@media (max-width: 700px) {
+  /* The button comes along once somebody is picked. */
+  .cs-call[data-ready] {
+    position: fixed;
+    z-index: 5;
+    right: 1rem;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    left: 1rem;
+    box-shadow: var(--nv-e4);
+  }
+  .cs:has(.cs-call[data-ready]) {
+    padding-bottom: 5rem;
+  }
+}
+
+/* ---------- Notes ---------- */
+.cn {
+  width: min(78rem, 100%);
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 1rem clamp(1rem, 3vw, 2rem) 3rem;
+}
+.cn-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 2.25rem;
+}
+.cn-head h1 {
+  font-size: clamp(2rem, 4.4vw, 3rem);
+}
+.cn-head p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.75rem 0 0;
+  color: var(--nv-ink-2);
+}
+.cn-head__do {
+  display: flex;
+  gap: 0.5rem;
+}
+.cn-body {
+  display: grid;
+  align-items: start;
+  gap: 2rem;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+}
+.cn-notes {
+  display: grid;
+  gap: 2rem;
+}
+.cn h2 {
+  margin: 0;
+  font: 600 1.25rem/1.3 var(--nv-font-sans);
+  letter-spacing: -0.025em;
+}
+/* Lekha stands on what she wrote. */
+.cn-sum {
+  position: relative;
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  border-radius: 1.75rem;
+  background: #ffe6dd;
+  color: #2b120a;
+  --nv-ink: #2b120a;
+  --nv-ink-2: #6b3a2a;
+  --nv-ink-3: #6b3a2a;
+  --nv-hover: rgb(43 18 10 / 0.06);
+}
+.cn-sum__face {
+  position: absolute;
+  right: 1.75rem;
+  bottom: calc(100% - 1px);
+}
+.cn-sum :is(.nv-inline-edit, .nv-inline-edit *) {
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+.cn-sum .nv-inline-edit {
+  margin-inline: -0.5rem;
+}
+.cn-sum > p {
+  margin: 0.75rem 0 0;
+  color: var(--nv-ink-2);
+  font: 400 var(--nv-text-sm)/1.5 var(--nv-font-sans);
+}
+.cn-group h2 > span {
+  margin-left: 0.375rem;
+  color: var(--nv-ink-2);
+  font-weight: 400;
+}
+.cn-group ul {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cn-group li {
+  display: grid;
+  align-items: start;
+  gap: 0.75rem;
+  padding: 0.625rem 0;
+  border-top: 1px solid var(--nv-line);
+  grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+}
+.cn-group li > .nv-checkbox {
+  margin: 0.4375rem 0 0 0.25rem;
+}
+.cn-group li > .cl-note__mark {
+  margin-top: 0.1875rem;
+}
+.cn-group .cl-note__mark[data-kind="question"] {
+  background: #553a10;
+  color: #ffdc9c;
+}
+.cn-group li > div > p {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.125rem 0 0.25rem;
+  padding-left: 0.5rem;
+  color: var(--nv-ink-2);
+  font-size: var(--nv-text-sm);
+}
+.cn-group li > div > p > span:last-child:not(.cl-round) {
+  padding: 0.0625rem 0.5rem;
+  border-radius: 99px;
+  background: var(--nv-surface-2);
+}
+.cn-group li[data-done] .nv-inline-edit {
+  color: var(--nv-ink-2);
+  text-decoration: line-through;
+}
+.cn-time {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: var(--nv-ink-2);
+  font: 400 var(--nv-text-sm)/1 var(--nv-font-sans);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.cn-time:hover {
+  background: var(--nv-hover);
+  color: var(--nv-ink);
+}
+.cn-time:focus-visible,
+.cn-said ol:focus-visible {
+  outline: 2px solid var(--nv-accent);
+  outline-offset: 1px;
+}
+.cn-time .nv-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+.cn-said {
+  position: sticky;
+  top: 1rem;
+  display: grid;
+  max-height: calc(100dvh - 2rem);
+  box-sizing: border-box;
+  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: 1.25rem;
+  border-radius: 1.75rem;
+  background: var(--nv-surface-2);
+}
+.cn-said > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cn-said ol {
+  position: relative;
+  display: grid;
+  overflow: auto;
+  gap: 0.125rem;
+  margin: 0 -0.625rem;
+  padding: 0;
+  border-radius: 0.75rem;
+  list-style: none;
+  scrollbar-color: var(--nv-line-strong) transparent;
+  scrollbar-width: thin;
+}
+.cn-said li {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.5rem 0.625rem;
+  border-radius: 1rem;
+  grid-template-columns: auto minmax(0, 1fr);
+  transition: background-color 200ms ease;
+}
+.cn-said li[data-now] {
+  background: var(--nv-surface);
+}
+.cn-said li p {
+  margin: 0;
+}
+.cn-said li p:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.cn-said li strong {
+  font-weight: 600;
+}
+.cn-said mark {
+  border-radius: 0.25rem;
+  background: #ffd9cb;
+  box-decoration-break: clone;
+  color: #2b120a;
+}
+.cn-marked {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--nv-ink-2);
+  font-size: var(--nv-text-sm);
+}
+.cn-marked .nv-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+/* ---------- Motion: only while somebody speaks ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .cl-face[data-talking] .cl-face__mouth {
+    animation: cl-talk 0.42s ease-in-out infinite alternate;
+  }
+  .cl-face[data-talking] .cl-face__body {
+    animation: cl-nod 1.6s ease-in-out infinite alternate;
+  }
+  .cl-note,
+  .cl-ask,
+  .cl-talk > div {
+    animation: cl-come 420ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}
+@keyframes cl-talk {
+  from {
+    scale: 0.8 0.35;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+@keyframes cl-nod {
+  to {
+    translate: 1px 3px;
+  }
+}
+@keyframes cl-come {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 860px) {
+  .cn-body,
+  .cs-lists {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cn-said {
+    position: static;
+    max-height: 34rem;
+  }
+  .cs-me__side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cs-me__problem {
+    grid-row: auto;
+  }
+}
+@media (max-width: 700px) {
+  .cl-top {
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+  }
+  .cl-main {
+    gap: 0.625rem;
+    padding: 0 0.75rem 2.75rem;
+  }
+  .cl-stage[data-layout="all"]:not([data-count="1"]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cl-stage[data-layout="all"][data-count="5"] > :nth-child(n) {
+    grid-column: auto;
+  }
+  .cl-stage[data-layout="all"]:is([data-count="3"], [data-count="5"]) > :nth-child(n):last-child {
+    grid-column: 1 / -1;
+  }
+  .cl-stage:is([data-layout="speaker"], [data-layout="screen"]) {
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr) 5.5rem;
+  }
+  .cl-stage[data-layout="speaker"] > [data-big],
+  .cl-stage[data-layout="screen"] > .cl-screen {
+    grid-area: 1 / 1 / 2 / -1;
+  }
+  .cl-stage:is([data-layout="speaker"], [data-layout="screen"]) > .cl-window:not([data-big]) {
+    grid-row: 2;
+    grid-column: auto;
+  }
+  .cl-stage:is([data-layout="speaker"], [data-layout="screen"]) > .cl-window:not([data-big]) figcaption {
+    clip-path: inset(50%);
+  }
+  .cl-caption {
+    display: flex;
+    width: 100%;
+    min-height: 4.25rem;
+    align-items: center;
+    font-size: 1rem;
+  }
+  .cl-corner figcaption > span:not(.nv-sr-only),
+  .cl-view {
+    display: none;
+  }
+  .cl-bottom {
+    padding-inline: 0.5rem;
+  }
+  .cl-bar {
+    gap: 0.125rem;
+    padding: 0.375rem;
+  }
+  .cl .cl-tool {
+    min-width: 2.75rem;
+    height: 2.75rem;
+    padding: 0 0.5rem;
+  }
+  .cl .cl-tool--leave {
+    gap: 0;
+    font-size: 0;
+  }
+  .cs-house {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .cs-house > li {
+    grid-column: span 2;
+  }
+  .cs-house > li:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+  .cn-head__do {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 400px) {
+  .cl .cl-tool {
+    min-width: 2.375rem;
+    padding: 0 0.375rem;
+  }
+  .cs-me {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 350px) {
+  .cl .cl-tool {
+    min-width: 2.125rem;
+    padding: 0 0.25rem;
+  }
+  .cl-bar {
+    gap: 0;
+    padding: 0.25rem;
+  }
+  .cl .cl-tool--lekha {
+    gap: 0.25rem;
+    padding: 0 0.5rem;
+  }
+}
+@media (max-height: 520px) {
+  .cl-top {
+    min-height: 0;
+    padding-block: 0.375rem;
+  }
+  .cl-bar__face {
+    display: none;
+  }
+  .cl-main {
+    padding-bottom: 0.5rem;
+  }
+  .cl-caption {
+    min-height: 0;
+    padding-block: 0.25rem;
+  }
+  .cl-bottom {
+    padding-bottom: 0.5rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .cl-window[data-speaking] > .cl-window__pane,
+  .cs-door > input:checked ~ .cs-door__pane {
+    outline: 4px solid Highlight;
+    outline-offset: 2px;
+  }
+  .cl-bar,
+  .cl .cl-tool,
+  .cl-ask,
+  .cl-quick button {
+    border: 1px solid ButtonBorder;
+  }
+  .cl .cl-tool:is([aria-pressed="true"], [data-tone="live"]) {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .cn-said li[data-now] {
+    outline: 2px solid Highlight;
+  }
+}

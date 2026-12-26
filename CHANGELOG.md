@@ -5,6 +5,13 @@ follow [Semantic Versioning](https://semver.org/). Pin a release with `npm insta
 
 ## Unreleased
 
+### Added: Neev Calls
+
+- **Four new templates that belong together:** choosing who to call, a one-to-one call, a group call, and the notes
+  afterwards. Camera, microphone and screen sharing are real and stay in the browser; the other people are a script.
+- **Lekha, the agent who takes notes,** asks before she records, waits until everyone agrees, shows that she is
+  recording, and can be paused. Every note leads back to the words it came from.
+
 ### Added: Neev-AI-Native
 
 - **A new template**, the front door of an AI app: a hello, one box, five quick starts, spoken chat, saved chats and
@@ -18,6 +25,7 @@ follow [Semantic Versioning](https://semver.org/). Pin a release with `npm insta
 
 ### Fixed: accessibility
 
+- `Drawer` and `Sheet` no longer add a second page header for screen readers.
 - **High contrast:** switches, progress bars and everything selected now show in Windows contrast themes, in the
   person's own highlight colour. Chart colours, swatches and heatmaps keep their real colours.
 - **Focus on sliders** is Neev's full 2px ring. It was a faint glow.

@@ -206,7 +206,7 @@ export function Drawer({ open, onOpenChange, title, description, children, foote
     >
       {open && (
         <div className="nv-drawer__box">
-          <header className="nv-drawer__head">
+          <div className="nv-drawer__head">
             <div className="nv-drawer__titles">
               <h2 id={titleId} className="nv-drawer__title">
                 {title}
@@ -220,7 +220,7 @@ export function Drawer({ open, onOpenChange, title, description, children, foote
             <button type="button" className="nv-drawer__close" aria-label="Close" onClick={() => onOpenChange(false)}>
               <Icon name="close" />
             </button>
-          </header>
+          </div>
           <div className="nv-drawer__body">{children}</div>
           {footer && <footer className="nv-drawer__foot">{footer}</footer>}
         </div>

@@ -135,7 +135,7 @@ export function Sheet({ open, onOpenChange, title, description, detents = ["medi
       }}
     >
       <div ref={panel} className="nv-sheet__panel" style={{ height: `${HEIGHT.large * 100}dvh` }}>
-        <header className="nv-sheet__head" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
+        <div className="nv-sheet__head" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
           {detents.length > 1 && (
             <button type="button" className="nv-sheet__grabber" aria-label={`Resize sheet, now ${detent}`} onClick={cycle}>
               <span aria-hidden="true" />
@@ -148,7 +148,7 @@ export function Sheet({ open, onOpenChange, title, description, detents = ["medi
           <button type="button" className="nv-sheet__close" aria-label="Close" onClick={() => dismiss()}>
             <Icon name="close" />
           </button>
-        </header>
+        </div>
         <div className="nv-sheet__body">{children}</div>
       </div>
     </dialog>
