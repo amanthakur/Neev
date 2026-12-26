@@ -10,6 +10,10 @@ follow [Semantic Versioning](https://semver.org/). Pin a release with `npm insta
 - **Four new templates that belong together:** choosing who to call, a one-to-one call, a group call, and the notes
   afterwards. Camera, microphone and screen sharing are real and stay in the browser; the other people are a script.
 - The people are photo portraits made by AI and in the public domain, so nobody's real face is used.
+- **Invite by email** on the start page, and **Add people** during both calls: people who are missing, or anyone by email,
+  one address or a pasted list. A call for two becomes a group without stopping, up to nine people. Your own mail app
+  sends the invitation, and addresses never appear in the page's link.
+- If somebody joins while Lekha records, she stops until that person agrees too.
 - **Lekha, the agent who takes notes,** asks before she records, waits until everyone agrees, shows that she is
   recording, and can be paused. Every note leads back to the words it came from.
 

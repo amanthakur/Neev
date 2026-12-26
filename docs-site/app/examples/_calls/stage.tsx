@@ -3,7 +3,7 @@
 // The house: every person sits in an arched window, and the window of whoever speaks lights up.
 import { useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { Icon, useReducedMotion } from "neev";
-import { PEOPLE, Portrait, glowOf, type PersonId } from "./people";
+import { Portrait, glowOf, isGuest, who, type PersonId } from "./people";
 import type { Share } from "./use-call";
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
@@ -16,10 +16,10 @@ export function Video({ stream, mirror, label }: { stream: MediaStream; mirror?:
   return <video ref={el} className="cl-video" data-mirror={mirror || undefined} autoPlay muted playsInline aria-label={label} />;
 }
 
-export function Window({ id, speaking, big, camera, micOff, children, className }: { id: PersonId; speaking?: boolean; big?: boolean; camera?: MediaStream | null; micOff?: boolean; children?: ReactNode; className?: string }) {
-  const name = id === "you" ? "You" : PEOPLE[id].name;
+export function Window({ id, speaking, big, camera, micOff, waiting, onStop, children, className }: { id: PersonId; speaking?: boolean; big?: boolean; camera?: MediaStream | null; micOff?: boolean; /** Still on the way. */ waiting?: boolean; onStop?: () => void; children?: ReactNode; className?: string }) {
+  const name = id === "you" ? "You" : who(id).name;
   return (
-    <figure className={`cl-window ${className ?? ""}`} data-id={id} data-speaking={speaking || undefined} data-big={big || undefined} style={{ "--glow": glowOf(id) } as CSSProperties}>
+    <figure className={`cl-window ${className ?? ""}`} data-id={id} data-speaking={speaking || undefined} data-big={big || undefined} data-waiting={waiting || undefined} style={{ "--glow": glowOf(id) } as CSSProperties}>
       <div className="cl-window__pane">{camera ? <Video stream={camera} mirror label="Your camera" /> : <Portrait id={id} frame={big ? "far" : "near"} />}</div>
       <figcaption>
         {micOff && <Icon name="mic-off" />}
@@ -30,9 +30,14 @@ export function Window({ id, speaking, big, camera, micOff, children, className 
             <b />
           </i>
         )}
-        <span>{name}</span>
+        <span>{waiting && onStop ? `${isGuest(id) ? "Waiting for" : "Calling"} ${who(id).first}` : name}</span>
         <span className="nv-sr-only">{[speaking && "speaking", micOff && "microphone off"].filter(Boolean).map((x) => `, ${x}`)}</span>
       </figcaption>
+      {waiting && onStop && (
+        <button type="button" className="cl-window__stop" aria-label={isGuest(id) ? `Cancel the invite for ${name}` : `Stop calling ${name}`} onClick={onStop}>
+          <Icon name="close" />
+        </button>
+      )}
       {children}
     </figure>
   );
@@ -74,7 +79,7 @@ export function Screen({ share, onStop }: { share: Share; onStop: () => void }) 
     <figure className="cl-screen" data-id="screen">
       <div className="cl-screen__pane">{share.stream ? <Video stream={share.stream} label="Your shared screen" /> : <SamplePage />}</div>
       <figcaption>
-        <span>{mine ? "You are sharing your screen" : `${PEOPLE[share.by].first} is sharing`}</span>
+        <span>{mine ? "You are sharing your screen" : `${who(share.by).first} is sharing`}</span>
         {mine && (
           <button type="button" onClick={onStop}>
             Stop sharing

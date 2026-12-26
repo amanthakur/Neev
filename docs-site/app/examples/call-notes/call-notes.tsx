@@ -5,7 +5,7 @@ import { useMemo, useRef, useState, useSyncExternalStore, useEffect } from "reac
 import { Button, Checkbox, CopyButton, Dialog, DialogClose, DialogContent, DialogFooter, Icon, InlineEdit, SkipLink, ThemeToggle, Toaster, formatClock, toast, useTextToSpeech } from "neev";
 import { bookmark } from "neev/icons";
 import { LekhaFace, NoteMark } from "../_calls/lekha";
-import { Face, PEOPLE, type PersonId } from "../_calls/people";
+import { Face, who, type PersonId } from "../_calls/people";
 import { dueText, forget, makeCall, ownerName, readKept, type CallKind, type Kept, type NoteKind } from "../_calls/scripts";
 import "../_calls/calls.css";
 
@@ -42,7 +42,7 @@ export function CallNotes() {
 }
 
 function Notes({ kept }: { kept: Kept }) {
-  const call = useMemo(() => makeCall(kept.kind, kept.people), [kept]);
+  const call = useMemo(() => makeCall(kept.kind, kept.people, kept.joined), [kept]);
   const lines = call.lines.filter((l) => kept.heard.includes(l.n));
   const notes = call.notes.filter((n) => kept.heard.includes(n.line));
   const [text, setText] = useState<Record<string, string>>({});
@@ -88,14 +88,14 @@ function Notes({ kept }: { kept: Kept }) {
   const file = () =>
     [
       `# ${call.title}`,
-      `With ${call.people.map((p) => PEOPLE[p].name).join(", ")}. ${formatClock(kept.length)} minutes.`,
+      `With ${call.people.map((p) => who(p).name).join(", ")}. ${formatClock(kept.length)} minutes.`,
       ...(sum ? ["## In short", sum] : []),
       ...GROUPS.flatMap((g) => {
         const some = notes.filter((n) => n.kind === g.kind);
         return some.length ? [`## ${g.title}`, some.map((n) => `- ${g.kind === "task" ? `[${done.includes(n.id) ? "x" : " "}] ` : ""}${words(n.id, n.text)}${n.owner ? ` (${ownerName(n)}${n.due ? `, ${dueText(n)}` : ""})` : ""}`).join("\n")] : [];
       }),
       "## What was said",
-      lines.map((l) => `${formatClock(l.at + kept.wait)} ${l.who === "you" ? "You" : PEOPLE[l.who].first}: ${l.text}`).join("\n"),
+      lines.map((l) => `${formatClock(l.at + kept.wait)} ${l.who === "you" ? "You" : who(l.who).first}: ${l.text}`).join("\n"),
     ].join("\n\n");
   const download = () => {
     const a = document.createElement("a");
@@ -138,7 +138,7 @@ function Notes({ kept }: { kept: Kept }) {
                     <Face key={p} id={p} size={30} />
                   ))}
                 </span>
-                You{call.people.length === 1 ? ` and ${PEOPLE[call.people[0]].name}` : `, ${call.people.map((p) => PEOPLE[p].first).join(", ")}`}
+                You{call.people.length === 1 ? ` and ${who(call.people[0]).name}` : `, ${call.people.map((p) => who(p).first).join(", ")}`}
               </p>
             </div>
             <div className="cn-head__do">
@@ -213,7 +213,7 @@ function Notes({ kept }: { kept: Kept }) {
                       <Face id={l.who} size={30} />
                       <div>
                         <p>
-                          <strong>{l.who === "you" ? "You" : PEOPLE[l.who].first}</strong>
+                          <strong>{l.who === "you" ? "You" : who(l.who).first}</strong>
                           <button type="button" className="cn-time" onClick={() => play(l.n)} aria-label={`Play from ${formatClock(l.at + kept.wait)}`}>
                             {formatClock(l.at + kept.wait)}
                           </button>

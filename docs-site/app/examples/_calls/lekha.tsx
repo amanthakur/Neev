@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button, Icon, Input, NeevCharacter, formatClock, type NeevCharacterProps } from "neev";
 import { bookmark } from "neev/icons";
-import { PEOPLE } from "./people";
+import { names, who } from "./people";
 import { KIND_NAME, askLekha, dueText, ownerName, type Note } from "./scripts";
 import type { CallRun } from "./use-call";
 
@@ -50,14 +50,14 @@ export function Lekha({ run }: { run: CallRun }) {
     const box = end.current?.parentElement;
     if (size && box) box.scrollTo({ top: box.scrollHeight, behavior: "smooth" });
   }, [size]);
-  const ask = (q: string) => q.trim() && setTalk((all) => [...all, { q: q.trim(), a: askLekha(q, notes, run.heard.length > 0) }]);
+  const ask = (q: string) => q.trim() && setTalk((all) => [...all, { q: q.trim(), a: askLekha(q, notes, run.heard.length > 0, call.people) }]);
   const send = (e: FormEvent) => {
     e.preventDefault();
     ask(draft);
     setDraft("");
   };
   const at = (n: number) => (call.lines.find((l) => l.n === n)?.at ?? 0) + run.wait;
-  const others = call.people.length === 1 ? PEOPLE[call.people[0]].first : "everyone";
+  const others = run.late || call.people.length === 1 ? names(rec === "agreeing" ? run.asked : call.people) : "everyone";
   const live = rec === "on" || rec === "paused";
   const writing = rec === "on" && !!run.speaker;
 
@@ -94,13 +94,13 @@ export function Lekha({ run }: { run: CallRun }) {
           <div className="cl-ask">
             <h3>Asking {others}</h3>
             <p>
-              {run.agreed} of {call.people.length} said yes. Recording starts when all agree.
+              {run.late ? `${others} joined. I stopped recording and go on when ${run.asked.length === 1 ? "they say yes" : "everyone says yes"}.` : `${run.agreed} of ${run.asked.length} said yes. Recording starts when all agree.`}
             </p>
             <ul>
-              {call.people.map((p, i) => (
+              {run.asked.map((p, i) => (
                 <li key={p} data-yes={i < run.agreed || undefined}>
                   {i < run.agreed && <Icon name="check" />}
-                  {PEOPLE[p].first}
+                  {who(p).first}
                   <span className="nv-sr-only">{i < run.agreed ? " said yes" : " hasn’t answered"}</span>
                 </li>
               ))}

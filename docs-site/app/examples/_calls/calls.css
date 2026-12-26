@@ -39,6 +39,18 @@
     mask: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent);
   }
 }
+/* A guest has no photo yet: the first letter stands in the window, in their own colour. */
+.cl-letter {
+  display: grid;
+  background: color-mix(in oklab, var(--glow) 30%, #17171b);
+  color: var(--glow);
+  container-type: size;
+  place-items: center;
+}
+.cl-letter > span {
+  font: 600 46cqmin/1 var(--nv-font-sans);
+  letter-spacing: -0.03em;
+}
 .cl-round {
   position: relative;
   display: inline-block;
@@ -162,6 +174,18 @@
 .cl-stage[data-layout="all"][data-count="5"] > :nth-child(4) {
   grid-column: 2 / span 2;
 }
+.cl-stage[data-layout="all"][data-count="7"] {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+.cl-stage[data-layout="all"][data-count="7"] > * {
+  grid-column: span 2;
+}
+.cl-stage[data-layout="all"][data-count="7"] > :nth-child(5) {
+  grid-column: 2 / span 2;
+}
+.cl-stage[data-layout="all"][data-count="8"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
 .cl-stage:is([data-layout="speaker"], [data-layout="screen"]) {
   grid-template-columns: minmax(0, 1fr) clamp(7rem, 15vw, 11rem);
   grid-template-rows: repeat(var(--n), minmax(0, 1fr));
@@ -172,6 +196,14 @@
 }
 .cl-stage:is([data-layout="speaker"], [data-layout="screen"]) > .cl-window:not([data-big]) {
   grid-column: 2;
+}
+/* From six people on, the row beside it becomes two. */
+.cl-stage[data-many]:is([data-layout="speaker"], [data-layout="screen"]) {
+  grid-template-columns: minmax(0, 1fr) repeat(2, clamp(5rem, 10vw, 8rem));
+  grid-template-rows: repeat(var(--half), minmax(0, 1fr));
+}
+.cl-stage[data-many]:is([data-layout="speaker"], [data-layout="screen"]) > .cl-window:not([data-big]) {
+  grid-column: auto;
 }
 
 /* ---------- A window ---------- */
@@ -249,8 +281,40 @@
     border-radius: 45cqh 45cqh 0.75rem 0.75rem;
   }
 }
-.cl-window--ringing > .cl-window__pane {
-  filter: brightness(0.5) saturate(0.7);
+/* Still on the way: the light is off. */
+.cl-window[data-waiting] > .cl-window__pane {
+  filter: brightness(0.45) saturate(0.55);
+}
+.cl-window[data-waiting] figcaption {
+  max-width: calc(100% - 4rem);
+  border-radius: 0.875rem;
+}
+.cl-window[data-waiting] figcaption > span:not(.nv-sr-only) {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.cl-window__stop {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #f4f4f6;
+  color: #121214;
+  cursor: pointer;
+}
+.cl-window__stop .nv-icon {
+  width: 1rem;
+  height: 1rem;
+}
+/* The row is too small for it. Add people has the same button. */
+.cl-stage:is([data-layout="speaker"], [data-layout="screen"]) .cl-window__stop {
+  display: none;
 }
 
 .cl-stage:is([data-layout="speaker"], [data-layout="screen"]) > .cl-window:not([data-big]) figcaption {
@@ -519,7 +583,7 @@
 .cl .cl-tool:active {
   scale: 0.95;
 }
-.cl :is(.cl-tool, .cl-corner__move, .cl-quick button, .cl-screen button, .cl-lekha__list):focus-visible {
+.cl :is(.cl-tool, .cl-corner__move, .cl-window__stop, .cl-quick button, .cl-screen button, .cl-lekha__list):focus-visible {
   outline: 2px solid #c9bcff;
   outline-offset: 2px;
 }
@@ -542,6 +606,12 @@
 }
 .cl .cl-tool--leave:hover {
   background: #c22f23;
+}
+.cl-bar__roomy {
+  display: contents;
+}
+.cl-more__captions {
+  display: none !important;
 }
 /* Lekha stands on her own button. */
 .cl-bar__lekha {
@@ -815,6 +885,108 @@
   overflow: hidden;
 }
 
+/* ---------- Adding people ---------- */
+.ci-form {
+  display: grid;
+  gap: 0.5rem;
+  text-align: left;
+}
+.ci-form > div {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.ci-form p {
+  margin: 0;
+  color: var(--nv-ink-2);
+  font: 400 var(--nv-text-sm)/1.45 var(--nv-font-sans);
+  overflow-wrap: anywhere;
+}
+.ci-form p[data-error] {
+  color: var(--nv-danger);
+}
+.ci-send {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.875rem 1rem;
+  border-radius: 1.125rem;
+  background: var(--nv-surface-2);
+  text-align: left;
+}
+.ci-send > p {
+  min-width: 0;
+  flex: 1;
+  margin: 0;
+  color: var(--nv-ink-2);
+  font: 400 var(--nv-text-sm)/1.45 var(--nv-font-sans);
+}
+.ci-send strong {
+  display: block;
+  color: var(--nv-ink);
+  font-weight: 600;
+}
+.ci-send > .nv-button {
+  flex: none;
+}
+.ci-add {
+  display: grid;
+  gap: 1.25rem;
+}
+.ci-add ul {
+  display: grid;
+  gap: 0.875rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ci-add li {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.75rem;
+}
+.ci-add li > div {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+}
+.ci-add li > div > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ci-add li strong {
+  font: 550 1rem/1.4 var(--nv-font-sans);
+}
+.ci-add li > div > span {
+  color: var(--nv-ink-2);
+  font: 400 var(--nv-text-sm)/1.4 var(--nv-font-sans);
+}
+.ci-on {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--nv-ink-2);
+  font: 500 var(--nv-text-sm)/1.4 var(--nv-font-sans);
+}
+.ci-on .nv-icon {
+  width: 1rem;
+  height: 1rem;
+}
+.ci-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+.ci-foot p {
+  margin: 0;
+  color: var(--nv-ink-2);
+  font: 400 var(--nv-text-sm)/1.45 var(--nv-font-sans);
+}
+
 /* ---------- After leaving ---------- */
 .cl-over {
   display: grid;
@@ -903,12 +1075,19 @@
   font: 400 1.125rem/1.5 var(--nv-font-sans);
 }
 .cs-house {
-  display: grid;
-  gap: clamp(0.75rem, 2vw, 1.5rem);
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  --cs-gap: clamp(0.75rem, 2vw, 1.5rem);
+  --cs-cols: 6;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--cs-gap);
   margin: 0;
   padding: 0;
   list-style: none;
+}
+.cs-house > li {
+  width: calc((100% - (var(--cs-cols) - 1) * var(--cs-gap)) / var(--cs-cols) - 0.05px);
+  min-width: 0;
 }
 .cs-door {
   position: relative;
@@ -996,6 +1175,96 @@
 .cs-door > span:last-child {
   color: var(--nv-ink-2);
   font: 400 var(--nv-text-sm)/1.4 var(--nv-font-sans);
+}
+/* An empty window: nobody has turned on the light yet. */
+.cs-new {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: center;
+}
+.cs-new > .cs-door__pane {
+  display: grid;
+  background: #1c1c21;
+  color: #f4f4f6;
+  place-items: center;
+}
+.dark .cs-new > .cs-door__pane {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+}
+.cs-new > .cs-door__pane > .nv-icon {
+  width: 2rem;
+  height: 2rem;
+  transition: rotate 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cs-new[aria-expanded="true"] > .cs-door__pane > .nv-icon {
+  rotate: 45deg;
+}
+.cs-new:focus-visible {
+  outline: none;
+}
+.cs-new:focus-visible > .cs-door__pane {
+  outline: 2px solid var(--nv-accent);
+  outline-offset: 4px;
+}
+.cs-guest {
+  display: grid;
+  align-content: start;
+  gap: 0.125rem;
+}
+.cs-guest > .cs-door__pane {
+  box-shadow:
+    0 0 0 3px var(--nv-bg),
+    0 0 0 6px var(--glow),
+    0 1rem 2.5rem -0.5rem color-mix(in oklab, var(--glow) 70%, transparent);
+}
+.cs-guest > .cs-door__pane > .cl-face {
+  filter: none !important;
+}
+.cs-guest button {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #f4f4f6;
+  color: #121214;
+  cursor: pointer;
+}
+.cs-guest button:focus-visible {
+  outline: 2px solid #c9bcff;
+  outline-offset: 2px;
+}
+.cs-guest button .nv-icon {
+  width: 1rem;
+  height: 1rem;
+}
+.cs-guest > :is(strong, span:last-child) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cs-guest > strong {
+  font: 600 1.0625rem/1.35 var(--nv-font-sans);
+  letter-spacing: -0.015em;
+}
+.cs-guest > span:last-child {
+  color: var(--nv-ink-2);
+  font: 400 var(--nv-text-sm)/1.4 var(--nv-font-sans);
+}
+.cs-invite {
+  display: grid;
+  width: min(34rem, 100%);
+  gap: 1rem;
+  margin: 1.75rem auto 0;
+  scroll-margin-block: 1.5rem;
 }
 
 .cs-me {
@@ -1110,7 +1379,7 @@
 
 @media (max-width: 700px) {
   /* The button comes along once somebody is picked. */
-  .cs-call[data-ready] {
+  .cs:not(:has(.cs-invite)) .cs-call[data-ready] {
     position: fixed;
     z-index: 5;
     right: 1rem;
@@ -1118,7 +1387,7 @@
     left: 1rem;
     box-shadow: var(--nv-e4);
   }
-  .cs:has(.cs-call[data-ready]) {
+  .cs:not(:has(.cs-invite)):has(.cs-call[data-ready]) {
     padding-bottom: 5rem;
   }
 }
@@ -1352,6 +1621,13 @@
   .cl-voice > b:nth-child(3) {
     animation-duration: 0.62s;
   }
+  /* Somebody arrives, and the light goes on. */
+  .cl-window--came > .cl-window__pane {
+    animation: cl-light 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .cs-invite {
+    animation: cl-come 420ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
   .cl-note,
   .cl-ask,
   .cl-talk > div {
@@ -1361,6 +1637,18 @@
 @keyframes cl-voice {
   from {
     scale: 1 0.35;
+  }
+}
+@keyframes cl-light {
+  from {
+    box-shadow:
+      0 0 0 3px #101013,
+      0 0 0 6px var(--glow),
+      0 0 4.5rem 0 color-mix(in oklab, var(--glow) 80%, transparent);
+    filter: brightness(0.45) saturate(0.55);
+  }
+  30% {
+    filter: brightness(1.12);
   }
 }
 @keyframes cl-come {
@@ -1399,15 +1687,22 @@
   .cl-stage[data-layout="all"]:not([data-count="1"]) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .cl-stage[data-layout="all"][data-count="5"] > :nth-child(n) {
+  .cl-stage[data-layout="all"]:is([data-count="7"], [data-count="9"]) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .cl-stage[data-layout="all"]:is([data-count="5"], [data-count="7"]) > :nth-child(n) {
     grid-column: auto;
   }
-  .cl-stage[data-layout="all"]:is([data-count="3"], [data-count="5"]) > :nth-child(n):last-child {
+  .cl-stage[data-layout="all"]:is([data-count="3"], [data-count="5"], [data-count="7"]) > :nth-child(n):last-child {
     grid-column: 1 / -1;
   }
   .cl-stage:is([data-layout="speaker"], [data-layout="screen"]) {
     grid-template-columns: repeat(var(--n), minmax(0, 1fr));
     grid-template-rows: minmax(0, 1fr) 5.5rem;
+  }
+  .cl-stage[data-many]:is([data-layout="speaker"], [data-layout="screen"]) {
+    grid-template-columns: repeat(var(--half), minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr) 4rem 4rem;
   }
   .cl-stage[data-layout="speaker"] > [data-big],
   .cl-stage[data-layout="screen"] > .cl-screen {
@@ -1416,6 +1711,9 @@
   .cl-stage:is([data-layout="speaker"], [data-layout="screen"]) > .cl-window:not([data-big]) {
     grid-row: 2;
     grid-column: auto;
+  }
+  .cl-stage[data-many]:is([data-layout="speaker"], [data-layout="screen"]) > .cl-window:not([data-big]) {
+    grid-row: auto;
   }
   .cl-stage:is([data-layout="speaker"], [data-layout="screen"]) > .cl-window:not([data-big]) figcaption {
     clip-path: inset(50%);
@@ -1448,17 +1746,23 @@
     font-size: 0;
   }
   .cs-house {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-  .cs-house > li {
-    grid-column: span 2;
-  }
-  .cs-house > li:nth-child(4) {
-    grid-column: 2 / span 2;
+    --cs-cols: 3;
   }
   .cn-head__do {
     width: 100%;
     flex-wrap: wrap;
+  }
+}
+@media (max-width: 460px) {
+  .cl-bar__roomy {
+    display: none;
+  }
+  .cl-more__captions {
+    display: flex !important;
+  }
+  .ci-send {
+    flex-direction: column;
+    align-items: stretch;
   }
 }
 @media (max-width: 400px) {
@@ -1482,6 +1786,15 @@
   .cl .cl-tool--lekha {
     gap: 0.25rem;
     padding: 0 0.5rem;
+  }
+}
+@media (max-height: 520px) and (min-width: 700.1px) {
+  .cl-stage[data-layout="all"][data-count="9"] {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .cl-stage[data-many]:is([data-layout="speaker"], [data-layout="screen"]) {
+    grid-template-columns: minmax(0, 1fr) repeat(3, 4.75rem);
+    grid-template-rows: repeat(3, minmax(0, 1fr));
   }
 }
 @media (max-height: 520px) {
@@ -1513,7 +1826,9 @@
   .cl-bar,
   .cl .cl-tool,
   .cl-ask,
-  .cl-quick button {
+  .cl-quick button,
+  .cl-window__stop,
+  .cs-new > .cs-door__pane {
     border: 1px solid ButtonBorder;
   }
   .cl .cl-tool:is([aria-pressed="true"], [data-tone="live"]) {

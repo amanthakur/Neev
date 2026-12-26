@@ -3,12 +3,13 @@
 // The call itself. One person or many, the room is the same: windows, one bar, and Lekha beside it.
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 import { Button, Drawer, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger, Icon, SegmentedControl, SkipLink, Tooltip, formatClock, type IconSource } from "neev";
-import { monitor, phoneOutgoing, pictureInPicture, presentation, subtitles, video, videoOff } from "neev/icons";
+import { monitor, phoneOutgoing, pictureInPicture, presentation, subtitles, userPlus, video, videoOff } from "neev/icons";
 import { Lekha, LekhaFace } from "./lekha";
-import { PEOPLE, type PersonId } from "./people";
+import { AddPeople } from "./invite";
+import { isGuest, names, who, type PersonId } from "./people";
 import { keep, type CallKind } from "./scripts";
 import { Screen, Window, useRearrange } from "./stage";
-import { useCallRun, useMyself, type Myself } from "./use-call";
+import { useCallRun, useGuests, useMyself, type Guests, type Myself } from "./use-call";
 import "./calls.css";
 
 function Tool({ label, icon, on, tone, onClick, disabled, children }: { label: string; icon?: IconSource; on?: boolean; tone?: "off" | "live"; onClick: () => void; disabled?: boolean; children?: ReactNode }) {
@@ -90,34 +91,46 @@ function Over({ kind, notes, tasks, onAgain, them }: { kind: CallKind; notes: nu
 }
 
 export function CallRoom({ kind }: { kind: CallKind }) {
-  const run = useCallRun(kind);
+  const guests = useGuests(kind);
   const me = useMyself();
+  // Who is coming is known only in the browser, so the call starts over once that is read.
+  return <Room key={[...guests.people, ...guests.coming].join()} kind={kind} guests={guests} me={me} />;
+}
+
+function Room({ kind, guests, me }: { kind: CallKind; guests: Guests; me: Myself }) {
+  const run = useCallRun(kind, guests);
   const [captions, setCaptions] = useState(true);
   const [panel, setPanel] = useState(true);
   const [sheet, setSheet] = useState(false);
+  const [adding, setAdding] = useState(false);
   const [corner, setCorner] = useState(0);
   const [view, setView] = useState("all");
-  const them = run.call.people[0];
+  const people = run.call.people;
+  const waiting = run.waiting.map((w) => w.id);
+  const them = people[0] ?? "you";
+  // A call for two becomes a group as soon as somebody else is asked in.
+  const solo = kind === "one" && people.length + waiting.length === 1;
 
   // Your own screen comes before anybody else's.
   const share = me.share.share ?? (run.showing ? { by: run.showing, stream: null } : null);
   const [front, setFront] = useState<PersonId>(them);
   if (run.speaker && run.speaker !== "you" && run.speaker !== front) setFront(run.speaker);
-  const big = kind === "one" ? them : view === "speaker" ? front : null;
+  const big = solo ? them : view === "speaker" ? front : null;
   // Beside a shared screen both of you sit in the row, so your window never covers the other person.
-  const everyone: PersonId[] = kind === "one" && !share ? [them] : [...run.call.people, "you"];
-  const layout = share ? "screen" : big && kind === "group" ? "speaker" : "all";
-  const stage = useRearrange(`${layout}${big}${share?.by}${panel}`);
+  const everyone: PersonId[] = solo && !share ? [them] : [...people, ...waiting, "you"];
+  const layout = share ? "screen" : big && !solo ? "speaker" : "all";
+  const beside = everyone.length - (layout === "speaker" ? 1 : 0);
+  const stage = useRearrange(`${layout}${big}${share?.by}${panel}${everyone}`);
 
   const leave = () => {
     me.off();
-    if (run.heard.length) keep({ kind, people: run.call.people, heard: run.heard, marks: run.marks, wait: run.wait, length: run.time });
+    if (run.heard.length) keep({ kind, people: run.first, joined: run.joined, heard: run.heard, marks: run.marks, wait: run.wait, length: run.time });
     run.leave();
   };
   if (run.over)
     return (
       <div className="cl dark" data-theme="dark">
-        <Over kind={kind} them={PEOPLE[them].first} notes={run.notes.length + run.marks.length} tasks={run.notes.filter((n) => n.kind === "task").length} onAgain={run.again} />
+        <Over kind={kind} them={who(them).first} notes={run.notes.length + run.marks.length} tasks={run.notes.filter((n) => n.kind === "task").length} onAgain={run.again} />
       </div>
     );
 
@@ -133,16 +146,16 @@ export function CallRoom({ kind }: { kind: CallKind }) {
           <div>
             <h1>{run.call.title}</h1>
             <p>
-              <span>{run.ringing ? `Calling ${PEOPLE[them].first}` : formatClock(run.time)}</span>
-              {kind === "one" ? <span>{PEOPLE[them].name}</span> : <span>{run.call.people.length + 1} people and Lekha</span>}
+              <span>{run.ringing ? `${isGuest(them) ? "Waiting for" : "Calling"} ${who(them).first}` : formatClock(run.time)}</span>
+              {solo ? <span>{who(them).name}</span> : <span>{people.length ? `${people.length + 1} people and Lekha` : "You and Lekha"}</span>}
             </p>
           </div>
-          {(live || run.rec === "paused") && (
+          {(live || run.late || run.rec === "paused") && (
             <p className="cl-rec" data-paused={!live || undefined}>
               {live ? "Recording" : "Recording paused"}
             </p>
           )}
-          {kind === "group" && (
+          {!solo && (
             <SegmentedControl
               className="cl-view"
               label="View"
@@ -158,13 +171,13 @@ export function CallRoom({ kind }: { kind: CallKind }) {
 
         <main id="content" tabIndex={-1} className="cl-main">
           <div className="cl-house">
-          <div ref={stage} className="cl-stage" data-kind={kind} data-layout={layout} data-count={everyone.length} style={{ "--n": everyone.length - (layout === "speaker" ? 1 : 0) } as CSSProperties}>
+          <div ref={stage} className="cl-stage" data-layout={layout} data-count={everyone.length} data-many={beside > 5 || undefined} style={{ "--n": beside, "--half": Math.ceil(beside / 2) } as CSSProperties}>
             {share && <Screen share={share} onStop={me.share.stop} />}
             {everyone.map((id) => (
-              <Window key={id} id={id} big={big === id && !share} speaking={run.speaker === id} camera={id === "you" ? me.camera.stream : null} micOff={id === "you" && !me.micOn} className={run.ringing ? "cl-window--ringing" : undefined} />
+              <Window key={id} id={id} big={big === id && !share} speaking={run.speaker === id} camera={id === "you" ? me.camera.stream : null} micOff={id === "you" && !me.micOn} waiting={waiting.includes(id) || (run.ringing && id === them)} onStop={waiting.includes(id) ? () => run.cancel(id) : undefined} className={run.joined.some((j) => j.id === id) ? "cl-window--came" : undefined} />
             ))}
           </div>
-          {kind === "one" && !run.ringing && !share && <Corner corner={corner} setCorner={setCorner} me={me} speaking={run.speaker === "you"} />}
+          {solo && !run.ringing && !share && <Corner corner={corner} setCorner={setCorner} me={me} speaking={run.speaker === "you"} />}
           </div>
           {run.rec === "asking" && run.wait > 0 && (
             <div className="cl-caption cl-askbar" data-panel={panel || undefined}>
@@ -181,13 +194,15 @@ export function CallRoom({ kind }: { kind: CallKind }) {
           )}
           {captions && (
             <p className="cl-caption" data-asking={(run.rec === "asking" && run.wait > 0) || undefined} data-panel={panel || undefined}>
-              {run.ringing ? (
+              {!people.length ? (
+                <span>Waiting for {names(waiting) || "somebody to join"}.</span>
+              ) : run.ringing ? (
                 <span>This example has no sound. People speak in captions.</span>
               ) : run.finished ? (
                 <span>That was the example. Leave the call to see what Lekha kept.</span>
               ) : run.line ? (
                 <>
-                  <strong>{run.line.who === "you" ? "You" : PEOPLE[run.line.who].first}</strong>
+                  <strong>{run.line.who === "you" ? "You" : who(run.line.who).first}</strong>
                   <span>{run.line.text}</span>
                 </>
               ) : run.rec === "asking" && run.wait > 0 ? (
@@ -223,7 +238,10 @@ export function CallRoom({ kind }: { kind: CallKind }) {
                 </DropdownMenuContent>
               </DropdownMenu>
             )}
-            <Tool label="Captions" icon={subtitles} on={captions} onClick={() => setCaptions(!captions)} />
+            <Tool label="Add people" icon={userPlus} onClick={() => setAdding(true)} />
+            <span className="cl-bar__roomy">
+              <Tool label="Captions" icon={subtitles} on={captions} onClick={() => setCaptions(!captions)} />
+            </span>
             <span className="cl-bar__lekha">
               <LekhaFace size={46} state={live && run.speaker ? "thinking" : "idle"} look={live && run.speaker ? "down" : "ahead"} className="cl-bar__face" />
               <button type="button" className="cl-tool cl-tool--lekha" onClick={openLekha} data-ask={run.rec === "asking" || undefined}>
@@ -239,7 +257,11 @@ export function CallRoom({ kind }: { kind: CallKind }) {
                 <DropdownMenuItem icon={run.playing ? "pause" : "play"} onSelect={() => run.setPlaying(!run.playing)}>
                   {run.playing ? "Pause this example" : "Go on with the example"}
                 </DropdownMenuItem>
-                {kind === "group" && (
+                {/* On narrow phones the bar has no room for this one. */}
+                <DropdownMenuItem className="cl-more__captions" icon={subtitles} onSelect={() => setCaptions(!captions)}>
+                  {captions ? "Hide captions" : "Show captions"}
+                </DropdownMenuItem>
+                {!solo && (
                   <DropdownMenuItem icon="users" onSelect={() => setView(view === "all" ? "speaker" : "all")}>
                     {view === "all" ? "Show the speaker large" : "Show everyone"}
                   </DropdownMenuItem>
@@ -266,6 +288,10 @@ export function CallRoom({ kind }: { kind: CallKind }) {
           </aside>
         )}
       </div>
+      <p className="nv-sr-only" role="status">
+        {run.joined.length > 0 && `${who(run.joined[run.joined.length - 1].id).name} joined the call`}
+      </p>
+      <AddPeople open={adding} onOpenChange={setAdding} run={run} />
       <Drawer open={sheet} onOpenChange={setSheet} side="bottom" size="lg" title="Notes" className="cl-sheet">
         {sheet && <Lekha run={run} />}
       </Drawer>

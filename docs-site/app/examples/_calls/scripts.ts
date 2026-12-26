@@ -1,6 +1,5 @@
 // What is said on the two example calls, and what Lekha writes down. Everything is made up.
-import type { PersonId } from "./people";
-import { PEOPLE } from "./people";
+import { OTHERS, who as person, type PersonId } from "./people";
 
 export type NoteKind = "decision" | "task" | "question";
 /** `them` is whoever you called, so any person can be on the one-to-one call. */
@@ -75,19 +74,37 @@ export type Line = { n: number; who: PersonId; text: string; at: number; end: nu
 export type Note = { id: string; kind: NoteKind; line: number; text: string; owner?: PersonId; due?: string; sum?: string };
 export type Call = { kind: CallKind; title: string; people: PersonId[]; lines: Line[]; notes: Note[]; length: number };
 
+/** Somebody who came later: after which line, and whose part they speak. Without a part they only say hello. */
+export type Join = { id: PersonId; after: number; as?: PersonId };
+/** Came when everything was said. */
+export const TOO_LATE = 999;
+const HELLOS = ["Hi! Thanks for adding me.", "Hello, everyone!", "Hi, I’m here now."];
+
+/** The first part nobody speaks yet, so somebody you invite also has something to say. */
+export function freePart(kind: CallKind, id: PersonId, people: PersonId[], joined: Join[]): PersonId | undefined {
+  if (kind === "one") return undefined;
+  const free = (["sunita", "kabir", "dev", "farah", "asha"] as PersonId[]).filter((r) => !people.includes(r) && !joined.some((j) => j.as === r));
+  return OTHERS.includes(id) ? free.find((r) => r === id) : free[0];
+}
+
 /** The call with these people in it. Whoever isn't there says nothing, and nothing is noted for them. */
-export function makeCall(kind: CallKind, people: PersonId[]): Call {
+export function makeCall(kind: CallKind, first: PersonId[], joined: Join[] = []): Call {
   const raw = kind === "one" ? ONE : GROUP;
-  const id = (w: Who): PersonId => (w === "them" ? people[0] : w);
-  const here = new Set<PersonId>(["you", ...people]);
+  const people = [...first, ...joined.map((j) => j.id)];
+  const id = (w: Who): PersonId => (w === "them" ? first[0] : (joined.find((j) => j.as === w)?.id ?? w));
+  const hears = (w: Who, n: number) => w === "you" || w === "them" || first.includes(w) || joined.some((j) => j.as === w && n > j.after);
   let at = kind === "one" ? 0.8 : 1.6;
   const lines: Line[] = [];
-  raw.lines.forEach((l, n) => {
-    const who = id(l.who);
-    if (!here.has(who)) return;
+  const say = (l: Omit<Line, "at" | "end">) => {
     const end = at + 1.5 + l.text.length * 0.052;
-    lines.push({ n, who, text: l.text, at, end, asks: l.asks, share: l.share });
+    lines.push({ ...l, at, end });
     at = end + 0.55;
+  };
+  const hello = (n: number) => joined.forEach((j, i) => j.after === n && say({ n: n + (i + 1) / 100, who: j.id, text: HELLOS[i % HELLOS.length] }));
+  hello(-1);
+  raw.lines.forEach((l, n) => {
+    if (hears(l.who, n)) say({ n, who: id(l.who), text: l.text, asks: l.asks, share: l.share });
+    hello(n);
   });
   const said = new Set(lines.map((l) => l.n));
   const notes = raw.notes.filter((x) => said.has(x.line)).map((x) => ({ ...x, owner: x.owner && id(x.owner) }));
@@ -95,7 +112,7 @@ export function makeCall(kind: CallKind, people: PersonId[]): Call {
 }
 
 /** What stays after a call. It lives in this browser tab only. */
-export type Kept = { kind: CallKind; people: PersonId[]; heard: number[]; marks: number[]; wait: number; length: number };
+export type Kept = { kind: CallKind; people: PersonId[]; joined?: Join[]; heard: number[]; marks: number[]; wait: number; length: number };
 const KEY = "neev-last-call";
 export function keep(call: Kept) {
   try {
@@ -118,19 +135,18 @@ export function forget() {
     // Nothing was stored.
   }
 }
-export const isPerson = (x: string): x is PersonId => x in PEOPLE && x !== "you";
 export const KIND_NAME: Record<NoteKind, string> = { decision: "Decision", task: "Task", question: "Open question" };
 export const dueText = (n: Note) => (n.due ? (n.due === "Tonight" ? "tonight" : `by ${n.due}`) : "");
-export const ownerName = (n: Note) => (n.owner ? (n.owner === "you" ? "You" : PEOPLE[n.owner].first) : "");
+export const ownerName = (n: Note) => (n.owner ? (n.owner === "you" ? "You" : person(n.owner).first) : "");
 
 /** Lekha answers from what she has heard so far, and says so when she hasn't heard it. */
-export function askLekha(q: string, notes: Note[], recorded: boolean): string {
+export function askLekha(q: string, notes: Note[], recorded: boolean, people: PersonId[] = []): string {
   if (!recorded) return "I haven’t taken any notes yet, so I can’t say.";
   const s = q.toLowerCase();
   const say = (n: Note) => (n.kind === "task" ? `${ownerName(n)}: ${n.text[0].toLowerCase()}${n.text.slice(1)}${n.due ? `, ${dueText(n)}` : ""}` : n.text);
   const list = (head: string, some: Note[], none: string) => (some.length ? `${head}\n${some.map((n) => `• ${say(n)}`).join("\n")}` : none);
-  const person = Object.values(PEOPLE).find((p) => p.id !== "you" && s.includes(p.first.toLowerCase()));
-  if (person) return list(`${person.first} took this on:`, notes.filter((n) => n.owner === person.id), `${person.first} hasn’t taken on a task yet.`);
+  const about = [...people, ...OTHERS].map(person).find((p) => s.includes(p.first.toLowerCase()));
+  if (about) return list(`${about.first} took this on:`, notes.filter((n) => n.owner === about.id), `${about.first} hasn’t taken on a task yet.`);
   if (/\b(i|my|me)\b.*(do|task)|my task/.test(s)) return list("You took this on:", notes.filter((n) => n.owner === "you"), "You haven’t taken on a task yet.");
   if (/who|task|to do|does what/.test(s)) return list("Tasks so far:", notes.filter((n) => n.kind === "task"), "Nobody has taken on a task yet.");
   if (/open|question|unsure|unclear/.test(s)) return list("Still open:", notes.filter((n) => n.kind === "question"), "Nothing is open right now.");

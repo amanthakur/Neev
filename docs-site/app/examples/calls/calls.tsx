@@ -1,13 +1,14 @@
 "use client";
 
 // Before a call: see yourself, choose who to talk to, or join what is on today.
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Avatar, Button, Icon, NeevIcon, SkipLink, ThemeToggle } from "neev";
 import { video, videoOff } from "neev/icons";
-import { Face, OTHERS, PEOPLE, Portrait, glowOf, type PersonId } from "../_calls/people";
+import { InviteForm, SendInvite } from "../_calls/invite";
+import { Face, OTHERS, Portrait, glowOf, isGuest, who, type PersonId } from "../_calls/people";
 import { forget } from "../_calls/scripts";
 import { Video } from "../_calls/stage";
-import { bring, useMyself } from "../_calls/use-call";
+import { bring, bringInvited, useMyself } from "../_calls/use-call";
 import "../_calls/calls.css";
 import type { CSSProperties } from "react";
 
@@ -20,12 +21,27 @@ export function Calls() {
   const me = useMyself();
   const [picked, setPicked] = useState<PersonId[]>([]);
   const toggle = (id: PersonId) => setPicked((all) => (all.includes(id) ? all.filter((x) => x !== id) : [...all, id]));
-  const start = (people: PersonId[]) => {
+  const [guests, setGuests] = useState<PersonId[]>([]);
+  const [inviting, setInviting] = useState(false);
+  const inviteButton = useRef<HTMLButtonElement>(null);
+  const form = useRef<HTMLDivElement>(null);
+  const all = [...picked, ...guests];
+  // A new window can push the field off the screen while you are still typing addresses.
+  useEffect(() => {
+    form.current?.scrollIntoView({ block: "nearest" });
+  }, [inviting, guests.length]);
+  const invite = (ids: PersonId[]) => {
+    setPicked((old) => [...old, ...ids.filter((id) => !isGuest(id))]);
+    setGuests((old) => [...old, ...ids.filter(isGuest)]);
+  };
+  const start = (people: PersonId[], invited: PersonId[] = []) => {
+    bringInvited(invited);
     bring({ mic: me.micOn, camera: me.camera.on });
     me.off();
-    window.location.assign(`../${people.length === 1 ? "one-to-one-call" : "group-call"}/?with=${people.join(",")}`);
+    const query = [people.length && `with=${people.join(",")}`, invited.length && "invited"].filter(Boolean).join("&");
+    window.location.assign(`../${people.length + invited.length === 1 ? "one-to-one-call" : "group-call"}/?${query}`);
   };
-  const label = picked.length === 0 ? "Choose who to call" : picked.length === 1 ? `Call ${PEOPLE[picked[0]].first}` : `Call ${picked.length} people`;
+  const label = all.length === 0 ? "Choose who to call" : all.length === 1 ? `Call ${who(all[0]).first}` : `Call ${all.length} people`;
   const problem = me.mic.error ?? me.camera.error;
 
   return (
@@ -54,12 +70,46 @@ export function Calls() {
                       <Icon name="check" />
                     </span>
                   </span>
-                  <strong>{PEOPLE[id].first}</strong>
-                  <span>{PEOPLE[id].role}</span>
+                  <strong>{who(id).first}</strong>
+                  <span>{who(id).role}</span>
                 </label>
               </li>
             ))}
+            {guests.map((id) => (
+              <li key={id} className="cs-guest" style={{ "--glow": glowOf(id) } as CSSProperties}>
+                <span className="cs-door__pane">
+                  <Portrait id={id} />
+                  <button
+                    type="button"
+                    aria-label={`Remove ${who(id).email}`}
+                    onClick={() => {
+                      setGuests((old) => old.filter((x) => x !== id));
+                      inviteButton.current?.focus();
+                    }}
+                  >
+                    <Icon name="close" />
+                  </button>
+                </span>
+                <strong>{who(id).name}</strong>
+                <span title={who(id).email}>{who(id).email}</span>
+              </li>
+            ))}
+            <li>
+              <button ref={inviteButton} type="button" className="cs-door cs-new" aria-expanded={inviting} onClick={() => setInviting(!inviting)}>
+                <span className="cs-door__pane">
+                  <Icon name="plus" />
+                </span>
+                <strong>Invite someone</strong>
+                <span>By email</span>
+              </button>
+            </li>
           </ul>
+          {inviting && (
+            <div ref={form} className="cs-invite">
+              <InviteForm taken={all} here="chosen" onInvite={invite} />
+              {guests.length > 0 && <SendInvite to={guests} people={picked} />}
+            </div>
+          )}
         </section>
 
         <section className="cs-me" aria-labelledby="me-h">
@@ -82,7 +132,7 @@ export function Calls() {
                 {problem}
               </p>
             )}
-            <Button className="cs-call" data-ready={picked.length > 0 || undefined} variant="primary" size="lg" icon="phone" disabled={!picked.length} onClick={() => start(picked)}>
+            <Button className="cs-call" data-ready={all.length > 0 || undefined} variant="primary" size="lg" icon="phone" disabled={!all.length} onClick={() => start(picked, guests)}>
               {label}
             </Button>
           </div>
@@ -97,7 +147,7 @@ export function Calls() {
                   <time>{c.time}</time>
                   <div>
                     <strong>{c.title}</strong>
-                    <span>{c.people.length === 1 ? `With ${PEOPLE[c.people[0]].name}` : `${c.people.length + 1} people`}</span>
+                    <span>{c.people.length === 1 ? `With ${who(c.people[0]).name}` : `${c.people.length + 1} people`}</span>
                   </div>
                   <span className="cs-faces">
                     {c.people.slice(0, 3).map((p) => (
@@ -132,7 +182,7 @@ export function Calls() {
             </ul>
           </section>
         </div>
-        <p className="cs-small">Your camera, microphone and screen stay in this browser. The people are AI-made photos, and what they say is made up. For real calls, connect your own call service.</p>
+        <p className="cs-small">Your camera, microphone and screen stay in this browser. The people are AI-made photos, and what they say is made up. People you invite join by themselves, to show how it looks. For real calls, connect your own call service.</p>
       </main>
     </div>
   );
