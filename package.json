@@ -34,10 +34,18 @@
       "types": "./dist/icons/index.d.ts",
       "default": "./dist/icons/index.js"
     },
+    "./ai": {
+      "types": "./dist/ai/index.d.ts",
+      "default": "./dist/ai/index.js"
+    },
     "./styles.css": "./dist/styles.css",
+    "./core.css": "./dist/core.css",
+    "./charts.css": "./dist/charts.css",
+    "./ai.css": "./dist/ai.css",
     "./tokens.css": "./dist/tokens.css",
     "./package.json": "./package.json",
-    "./tokens.json": "./dist/tokens.json"
+    "./tokens.json": "./dist/tokens.json",
+    "./labels.json": "./dist/labels.json"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -54,7 +62,8 @@
     "build": "node scripts/build.mjs",
     "build:check": "node scripts/build.mjs --check",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint .",
+    "lint": "eslint . && stylelint \"src/styles/*.css\"",
+    "test:browser": "node tests/browser/pages.mjs",
     "test": "vitest run",
     "docs:dev": "pnpm build && pnpm --filter neev-docs dev",
     "docs:build": "pnpm build && pnpm --filter neev-docs build",
@@ -76,8 +85,11 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0",
     "jsdom": "^31.3.0",
+    "playwright": "^1.66.1",
+    "postcss": "^8.5.35",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "stylelint": "^18.3.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2"

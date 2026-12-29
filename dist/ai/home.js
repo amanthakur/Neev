@@ -6,6 +6,7 @@ import { Checkbox } from "../components/choice.js";
 import { SearchField } from "../components/controls.js";
 import { AvatarGroup } from "../components/images.js";
 import { cx } from "../lib/cx.js";
+import { useLabels } from "../lib/labels.js";
 import { useIsoLayoutEffect } from "../lib/hooks.js";
 import { Icon } from "../lib/icons.js";
 import { reducedMotion, useHeightMotion } from "../lib/motion.js";
@@ -41,6 +42,7 @@ const moveTo = (ids, id, to) => {
  *  and the others make room. From the keyboard: Space picks a card up, the arrow keys move it, Space
  *  puts it down and Escape puts it back. */
 export function CardBoard({ cards, onReorder, label, className }) {
+    const tr = useLabels();
     const howto = useId();
     const ids = cards.map((c) => c.id);
     const [held, setHeld] = useState(null);
@@ -48,7 +50,7 @@ export function CardBoard({ cards, onReorder, label, className }) {
     const drag = useRef(null);
     const latest = useRef(ids);
     const board = useOrderMotion(ids.join("|"), held?.by === "pointer" ? held.id : null);
-    const nameOf = (id) => cards.find((c) => c.id === id)?.label ?? "Card";
+    const nameOf = (id) => cards.find((c) => c.id === id)?.label ?? tr("Card");
     /* Keeps the card under the pointer, wherever the grid has put its place. */
     const follow = () => {
         const d = drag.current;
@@ -112,7 +114,7 @@ export function CardBoard({ cards, onReorder, label, className }) {
             if (up instanceof KeyboardEvent_)
                 onReorder(before);
             else
-                setSaid(`${nameOf(id)} is now ${latest.current.indexOf(id) + 1} of ${latest.current.length}.`);
+                setSaid(tr("{card} is now {position} of {count}.", { card: nameOf(id), position: latest.current.indexOf(id) + 1, count: latest.current.length }));
             setHeld(null);
         };
         const KeyboardEvent_ = window.KeyboardEvent;
@@ -134,7 +136,7 @@ export function CardBoard({ cards, onReorder, label, className }) {
         if (e.key === " " || e.key === "Enter") {
             e.preventDefault();
             setHeld(holding ? null : { id, from: ids, by: "keys" });
-            setSaid(holding ? `Put down ${nameOf(id)}, ${at + 1} of ${ids.length}.` : `Picked up ${nameOf(id)}, ${at + 1} of ${ids.length}.`);
+            setSaid(holding ? tr("Put down {card}, {position} of {count}.", { card: nameOf(id), position: at + 1, count: ids.length }) : tr("Picked up {card}, {position} of {count}.", { card: nameOf(id), position: at + 1, count: ids.length }));
         }
         else if (holding && /^Arrow/.test(e.key)) {
             e.preventDefault();
@@ -142,21 +144,23 @@ export function CardBoard({ cards, onReorder, label, className }) {
             if (to < 0 || to >= ids.length)
                 return;
             onReorder(moveTo(ids, id, to));
-            setSaid(`${nameOf(id)} is now ${to + 1} of ${ids.length}.`);
+            setSaid(tr("{card} is now {position} of {count}.", { card: nameOf(id), position: to + 1, count: ids.length }));
             setRefocus({ id });
         }
         else if (holding && e.key === "Escape") {
             e.preventDefault();
             onReorder(held.from);
             setHeld(null);
-            setSaid(`Cancelled. ${nameOf(id)} is back where it was.`);
+            setSaid(tr("Cancelled. {card} is back where it was.", { card: nameOf(id) }));
             setRefocus({ id });
         }
     };
-    return (_jsxs("div", { className: cx("nv-board", className), "data-holding": held ? "" : undefined, children: [_jsx("p", { id: howto, className: "nv-sr-only", children: "Press Space to pick up a card, the arrow keys to move it, Space to put it down, or Escape to cancel." }), _jsx("ul", { ref: board, "aria-label": label, className: "nv-board__cards", children: cards.map((c) => (_jsxs("li", { "data-order-key": c.id, "data-wide": c.wide || undefined, "data-held": held?.id === c.id ? held.by : undefined, className: "nv-board__card", children: [c.content, _jsx("button", { type: "button", className: "nv-board__grip", "aria-label": `Move ${c.label}`, "aria-describedby": howto, "aria-pressed": held?.id === c.id, onPointerDown: (e) => start(e, c.id), onKeyDown: (e) => onKeyDown(e, c.id), onBlur: () => held?.by === "keys" && !refocus && setHeld(null), children: _jsx(Icon, { name: "grip" }) })] }, c.id))) }), _jsx("p", { className: "nv-sr-only", "aria-live": "assertive", children: said })] }));
+    return (_jsxs("div", { className: cx("nv-board", className), "data-holding": held ? "" : undefined, children: [_jsx("p", { id: howto, className: "nv-sr-only", children: tr("Press Space to pick up a card, the arrow keys to move it, Space to put it down, or Escape to cancel.") }), _jsx("ul", { ref: board, "aria-label": label, className: "nv-board__cards", children: cards.map((c) => (_jsxs("li", { "data-order-key": c.id, "data-wide": c.wide || undefined, "data-held": held?.id === c.id ? held.by : undefined, className: "nv-board__card", children: [c.content, _jsx("button", { type: "button", className: "nv-board__grip", "aria-label": tr("Move {label}", { label: c.label }), "aria-describedby": howto, "aria-pressed": held?.id === c.id, onPointerDown: (e) => start(e, c.id), onKeyDown: (e) => onKeyDown(e, c.id), onBlur: () => held?.by === "keys" && !refocus && setHeld(null), children: _jsx(Icon, { name: "grip" }) })] }, c.id))) }), _jsx("p", { className: "nv-sr-only", "aria-live": "assertive", children: said })] }));
 }
 /** The files somebody was in last, so they can carry on. */
-export function RecentFiles({ files, title = "Pick up where you left off", headingLevel = 2, className }) {
+export function RecentFiles({ files, title: titleProp, headingLevel = 2, className }) {
+    const tr = useLabels();
+    const title = titleProp === undefined ? tr("Pick up where you left off") : titleProp;
     const H = `h${headingLevel}`;
     return (_jsxs("section", { className: cx("nv-homecard", className), "aria-label": title, children: [_jsx(H, { className: "nv-homecard__title", children: title }), _jsx("ul", { className: "nv-recent", children: files.map((f) => {
                     const inner = (_jsxs(_Fragment, { children: [_jsx(Icon, { name: f.icon ?? "doc" }), _jsx("span", { className: "nv-recent__name", children: f.name }), _jsx("span", { className: "nv-recent__when", children: f.when })] }));
@@ -164,10 +168,12 @@ export function RecentFiles({ files, title = "Pick up where you left off", headi
                 }) })] }));
 }
 /** The last call, one press away from its summary. The card opens to show it. */
-export function CallCard({ name, when, people, title = "Your last call", headingLevel = 2, onSummarise, summarising, summary, className }) {
+export function CallCard({ name, when, people, title: titleProp, headingLevel = 2, onSummarise, summarising, summary, className }) {
+    const tr = useLabels();
+    const title = titleProp === undefined ? tr("Your last call") : titleProp;
     const H = `h${headingLevel}`;
     const fold = useHeightMotion(!!summary);
-    return (_jsxs("section", { className: cx("nv-homecard", className), "aria-label": title, children: [_jsx(H, { className: "nv-homecard__title", children: title }), _jsxs("div", { className: "nv-call", children: [_jsx(AvatarGroup, { people: people, max: 3, label: "On the call" }), _jsxs("p", { children: [_jsx("strong", { children: name }), _jsx("span", { children: when })] })] }), _jsx("div", { ref: fold, className: "nv-call__more", "aria-live": "polite", children: summary ? (_jsx("div", { className: "nv-call__summary", children: summary })) : (onSummarise && (_jsx(Button, { size: "sm", className: "nv-homecard__pill", loading: summarising, onClick: onSummarise, children: summarising ? "Reading the call" : "Summarise the call" }))) })] }));
+    return (_jsxs("section", { className: cx("nv-homecard", className), "aria-label": title, children: [_jsx(H, { className: "nv-homecard__title", children: title }), _jsxs("div", { className: "nv-call", children: [_jsx(AvatarGroup, { people: people, max: 3, label: tr("On the call") }), _jsxs("p", { children: [_jsx("strong", { children: name }), _jsx("span", { children: when })] })] }), _jsx("div", { ref: fold, className: "nv-call__more", "aria-live": "polite", children: summary ? (_jsx("div", { className: "nv-call__summary", children: summary })) : (onSummarise && (_jsx(Button, { size: "sm", className: "nv-homecard__pill", loading: summarising, onClick: onSummarise, children: summarising ? tr("Reading the call") : tr("Summarise the call") }))) })] }));
 }
 /** Something the AI could start on, with the reason it came up. */
 export function SuggestedTask({ task, reason, onStart, className }) {
@@ -175,7 +181,9 @@ export function SuggestedTask({ task, reason, onStart, className }) {
 }
 /** A list of tasks to search and tick off, that the AI can put in order. It says how it chose, and
  *  one press puts the old order back. */
-export function TaskPanel({ tasks, onDoneChange, title = "Tasks", headingLevel = 2, onArrange, arranging, arranged, onUndoArrange, limit, className }) {
+export function TaskPanel({ tasks, onDoneChange, title: titleProp, headingLevel = 2, onArrange, arranging, arranged, onUndoArrange, limit, className }) {
+    const tr = useLabels();
+    const title = titleProp === undefined ? tr("Tasks") : titleProp;
     const H = `h${headingLevel}`;
     const [query, setQuery] = useState("");
     const [searching, setSearching] = useState(false);
@@ -193,11 +201,11 @@ export function TaskPanel({ tasks, onDoneChange, title = "Tasks", headingLevel =
         setSearching(false);
         setQuery("");
     };
-    return (_jsxs("section", { ref: root, className: cx("nv-homecard", "nv-taskpanel", className), "aria-label": title, children: [_jsxs("header", { children: [_jsxs(H, { className: "nv-homecard__title", children: [title, " ", _jsx("span", { className: "nv-taskpanel__count", children: open }), _jsx("span", { className: "nv-sr-only", children: " to do" })] }), _jsxs("div", { className: "nv-taskpanel__tools", children: [searching ? (_jsx("div", { className: "nv-taskpanel__search", onKeyDown: (e) => {
+    return (_jsxs("section", { ref: root, className: cx("nv-homecard", "nv-taskpanel", className), "aria-label": title, children: [_jsxs("header", { children: [_jsxs(H, { className: "nv-homecard__title", children: [title, " ", _jsx("span", { className: "nv-taskpanel__count", children: open }), _jsxs("span", { className: "nv-sr-only", children: [" ", tr("to do")] })] }), _jsxs("div", { className: "nv-taskpanel__tools", children: [searching ? (_jsx("div", { className: "nv-taskpanel__search", onKeyDown: (e) => {
                                     if (e.key !== "Escape")
                                         return;
                                     e.stopPropagation();
                                     closeSearch();
                                     focusIn(".nv-taskpanel__find");
-                                }, onBlur: (e) => !query && !e.currentTarget.contains(e.relatedTarget) && closeSearch(), children: _jsx(SearchField, { size: "sm", label: `Search ${title.toLowerCase()}`, placeholder: "Name, person or day", value: query, onChange: setQuery }) })) : (_jsx(Button, { size: "sm", icon: "search", className: "nv-homecard__pill nv-taskpanel__find", onClick: () => (setSearching(true), focusIn(".nv-taskpanel__search input")), children: "Search" })), onArrange && (_jsx(Button, { size: "sm", className: "nv-homecard__pill", loading: arranging, onClick: onArrange, children: arranging ? "Putting in order" : "Put in order for me" }))] })] }), _jsx("div", { ref: fold, "aria-live": "polite", children: arranged && (_jsxs("p", { className: "nv-taskpanel__why", children: [_jsx("span", { children: arranged }), onUndoArrange && (_jsx(Button, { size: "xs", variant: "ghost", icon: "undo", onClick: onUndoArrange, children: "Undo" }))] })) }), shown.length ? (_jsx("ul", { ref: list, className: "nv-taskpanel__list", children: shown.map((t, i) => (_jsxs("li", { "data-order-key": t.id, "data-done": t.done || undefined, style: { "--i": i }, children: [_jsx(Checkbox, { label: _jsx("span", { className: "nv-taskpanel__title", children: t.title }), checked: !!t.done, onChange: (e) => onDoneChange(t.id, e.target.checked) }), t.who && _jsx("span", { className: "nv-taskpanel__who", children: t.who }), t.due && (_jsx("span", { className: "nv-taskpanel__due", "data-urgent": (t.urgent && !t.done) || undefined, children: t.due }))] }, t.id))) })) : (_jsx("p", { className: "nv-taskpanel__none", children: q ? `No task matches “${query.trim()}”.` : "Nothing to do." })), limit !== undefined && !q && found.length > limit && (_jsx("button", { type: "button", className: "nv-taskpanel__all", "aria-expanded": all, onClick: () => setAll(!all), children: all ? "Show fewer" : `Show all ${found.length}` }))] }));
+                                }, onBlur: (e) => !query && !e.currentTarget.contains(e.relatedTarget) && closeSearch(), children: _jsx(SearchField, { size: "sm", label: tr("Search {title}", { title: title.toLowerCase() }), placeholder: tr("Name, person or day"), value: query, onChange: setQuery }) })) : (_jsx(Button, { size: "sm", icon: "search", className: "nv-homecard__pill nv-taskpanel__find", onClick: () => (setSearching(true), focusIn(".nv-taskpanel__search input")), children: tr("Search") })), onArrange && (_jsx(Button, { size: "sm", className: "nv-homecard__pill", loading: arranging, onClick: onArrange, children: arranging ? tr("Putting in order") : tr("Put in order for me") }))] })] }), _jsx("div", { ref: fold, "aria-live": "polite", children: arranged && (_jsxs("p", { className: "nv-taskpanel__why", children: [_jsx("span", { children: arranged }), onUndoArrange && (_jsx(Button, { size: "xs", variant: "ghost", icon: "undo", onClick: onUndoArrange, children: tr("Undo") }))] })) }), shown.length ? (_jsx("ul", { ref: list, className: "nv-taskpanel__list", children: shown.map((t, i) => (_jsxs("li", { "data-order-key": t.id, "data-done": t.done || undefined, style: { "--i": i }, children: [_jsx(Checkbox, { label: _jsx("span", { className: "nv-taskpanel__title", children: t.title }), checked: !!t.done, onChange: (e) => onDoneChange(t.id, e.target.checked) }), t.who && _jsx("span", { className: "nv-taskpanel__who", children: t.who }), t.due && (_jsx("span", { className: "nv-taskpanel__due", "data-urgent": (t.urgent && !t.done) || undefined, children: t.due }))] }, t.id))) })) : (_jsx("p", { className: "nv-taskpanel__none", children: q ? tr("No task matches “{query}”.", { query: query.trim() }) : tr("Nothing to do.") })), limit !== undefined && !q && found.length > limit && (_jsx("button", { type: "button", className: "nv-taskpanel__all", "aria-expanded": all, onClick: () => setAll(!all), children: all ? tr("Show fewer") : tr("Show all {count}", { count: found.length }) }))] }));
 }

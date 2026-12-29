@@ -30,9 +30,25 @@ follow [Semantic Versioning](https://semver.org/). Pin a release with `npm insta
 - **Busy buttons keep the focus:** Button, AiButton, SocialButton, AiSuggestion, InlineEdit and ResendCode.
 - `TagGroup` gives every tag its own list item, also when the tags come from `map`. They stood too close together.
 - `SidebarNav` brings the current page into view in a long list.
+- At 320px, the weather card's hours and the heatmap can be scrolled with the keyboard, and the buttons of the AI
+  composer no longer overlap.
+
+### Added
+
+- **Other languages:** `LabelsProvider` replaces every text the components say by themselves, about 550 of them, in one
+  place. `labels.json` lists them for translators, and `useLabels` is there for your own components.
+- **Smaller styles:** `core.css`, `charts.css` and `ai.css`, for apps that don't need everything. `core.css` is 32 KB
+  gzipped, against 52 KB for `styles.css`, which stays the same.
+- **`@amanthakur/neev/ai`** has all AI components. They are still in the main entry too.
+- **Docs:** every component page says when to use it and when not to, its states, its keys and its accessibility, and
+  whether it is Stable, Beta or Experimental. Labels, tables and overlays have a table that helps to choose.
+- **Checks:** axe runs on every docs page in a real browser, in light, in dark and at 320px. Stylelint keeps spacing on
+  the scale and media queries on the breakpoints.
 
 ### Changed
 
+- The sidebar shows from 900px, as the breakpoints page says, and no longer from 1024px. Other odd breakpoints moved to
+  the nearest of the four, and about 60 spacing values moved by less than a pixel to a step of the scale.
 - `--nv-accent-soft` is mixed from the accent, and `--nv-chart-1` is the accent, so one token changes your brand colour.
 - Docs: search with ⌘K or Ctrl+K, the Tailwind v4 layer order, one set of control sizes, and the files behind every
   component.

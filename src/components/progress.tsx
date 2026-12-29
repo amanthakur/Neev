@@ -2,6 +2,7 @@
 
 import { type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { Icon } from "../lib/icons.tsx";
 
 /* ---------- Spinner ---------- */
@@ -17,7 +18,9 @@ export type SpinnerProps = {
 
 /** Shows that something is loading when you can't say how long it will take. Under a second, show
  *  nothing; for page content, a Skeleton shows the shape that is coming. */
-export function Spinner({ size = "md", appearance = "inherit", label = "Loading", className }: SpinnerProps) {
+export function Spinner({ size = "md", appearance = "inherit", label: labelProp, className }: SpinnerProps) {
+  const tr = useLabels();
+  const label = labelProp === undefined ? tr("Loading") : labelProp;
   return (
     <span className={cx("nv-spinner", className)} data-size={size} data-appearance={appearance} role="status">
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -84,10 +87,12 @@ export type ProgressDotsProps = {
 
 /** Small dots for where you are in a short sequence: onboarding cards, a carousel, a tour. For
  *  named steps in a process, use ProgressTracker. */
-export function ProgressDots({ count, selected, onSelect, label = "Step", size = "md", className }: ProgressDotsProps) {
+export function ProgressDots({ count, selected, onSelect, label: labelProp, size = "md", className }: ProgressDotsProps) {
+  const tr = useLabels();
+  const label = labelProp === undefined ? tr("Step") : labelProp;
   if (!onSelect) {
     return (
-      <div className={cx("nv-dots", className)} data-size={size} role="img" aria-label={`${label} ${selected + 1} of ${count}`}>
+      <div className={cx("nv-dots", className)} data-size={size} role="img" aria-label={tr("{label} {position} of {count}", { label, position: selected + 1, count })}>
         {Array.from({ length: count }, (_, i) => (
           <span key={i} className="nv-dots__dot" data-current={i === selected ? "" : undefined} />
         ))}
@@ -103,7 +108,7 @@ export function ProgressDots({ count, selected, onSelect, label = "Step", size =
           className="nv-dots__dot"
           data-current={i === selected ? "" : undefined}
           aria-current={i === selected ? "step" : undefined}
-          aria-label={`${label} ${i + 1} of ${count}`}
+          aria-label={tr("{label} {position} of {count}", { label, position: i + 1, count })}
           onClick={() => onSelect(i)}
         />
       ))}
@@ -123,7 +128,9 @@ export type TrackerStep = {
 };
 
 /** The named steps of a process and where people are in it: checkout, setup, an order's journey. */
-export function ProgressTracker({ steps, label = "Progress", className }: { steps: TrackerStep[]; label?: string; className?: string }) {
+export function ProgressTracker({ steps, label: labelProp, className }: { steps: TrackerStep[]; label?: string; className?: string }) {
+  const tr = useLabels();
+  const label = labelProp === undefined ? tr("Progress") : labelProp;
   const done = steps.filter((s) => s.status === "done").length;
   return (
     <nav className={cx("nv-tracker", className)} aria-label={label}>
@@ -135,7 +142,7 @@ export function ProgressTracker({ steps, label = "Progress", className }: { step
                 {s.status === "done" ? <Icon name="check" /> : i + 1}
               </span>
               <span className="nv-tracker__label">{s.label}</span>
-              {s.status === "done" && <span className="nv-sr-only">, done</span>}
+              {s.status === "done" && <span className="nv-sr-only">{tr(", done")}</span>}
             </>
           );
           const clickable = s.status === "done" && (s.href || s.onClick);
@@ -159,7 +166,7 @@ export function ProgressTracker({ steps, label = "Progress", className }: { step
         })}
       </ol>
       <span className="nv-sr-only">
-        {done} of {steps.length} steps done
+        {done} {tr("of")} {steps.length} {tr("steps done")}
       </span>
     </nav>
   );

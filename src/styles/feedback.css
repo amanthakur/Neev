@@ -19,19 +19,19 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  padding: 3rem 1.5rem;
+  gap: var(--nv-space-m);
+  padding: var(--nv-space-5xl) var(--nv-space-2xl);
   color: var(--nv-ink);
   text-align: center;
 }
 .nv-empty__art {
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--nv-space-s);
 }
 .nv-empty__icon {
   display: grid;
   width: 3rem;
   height: 3rem;
-  margin-bottom: 0.25rem;
+  margin-bottom: var(--nv-space-2xs);
   place-items: center;
   border-radius: var(--nv-radius-md);
   background: var(--nv-surface-2);
@@ -43,7 +43,7 @@
 }
 .nv-empty__print {
   width: min(14rem, 80%);
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--nv-space-s);
   border-radius: var(--nv-radius-lg);
 }
 .nv-empty__title {
@@ -63,6 +63,6 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.5rem;
-  margin-top: 0.5rem;
+  gap: var(--nv-space-s);
+  margin-top: var(--nv-space-s);
 }

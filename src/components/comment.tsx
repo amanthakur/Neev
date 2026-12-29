@@ -2,6 +2,7 @@
 
 import { type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { Icon } from "../lib/icons.tsx";
 import { Avatar } from "./images.tsx";
 
@@ -33,8 +34,9 @@ export type CommentProps = {
 /** One comment in a discussion, with its author, time, actions and replies. Use a list of them
  *  under an order, a task or a document. */
 export function Comment({ author, role, time, edited, restrictedTo, children, actions, saving, error, replies, highlighted, id, className }: CommentProps) {
+  const tr = useLabels();
   return (
-    <article id={id} className={cx("nv-comment", className)} data-highlighted={highlighted ? "" : undefined} data-saving={saving ? "" : undefined} aria-label={`Comment by ${author.name}`}>
+    <article id={id} className={cx("nv-comment", className)} data-highlighted={highlighted ? "" : undefined} data-saving={saving ? "" : undefined} aria-label={tr("Comment by {name}", { name: author.name })}>
       <Avatar name={author.name} src={author.src} size="md" decorative />
       <div className="nv-comment__main">
         <header className="nv-comment__head">
@@ -47,7 +49,7 @@ export function Comment({ author, role, time, edited, restrictedTo, children, ac
           )}
           {role && <span className="nv-comment__role">{role}</span>}
           {time && <span className="nv-comment__time">{time}</span>}
-          {edited && <span className="nv-comment__edited">Edited</span>}
+          {edited && <span className="nv-comment__edited">{tr("Edited")}</span>}
           {restrictedTo && (
             <span className="nv-comment__restricted">
               <Icon name="lock" />
@@ -58,7 +60,7 @@ export function Comment({ author, role, time, edited, restrictedTo, children, ac
         <div className="nv-comment__body">{children}</div>
         {saving && (
           <p className="nv-comment__state" role="status">
-            Sending…
+            {tr("Sending…")}
           </p>
         )}
         {error ? (

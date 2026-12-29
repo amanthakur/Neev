@@ -4,6 +4,7 @@
 // push-to-talk button. Built on the hooks in lib/voice.ts.
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode, type CSSProperties } from "react";
 import { cx } from "../lib/cx.ts";
+import { label, useLabels, type LabelText } from "../lib/labels.tsx";
 import { Icon } from "../lib/icons.tsx";
 import { useReducedMotion } from "../lib/hooks.ts";
 import { formatClock, getPeaks, readLevel, useRecorder, type Recording } from "../lib/voice.ts";
@@ -14,13 +15,13 @@ import { Button } from "../components/button.tsx";
 
 export type VoiceState = "idle" | "listening" | "thinking" | "speaking" | "muted" | "off";
 
-const STATE_TEXT: Record<VoiceState, string> = {
-  idle: "Ready",
-  listening: "Listening",
-  thinking: "Thinking",
-  speaking: "Speaking",
-  muted: "Muted",
-  off: "Not connected",
+const STATE_TEXT: Record<VoiceState, LabelText> = {
+  idle: label("Ready"),
+  listening: label("Listening"),
+  thinking: label("Thinking"),
+  speaking: label("Speaking"),
+  muted: label("Muted"),
+  off: label("Not connected"),
 };
 
 export type VoiceOrbProps = {
@@ -41,7 +42,9 @@ export type VoiceOrbProps = {
 
 /** The agent's presence in a voice conversation: Neev, with arches that light up with the sound. While
  *  it speaks the door opens like a mouth, so the picture is also a level meter. The name is kept from the earlier, round version. */
-export function VoiceOrb({ state, analyser, level, size = "lg", kind = "round", name = "Agent", showLabel = false, className }: VoiceOrbProps) {
+export function VoiceOrb({ state, analyser, level, size = "lg", kind = "round", name: nameProp, showLabel = false, className }: VoiceOrbProps) {
+  const tr = useLabels();
+  const name = nameProp === undefined ? tr("Agent") : nameProp;
   const el = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
 
@@ -69,7 +72,7 @@ export function VoiceOrb({ state, analyser, level, size = "lg", kind = "round", 
 
   return (
     <div className={cx("nv-orb", className)} data-state={state} data-size={size} data-reduced={reduced || undefined}>
-      <div ref={el} className="nv-orb__body" role="img" aria-label={`${name}, ${STATE_TEXT[state].toLowerCase()}`}>
+      <div ref={el} className="nv-orb__body" role="img" aria-label={`${name}, ${tr(STATE_TEXT[state]).toLowerCase()}`}>
         <svg viewBox="0 0 360 250" aria-hidden="true">
           {[1, 2, 3, 4].map((n) => {
             const r = 62 + n * 24;
@@ -82,7 +85,7 @@ export function VoiceOrb({ state, analyser, level, size = "lg", kind = "round", 
       </div>
       {(showLabel || reduced) && (
         <p className="nv-orb__label" aria-hidden="true">
-          {STATE_TEXT[state]}
+          {tr(STATE_TEXT[state])}
         </p>
       )}
     </div>
@@ -108,7 +111,9 @@ export type WaveformProps = {
   className?: string;
 };
 
-export function Waveform({ analyser, peaks, progress = 0, duration = 0, onSeek, bars = 48, label = "Recording", className }: WaveformProps) {
+export function Waveform({ analyser, peaks, progress = 0, duration = 0, onSeek, bars = 48, label: labelProp, className }: WaveformProps) {
+  const tr = useLabels();
+  const label = labelProp === undefined ? tr("Recording") : labelProp;
   const canvas = useRef<HTMLCanvasElement>(null);
   const reduced = useReducedMotion();
 
@@ -151,7 +156,7 @@ export function Waveform({ analyser, peaks, progress = 0, duration = 0, onSeek, 
     return () => cancelAnimationFrame(raf);
   }, [analyser, bars, reduced]);
 
-  if (analyser) return <canvas ref={canvas} className={cx("nv-wave", "nv-wave--live", className)} role="img" aria-label="Live sound level" />;
+  if (analyser) return <canvas ref={canvas} className={cx("nv-wave", "nv-wave--live", className)} role="img" aria-label={tr("Live sound level")} />;
 
   const list = peaks?.length ? peaks : Array(bars).fill(0.15);
   const seek = (e: PointerEvent<HTMLDivElement>) => {
@@ -184,7 +189,7 @@ export function Waveform({ analyser, peaks, progress = 0, duration = 0, onSeek, 
       aria-valuemin={0}
       aria-valuemax={Math.round(duration)}
       aria-valuenow={Math.round(progress * duration)}
-      aria-valuetext={`${formatClock(progress * duration)} of ${formatClock(duration)}`}
+      aria-valuetext={tr("{progress} of {duration}", { progress: formatClock(progress * duration), duration: formatClock(duration) })}
       onPointerDown={(e) => {
         e.currentTarget.setPointerCapture(e.pointerId);
         seek(e);
@@ -217,7 +222,9 @@ export type AudioMessageProps = {
 const SPEEDS = [1, 1.5, 2];
 
 /** A voice note: play and pause, scrub, change speed, and read what was said. */
-export function AudioMessage({ src, duration: given, peaks: givenPeaks, transcript, from = "you", label = "Voice message", className }: AudioMessageProps) {
+export function AudioMessage({ src, duration: given, peaks: givenPeaks, transcript, from = "you", label: labelProp, className }: AudioMessageProps) {
+  const tr = useLabels();
+  const label = labelProp === undefined ? tr("Voice message") : labelProp;
   const audio = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
@@ -277,19 +284,19 @@ export function AudioMessage({ src, duration: given, peaks: givenPeaks, transcri
         }}
       />
       <div className="nv-audio__row">
-        <button type="button" className="nv-audio__play" aria-label={playing ? "Pause" : "Play"} onClick={toggle}>
+        <button type="button" className="nv-audio__play" aria-label={playing ? tr("Pause") : tr("Play")} onClick={toggle}>
           <Icon name={playing ? "pause" : "play"} />
         </button>
-        <Waveform peaks={peaks} progress={duration ? time / duration : 0} duration={duration} onSeek={seek} label="Position" bars={40} />
+        <Waveform peaks={peaks} progress={duration ? time / duration : 0} duration={duration} onSeek={seek} label={tr("Position")} bars={40} />
         <span className="nv-audio__time">{formatClock(playing || time ? time : duration)}</span>
-        <button type="button" className="nv-audio__speed" aria-label={`Speed ${speed} times. Change speed`} onClick={nextSpeed}>
+        <button type="button" className="nv-audio__speed" aria-label={tr("Speed {speed} times. Change speed", { speed })} onClick={nextSpeed}>
           {speed}×
         </button>
       </div>
       {transcript && (
         <>
           <button type="button" className="nv-audio__more" aria-expanded={showText} aria-controls={textId} onClick={() => setShowText(!showText)}>
-            {showText ? "Hide transcript" : "Show transcript"}
+            {showText ? tr("Hide transcript") : tr("Show transcript")}
           </button>
           <p id={textId} className="nv-audio__text" hidden={!showText}>
             {transcript}
@@ -313,24 +320,27 @@ export type VoiceRecorderProps = {
 };
 
 /** Record, pause, stop, listen back, then keep or discard. */
-export function VoiceRecorder({ onSave, maxSeconds = 120, title = "Voice note", saveLabel = "Keep recording", className }: VoiceRecorderProps) {
+export function VoiceRecorder({ onSave, maxSeconds = 120, title: titleProp, saveLabel: saveLabelProp, className }: VoiceRecorderProps) {
+  const tr = useLabels();
+  const title = titleProp === undefined ? tr("Voice note") : titleProp;
+  const saveLabel = saveLabelProp === undefined ? tr("Keep recording") : saveLabelProp;
   const rec = useRecorder({ maxSeconds });
   const { state, elapsed, recording, mic } = rec;
   const live = state === "recording" || state === "paused";
   return (
-    <section className={cx("nv-recorder", className)} data-state={state} aria-label={typeof title === "string" ? title : "Recorder"}>
+    <section className={cx("nv-recorder", className)} data-state={state} aria-label={typeof title === "string" ? title : tr("Recorder")}>
       <header className="nv-recorder__head">
         <strong>{title}</strong>
         <span className="nv-recorder__status" role="status">
           {state === "recording" && (
             <>
               <span className="nv-recorder__dot" aria-hidden="true" />
-              Recording
+              {tr("Recording")}
             </>
           )}
-          {state === "paused" && "Paused"}
-          {state === "stopped" && "Ready to keep"}
-          {state === "idle" && (mic.status === "asking" ? "Waiting for microphone…" : `Up to ${formatClock(maxSeconds)}`)}
+          {state === "paused" && tr("Paused")}
+          {state === "stopped" && tr("Ready to keep")}
+          {state === "idle" && (mic.status === "asking" ? tr("Waiting for microphone…") : tr("Up to {time}", { time: formatClock(maxSeconds) }))}
         </span>
       </header>
 
@@ -342,33 +352,33 @@ export function VoiceRecorder({ onSave, maxSeconds = 120, title = "Voice note", 
           </span>
         </div>
       )}
-      {state === "stopped" && recording && <AudioMessage src={recording.url} duration={recording.duration} label="Your recording" />}
+      {state === "stopped" && recording && <AudioMessage src={recording.url} duration={recording.duration} label={tr("Your recording")} />}
       {mic.error && (
         <p className="nv-recorder__error" role="alert">
           {mic.error}
         </p>
       )}
-      {!rec.supported && <p className="nv-recorder__error">This browser can’t record audio. Try a recent Chrome, Edge, Safari or Firefox.</p>}
+      {!rec.supported && <p className="nv-recorder__error">{tr("This browser can’t record audio. Try a recent Chrome, Edge, Safari or Firefox.")}</p>}
 
       <div className="nv-recorder__actions">
         {state === "idle" && (
           <Button icon="mic" variant="primary" onClick={() => void rec.start()} disabled={!rec.supported || mic.status === "asking"}>
-            Record
+            {tr("Record")}
           </Button>
         )}
         {state === "recording" && (
           <Button icon="pause" onClick={rec.pause}>
-            Pause
+            {tr("Pause")}
           </Button>
         )}
         {state === "paused" && (
           <Button icon="mic" onClick={rec.resume}>
-            Resume
+            {tr("Resume")}
           </Button>
         )}
         {live && (
           <Button icon="stop" variant="primary" onClick={rec.stop}>
-            Stop
+            {tr("Stop")}
           </Button>
         )}
         {state === "stopped" && recording && (
@@ -377,7 +387,7 @@ export function VoiceRecorder({ onSave, maxSeconds = 120, title = "Voice note", 
               {saveLabel}
             </Button>
             <Button variant="ghost" icon="trash" onClick={rec.discard}>
-              Discard
+              {tr("Discard")}
             </Button>
           </>
         )}
@@ -400,7 +410,9 @@ export type PushToTalkProps = {
 
 /** Hold to talk, by pointer or by holding Space. A quick tap toggles it instead, for anyone who
  *  can't hold a button down. */
-export function PushToTalk({ onStart, onEnd, active, disabled, label = "Hold to talk", className }: PushToTalkProps) {
+export function PushToTalk({ onStart, onEnd, active, disabled, label: labelProp, className }: PushToTalkProps) {
+  const tr = useLabels();
+  const label = labelProp === undefined ? tr("Hold to talk") : labelProp;
   const pressedAt = useRef(0);
   const held = useRef(false);
   const begin = () => {
@@ -448,7 +460,7 @@ export function PushToTalk({ onStart, onEnd, active, disabled, label = "Hold to 
       onClick={(e) => e.preventDefault()}
     >
       <Icon name="mic" />
-      <span>{active ? "Listening… release to send" : label}</span>
+      <span>{active ? tr("Listening… release to send") : label}</span>
     </button>
   );
 }

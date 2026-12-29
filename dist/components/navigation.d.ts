@@ -14,7 +14,7 @@ export type BreadcrumbsProps = {
     className?: string;
 };
 /** Where the current page sits in the product, with a link to each level above it. */
-export declare function Breadcrumbs({ items, maxItems, label, className }: BreadcrumbsProps): import("react").JSX.Element;
+export declare function Breadcrumbs({ items, maxItems, label: labelProp, className }: BreadcrumbsProps): import("react").JSX.Element;
 /** Page numbers to show around the current one, with gaps as "gap". Always 7 slots or fewer. */
 export declare function pageItems(page: number, total: number): (number | "gap")[];
 export type PaginationProps = {
@@ -30,7 +30,7 @@ export type PaginationProps = {
 };
 /** Moves between pages of a long list. Shows the first and last pages and the ones around the
  *  current page. Use it under lists people browse; for tables, DataTable has its own. */
-export declare function Pagination({ page, total, onChange, getHref, label, className }: PaginationProps): import("react").JSX.Element;
+export declare function Pagination({ page, total, onChange, getHref, label: labelProp, className }: PaginationProps): import("react").JSX.Element;
 /** A list of actions or links shown in place, like a settings sidebar or the inside of a popup.
  *  For a menu that opens from a button, use DropdownMenu. */
 export declare function MenuGroup({ className, maxHeight, style, ...props }: ComponentProps<"div"> & {

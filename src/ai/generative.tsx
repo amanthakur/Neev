@@ -2,6 +2,7 @@
 
 import { type ComponentProps, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { Icon, type IconSource } from "../lib/icons.tsx";
 import { Button } from "../components/button.tsx";
 import { WorkMark } from "./work.tsx";
@@ -20,7 +21,9 @@ export type GeneratingBorderProps = {
 
 /** Marks the field, card or document that AI is writing into. A small tag on its edge says so, and
  *  goes away when it stops. For text that arrives as people watch, use WritingInPlace. */
-export function GeneratingBorder({ active, children, radius = "lg", label = "AI is writing", className }: GeneratingBorderProps) {
+export function GeneratingBorder({ active, children, radius = "lg", label: labelProp, className }: GeneratingBorderProps) {
+  const tr = useLabels();
+  const label = labelProp === undefined ? tr("AI is writing") : labelProp;
   return (
     <div className={cx("nv-ai-border", className)} data-active={active ? "" : undefined} data-radius={radius} aria-busy={active || undefined}>
       {children}
@@ -80,12 +83,13 @@ export type AiSkillTagProps = {
 /** Names a skill or tool the AI used or will use, so people can see how it reached an answer and
  *  turn a skill off. Show them by the prompt box, or on a reply. */
 export function AiSkillTag({ children, icon, onRemove, className }: AiSkillTagProps) {
+  const tr = useLabels();
   return (
     <span className={cx("nv-ai-skill", className)}>
       {icon && <Icon name={icon} />}
       <span className="nv-ai-skill__text">{children}</span>
       {onRemove && (
-        <button type="button" className="nv-ai-skill__remove" aria-label={`Turn off ${typeof children === "string" ? children : "skill"}`} onClick={onRemove}>
+        <button type="button" className="nv-ai-skill__remove" aria-label={tr("Turn off {skill}", { skill: typeof children === "string" ? children : "skill" })} onClick={onRemove}>
           <Icon name="close" />
         </button>
       )}
@@ -117,22 +121,25 @@ export type AiSuggestionProps = {
 
 /** An AI suggestion people review before it changes anything: accept it, edit it, ask for another,
  *  or discard it. Nothing changes until they choose. */
-export function AiSuggestion({ title, children, original, onAccept, onDiscard, onRetry, onEdit, acceptLabel = "Use this", discardLabel = "Discard", working, className }: AiSuggestionProps) {
+export function AiSuggestion({ title, children, original, onAccept, onDiscard, onRetry, onEdit, acceptLabel: acceptLabelProp, discardLabel: discardLabelProp, working, className }: AiSuggestionProps) {
+  const tr = useLabels();
+  const acceptLabel = acceptLabelProp === undefined ? tr("Use this") : acceptLabelProp;
+  const discardLabel = discardLabelProp === undefined ? tr("Discard") : discardLabelProp;
   // While the AI writes, the buttons stay in reach of the keyboard but do nothing.
   const idle = (act?: () => void) => () => {
     if (!working) act?.();
   };
   return (
-    <section className={cx("nv-ai-suggestion", className)} aria-label={typeof title === "string" ? title : "AI suggestion"} aria-busy={working || undefined}>
+    <section className={cx("nv-ai-suggestion", className)} aria-label={typeof title === "string" ? title : tr("AI suggestion")} aria-busy={working || undefined}>
       <GeneratingBorder active={!!working} radius="lg">
         <div className="nv-ai-suggestion__box">
           <header className="nv-ai-suggestion__head">
             <span className="nv-ai-suggestion__title">{title}</span>
-            <span className="nv-ai-suggestion__by">Written by AI</span>
+            <span className="nv-ai-suggestion__by">{tr("Written by AI")}</span>
           </header>
           {original && (
             <div className="nv-ai-suggestion__original">
-              <span className="nv-sr-only">Replaces: </span>
+              <span className="nv-sr-only">{tr("Replaces:")} </span>
               <del>{original}</del>
             </div>
           )}
@@ -143,12 +150,12 @@ export function AiSuggestion({ title, children, original, onAccept, onDiscard, o
             </Button>
             {onEdit && (
               <Button size="sm" onClick={idle(onEdit)} aria-disabled={working || undefined}>
-                Edit
+                {tr("Edit")}
               </Button>
             )}
             {onRetry && (
               <Button size="sm" variant="ghost" onClick={idle(onRetry)} aria-disabled={working || undefined}>
-                Try another
+                {tr("Try another")}
               </Button>
             )}
             <Button size="sm" variant="ghost" onClick={onDiscard}>

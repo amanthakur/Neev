@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { arrowKey, isRtl } from "../lib/hooks.ts";
 import { Icon } from "../lib/icons.tsx";
 
@@ -92,6 +93,7 @@ export type PanelProps = {
  *  doesn't cover the page, so people can compare and keep working. On small screens it fills the
  *  width under the content. */
 export function Panel({ title, children, onClose, resizable, defaultWidth = 360, minWidth = 280, maxWidth = 640, onWidthChange, footer, className }: PanelProps) {
+  const tr = useLabels();
   const [width, setWidth] = useState(defaultWidth);
   const titleId = useId();
   const drag = useRef<{ x: number; w: number } | null>(null);
@@ -107,7 +109,7 @@ export function Panel({ title, children, onClose, resizable, defaultWidth = 360,
           className="nv-panel__resize"
           role="separator"
           aria-orientation="vertical"
-          aria-label="Resize panel"
+          aria-label={tr("Resize panel")}
           aria-valuenow={width}
           aria-valuemin={minWidth}
           aria-valuemax={maxWidth}
@@ -134,7 +136,7 @@ export function Panel({ title, children, onClose, resizable, defaultWidth = 360,
           {title}
         </h2>
         {onClose && (
-          <button type="button" className="nv-panel__close" aria-label="Close panel" onClick={onClose}>
+          <button type="button" className="nv-panel__close" aria-label={tr("Close panel")} onClick={onClose}>
             <Icon name="close" />
           </button>
         )}

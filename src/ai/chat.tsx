@@ -12,6 +12,7 @@ import {
   type ReactNode,
 } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { useEntrance } from "../lib/press.tsx";
 import { Icon, type IconSource } from "../lib/icons.tsx";
 import { Button } from "../components/button.tsx";
@@ -89,13 +90,14 @@ export function MessageActions({
   onFeedback?: (value: "up" | "down" | undefined) => void;
   className?: string;
 }) {
+  const tr = useLabels();
   const [copied, setCopied] = useState(false);
   return (
-    <div className={cx("nv-msg-actions", className)} role="group" aria-label="Message actions">
-      <Tooltip content={copied ? "Copied" : "Copy"}>
+    <div className={cx("nv-msg-actions", className)} role="group" aria-label={tr("Message actions")}>
+      <Tooltip content={copied ? tr("Copied") : tr("Copy")}>
         <button
           type="button"
-          aria-label="Copy"
+          aria-label={tr("Copy")}
           onClick={async () => {
             await navigator.clipboard?.writeText(message.content);
             setCopied(true);
@@ -107,7 +109,7 @@ export function MessageActions({
       </Tooltip>
       {onRetry && (
         <Tooltip content="Try again">
-          <button type="button" aria-label="Try again" onClick={onRetry}>
+          <button type="button" aria-label={tr("Try again")} onClick={onRetry}>
             <Icon name="refresh" />
           </button>
         </Tooltip>
@@ -115,17 +117,17 @@ export function MessageActions({
       {onFeedback && (
         <>
           <Tooltip content="Good answer">
-            <button type="button" aria-label="Good answer" aria-pressed={message.feedback === "up"} onClick={() => onFeedback(message.feedback === "up" ? undefined : "up")}>
+            <button type="button" aria-label={tr("Good answer")} aria-pressed={message.feedback === "up"} onClick={() => onFeedback(message.feedback === "up" ? undefined : "up")}>
               <Icon name="thumb-up" />
             </button>
           </Tooltip>
           <Tooltip content="Bad answer">
-            <button type="button" aria-label="Bad answer" aria-pressed={message.feedback === "down"} onClick={() => onFeedback(message.feedback === "down" ? undefined : "down")}>
+            <button type="button" aria-label={tr("Bad answer")} aria-pressed={message.feedback === "down"} onClick={() => onFeedback(message.feedback === "down" ? undefined : "down")}>
               <Icon name="thumb-down" />
             </button>
           </Tooltip>
           <span className="nv-msg-actions__thanks" role="status">
-            {message.feedback ? "Thanks for the feedback" : ""}
+            {message.feedback ? tr("Thanks for the feedback") : ""}
           </span>
         </>
       )}
@@ -157,7 +159,9 @@ export type MessageProps = {
 
 /** One turn of a conversation. People's messages sit on the right in a quiet bubble. Replies use the
  *  whole column, like a page, with their steps, sources and actions. */
-export function Message({ message, assistantName = "Assistant", avatar, activity, isLast, onRetry, onEdit, onFeedback, renderPart, headingLevel, className }: MessageProps) {
+export function Message({ message, assistantName: assistantNameProp, avatar, activity, isLast, onRetry, onEdit, onFeedback, renderPart, headingLevel, className }: MessageProps) {
+  const tr = useLabels();
+  const assistantName = assistantNameProp === undefined ? tr("Assistant") : assistantNameProp;
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(message.content);
   const editId = useId();
@@ -165,7 +169,7 @@ export function Message({ message, assistantName = "Assistant", avatar, activity
 
   if (message.role === "user") {
     return (
-      <article className={cx("nv-msg", className)} data-enter={entering || undefined} data-role="user" aria-label="You said">
+      <article className={cx("nv-msg", className)} data-enter={entering || undefined} data-role="user" aria-label={tr("You said")}>
         {editing ? (
           <form
             className="nv-msg__edit"
@@ -176,22 +180,22 @@ export function Message({ message, assistantName = "Assistant", avatar, activity
             }}
           >
             <label htmlFor={editId} className="nv-sr-only">
-              Edit your message
+              {tr("Edit your message")}
             </label>
             <textarea id={editId} className="nv-field nv-textarea" value={draft} onChange={(e) => setDraft(e.target.value)} autoFocus />
             <div className="nv-msg__edit-actions">
               <Button size="sm" variant="ghost" onClick={() => setEditing(false)}>
-                Cancel
+                {tr("Cancel")}
               </Button>
               <Button size="sm" variant="primary" type="submit" disabled={!draft.trim()}>
-                Send
+                {tr("Send")}
               </Button>
             </div>
           </form>
         ) : (
           <>
             {message.attachments && message.attachments.length > 0 && (
-              <ul className="nv-msg__files" aria-label="Attached files">
+              <ul className="nv-msg__files" aria-label={tr("Attached files")}>
                 {message.attachments.map((a) => (
                   <li key={a.id}>
                     <Icon name={a.icon ?? kindIcon(a.type, a.name)} />
@@ -206,7 +210,7 @@ export function Message({ message, assistantName = "Assistant", avatar, activity
                 <Tooltip content="Edit">
                   <button
                     type="button"
-                    aria-label="Edit message"
+                    aria-label={tr("Edit message")}
                     onClick={() => {
                       setDraft(message.content);
                       setEditing(true);
@@ -225,7 +229,7 @@ export function Message({ message, assistantName = "Assistant", avatar, activity
 
   const streaming = message.status === "streaming";
   return (
-    <article className={cx("nv-msg", className)} data-enter={entering || undefined} data-role="assistant" aria-label={`${assistantName} said`} aria-busy={streaming || undefined}>
+    <article className={cx("nv-msg", className)} data-enter={entering || undefined} data-role="assistant" aria-label={tr("{name} said", { name: assistantName })} aria-busy={streaming || undefined}>
       {avatar && <div className="nv-msg__avatar">{avatar}</div>}
       <div className="nv-msg__body">
         {avatar && <p className="nv-msg__name">{assistantName}</p>}
@@ -236,7 +240,7 @@ export function Message({ message, assistantName = "Assistant", avatar, activity
           </Reasoning>
         )}
         <Parts message={message} where="before" render={renderPart} />
-        {streaming && !message.content && <AiStatus>{activity ?? "Thinking"}</AiStatus>}
+        {streaming && !message.content && <AiStatus>{activity ?? tr("Thinking")}</AiStatus>}
         {message.content && (
           <div className="nv-msg__answer" data-streaming={streaming || undefined}>
             <Markdown sources={message.sources} headingLevel={headingLevel}>
@@ -245,14 +249,14 @@ export function Message({ message, assistantName = "Assistant", avatar, activity
           </div>
         )}
         <Parts message={message} where="after" render={renderPart} />
-        {message.status === "stopped" && <p className="nv-msg__note">You stopped this answer.</p>}
+        {message.status === "stopped" && <p className="nv-msg__note">{tr("You stopped this answer.")}</p>}
         {message.status === "error" && (
           <div className="nv-msg__error" role="alert">
             <Icon name="alert-circle" />
-            <span>{message.error || "Something went wrong while answering."}</span>
+            <span>{message.error || tr("Something went wrong while answering.")}</span>
             {onRetry && (
               <Button size="sm" onClick={onRetry}>
-                Try again
+                {tr("Try again")}
               </Button>
             )}
           </div>
@@ -287,7 +291,10 @@ export type ChatThreadProps = Omit<ComponentProps<"div">, "children"> & {
 /** The scrolling conversation. It follows a streaming reply while you are at the bottom, leaves you
  *  alone when you scroll up, and offers a button back to the latest message. Screen readers hear
  *  each reply once, when it is complete, instead of every word as it streams. */
-export function ChatThread({ messages, activity, assistantName = "Assistant", avatar, onRetry, onEdit, onFeedback, renderPart, empty, label = "Conversation", headingLevel, className, ...props }: ChatThreadProps) {
+export function ChatThread({ messages, activity, assistantName: assistantNameProp, avatar, onRetry, onEdit, onFeedback, renderPart, empty, label: labelProp, headingLevel, className, ...props }: ChatThreadProps) {
+  const tr = useLabels();
+  const assistantName = assistantNameProp === undefined ? tr("Assistant") : assistantNameProp;
+  const label = labelProp === undefined ? tr("Conversation") : labelProp;
   const scroller = useRef<HTMLDivElement>(null);
   const [pinned, setPinned] = useState(true);
   const [announce, setAnnounce] = useState("");
@@ -313,8 +320,8 @@ export function ChatThread({ messages, activity, assistantName = "Assistant", av
   useEffect(() => {
     if (last?.role !== "assistant") return;
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (lastStatus === "done") setAnnounce(`${assistantName} replied: ${last.content.replace(/[*_#>`|]+/g, "").replace(/\s+/g, " ").trim().slice(0, 280)}`);
-    else if (lastStatus === "error") setAnnounce(`${assistantName} could not answer.`);
+    if (lastStatus === "done") setAnnounce(tr("{name} replied: {answer}", { name: assistantName, answer: last.content.replace(/[*_#>`|]+/g, "").replace(/\s+/g, " ").trim().slice(0, 280) }));
+    else if (lastStatus === "error") setAnnounce(tr("{name} could not answer.", { name: assistantName }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lastStatus, lastId]);
 
@@ -365,7 +372,7 @@ export function ChatThread({ messages, activity, assistantName = "Assistant", av
           }}
         >
           <Icon name="arrow-down" />
-          Latest
+          {tr("Latest")}
         </button>
       )}
       <p className="nv-sr-only" aria-live="polite">
@@ -418,11 +425,11 @@ export function ChatComposer({
   onSend,
   busy = false,
   onStop,
-  placeholder = "Ask anything",
-  label = "Message",
+  placeholder: placeholderProp,
+  label: labelProp,
   attachments = false,
   tools,
-  disclaimer = "AI can make mistakes. Check important information.",
+  disclaimer: disclaimerProp,
   draft = "",
   draftKey,
   disabled,
@@ -430,6 +437,10 @@ export function ChatComposer({
   commands,
   className,
 }: ChatComposerProps) {
+  const tr = useLabels();
+  const placeholder = placeholderProp === undefined ? tr("Ask anything") : placeholderProp;
+  const label = labelProp === undefined ? tr("Message") : labelProp;
+  const disclaimer = disclaimerProp === undefined ? tr("AI can make mistakes. Check important information.") : disclaimerProp;
   const id = useId();
   const [text, setText] = useState(draft);
   const [active, setActive] = useState(0);
@@ -506,10 +517,10 @@ export function ChatComposer({
   };
 
   return (
-    <form className={cx("nv-composer", className)} onSubmit={submit} aria-label="Send a message">
+    <form className={cx("nv-composer", className)} onSubmit={submit} aria-label={tr("Send a message")}>
       <div className="nv-composer__box">
         <AttachmentTray
-          label="Files to send"
+          label={tr("Files to send")}
           items={files.map((f) => ({ id: f.id, name: f.name, size: f.size, type: f.type, previewUrl: thumbs[f.id] }))}
           onRemove={(fid) => {
             const url = previews.current.get(fid);
@@ -521,7 +532,7 @@ export function ChatComposer({
           }}
         />
         {menuOpen && (
-          <ul id={`${id}-cmds`} role="listbox" aria-label="Commands" className="nv-composer__cmds">
+          <ul id={`${id}-cmds`} role="listbox" aria-label={tr("Commands")} className="nv-composer__cmds">
             {matches.map((c, i) => (
               <li
                 key={c.id}
@@ -581,7 +592,7 @@ export function ChatComposer({
                 }}
               />
               <Tooltip content="Attach files">
-                <button type="button" className="nv-composer__icon" aria-label="Attach files" onClick={() => picker.current?.click()} disabled={disabled}>
+                <button type="button" className="nv-composer__icon" aria-label={tr("Attach files")} onClick={() => picker.current?.click()} disabled={disabled}>
                   <Icon name="paperclip" />
                 </button>
               </Tooltip>
@@ -589,11 +600,11 @@ export function ChatComposer({
           )}
           <div className="nv-composer__tools">{tools}</div>
           {busy ? (
-            <button type="button" className="nv-composer__send" data-stop="" aria-label="Stop answering" onClick={onStop}>
+            <button type="button" className="nv-composer__send" data-stop="" aria-label={tr("Stop answering")} onClick={onStop}>
               <Icon name="stop" />
             </button>
           ) : (
-            <button type="submit" className="nv-composer__send" aria-label="Send" disabled={!canSend}>
+            <button type="submit" className="nv-composer__send" aria-label={tr("Send")} disabled={!canSend}>
               <Icon name="arrow-up" />
             </button>
           )}

@@ -39,7 +39,7 @@ const FACTS = [
   { title: "Written from scratch", text: "Menus, tabs, the data table and the charts are Neev’s own code. The only thing it needs is React 19." },
   { title: "Plain CSS you can change", text: "Everything runs on tokens like --nv-accent, in a cascade layer, so your own CSS always wins." },
   { title: "Two chosen themes", text: "Light and dark each have their own values. Text meets WCAG AA contrast in both." },
-  { title: "Keyboard and screen reader", text: "Every component is tested with axe and works without a mouse. Motion stops for people who ask for less." },
+  { title: "Keyboard and screen reader", text: "Every component is checked with axe in a real browser and works without a mouse. Motion stops for people who ask for less." },
 ];
 
 export default function Home() {

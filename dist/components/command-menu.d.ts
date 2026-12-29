@@ -34,4 +34,4 @@ export type CommandMenuProps = {
 /** A search box for every action and page in the app, opened with ⌘K or Ctrl+K. People type a few
  *  letters, move with the arrow keys and press Enter. It is the fastest way around for people who
  *  know what they want; menus and buttons stay for everyone else. */
-export declare function CommandMenu({ groups, open, onOpenChange, hotkey, placeholder, label, empty, onSearch, className, }: CommandMenuProps): import("react").JSX.Element;
+export declare function CommandMenu({ groups, open, onOpenChange, hotkey, placeholder: placeholderProp, label: labelProp, empty: emptyProp, onSearch, className, }: CommandMenuProps): import("react").JSX.Element;

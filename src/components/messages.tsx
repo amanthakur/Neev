@@ -2,6 +2,7 @@
 
 import { useId, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { Icon, type IconSource } from "../lib/icons.tsx";
 import { Popup } from "./overlays.tsx";
 
@@ -46,6 +47,7 @@ export type BannerProps = {
 /** A full-width message at the very top of the page, for something that affects everything people
  *  do: an outage, a billing problem, maintenance tonight. Only one at a time. */
 export function Banner({ tone = "warning", children, icon, action, onDismiss, className }: BannerProps) {
+  const tr = useLabels();
   const problem = tone !== "announcement";
   return (
     <div className={cx("nv-banner", className)} data-tone={tone} role={problem ? "alert" : "status"}>
@@ -68,7 +70,7 @@ export function Banner({ tone = "warning", children, icon, action, onDismiss, cl
         )}
       </p>
       {onDismiss && !problem && (
-        <button type="button" className="nv-banner__close" aria-label="Dismiss" onClick={onDismiss}>
+        <button type="button" className="nv-banner__close" aria-label={tr("Dismiss")} onClick={onDismiss}>
           <Icon name="close" />
         </button>
       )}
@@ -92,6 +94,7 @@ export type SectionMessageProps = {
 /** A message about part of a page, shown in that part: a warning above a form, a tip in an
  *  empty list, a success note after an import. It stays until the situation changes. */
 export function SectionMessage({ tone = "info", title, children, icon, actions, onDismiss, className }: SectionMessageProps) {
+  const tr = useLabels();
   const titleId = useId();
   return (
     <section className={cx("nv-section-message", className)} data-tone={tone} aria-labelledby={title ? titleId : undefined}>
@@ -106,7 +109,7 @@ export function SectionMessage({ tone = "info", title, children, icon, actions, 
         <Actions actions={actions} className="nv-section-message__actions" />
       </div>
       {onDismiss && (
-        <button type="button" className="nv-section-message__close" aria-label="Dismiss" onClick={onDismiss}>
+        <button type="button" className="nv-section-message__close" aria-label={tr("Dismiss")} onClick={onDismiss}>
           <Icon name="close" />
         </button>
       )}

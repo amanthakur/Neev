@@ -2,6 +2,7 @@
 
 import { useId, useState, type CSSProperties } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { _useWidth as useWidth } from "./chart.tsx";
 
 const tone = (i: number) => `var(--nv-chart-${(i % 5) + 1})`;
@@ -45,6 +46,7 @@ type Placed = SankeyNode & { col: number; value: number; x: number; y: number; h
 /** How an amount splits and flows between stages: traffic to sign-ups, money in to money out.
  *  Every flow is also listed in a table for screen readers. */
 export function SankeyChart({ hideCaption, nodes, links, title, description, format = (v) => v.toLocaleString(), height = 320, className }: SankeyChartProps) {
+  const tr = useLabels();
   const id = useId();
   const [ref, width] = useWidth();
   const [hover, setHover] = useState<number | null>(null);
@@ -90,7 +92,7 @@ export function SankeyChart({ hideCaption, nodes, links, title, description, for
     const x1 = t.x;
     const mid = (x0 + x1) / 2;
     const d = `M${x0} ${y0} C${mid} ${y0} ${mid} ${y1} ${x1} ${y1} L${x1} ${y1 + w} C${mid} ${y1 + w} ${mid} ${y0 + w} ${x0} ${y0 + w} Z`;
-    return { d, color: s.color, label: `${s.label} to ${t.label}: ${format(l.value)}` };
+    return { d, color: s.color, label: tr("{from} to {to}: {amount}", { from: s.label, to: t.label, amount: format(l.value) }) };
   });
 
   return (
@@ -133,9 +135,9 @@ export function SankeyChart({ hideCaption, nodes, links, title, description, for
           <caption>{title}</caption>
           <thead>
             <tr>
-              <th scope="col">From</th>
-              <th scope="col">To</th>
-              <th scope="col">Amount</th>
+              <th scope="col">{tr("From")}</th>
+              <th scope="col">{tr("To")}</th>
+              <th scope="col">{tr("Amount")}</th>
             </tr>
           </thead>
           <tbody>

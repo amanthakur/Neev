@@ -36,7 +36,7 @@ export type Idea = {
     icon?: IconSource;
 };
 /** What to ask next, in one line that scrolls sideways. */
-export declare function IdeaStrip({ ideas, onPick, label, className }: {
+export declare function IdeaStrip({ ideas, onPick, label: labelProp, className }: {
     ideas: Idea[];
     onPick: (prompt: string) => void;
     label?: string;
@@ -61,7 +61,7 @@ export type DropAreaProps = {
     className?: string;
 };
 /** The doorway for files. The arch opens while something is held over it. Dragging is never the only way. */
-export declare function DropArea({ onFiles, onLink, accept, title, hint, over: given, onClose, children, className }: DropAreaProps): import("react").JSX.Element;
+export declare function DropArea({ onFiles, onLink, accept, title: titleProp, hint: hintProp, over: given, onClose, children, className }: DropAreaProps): import("react").JSX.Element;
 export type RecordingBarProps = {
     state: "asking" | "recording" | "paused";
     /** Seconds so far. */
@@ -80,7 +80,7 @@ export type RecordingBarProps = {
     className?: string;
 };
 /** A note being recorded, in one line: cancel, the time, the sound, pause, and use it. */
-export declare function RecordingBar({ state, elapsed, analyser, peaks, error, onCancel, onPause, onResume, onDone, doneLabel, className }: RecordingBarProps): import("react").JSX.Element;
+export declare function RecordingBar({ state, elapsed, analyser, peaks, error, onCancel, onPause, onResume, onDone, doneLabel: doneLabelProp, className }: RecordingBarProps): import("react").JSX.Element;
 export type AskTool = {
     id: string;
     label: string;
@@ -137,4 +137,4 @@ export type AskComposerProps = {
 };
 /** One box that changes shape. People write in it, point at things with “@”, drop files on it, and
  *  talk to it, and what they were doing is still there when it changes back. */
-export declare function AskComposer({ onSend, busy, onStop, placeholder, label, mentions, models, defaultModel, tools, defaultTools, ideas, attachments, voice, transcribe, maxSeconds, onTalk, compact, defaultText, defaultMentions, defaultMode, disclaimer, disabled, autoFocus, className, }: AskComposerProps): import("react").JSX.Element;
+export declare function AskComposer({ onSend, busy, onStop, placeholder: placeholderProp, label: labelProp, mentions, models, defaultModel, tools, defaultTools, ideas, attachments, voice, transcribe, maxSeconds, onTalk, compact, defaultText, defaultMentions, defaultMode, disclaimer, disabled, autoFocus, className, }: AskComposerProps): import("react").JSX.Element;

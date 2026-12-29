@@ -48,7 +48,7 @@ export type CopyButtonProps = {
     className?: string;
 };
 /** Copies a value and confirms it with a tick and “Copied”, said to screen readers too. */
-export declare function CopyButton({ value, label, iconOnly, size, variant, onCopy, className }: CopyButtonProps): import("react").JSX.Element;
+export declare function CopyButton({ value, label: labelProp, iconOnly, size, variant, onCopy, className }: CopyButtonProps): import("react").JSX.Element;
 export type TruncateProps = {
     children: ReactNode;
     /** The full text, shown on hover. Screen readers always read the whole text. */
@@ -97,7 +97,7 @@ export type ConfirmationDialogProps = ConfirmOptions & {
 };
 /** A short dialog that asks people to confirm one action. Focus starts on Cancel, so Enter never
  *  deletes anything by accident. */
-export declare function ConfirmationDialog({ open, onClose, title, description, confirmLabel, cancelLabel, tone, children }: ConfirmationDialogProps): import("react").JSX.Element;
+export declare function ConfirmationDialog({ open, onClose, title, description, confirmLabel: confirmLabelProp, cancelLabel: cancelLabelProp, tone, children }: ConfirmationDialogProps): import("react").JSX.Element;
 /** Ask before an action from anywhere in your code: `if (await confirm({ title: "Delete order?" }))`.
  *  Render the returned element once in the component. */
 export declare function useConfirm(): [(options: ConfirmOptions) => Promise<boolean>, ReactNode];

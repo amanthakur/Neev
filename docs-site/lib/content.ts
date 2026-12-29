@@ -357,7 +357,7 @@ export const pages: DocPage[] = [
     slug: "badge",
     title: "Badge",
     group: "Labels",
-    description: "A short status or category. The words say the state; colour only backs them up.",
+    description: "A category or a word that marks something, like “New” or “Wholesale”. For the state of an order or a task, use Lozenge.",
     imports: ["Badge"],
     props: [{ component: "Badge", extends: "<span>", rows: [
       { name: "tone", type: '"neutral" | "accent" | "info" | "success" | "warning" | "danger" | "outline" | "solid"', default: '"neutral"', description: "Colour." },
@@ -447,7 +447,7 @@ export const pages: DocPage[] = [
     slug: "sidebar-layout",
     title: "Sidebar layout",
     group: "Layout and structure",
-    description: "The app shell. A sidebar that folds into a rail of icons on desktop and becomes a drawer below 1024px.",
+    description: "The app shell. A sidebar that folds into a rail of icons on desktop and becomes a drawer below 900px.",
     imports: ["SidebarLayout", "Sidebar", "SidebarHeader", "SidebarNav", "SidebarGroupLabel", "SidebarItem", "SidebarFooter", "SidebarTrigger", "SidebarInset"],
     props: [
       { component: "SidebarLayout", extends: "<div>", rows: [{ name: "defaultCollapsed", type: "boolean", default: "false", description: "Start as a rail on desktop." }, className] },
@@ -947,7 +947,7 @@ export const pages: DocPage[] = [
     slug: "lozenge",
     title: "Lozenge",
     group: "Labels",
-    description: "A compact status like “In progress” or “Shipped”. One or two words.",
+    description: "The state something is in, like “In progress” or “Shipped”. One or two words.",
     imports: ["Lozenge"],
     props: [
       {
@@ -960,7 +960,7 @@ export const pages: DocPage[] = [
         ],
       },
     ],
-    notes: ["Lozenge, Badge and Tag look alike but do different jobs: a lozenge is a status, a badge is a count, a tag is a category people add or remove."],
+    notes: ["Lozenge, Badge and Tag look alike but do different jobs: a lozenge is a state, a badge marks something with a word, and a tag is a category people add or remove."],
   },
   {
     slug: "tag",

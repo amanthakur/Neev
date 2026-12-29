@@ -15,13 +15,13 @@
 .nv-thinking__steps {
   display: grid;
   gap: 0.875rem;
-  margin: 0.625rem 0 0.75rem;
+  margin: 0.625rem 0 var(--nv-space-m);
   padding: 0;
   list-style: none;
 }
 .nv-thinking__steps li {
   display: flex;
-  gap: 0.75rem;
+  gap: var(--nv-space-m);
 }
 .nv-thinking__step {
   margin: 0;
@@ -57,7 +57,7 @@
   letter-spacing: -0.032em;
 }
 .nv-agent-progress__meta {
-  margin: 0.125rem 0 0;
+  margin: var(--nv-space-3xs) 0 0;
   color: var(--nv-ink-3);
 }
 .nv-agent-progress__steps {
@@ -73,7 +73,7 @@
 .nv-agent-progress__steps li {
   display: flex;
   align-items: flex-start;
-  gap: 0.75rem;
+  gap: var(--nv-space-m);
 }
 .nv-agent-progress__text {
   display: grid;
@@ -96,7 +96,7 @@
 .nv-agent-progress__foot {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: var(--nv-space-s);
 }
 
 /* ---------- Agent task list ---------- */
@@ -143,14 +143,14 @@
 }
 .nv-tasks__list {
   display: grid;
-  margin: 0.25rem 0 0;
+  margin: var(--nv-space-2xs) 0 0;
   padding: 0;
   list-style: none;
 }
 .nv-tasks__list li {
   display: flex;
   align-items: flex-start;
-  gap: 0.75rem;
+  gap: var(--nv-space-m);
   padding: 0.6875rem 0;
   border-top: 1px solid var(--nv-line);
 }
@@ -197,13 +197,13 @@
 .nv-tool__body {
   display: grid;
   gap: 0.875rem;
-  margin: 0.5rem 0 0.75rem;
-  padding: 1rem;
+  margin: var(--nv-space-s) 0 var(--nv-space-m);
+  padding: var(--nv-space-l);
   border-radius: var(--nv-radius-menu);
   background: var(--nv-surface-sunken);
 }
 .nv-tool__label {
-  margin: 0 0 0.25rem;
+  margin: 0 0 var(--nv-space-2xs);
   color: var(--nv-ink-3);
   font: var(--nv-font-body-sm);
 }
@@ -240,7 +240,7 @@
   display: inline-flex;
 }
 .nv-websearch__faces .nv-websearch__favicon + .nv-websearch__favicon {
-  margin-inline-start: -0.25rem;
+  margin-inline-start: var(--nv-space-neg-2xs);
 }
 .nv-websearch__favicon {
   display: inline-grid;
@@ -262,7 +262,7 @@
 .nv-websearch__queries {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1rem;
+  gap: var(--nv-space-2xs) var(--nv-space-l);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -270,7 +270,7 @@
 .nv-websearch__queries li {
   display: inline-flex;
   align-items: center;
-  gap: 0.375rem;
+  gap: var(--nv-space-xs);
   color: var(--nv-ink-2);
   font: var(--nv-font-body-sm);
 }
@@ -291,7 +291,7 @@
   display: flex;
   align-items: flex-start;
   gap: var(--nv-space-s);
-  padding: 0.75rem 0;
+  padding: var(--nv-space-m) 0;
   color: inherit;
   text-decoration: none;
 }
@@ -303,7 +303,7 @@
   outline-offset: -2px;
 }
 .nv-websearch__results .nv-websearch__favicon {
-  margin-top: 0.125rem;
+  margin-top: var(--nv-space-3xs);
 }
 .nv-websearch__text {
   display: grid;
@@ -333,7 +333,7 @@
 .nv-quiz {
   display: grid;
   max-width: 34rem;
-  gap: 1.25rem;
+  gap: var(--nv-space-xl);
   padding: 1.625rem;
   border: var(--nv-border-thin) solid var(--nv-card-line);
   border-radius: var(--nv-radius-lg);
@@ -406,7 +406,7 @@
   display: flex;
   align-items: flex-start;
   gap: var(--nv-space-s);
-  padding: 0.75rem 0.875rem;
+  padding: var(--nv-space-m) 0.875rem;
   border: var(--nv-border-thin) solid var(--nv-line-strong);
   border-radius: var(--nv-radius-menu);
   background: var(--nv-surface);
@@ -432,7 +432,7 @@
   width: 1rem;
   height: 1rem;
   flex: none;
-  margin-top: 0.125rem;
+  margin-top: var(--nv-space-3xs);
   place-items: center;
   border: 1.5px solid var(--nv-control-line);
   border-radius: 50%;
@@ -526,7 +526,7 @@
 .nv-tray__text {
   display: grid;
   min-width: 0;
-  padding-inline-end: 1rem;
+  padding-inline-end: var(--nv-space-l);
 }
 .nv-tray__name {
   overflow: hidden;
@@ -670,7 +670,7 @@
   width: 1rem;
   height: 1rem;
   flex: none;
-  margin-top: 0.125rem;
+  margin-top: var(--nv-space-3xs);
   color: var(--nv-ink-3);
 }
 .nv-prompts-lib__group button > span {
@@ -730,7 +730,7 @@
   width: 1rem;
   height: 1rem;
   flex: none;
-  margin-top: 0.125rem;
+  margin-top: var(--nv-space-3xs);
   color: var(--nv-ink-3);
 }
 .nv-composer__cmds li > span {

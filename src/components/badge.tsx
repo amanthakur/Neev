@@ -1,5 +1,6 @@
 import type { ComponentProps } from "react";
 import { cx } from "../lib/cx.ts";
+import { RemoveBadge } from "./badge-remove.tsx";
 import { Icon, type IconSource } from "../lib/icons.tsx";
 
 export type BadgeTone = "neutral" | "accent" | "info" | "success" | "warning" | "danger" | "outline" | "solid";
@@ -27,9 +28,7 @@ export function Badge({ tone = "neutral", icon, dot, avatar, shape = "pill", siz
       {icon && <Icon name={icon} />}
       {children}
       {onRemove && (
-        <button type="button" className="nv-badge__remove" aria-label={`Remove ${typeof children === "string" ? children : "item"}`} onClick={onRemove}>
-          <Icon name="close" />
-        </button>
+        <RemoveBadge name={typeof children === "string" ? children : undefined} onRemove={onRemove} />
       )}
     </span>
   );

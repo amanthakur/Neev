@@ -121,7 +121,7 @@
 .ah__back:focus-visible {
   position: static !important;
 }
-@media (max-width: 1023px) {
+@media (max-width: 899.98px) {
   .ah__bar {
     display: block;
   }

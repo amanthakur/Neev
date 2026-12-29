@@ -9,7 +9,7 @@ export type SpinnerProps = {
 };
 /** Shows that something is loading when you can't say how long it will take. Under a second, show
  *  nothing; for page content, a Skeleton shows the shape that is coming. */
-export declare function Spinner({ size, appearance, label, className }: SpinnerProps): import("react").JSX.Element;
+export declare function Spinner({ size, appearance, label: labelProp, className }: SpinnerProps): import("react").JSX.Element;
 export type ProgressBarProps = {
     /** From 0 to 1. Leave out while the amount is unknown. */
     value?: number;
@@ -35,7 +35,7 @@ export type ProgressDotsProps = {
 };
 /** Small dots for where you are in a short sequence: onboarding cards, a carousel, a tour. For
  *  named steps in a process, use ProgressTracker. */
-export declare function ProgressDots({ count, selected, onSelect, label, size, className }: ProgressDotsProps): import("react").JSX.Element;
+export declare function ProgressDots({ count, selected, onSelect, label: labelProp, size, className }: ProgressDotsProps): import("react").JSX.Element;
 export type TrackerStep = {
     id: string;
     label: ReactNode;
@@ -45,7 +45,7 @@ export type TrackerStep = {
     onClick?: () => void;
 };
 /** The named steps of a process and where people are in it: checkout, setup, an order's journey. */
-export declare function ProgressTracker({ steps, label, className }: {
+export declare function ProgressTracker({ steps, label: labelProp, className }: {
     steps: TrackerStep[];
     label?: string;
     className?: string;

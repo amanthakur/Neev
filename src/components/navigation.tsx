@@ -2,6 +2,7 @@
 
 import { useState, type ComponentProps, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { Icon, type IconSource } from "../lib/icons.tsx";
 
 /* ---------- Breadcrumbs ---------- */
@@ -18,7 +19,9 @@ export type BreadcrumbsProps = {
 };
 
 /** Where the current page sits in the product, with a link to each level above it. */
-export function Breadcrumbs({ items, maxItems = 5, label = "Breadcrumbs", className }: BreadcrumbsProps) {
+export function Breadcrumbs({ items, maxItems = 5, label: labelProp, className }: BreadcrumbsProps) {
+  const tr = useLabels();
+  const label = labelProp === undefined ? tr("Breadcrumbs") : labelProp;
   const [expanded, setExpanded] = useState(false);
   const fold = !expanded && items.length > maxItems;
   const shown: (Crumb | "fold")[] = fold ? [items[0], "fold", ...items.slice(items.length - (maxItems - 2))] : items;
@@ -30,7 +33,7 @@ export function Breadcrumbs({ items, maxItems = 5, label = "Breadcrumbs", classN
           if (c === "fold") {
             return (
               <li key="fold">
-                <button type="button" className="nv-breadcrumbs__fold" aria-label={`Show ${items.length - maxItems + 1} more levels`} onClick={() => setExpanded(true)}>
+                <button type="button" className="nv-breadcrumbs__fold" aria-label={tr("Show {count} more levels", { count: items.length - maxItems + 1 })} onClick={() => setExpanded(true)}>
                   …
                 </button>
               </li>
@@ -83,7 +86,9 @@ export type PaginationProps = {
 
 /** Moves between pages of a long list. Shows the first and last pages and the ones around the
  *  current page. Use it under lists people browse; for tables, DataTable has its own. */
-export function Pagination({ page, total, onChange, getHref, label = "Pagination", className }: PaginationProps) {
+export function Pagination({ page, total, onChange, getHref, label: labelProp, className }: PaginationProps) {
+  const tr = useLabels();
+  const label = labelProp === undefined ? tr("Pagination") : labelProp;
   const go = (p: number) => onChange?.(p);
   const control = (p: number, content: ReactNode, aria: string, extra: { current?: boolean; disabled?: boolean; kind: string }) => {
     const props = {
@@ -112,7 +117,7 @@ export function Pagination({ page, total, onChange, getHref, label = "Pagination
   return (
     <nav aria-label={label} className={cx("nv-pagination", className)}>
       <ul>
-        <li>{control(page - 1, <Icon name="chevron-left" />, "Previous page", { kind: "arrow", disabled: page <= 1 })}</li>
+        <li>{control(page - 1, <Icon name="chevron-left" />, tr("Previous page"), { kind: "arrow", disabled: page <= 1 })}</li>
         {pageItems(page, total).map((p, i) => (
           <li key={p === "gap" ? `gap-${i}` : p}>
             {p === "gap" ? (
@@ -120,11 +125,11 @@ export function Pagination({ page, total, onChange, getHref, label = "Pagination
                 …
               </span>
             ) : (
-              control(p, p, `Page ${p}`, { kind: "page", current: p === page })
+              control(p, p, tr("Page {p}", { p }), { kind: "page", current: p === page })
             )}
           </li>
         ))}
-        <li>{control(page + 1, <Icon name="chevron-right" />, "Next page", { kind: "arrow", disabled: page >= total })}</li>
+        <li>{control(page + 1, <Icon name="chevron-right" />, tr("Next page"), { kind: "arrow", disabled: page >= total })}</li>
       </ul>
     </nav>
   );

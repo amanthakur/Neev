@@ -19,7 +19,7 @@ export type VoiceOrbProps = {
 };
 /** The agent's presence in a voice conversation: Neev, with arches that light up with the sound. While
  *  it speaks the door opens like a mouth, so the picture is also a level meter. The name is kept from the earlier, round version. */
-export declare function VoiceOrb({ state, analyser, level, size, kind, name, showLabel, className }: VoiceOrbProps): import("react").JSX.Element;
+export declare function VoiceOrb({ state, analyser, level, size, kind, name: nameProp, showLabel, className }: VoiceOrbProps): import("react").JSX.Element;
 export type WaveformProps = {
     /** Live mode: draws the microphone's level as it happens. */
     analyser?: AnalyserNode | null;
@@ -36,7 +36,7 @@ export type WaveformProps = {
     label?: string;
     className?: string;
 };
-export declare function Waveform({ analyser, peaks, progress, duration, onSeek, bars, label, className }: WaveformProps): import("react").JSX.Element;
+export declare function Waveform({ analyser, peaks, progress, duration, onSeek, bars, label: labelProp, className }: WaveformProps): import("react").JSX.Element;
 export type AudioMessageProps = {
     /** The audio's address, such as a recording's url. */
     src: string;
@@ -52,7 +52,7 @@ export type AudioMessageProps = {
     className?: string;
 };
 /** A voice note: play and pause, scrub, change speed, and read what was said. */
-export declare function AudioMessage({ src, duration: given, peaks: givenPeaks, transcript, from, label, className }: AudioMessageProps): import("react").JSX.Element;
+export declare function AudioMessage({ src, duration: given, peaks: givenPeaks, transcript, from, label: labelProp, className }: AudioMessageProps): import("react").JSX.Element;
 export type VoiceRecorderProps = {
     /** Called with the recording when someone keeps it. */
     onSave: (recording: Recording) => void;
@@ -63,7 +63,7 @@ export type VoiceRecorderProps = {
     className?: string;
 };
 /** Record, pause, stop, listen back, then keep or discard. */
-export declare function VoiceRecorder({ onSave, maxSeconds, title, saveLabel, className }: VoiceRecorderProps): import("react").JSX.Element;
+export declare function VoiceRecorder({ onSave, maxSeconds, title: titleProp, saveLabel: saveLabelProp, className }: VoiceRecorderProps): import("react").JSX.Element;
 export type PushToTalkProps = {
     onStart: () => void;
     onEnd: () => void;
@@ -75,4 +75,4 @@ export type PushToTalkProps = {
 };
 /** Hold to talk, by pointer or by holding Space. A quick tap toggles it instead, for anyone who
  *  can't hold a button down. */
-export declare function PushToTalk({ onStart, onEnd, active, disabled, label, className }: PushToTalkProps): import("react").JSX.Element;
+export declare function PushToTalk({ onStart, onEnd, active, disabled, label: labelProp, className }: PushToTalkProps): import("react").JSX.Element;

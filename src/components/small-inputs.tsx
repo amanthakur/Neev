@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { useControllable, useIsoLayoutEffect, useOutsidePress } from "../lib/hooks.ts";
 import { Icon, type IconSource } from "../lib/icons.tsx";
 
@@ -28,6 +29,7 @@ export type CodeInputProps = {
 /** Boxes for a one-time code from a text or email. Typing moves to the next box, Backspace goes
  *  back, and pasting the whole code fills every box. Phones offer the code from the message. */
 export function CodeInput({ length = 6, value, defaultValue = "", onChange, onComplete, type = "number", label, invalid, disabled, autoFocus, className }: CodeInputProps) {
+  const tr = useLabels();
   const [code, setCode] = useControllable<string>(value, defaultValue, onChange);
   const boxes = useRef<(HTMLInputElement | null)[]>([]);
   const groupId = useId();
@@ -60,7 +62,7 @@ export function CodeInput({ length = 6, value, defaultValue = "", onChange, onCo
           autoFocus={autoFocus && i === 0}
           maxLength={length}
           disabled={disabled}
-          aria-label={`${label}, character ${i + 1} of ${length}`}
+          aria-label={tr("{label}, character {position} of {count}", { label, position: i + 1, count: length })}
           aria-invalid={invalid || undefined}
           onFocus={(e) => e.target.select()}
           onChange={(e) => {
@@ -120,12 +122,13 @@ export type RatingProps = {
 /** Stars for a score out of five: shown read-only for reviews, or as a choice when people rate
  *  something. As a choice it is a radio group, so arrow keys move between stars. */
 export function Rating({ value, defaultValue = 0, onChange, max = 5, readOnly, label, size = "md", className }: RatingProps) {
+  const tr = useLabels();
   const [v, setV] = useControllable<number>(value, defaultValue, onChange);
   const [hover, setHover] = useState<number | null>(null);
   const name = useId();
   if (readOnly) {
     return (
-      <span className={cx("nv-rating", className)} data-size={size} role="img" aria-label={`${label}: ${v} out of ${max}`}>
+      <span className={cx("nv-rating", className)} data-size={size} role="img" aria-label={tr("{label}: {stars} out of {max}", { label, stars: v, max })}>
         {Array.from({ length: max }, (_, i) => {
           const fill = Math.max(0, Math.min(1, v - i));
           return (

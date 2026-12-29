@@ -2,6 +2,7 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { cx } from "../lib/cx.js";
+import { useLabels } from "../lib/labels.js";
 import { addDays, addMonths, clampDate, formatDate, formatTime, monthGrid, monthOf, parseISO, parseTypedDate, parseTypedTime, timeSlots, todayISO, weekdayNames, } from "../lib/dates.js";
 import { arrowKey, useControllable, useFloating, useIsoLayoutEffect, useOutsidePress } from "../lib/hooks.js";
 import { Icon } from "../lib/icons.js";
@@ -14,6 +15,7 @@ function useToday() {
 /** A month of dates to pick from. Arrow keys move by day and week, Page Up and Page Down by month
  *  (with Shift, by year), Home and End to the start and end of the week. */
 export function Calendar({ value, defaultValue = null, onChange, defaultMonth, min, max, isDisabled, weekStartsOn = 1, locale, autoFocus, className, onEscape, }) {
+    const tr = useLabels();
     const [selected, setSelected] = useControllable(value, defaultValue, (d) => d && onChange?.(d));
     const today = useToday();
     const [focusDate, setFocusDate] = useState(selected ?? (defaultMonth ? `${defaultMonth}-01` : null));
@@ -61,7 +63,7 @@ export function Calendar({ value, defaultValue = null, onChange, defaultMonth, m
     const days = month ? monthGrid(month, weekStartsOn) : [];
     const title = month ? formatDate(`${month}-01`, locale, { month: "long", year: "numeric" }) : "";
     const fullDate = (d) => formatDate(d, locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-    return (_jsxs("div", { className: cx("nv-calendar", className), children: [_jsxs("div", { className: "nv-calendar__head", children: [_jsx("button", { type: "button", className: "nv-calendar__nav", "aria-label": "Previous month", onClick: () => active && setFocusDate(addMonths(active, -1)), children: _jsx(Icon, { name: "chevron-left" }) }), _jsx("div", { id: headingId, className: "nv-calendar__title", "aria-live": "polite", children: title }), _jsx("button", { type: "button", className: "nv-calendar__nav", "aria-label": "Next month", onClick: () => active && setFocusDate(addMonths(active, 1)), children: _jsx(Icon, { name: "chevron-right" }) })] }), _jsxs("table", { ref: grid, role: "grid", "aria-labelledby": headingId, className: "nv-calendar__grid", onKeyDown: onKey, children: [_jsx("thead", { children: _jsx("tr", { children: names.map((n) => (_jsx("th", { scope: "col", abbr: n.long, children: n.short.slice(0, 2) }, n.long))) }) }), _jsx("tbody", { children: Array.from({ length: days.length / 7 }, (_, w) => (_jsx("tr", { children: days.slice(w * 7, w * 7 + 7).map((d) => {
+    return (_jsxs("div", { className: cx("nv-calendar", className), children: [_jsxs("div", { className: "nv-calendar__head", children: [_jsx("button", { type: "button", className: "nv-calendar__nav", "aria-label": tr("Previous month"), onClick: () => active && setFocusDate(addMonths(active, -1)), children: _jsx(Icon, { name: "chevron-left" }) }), _jsx("div", { id: headingId, className: "nv-calendar__title", "aria-live": "polite", children: title }), _jsx("button", { type: "button", className: "nv-calendar__nav", "aria-label": tr("Next month"), onClick: () => active && setFocusDate(addMonths(active, 1)), children: _jsx(Icon, { name: "chevron-right" }) })] }), _jsxs("table", { ref: grid, role: "grid", "aria-labelledby": headingId, className: "nv-calendar__grid", onKeyDown: onKey, children: [_jsx("thead", { children: _jsx("tr", { children: names.map((n) => (_jsx("th", { scope: "col", abbr: n.long, children: n.short.slice(0, 2) }, n.long))) }) }), _jsx("tbody", { children: Array.from({ length: days.length / 7 }, (_, w) => (_jsx("tr", { children: days.slice(w * 7, w * 7 + 7).map((d) => {
                                 const outside = monthOf(d) !== month;
                                 const off = blocked(d);
                                 const isSel = d === selected;
@@ -80,6 +82,7 @@ function FieldShell({ invalid, disabled, className, children }) {
 /** A date field. People can type a date in their own format or pick one from a calendar.
  *  Its value is an ISO date like "2026-12-15", whatever the display format. */
 export function DatePicker({ id, name, value, defaultValue = null, onChange, min, max, isDisabled, weekStartsOn, locale, placeholder, disabled, required, invalid, className, ...aria }) {
+    const tr = useLabels();
     invalid = invalid || aria["aria-invalid"] === true || aria["aria-invalid"] === "true";
     const [date, setDate] = useControllable(value, defaultValue, onChange);
     const [open, setOpen] = useState(false);
@@ -129,7 +132,7 @@ export function DatePicker({ id, name, value, defaultValue = null, onChange, min
                                 e.preventDefault();
                                 setOpen(false);
                             }
-                        } }), _jsx("button", { type: "button", className: "nv-picker__button", "aria-label": open ? "Close calendar" : "Choose a date", disabled: disabled, onClick: () => setOpen((o) => !o), tabIndex: -1, children: _jsx(Icon, { name: "calendar" }) }), name && _jsx("input", { type: "hidden", name: name, value: date ?? "" })] }), badText && (_jsxs("p", { id: hintId, className: "nv-picker__hint", children: ["Enter a date like ", example, min || max ? `, between ${min ? formatDate(min, locale) : "any date"} and ${max ? formatDate(max, locale) : "any date"}` : "", "."] })), _jsx("div", { ref: popup, id: popupId, popover: "manual", role: "dialog", "aria-label": "Choose a date", className: "nv-picker__popup", style: { top: pos.top, left: pos.left }, children: open && (_jsx(Calendar, { value: date, onChange: (d) => {
+                        } }), _jsx("button", { type: "button", className: "nv-picker__button", "aria-label": open ? tr("Close calendar") : tr("Choose a date"), disabled: disabled, onClick: () => setOpen((o) => !o), tabIndex: -1, children: _jsx(Icon, { name: "calendar" }) }), name && _jsx("input", { type: "hidden", name: name, value: date ?? "" })] }), badText && (_jsxs("p", { id: hintId, className: "nv-picker__hint", children: [tr("Enter a date like"), " ", example, min || max ? tr(", between {from} and {to}", { from: min ? formatDate(min, locale) : tr("any date"), to: max ? formatDate(max, locale) : tr("any date") }) : "", "."] })), _jsx("div", { ref: popup, id: popupId, popover: "manual", role: "dialog", "aria-label": tr("Choose a date"), className: "nv-picker__popup", style: { top: pos.top, left: pos.left }, children: open && (_jsx(Calendar, { value: date, onChange: (d) => {
                         setDate(d);
                         setBadText(false);
                         setDraft(null);
@@ -139,6 +142,7 @@ export function DatePicker({ id, name, value, defaultValue = null, onChange, min
 /** A time field with a list of suggested times. People can also type any time: "9:30", "930pm",
  *  "21:30". Its value is "HH:MM" in 24 hours; the display follows the locale. */
 export function TimePicker({ id, name, value, defaultValue = null, onChange, interval = 30, min, max, locale, placeholder, disabled, required, invalid, className, ...aria }) {
+    const tr = useLabels();
     invalid = invalid || aria["aria-invalid"] === true || aria["aria-invalid"] === "true";
     const [time, setTime] = useControllable(value, defaultValue, onChange);
     const [open, setOpen] = useState(false);
@@ -222,7 +226,7 @@ export function TimePicker({ id, name, value, defaultValue = null, onChange, int
                                 else if (draft !== null)
                                     setDraft(null);
                             }
-                        } }), _jsx("span", { className: "nv-picker__button", "aria-hidden": "true", children: _jsx(Icon, { name: "clock" }) }), name && _jsx("input", { type: "hidden", name: name, value: time ?? "" })] }), badText && (_jsxs("p", { id: hintId, className: "nv-picker__hint", children: ["Enter a time like ", formatTime("09:30", locale), min || max ? `, between ${formatTime(min ?? "00:00", locale)} and ${formatTime(max ?? "23:59", locale)}` : "", "."] })), _jsx("ul", { ref: popup, id: listId, role: "listbox", "aria-label": "Times", popover: "manual", className: "nv-listbox nv-picker__popup", style: { top: pos.top, left: pos.left }, children: open &&
+                        } }), _jsx("span", { className: "nv-picker__button", "aria-hidden": "true", children: _jsx(Icon, { name: "clock" }) }), name && _jsx("input", { type: "hidden", name: name, value: time ?? "" })] }), badText && (_jsxs("p", { id: hintId, className: "nv-picker__hint", children: [tr("Enter a time like"), " ", formatTime("09:30", locale), min || max ? tr(", between {from} and {to}", { from: formatTime(min ?? "00:00", locale), to: formatTime(max ?? "23:59", locale) }) : "", "."] })), _jsx("ul", { ref: popup, id: listId, role: "listbox", "aria-label": tr("Times"), popover: "manual", className: "nv-listbox nv-picker__popup", style: { top: pos.top, left: pos.left }, children: open &&
                     list.map((s, i) => (_jsxs("li", { id: `${listId}-${i}`, role: "option", "aria-selected": s === time, "data-active": i === activeIndex ? "" : undefined, className: "nv-listbox__option", onPointerDown: (e) => e.preventDefault(), onClick: () => {
                             choose(s);
                             input.current?.focus();
@@ -230,10 +234,11 @@ export function TimePicker({ id, name, value, defaultValue = null, onChange, int
 }
 /** A date and a time side by side, for one moment like a delivery slot. */
 export function DateTimePicker({ id, name, value, defaultValue = null, onChange, min, max, interval, locale, disabled, invalid, label, className }) {
+    const tr = useLabels();
     const [v, setV] = useControllable(value, defaultValue, onChange);
     const [date, time] = v ? v.split("T") : [null, null];
     const fallbackId = useId();
     const base = id ?? fallbackId;
     const update = (d, t) => setV(d ? `${d}T${t ?? "00:00"}` : null);
-    return (_jsxs("div", { className: cx("nv-datetime", className), role: "group", "aria-label": label, children: [_jsxs("span", { id: `${base}-dl`, className: "nv-sr-only", children: [label, " date"] }), _jsxs("span", { id: `${base}-tl`, className: "nv-sr-only", children: [label, " time"] }), _jsx(DatePicker, { id: base, value: date, onChange: (d) => update(d, time), min: min, max: max, locale: locale, disabled: disabled, invalid: invalid, "aria-labelledby": `${base}-dl` }), _jsx(TimePicker, { value: time, onChange: (t) => update(date, t), interval: interval, locale: locale, disabled: disabled || !date, invalid: invalid, "aria-labelledby": `${base}-tl` }), name && _jsx("input", { type: "hidden", name: name, value: v ?? "" })] }));
+    return (_jsxs("div", { className: cx("nv-datetime", className), role: "group", "aria-label": label, children: [_jsxs("span", { id: `${base}-dl`, className: "nv-sr-only", children: [label, " ", tr("date")] }), _jsxs("span", { id: `${base}-tl`, className: "nv-sr-only", children: [label, " ", tr("time")] }), _jsx(DatePicker, { id: base, value: date, onChange: (d) => update(d, time), min: min, max: max, locale: locale, disabled: disabled, invalid: invalid, "aria-labelledby": `${base}-dl` }), _jsx(TimePicker, { value: time, onChange: (t) => update(date, t), interval: interval, locale: locale, disabled: disabled || !date, invalid: invalid, "aria-labelledby": `${base}-tl` }), name && _jsx("input", { type: "hidden", name: name, value: v ?? "" })] }));
 }

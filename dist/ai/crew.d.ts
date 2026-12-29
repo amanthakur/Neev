@@ -75,7 +75,7 @@ export type AgentCreatorProps = {
     }) => Promise<void> | void;
     className?: string;
 };
-export declare function AgentCreator({ agent, onChange, onClose, title, languages, shapes, bare, onPreview, className }: AgentCreatorProps): import("react").JSX.Element;
+export declare function AgentCreator({ agent, onChange, onClose, title: titleProp, languages, shapes, bare, onPreview, className }: AgentCreatorProps): import("react").JSX.Element;
 export type ContextSegment = {
     label: string;
     tokens: number;
@@ -130,5 +130,5 @@ export type AgentThinkingProps = {
 };
 /** The line that shows an agent is working, above the composer. The same as WorkIndicator, with a
  *  timer from the moment it appears. */
-export declare function AgentThinking({ label, showTimer, startedAt, className }: AgentThinkingProps): import("react").JSX.Element;
+export declare function AgentThinking({ label: labelProp, showTimer, startedAt, className }: AgentThinkingProps): import("react").JSX.Element;
 export {};

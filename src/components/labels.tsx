@@ -2,6 +2,7 @@
 
 import { Children, useSyncExternalStore, type ComponentProps, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { formatDate, todayISO, type ISODate } from "../lib/dates.ts";
 import { Icon, type IconSource } from "../lib/icons.tsx";
 
@@ -101,6 +102,7 @@ export type DateLabelProps = {
 
 /** A date as a compact label, like a due date on a task. Due dates change colour as they pass. */
 export function DateLabel({ value, due, tone, locale, format = { day: "numeric", month: "short" }, className }: DateLabelProps) {
+  const tr = useLabels();
   const today = useSyncExternalStore(noSubscribe, todayISO, () => null);
   const state = due && today ? (value < today ? "overdue" : value === today ? "today" : undefined) : undefined;
   const t = tone ?? (state === "overdue" ? "danger" : state === "today" ? "warning" : "neutral");
@@ -108,7 +110,7 @@ export function DateLabel({ value, due, tone, locale, format = { day: "numeric",
     <time className={cx("nv-date-label", className)} dateTime={value} data-tone={t}>
       <Icon name="calendar" />
       {formatDate(value, locale, format)}
-      {state && <span className="nv-sr-only">, {state === "overdue" ? "overdue" : "due today"}</span>}
+      {state && <span className="nv-sr-only">, {state === "overdue" ? "overdue" : tr("due today")}</span>}
     </time>
   );
 }

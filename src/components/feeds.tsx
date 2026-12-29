@@ -2,6 +2,7 @@
 
 import { type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { Icon, type IconSource } from "../lib/icons.tsx";
 import { Avatar } from "./images.tsx";
 
@@ -33,6 +34,7 @@ export type ActivityFeedProps = {
 /** What happened, newest first: who did what, and when. Use it on an order, a customer or a
  *  project to show its history. */
 export function ActivityFeed({ items, label, connected = true, className }: ActivityFeedProps) {
+  const tr = useLabels();
   return (
     <ol className={cx("nv-activity", className)} aria-label={label} data-connected={connected ? "" : undefined}>
       {items.map((it) => (
@@ -50,7 +52,7 @@ export function ActivityFeed({ items, label, connected = true, className }: Acti
             <p className="nv-activity__line">
               {it.actor && <strong className="nv-activity__actor">{it.actor.name}</strong>} {it.action}
               <span className="nv-activity__time">{it.time}</span>
-              {it.unread && <span className="nv-sr-only">, unread</span>}
+              {it.unread && <span className="nv-sr-only">{tr(", unread")}</span>}
             </p>
             {it.content && <div className="nv-activity__content">{it.content}</div>}
           </div>
@@ -92,7 +94,10 @@ export type NotificationListProps = {
 };
 
 /** A list of notifications with unread ones marked, usually inside a Popup from a bell button. */
-export function NotificationList({ items, onMarkAllRead, onOpen, title = "Notifications", empty = "You’re all caught up.", footer, className }: NotificationListProps) {
+export function NotificationList({ items, onMarkAllRead, onOpen, title: titleProp, empty: emptyProp, footer, className }: NotificationListProps) {
+  const tr = useLabels();
+  const title = titleProp === undefined ? tr("Notifications") : titleProp;
+  const empty = emptyProp === undefined ? tr("You’re all caught up.") : emptyProp;
   const unread = items.filter((i) => i.unread).length;
   return (
     <section className={cx("nv-notifications", className)} aria-label={title}>
@@ -102,13 +107,13 @@ export function NotificationList({ items, onMarkAllRead, onOpen, title = "Notifi
           {unread > 0 && (
             <>
               {" "}
-              <span className="nv-notifications__count">{unread} unread</span>
+              <span className="nv-notifications__count">{unread} {tr("unread")}</span>
             </>
           )}
         </h2>
         {onMarkAllRead && unread > 0 && (
           <button type="button" className="nv-notifications__all" onClick={onMarkAllRead}>
-            Mark all as read
+            {tr("Mark all as read")}
           </button>
         )}
       </header>
@@ -133,7 +138,7 @@ export function NotificationList({ items, onMarkAllRead, onOpen, title = "Notifi
                 </span>
                 {n.unread && (
                   <span className="nv-notifications__dot">
-                    <span className="nv-sr-only">Unread</span>
+                    <span className="nv-sr-only">{tr("Unread")}</span>
                   </span>
                 )}
               </>

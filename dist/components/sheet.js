@@ -4,10 +4,12 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 // down to close it, or grab it mid-flight. Built on <dialog>, so focus stays inside and Escape closes.
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { cx } from "../lib/cx.js";
+import { useLabels } from "../lib/labels.js";
 import { useSpring } from "../lib/motion.js";
 import { Icon } from "../lib/icons.js";
 const HEIGHT = { medium: 0.5, large: 0.92 };
 export function Sheet({ open, onOpenChange, title, description, detents = ["medium", "large"], defaultDetent, onDetentChange, children, className }) {
+    const tr = useLabels();
     const dialog = useRef(null);
     const panel = useRef(null);
     const id = useId();
@@ -108,5 +110,5 @@ export function Sheet({ open, onOpenChange, title, description, detents = ["medi
         }, onClose: () => onOpenChange(false), onClick: (e) => {
             if (e.target === dialog.current)
                 dismiss();
-        }, children: _jsxs("div", { ref: panel, className: "nv-sheet__panel", style: { height: `${HEIGHT.large * 100}dvh` }, children: [_jsxs("div", { className: "nv-sheet__head", onPointerDown: down, onPointerMove: move, onPointerUp: up, onPointerCancel: up, children: [detents.length > 1 && (_jsx("button", { type: "button", className: "nv-sheet__grabber", "aria-label": `Resize sheet, now ${detent}`, onClick: cycle, children: _jsx("span", { "aria-hidden": "true" }) })), _jsxs("div", { className: "nv-sheet__titles", children: [_jsx("h2", { id: `${id}-t`, children: title }), description && _jsx("p", { id: `${id}-d`, children: description })] }), _jsx("button", { type: "button", className: "nv-sheet__close", "aria-label": "Close", onClick: () => dismiss(), children: _jsx(Icon, { name: "close" }) })] }), _jsx("div", { className: "nv-sheet__body", children: children })] }) }));
+        }, children: _jsxs("div", { ref: panel, className: "nv-sheet__panel", style: { height: `${HEIGHT.large * 100}dvh` }, children: [_jsxs("div", { className: "nv-sheet__head", onPointerDown: down, onPointerMove: move, onPointerUp: up, onPointerCancel: up, children: [detents.length > 1 && (_jsx("button", { type: "button", className: "nv-sheet__grabber", "aria-label": tr("Resize sheet, now {detent}", { detent }), onClick: cycle, children: _jsx("span", { "aria-hidden": "true" }) })), _jsxs("div", { className: "nv-sheet__titles", children: [_jsx("h2", { id: `${id}-t`, children: title }), description && _jsx("p", { id: `${id}-d`, children: description })] }), _jsx("button", { type: "button", className: "nv-sheet__close", "aria-label": tr("Close"), onClick: () => dismiss(), children: _jsx(Icon, { name: "close" }) })] }), _jsx("div", { className: "nv-sheet__body", children: children })] }) }));
 }

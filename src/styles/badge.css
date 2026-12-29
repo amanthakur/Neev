@@ -2,8 +2,8 @@
   display: inline-flex;
   width: fit-content;
   align-items: center;
-  gap: 0.25rem;
-  padding: 0.125rem 0.5rem;
+  gap: var(--nv-space-2xs);
+  padding: var(--nv-space-3xs) var(--nv-space-s);
   border: 1px solid transparent;
   border-radius: var(--nv-radius-pill);
   background: var(--nv-surface-2);
@@ -24,8 +24,8 @@
 .nv-badge[data-tone="outline"] { border-color: var(--nv-line-strong); background: var(--nv-surface); color: var(--nv-ink-2); }
 .nv-badge[data-tone="solid"] { border-color: var(--nv-fill); background: var(--nv-fill); color: var(--nv-fill-ink); }
 .nv-badge[data-shape="rounded"] { border-radius: var(--nv-radius-sm); }
-.nv-badge[data-size="sm"] { padding: 0 0.4rem; font-size: var(--nv-text-xs); }
-.nv-badge[data-size="lg"] { padding: 0.25rem 0.65rem; font-size: var(--nv-text-md); }
+.nv-badge[data-size="sm"] { padding: 0 var(--nv-space-xs); font-size: var(--nv-text-xs); }
+.nv-badge[data-size="lg"] { padding: var(--nv-space-2xs) 0.625rem; font-size: var(--nv-text-md); }
 .nv-badge__dot {
   width: 0.375rem;
   height: 0.375rem;
@@ -38,7 +38,7 @@
 .nv-badge__avatar {
   width: 1rem;
   height: 1rem;
-  margin-inline-start: -0.3rem;
+  margin-inline-start: var(--nv-space-neg-2xs);
   border-radius: 50%;
   object-fit: cover;
 }
@@ -46,7 +46,7 @@
   display: grid;
   width: 1rem;
   height: 1rem;
-  margin-inline-end: -0.3rem;
+  margin-inline-end: var(--nv-space-neg-2xs);
   place-items: center;
   padding: 0;
   border: 0;

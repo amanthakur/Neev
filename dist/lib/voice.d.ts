@@ -1,3 +1,4 @@
+import { type Say } from "./labels.tsx";
 export type MicStatus = "idle" | "asking" | "on" | "blocked" | "unavailable" | "error";
 export type MicrophoneOptions = {
     /** A device id from `devices`, to pick a microphone. */
@@ -19,7 +20,7 @@ export type Microphone = {
     setMuted: (muted: boolean) => void;
 };
 /** Turns a getUserMedia error into a sentence that says what to do. */
-export declare function micErrorMessage(e: unknown): {
+export declare function micErrorMessage(e: unknown, tr?: Say): {
     status: MicStatus;
     message: string;
 };

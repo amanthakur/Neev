@@ -7,19 +7,19 @@ type SidebarState = {
     setCollapsed: (v: boolean) => void;
 };
 export declare function useSidebar(): SidebarState;
-/** The app shell: a sidebar and a main area. Below 1024px the sidebar becomes a drawer opened by
+/** The app shell: a sidebar and a main area. Below 900px the sidebar becomes a drawer opened by
  *  <SidebarTrigger />. On wider screens the same button folds it into a rail of icons. */
 export declare function SidebarLayout({ defaultCollapsed, className, ...props }: ComponentProps<"div"> & {
     defaultCollapsed?: boolean;
 }): import("react").JSX.Element;
 /** The sidebar. Its content shows in a fixed column on desktop and in a drawer on phones. */
-export declare function Sidebar({ label, className, children }: {
+export declare function Sidebar({ label: labelProp, className, children }: {
     label?: string;
     className?: string;
     children: ReactNode;
 }): import("react").JSX.Element;
 export declare function SidebarHeader({ className, ...props }: ComponentProps<"div">): import("react").JSX.Element;
-export declare function SidebarNav({ label, className, ...props }: ComponentProps<"nav"> & {
+export declare function SidebarNav({ label: labelProp, className, ...props }: ComponentProps<"nav"> & {
     label?: string;
 }): import("react").JSX.Element;
 /** A small heading between groups of links. Hidden while the sidebar is a rail. */

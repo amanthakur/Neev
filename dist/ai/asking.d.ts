@@ -52,7 +52,7 @@ export type QuestionnaireProps = {
 };
 /** Clarifying questions an assistant asks before it starts, one at a time, with choices where it
  *  can offer them. Every question can be skipped; the assistant should then use a sensible default. */
-export declare function Questionnaire({ questions, title, onSubmit, onSkip, submitLabel, className }: QuestionnaireProps): import("react").JSX.Element | null;
+export declare function Questionnaire({ questions, title, onSubmit, onSkip, submitLabel: submitLabelProp, className }: QuestionnaireProps): import("react").JSX.Element | null;
 export type TrayItem = {
     id: string;
     name: string;
@@ -75,7 +75,7 @@ export type AttachmentTrayProps = {
 export declare const kindIcon: (type?: string, name?: string) => IconSource;
 /** Files waiting to go with a message: pictures as thumbnails, other files as cards with their
  *  type and size, each with upload progress and a remove button. */
-export declare function AttachmentTray({ items, onRemove, label, className }: AttachmentTrayProps): import("react").JSX.Element | null;
+export declare function AttachmentTray({ items, onRemove, label: labelProp, className }: AttachmentTrayProps): import("react").JSX.Element | null;
 export type WorkingIndicatorProps = {
     /** What is happening now, in plain words: “Reading 3 contracts”. */
     label: ReactNode;
@@ -103,4 +103,4 @@ export type PromptLibraryProps = {
     className?: string;
 };
 /** Saved prompts and commands, searchable and grouped, for people who ask the same things often. */
-export declare function PromptLibrary({ prompts, onPick, title, className }: PromptLibraryProps): import("react").JSX.Element;
+export declare function PromptLibrary({ prompts, onPick, title: titleProp, className }: PromptLibraryProps): import("react").JSX.Element;

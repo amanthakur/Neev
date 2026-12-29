@@ -2,6 +2,7 @@
 
 import { useId, useState, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { label, useLabels, type LabelText } from "../lib/labels.tsx";
 import { Icon, type IconSource } from "../lib/icons.tsx";
 import { Button } from "../components/button.tsx";
 import { Checkbox } from "../components/choice.tsx";
@@ -30,19 +31,20 @@ export type UsageLimitProps = {
 /** How much of a plan's limit is used, with when it resets. Turns amber at 80% and red when
  *  it runs out, and always says what happens next in words, not only in colour. */
 export function UsageLimit({ label, used, limit, resets, format = (n) => n.toLocaleString(), action, appearance = "card", className }: UsageLimitProps) {
+  const tr = useLabels();
   const share = limit > 0 ? Math.min(1, used / limit) : 1;
   const tone = share >= 1 ? "danger" : share >= 0.8 ? "warning" : "default";
   const left = Math.max(0, limit - used);
   const note =
     tone === "danger"
-      ? `You’ve used all ${format(limit)}.${resets ? ` More ${resets}.` : ""}`
-      : `${format(left)} left${resets ? `, resets ${resets}` : ""}.`;
+      ? tr("You’ve used all {limit}.{resets}", { limit: format(limit), resets: resets ? tr(" More {resets}.", { resets }) : "" })
+      : tr("{amount} left{resets}.", { amount: format(left), resets: resets ? tr(", resets {resets}", { resets }) : "" });
   return (
     <div className={cx("nv-usage", className)} data-tone={tone} data-appearance={appearance}>
       <div className="nv-usage__top">
         <span className="nv-usage__label">{label}</span>
         <span className="nv-usage__nums">
-          {format(used)} of {format(limit)}
+          {format(used)} {tr("of")} {format(limit)}
         </span>
       </div>
       <div
@@ -52,7 +54,7 @@ export function UsageLimit({ label, used, limit, resets, format = (n) => n.toLoc
         aria-valuemin={0}
         aria-valuemax={limit}
         aria-valuenow={Math.min(used, limit)}
-        aria-valuetext={`${format(used)} of ${format(limit)} used`}
+        aria-valuetext={tr("{used} of {limit} used", { used: format(used), limit: format(limit) })}
       >
         <span style={{ width: `${share * 100}%` }} />
       </div>
@@ -95,11 +97,13 @@ const INSTRUCTIONS_MAX = 4000;
 
 /** A form to set up an AI agent: who it is, what it should do, which model and tools it may use,
  *  and what it knows. Pair it with a chat preview so people can try it as they change it. */
-export function AgentBuilder({ value, onChange, models, tools, knowledge, onSave, saveLabel = "Save agent", headingLevel = 3, className }: AgentBuilderProps) {
+export function AgentBuilder({ value, onChange, models, tools, knowledge, onSave, saveLabel: saveLabelProp, headingLevel = 3, className }: AgentBuilderProps) {
+  const tr = useLabels();
+  const saveLabel = saveLabelProp === undefined ? tr("Save agent") : saveLabelProp;
   const H = `h${headingLevel}` as "h3";
   const id = useId();
   const set = <K extends keyof AgentConfig>(key: K, v: AgentConfig[K]) => onChange({ ...value, [key]: v });
-  const missing = !value.name.trim() ? "Give the agent a name." : !value.instructions.trim() ? "Write what the agent should do." : "";
+  const missing = !value.name.trim() ? tr("Give the agent a name.") : !value.instructions.trim() ? tr("Write what the agent should do.") : "";
   const [tried, setTried] = useState(false);
   return (
     <form
@@ -112,31 +116,31 @@ export function AgentBuilder({ value, onChange, models, tools, knowledge, onSave
       }}
     >
       <section className="nv-agent-builder__section" aria-labelledby={`${id}-who`}>
-        <H id={`${id}-who`}>Who it is</H>
-        <Field label="Name" error={tried && !value.name.trim() ? "Give the agent a name." : undefined}>
-          <Input value={value.name} placeholder="Stock helper" onChange={(e) => set("name", e.target.value)} />
+        <H id={`${id}-who`}>{tr("Who it is")}</H>
+        <Field label={tr("Name")} error={tried && !value.name.trim() ? tr("Give the agent a name.") : undefined}>
+          <Input value={value.name} placeholder={tr("Stock helper")} onChange={(e) => set("name", e.target.value)} />
         </Field>
-        <Field label="Description" description="One line people see before they start a chat.">
-          <Input value={value.description} placeholder="Keeps an eye on stock and drafts reorders" onChange={(e) => set("description", e.target.value)} />
+        <Field label={tr("Description")} description={tr("One line people see before they start a chat.")}>
+          <Input value={value.description} placeholder={tr("Keeps an eye on stock and drafts reorders")} onChange={(e) => set("description", e.target.value)} />
         </Field>
       </section>
       <section className="nv-agent-builder__section" aria-labelledby={`${id}-what`}>
-        <H id={`${id}-what`}>What it does</H>
+        <H id={`${id}-what`}>{tr("What it does")}</H>
         <Field
-          label="Instructions"
+          label={tr("Instructions")}
           description={`Say what it should do, what it must never do, and how it should sound. ${value.instructions.length.toLocaleString()} of ${INSTRUCTIONS_MAX.toLocaleString()} characters.`}
-          error={tried && !value.instructions.trim() ? "Write what the agent should do." : undefined}
+          error={tried && !value.instructions.trim() ? tr("Write what the agent should do.") : undefined}
         >
-          <Textarea rows={6} maxLength={INSTRUCTIONS_MAX} value={value.instructions} placeholder="You help a small textile studio. Check stock every morning…" onChange={(e) => set("instructions", e.target.value)} />
+          <Textarea rows={6} maxLength={INSTRUCTIONS_MAX} value={value.instructions} placeholder={tr("You help a small textile studio. Check stock every morning…")} onChange={(e) => set("instructions", e.target.value)} />
         </Field>
         <div className="nv-agent-builder__field">
           <label htmlFor={`${id}-starters`} className="nv-label">
-            Conversation starters
+            {tr("Conversation starters")}
           </label>
           <TokenInput
             id={`${id}-starters`}
             aria-describedby={`${id}-starters-d`}
-            placeholder="What’s running low this week?"
+            placeholder={tr("What’s running low this week?")}
             tokens={value.starters.map((s) => ({ id: s, label: s }))}
             onAdd={(t) => {
               if (value.starters.includes(t) || value.starters.length >= 4) return false;
@@ -145,13 +149,13 @@ export function AgentBuilder({ value, onChange, models, tools, knowledge, onSave
             onRemove={(s) => set("starters", value.starters.filter((x) => x !== s))}
           />
           <p id={`${id}-starters-d`} className="nv-agent-builder__hint">
-            Up to 4. Press Enter after each one.
+            {tr("Up to 4. Press Enter after each one.")}
           </p>
         </div>
       </section>
       <section className="nv-agent-builder__section" aria-labelledby={`${id}-how`}>
-        <H id={`${id}-how`}>Model and tools</H>
-        <Field label="Model">
+        <H id={`${id}-how`}>{tr("Model and tools")}</H>
+        <Field label={tr("Model")}>
           <Select value={value.model} onChange={(e) => set("model", e.target.value)}>
             {models.map((m) => (
               <option key={m.id} value={m.id}>
@@ -161,7 +165,7 @@ export function AgentBuilder({ value, onChange, models, tools, knowledge, onSave
           </Select>
         </Field>
         <fieldset className="nv-agent-builder__tools">
-          <legend className="nv-label">Tools it may use</legend>
+          <legend className="nv-label">{tr("Tools it may use")}</legend>
           {tools.map((t) => (
             <div key={t.id} className="nv-agent-builder__tool" data-on={value.tools.includes(t.id) || undefined}>
               {t.icon && <Icon name={t.icon} />}
@@ -181,7 +185,7 @@ export function AgentBuilder({ value, onChange, models, tools, knowledge, onSave
       </section>
       {knowledge && (
         <section className="nv-agent-builder__section" aria-labelledby={`${id}-know`}>
-          <H id={`${id}-know`}>What it knows</H>
+          <H id={`${id}-know`}>{tr("What it knows")}</H>
           {knowledge}
         </section>
       )}
@@ -204,7 +208,7 @@ export function AgentBuilder({ value, onChange, models, tools, knowledge, onSave
 /* ---------- Weather card ---------- */
 
 export type WeatherKind = "sun" | "cloud-sun" | "cloud" | "cloud-rain" | "snow" | "wind";
-const WEATHER_WORD: Record<WeatherKind, string> = { sun: "Clear", "cloud-sun": "Partly cloudy", cloud: "Cloudy", "cloud-rain": "Rain", snow: "Snow", wind: "Windy" };
+const WEATHER_WORD: Record<WeatherKind, LabelText> = { sun: label("Clear"), "cloud-sun": label("Partly cloudy"), cloud: label("Cloudy"), "cloud-rain": label("Rain"), snow: label("Snow"), wind: label("Windy") };
 
 export type WeatherCardProps = {
   location: string;
@@ -222,10 +226,11 @@ export type WeatherCardProps = {
 
 /** The weather for a place, as an assistant answers it in chat: now, the next hours and the week. */
 export function WeatherCard({ location, updated, unit = "C", now, high, low, details, hourly, daily, className }: WeatherCardProps) {
+  const tr = useLabels();
   const t = (n: number) => `${Math.round(n)}°`;
   const span = daily?.length ? { min: Math.min(...daily.map((d) => d.low)), max: Math.max(...daily.map((d) => d.high)) } : null;
   return (
-    <article className={cx("nv-answer", "nv-weather", className)} aria-label={`Weather in ${location}`} data-kind={now.kind}>
+    <article className={cx("nv-answer", "nv-weather", className)} aria-label={tr("Weather in {location}", { location })} data-kind={now.kind}>
       <header className="nv-weather__now">
         <div>
           <p className="nv-weather__place">
@@ -239,8 +244,8 @@ export function WeatherCard({ location, updated, unit = "C", now, high, low, det
             </span>
           </p>
           <p className="nv-weather__cond">
-            {now.label ?? WEATHER_WORD[now.kind]}. High {t(high)}, low {t(low)}
-            {now.feelsLike !== undefined && `, feels like ${t(now.feelsLike)}`}.
+            {now.label ?? tr(WEATHER_WORD[now.kind])}{tr(". High")} {t(high)}{tr(", low")} {t(low)}
+            {now.feelsLike !== undefined && tr(", feels like {temperature}", { temperature: t(now.feelsLike) })}.
           </p>
         </div>
         <Icon name={now.kind} className="nv-weather__big" />
@@ -259,23 +264,23 @@ export function WeatherCard({ location, updated, unit = "C", now, high, low, det
         </dl>
       )}
       {hourly && hourly.length > 0 && (
-        <ol className="nv-weather__hours" aria-label="Next hours">
+        <ol tabIndex={0} className="nv-weather__hours" aria-label={tr("Next hours")}>
           {hourly.map((h) => (
             <li key={h.time}>
               <span className="nv-weather__h-time">{h.time}</span>
-              <Icon name={h.kind} label={WEATHER_WORD[h.kind]} />
+              <Icon name={h.kind} label={tr(WEATHER_WORD[h.kind])} />
               <span className="nv-weather__h-temp">{t(h.temp)}</span>
-              {h.rain !== undefined && h.rain > 0 && <span className="nv-weather__rain">{h.rain}% rain</span>}
+              {h.rain !== undefined && h.rain > 0 && <span className="nv-weather__rain">{h.rain}{tr("% rain")}</span>}
             </li>
           ))}
         </ol>
       )}
       {daily && span && (
-        <ol className="nv-weather__days" aria-label="This week">
+        <ol className="nv-weather__days" aria-label={tr("This week")}>
           {daily.map((d) => (
             <li key={d.day}>
               <span className="nv-weather__day">{d.day}</span>
-              <Icon name={d.kind} label={WEATHER_WORD[d.kind]} />
+              <Icon name={d.kind} label={tr(WEATHER_WORD[d.kind])} />
               <span className="nv-weather__lo">{t(d.low)}</span>
               <span className="nv-weather__range" aria-hidden="true">
                 <span
@@ -339,6 +344,7 @@ function Spark({ data, label, tone }: { data: number[]; label: string; tone: "up
 /** A share price as an assistant answers it in chat: price, change, a chart by range and key
  *  figures. Show the data's source and delay with it. */
 export function StockCard({ symbol, name, series, defaultRange, currency = "INR", stats, source, locale, className }: StockCardProps) {
+  const tr = useLabels();
   const ranges = Object.keys(series);
   const [range, setRange] = useState(defaultRange ?? ranges[0]);
   const data = series[range] ?? [];
@@ -349,7 +355,7 @@ export function StockCard({ symbol, name, series, defaultRange, currency = "INR"
   const tone = change >= 0 ? "up" : "down";
   const money = (n: number) => n.toLocaleString(locale, { style: "currency", currency, maximumFractionDigits: 2 });
   return (
-    <article className={cx("nv-answer", "nv-stock", className)} aria-label={`${name} share price`}>
+    <article className={cx("nv-answer", "nv-stock", className)} aria-label={tr("{name} share price", { name })}>
       <header className="nv-stock__head">
         <div>
           <p className="nv-stock__name">
@@ -358,12 +364,12 @@ export function StockCard({ symbol, name, series, defaultRange, currency = "INR"
           <p className="nv-stock__price">{money(last)}</p>
           <p className="nv-stock__change" data-tone={tone}>
             <Icon name={tone === "up" ? "trending-up" : "trending-down"} />
-            {change >= 0 ? "Up" : "Down"} {money(Math.abs(change))} ({Math.abs(pct).toFixed(2)}%) over {range}
+            {change >= 0 ? tr("Up") : tr("Down")} {money(Math.abs(change))} ({Math.abs(pct).toFixed(2)}{tr("%) over")} {range}
           </p>
         </div>
-        <SegmentedControl size="sm" label="Range" options={ranges.map((r) => ({ value: r, label: r }))} value={range} onValueChange={setRange} />
+        <SegmentedControl size="sm" label={tr("Range")} options={ranges.map((r) => ({ value: r, label: r }))} value={range} onValueChange={setRange} />
       </header>
-      <Spark data={data} tone={tone} label={`${symbol} over ${range}: from ${money(first)} to ${money(last)}, low ${money(Math.min(...data))}, high ${money(Math.max(...data))}.`} />
+      <Spark data={data} tone={tone} label={tr("{symbol} over {range}: from {first} to {last}, low {low}, high {high}.", { symbol, range, first: money(first), last: money(last), low: money(Math.min(...data)), high: money(Math.max(...data)) })} />
       {stats && stats.length > 0 && (
         <dl className="nv-stock__stats">
           {stats.map((s) => (
@@ -408,6 +414,7 @@ export type PlacesCardProps = {
 /** Places as an assistant answers them in chat: a numbered list beside a simple drawn map of where
  *  they are. The list is the accessible way in; the map repeats it for people who look. */
 export function PlacesCard({ places, title, source, className }: PlacesCardProps) {
+  const tr = useLabels();
   const [chosen, setChosen] = useState<string | null>(places[0]?.id ?? null);
   const lats = places.map((p) => p.lat);
   const lngs = places.map((p) => p.lng);
@@ -419,7 +426,7 @@ export function PlacesCard({ places, title, source, className }: PlacesCardProps
       <header className="nv-places__head">
         <h3>{title}</h3>
         <span>
-          {places.length} place{places.length === 1 ? "" : "s"}
+          {places.length === 1 ? tr("1 place") : tr("{count} places", { count: places.length })}
         </span>
       </header>
       <div className="nv-places__body">
@@ -454,7 +461,7 @@ export function PlacesCard({ places, title, source, className }: PlacesCardProps
                   <strong>{p.name}</strong>
                   <span className="nv-places__meta">
                     {[
-                      p.rating !== undefined ? `${p.rating.toFixed(1)} stars${p.reviews ? ` (${p.reviews.toLocaleString()})` : ""}` : "",
+                      p.rating !== undefined ? tr("{stars} stars{reviews}", { stars: p.rating.toFixed(1), reviews: p.reviews ? ` (${p.reviews.toLocaleString()})` : "" }) : "",
                       p.category,
                       p.distance,
                     ]
@@ -463,7 +470,7 @@ export function PlacesCard({ places, title, source, className }: PlacesCardProps
                   </span>
                   {(p.open !== undefined || p.address) && (
                     <span className="nv-places__meta">
-                      {p.open !== undefined && <span data-open={p.open}>{p.open ? "Open now" : "Closed now"}</span>}
+                      {p.open !== undefined && <span data-open={p.open}>{p.open ? tr("Open now") : tr("Closed now")}</span>}
                       {p.open !== undefined && p.address && ". "}
                       {p.address}
                     </span>
@@ -471,7 +478,7 @@ export function PlacesCard({ places, title, source, className }: PlacesCardProps
                 </span>
               </button>
               {p.href && (
-                <a className="nv-places__go" href={p.href} target="_blank" rel="noreferrer" aria-label={`Directions to ${p.name} (opens in a new tab)`}>
+                <a className="nv-places__go" href={p.href} target="_blank" rel="noreferrer" aria-label={tr("Directions to {name} (opens in a new tab)", { name: p.name })}>
                   <Icon name="arrow-up-right" />
                 </a>
               )}

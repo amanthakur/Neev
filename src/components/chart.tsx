@@ -3,6 +3,7 @@
 import { useId, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { curve } from "../lib/curve.ts";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { useEntrance } from "../lib/press.tsx";
 import { useIsoLayoutEffect } from "../lib/hooks.ts";
 
@@ -77,6 +78,7 @@ function ChartFrame<T extends Datum>({
   setActive: (i: number | null) => void;
   children: (width: number) => { svg: ReactNode; tipX: number; tipY: number } | null;
 }) {
+  const tr = useLabels();
   const id = useId();
   const [ref, width] = useWidth();
   const entering = useEntrance();
@@ -122,7 +124,7 @@ function ChartFrame<T extends Datum>({
         style={{ height }}
         tabIndex={0}
         role="group"
-        aria-label={`${title}. Use the arrow keys to read each point.`}
+        aria-label={tr("{title}. Use the arrow keys to read each point.", { title })}
         onKeyDown={onKeyDown}
         onBlur={() => setActive(null)}
       >
@@ -163,7 +165,7 @@ function ChartFrame<T extends Datum>({
               <tr key={i}>
                 <th scope="row">{String(d[x])}</th>
                 {series.map((s) => (
-                  <td key={s.key}>{has(d[s.key]) ? format(num(d[s.key])) : "No data"}</td>
+                  <td key={s.key}>{has(d[s.key]) ? format(num(d[s.key])) : tr("No data")}</td>
                 ))}
               </tr>
             ))}

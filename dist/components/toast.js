@@ -2,6 +2,7 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { cx } from "../lib/cx.js";
+import { useLabels } from "../lib/labels.js";
 import { Icon } from "../lib/icons.js";
 import { reducedMotion, useFlipList } from "../lib/motion.js";
 let items = [];
@@ -40,6 +41,7 @@ const ICON = {
     info: "info",
 };
 function ToastCard({ item, paused }) {
+    const tr = useLabels();
     const tone = item.tone ?? "neutral";
     const duration = item.duration ?? (tone === "error" ? 10000 : 5000);
     const left = useRef(duration);
@@ -70,13 +72,14 @@ function ToastCard({ item, paused }) {
     return (_jsxs("li", { ref: card, "data-flip-key": item.id, className: "nv-toast", "data-tone": tone, "data-appearance": item.appearance === "bold" ? "bold" : undefined, "data-actions": actions.length > 1 ? "" : undefined, children: [icon && _jsx(Icon, { name: icon, className: "nv-toast__icon" }), _jsxs("div", { className: "nv-toast__text", children: [_jsx("p", { className: "nv-toast__title", children: item.title }), item.description && _jsx("p", { className: "nv-toast__description", children: item.description })] }), actions.length > 0 && (_jsx("div", { className: "nv-toast__actions", children: actions.map((a) => (_jsx("button", { type: "button", className: "nv-toast__action", onClick: () => {
                         a.onClick();
                         leave();
-                    }, children: a.label }, a.label))) })), _jsx("button", { type: "button", className: "nv-toast__close", "aria-label": "Dismiss", onClick: leave, children: _jsx(Icon, { name: "close" }) })] }));
+                    }, children: a.label }, a.label))) })), _jsx("button", { type: "button", className: "nv-toast__close", "aria-label": tr("Dismiss"), onClick: leave, children: _jsx(Icon, { name: "close" }) })] }));
 }
 /** Where toasts appear. Messages are read out by screen readers politely, without interrupting.
  *  Timers pause while the pointer or keyboard focus is on a toast. */
 export function Toaster({ position = "bottom-right", className }) {
+    const tr = useLabels();
     const list = useSyncExternalStore(subscribe, snapshot, () => empty);
     const [paused, setPaused] = useState(false);
     const stack = useFlipList({ duration: 320, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
-    return (_jsx("section", { "aria-label": "Notifications", className: cx("nv-toaster", className), "data-position": position, children: _jsx("ol", { ref: stack, "aria-live": "polite", "aria-relevant": "additions text", onPointerEnter: () => setPaused(true), onPointerLeave: () => setPaused(false), onFocus: () => setPaused(true), onBlur: () => setPaused(false), children: list.map((item) => (_jsx(ToastCard, { item: item, paused: paused }, item.id))) }) }));
+    return (_jsx("section", { "aria-label": tr("Notifications"), className: cx("nv-toaster", className), "data-position": position, children: _jsx("ol", { ref: stack, "aria-live": "polite", "aria-relevant": "additions text", onPointerEnter: () => setPaused(true), onPointerLeave: () => setPaused(false), onFocus: () => setPaused(true), onBlur: () => setPaused(false), children: list.map((item) => (_jsx(ToastCard, { item: item, paused: paused }, item.id))) }) }));
 }

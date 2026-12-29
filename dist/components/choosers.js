@@ -2,6 +2,7 @@
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
 import { useId, useRef, useState } from "react";
 import { cx } from "../lib/cx.js";
+import { useLabels } from "../lib/labels.js";
 import { useSlide } from "../lib/motion.js";
 import { useControllable } from "../lib/hooks.js";
 import { Icon } from "../lib/icons.js";
@@ -17,7 +18,10 @@ export function SegmentedControl({ options, label, value, defaultValue, onValueC
 }
 /** A button that opens a searchable list to pick one or several items, like labels or people.
  *  With multiple, choices apply only when people press Apply, so a stray click changes nothing. */
-export function SelectPanel({ items, title, selected, onSelectedChange, selectionMode = "multiple", placeholder = "Filter", empty = (q) => `Nothing matches “${q}”.`, renderTrigger, className }) {
+export function SelectPanel({ items, title, selected, onSelectedChange, selectionMode = "multiple", placeholder: placeholderProp, empty: emptyProp, renderTrigger, className }) {
+    const tr = useLabels();
+    const placeholder = placeholderProp === undefined ? tr("Filter") : placeholderProp;
+    const empty = emptyProp ?? ((q) => tr("Nothing matches “{q}”.", { q }));
     const [open, setOpen] = useState(false);
     const [query, setQuery] = useState("");
     const [draft, setDraft] = useState(selected);
@@ -38,21 +42,22 @@ export function SelectPanel({ items, title, selected, onSelectedChange, selectio
         }
     };
     return (_jsx(Popup, { label: title, open: open, onOpenChange: change, className: cx("nv-select-panel", className), trigger: renderTrigger ??
-            ((p) => (_jsxs(Button, { ...p, iconEnd: "chevron-down", children: [title, count > 0 && _jsx("span", { className: "nv-select-panel__count", children: selectionMode === "single" ? items.find((i) => i.id === selected[0])?.label : count })] }))), children: (close) => (_jsxs(_Fragment, { children: [_jsxs("div", { className: "nv-select-panel__head", children: [_jsx("p", { className: "nv-select-panel__title", children: title }), _jsx("input", { type: "search", className: "nv-field", "data-size": "sm", "aria-label": `Filter ${title.toLowerCase()}`, placeholder: placeholder, value: query, onChange: (e) => setQuery(e.target.value), onKeyDown: toList })] }), _jsx("div", { ref: list, className: "nv-select-panel__list", children: shown.length ? (_jsx(ActionList, { label: title, selectionMode: selectionMode, items: shown, selected: selectionMode === "single" ? selected : draft, onSelectedChange: (ids) => {
+            ((p) => (_jsxs(Button, { ...p, iconEnd: "chevron-down", children: [title, count > 0 && _jsx("span", { className: "nv-select-panel__count", children: selectionMode === "single" ? items.find((i) => i.id === selected[0])?.label : count })] }))), children: (close) => (_jsxs(_Fragment, { children: [_jsxs("div", { className: "nv-select-panel__head", children: [_jsx("p", { className: "nv-select-panel__title", children: title }), _jsx("input", { type: "search", className: "nv-field", "data-size": "sm", "aria-label": tr("Filter {title}", { title: title.toLowerCase() }), placeholder: placeholder, value: query, onChange: (e) => setQuery(e.target.value), onKeyDown: toList })] }), _jsx("div", { ref: list, className: "nv-select-panel__list", children: shown.length ? (_jsx(ActionList, { label: title, selectionMode: selectionMode, items: shown, selected: selectionMode === "single" ? selected : draft, onSelectedChange: (ids) => {
                             if (selectionMode === "single") {
                                 onSelectedChange(ids);
                                 close();
                             }
                             else
                                 setDraft(ids);
-                        } })) : (_jsx("p", { className: "nv-select-panel__empty", role: "status", children: empty(query) })) }), selectionMode === "multiple" && (_jsxs("div", { className: "nv-select-panel__foot", children: [_jsx(Button, { size: "sm", variant: "ghost", onClick: close, children: "Cancel" }), _jsx(Button, { size: "sm", variant: "primary", onClick: () => {
+                        } })) : (_jsx("p", { className: "nv-select-panel__empty", role: "status", children: empty(query) })) }), selectionMode === "multiple" && (_jsxs("div", { className: "nv-select-panel__foot", children: [_jsx(Button, { size: "sm", variant: "ghost", onClick: close, children: tr("Cancel") }), _jsx(Button, { size: "sm", variant: "primary", onClick: () => {
                                 onSelectedChange(draft);
                                 close();
-                            }, children: "Apply" })] }))] })) }));
+                            }, children: tr("Apply") })] }))] })) }));
 }
 /** A text field that turns what people type into removable tokens: email addresses, tags,
  *  keywords. Enter or a comma adds one; Backspace in an empty field removes the last. */
 export function TokenInput({ tokens, onAdd, onRemove, id, placeholder, size, disabled, invalid, className, ...aria }) {
+    const tr = useLabels();
     const own = useId();
     const inputId = id ?? own;
     const [text, setText] = useState("");
@@ -73,7 +78,7 @@ export function TokenInput({ tokens, onAdd, onRemove, id, placeholder, size, dis
             onRemove(tokens[tokens.length - 1].id);
         }
     };
-    return (_jsxs("div", { className: cx("nv-token-input", className), "data-size": size, "data-invalid": invalid ? "" : undefined, "data-disabled": disabled ? "" : undefined, onClick: () => input.current?.focus(), children: [tokens.length > 0 && (_jsx("ul", { className: "nv-token-input__tokens", "aria-label": "Added", children: tokens.map((t) => (_jsxs("li", { className: "nv-token-input__token", children: [_jsx("span", { children: t.label }), _jsx("button", { type: "button", "aria-label": `Remove ${t.label}`, disabled: disabled, onClick: (e) => {
+    return (_jsxs("div", { className: cx("nv-token-input", className), "data-size": size, "data-invalid": invalid ? "" : undefined, "data-disabled": disabled ? "" : undefined, onClick: () => input.current?.focus(), children: [tokens.length > 0 && (_jsx("ul", { className: "nv-token-input__tokens", "aria-label": tr("Added"), children: tokens.map((t) => (_jsxs("li", { className: "nv-token-input__token", children: [_jsx("span", { children: t.label }), _jsx("button", { type: "button", "aria-label": tr("Remove {label}", { label: t.label }), disabled: disabled, onClick: (e) => {
                                 e.stopPropagation();
                                 onRemove(t.id);
                                 input.current?.focus();

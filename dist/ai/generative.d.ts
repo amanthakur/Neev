@@ -11,7 +11,7 @@ export type GeneratingBorderProps = {
 };
 /** Marks the field, card or document that AI is writing into. A small tag on its edge says so, and
  *  goes away when it stops. For text that arrives as people watch, use WritingInPlace. */
-export declare function GeneratingBorder({ active, children, radius, label, className }: GeneratingBorderProps): import("react").JSX.Element;
+export declare function GeneratingBorder({ active, children, radius, label: labelProp, className }: GeneratingBorderProps): import("react").JSX.Element;
 export type AiButtonProps = ComponentProps<"button"> & {
     /** Subtle sits among other buttons; bold is the one AI entry point on a screen. */
     appearance?: "subtle" | "bold";
@@ -55,4 +55,4 @@ export type AiSuggestionProps = {
 };
 /** An AI suggestion people review before it changes anything: accept it, edit it, ask for another,
  *  or discard it. Nothing changes until they choose. */
-export declare function AiSuggestion({ title, children, original, onAccept, onDiscard, onRetry, onEdit, acceptLabel, discardLabel, working, className }: AiSuggestionProps): import("react").JSX.Element;
+export declare function AiSuggestion({ title, children, original, onAccept, onDiscard, onRetry, onEdit, acceptLabel: acceptLabelProp, discardLabel: discardLabelProp, working, className }: AiSuggestionProps): import("react").JSX.Element;

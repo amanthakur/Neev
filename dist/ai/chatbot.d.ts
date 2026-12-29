@@ -27,4 +27,4 @@ export type ChatbotProps = {
 };
 /** A support or help assistant that floats in the corner of any app. It opens beside the page
  *  without blocking it, and Escape closes it and returns focus to where you were. */
-export declare function Chatbot({ respond, title, subtitle, greeting, suggestions, limits, launcherLabel, attachments, open, defaultOpen, onOpenChange, hideLauncher, renderPart, className, }: ChatbotProps): import("react").JSX.Element;
+export declare function Chatbot({ respond, title: titleProp, subtitle: subtitleProp, greeting: greetingProp, suggestions, limits, launcherLabel: launcherLabelProp, attachments, open, defaultOpen, onOpenChange, hideLauncher, renderPart, className, }: ChatbotProps): import("react").JSX.Element;

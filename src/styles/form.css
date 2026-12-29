@@ -1,27 +1,27 @@
 .nv-form {
   display: grid;
-  gap: 2rem;
+  gap: var(--nv-space-3xl);
   color: var(--nv-ink);
   font-family: var(--nv-font-sans);
 }
 .nv-form__section {
   display: grid;
   min-width: 0;
-  gap: 1.25rem;
+  gap: var(--nv-space-xl);
   margin: 0;
   padding: 0;
   border: 0;
 }
-@media (min-width: 768px) {
+@media (min-width: 900px) {
   .nv-form__section {
     grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
-    gap: 2rem;
+    gap: var(--nv-space-3xl);
   }
 }
 .nv-form__intro {
   display: grid;
   align-content: start;
-  gap: 0.25rem;
+  gap: var(--nv-space-2xs);
 }
 .nv-form__title {
   margin: 0;
@@ -38,7 +38,7 @@
 .nv-form__fields {
   display: grid;
   min-width: 0;
-  gap: 1.25rem;
+  gap: var(--nv-space-xl);
 }
 @media (min-width: 640px) {
   .nv-form__fields {
@@ -52,7 +52,7 @@
   display: grid;
   align-content: start;
   justify-items: start;
-  gap: 0.5rem;
+  gap: var(--nv-space-s);
 }
 .nv-form__field > :is(.nv-field, .nv-select, .nv-field-wrap) {
   justify-self: stretch;
@@ -66,8 +66,8 @@
 .nv-form__actions {
   display: flex;
   flex-direction: column-reverse;
-  gap: 0.5rem;
-  padding-top: 1.5rem;
+  gap: var(--nv-space-s);
+  padding-top: var(--nv-space-2xl);
   border-top: 1px solid var(--nv-line);
 }
 @media (min-width: 640px) {

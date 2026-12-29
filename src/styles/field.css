@@ -1,7 +1,7 @@
 .nv-label {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--nv-space-s);
   color: var(--nv-ink);
   font: 500 var(--nv-text-md)/1.35 var(--nv-font-sans);
 }
@@ -12,7 +12,7 @@
   min-width: 0;
   height: var(--nv-c-h);
   margin: 0;
-  padding: 0 calc(var(--nv-c-px) - 0.125rem);
+  padding: 0 calc(var(--nv-c-px) - var(--nv-space-3xs));
   border: 1px solid var(--nv-control-line);
   border-radius: var(--nv-radius-md);
   background: var(--nv-surface);
@@ -82,7 +82,7 @@
   pointer-events: none;
 }
 .nv-field-wrap > .nv-field {
-  padding-inline-start: calc(var(--nv-c-px) + var(--nv-c-icon) + 0.125rem);
+  padding-inline-start: calc(var(--nv-c-px) + var(--nv-c-icon) + var(--nv-space-3xs));
 }
 
 .nv-select {
@@ -92,7 +92,7 @@
 }
 .nv-select > .nv-field {
   appearance: none;
-  padding-inline-end: calc(var(--nv-c-px) + var(--nv-c-icon) + 0.125rem);
+  padding-inline-end: calc(var(--nv-c-px) + var(--nv-c-icon) + var(--nv-space-3xs));
   cursor: pointer;
 }
 .nv-select > .nv-icon {

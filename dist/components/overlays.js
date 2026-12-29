@@ -2,6 +2,7 @@
 import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
 import { cloneElement, useEffect, useId, useMemo, useRef, useState, } from "react";
 import { cx } from "../lib/cx.js";
+import { useLabels } from "../lib/labels.js";
 import { useControllable, useFloating, useIsoLayoutEffect, useOutsidePress } from "../lib/hooks.js";
 import { Icon } from "../lib/icons.js";
 import { Button } from "./button.js";
@@ -63,6 +64,7 @@ export function InlineDialog({ children, content, label, open, defaultOpen, onOp
  *  popup but keeps people in context: order details, filters on a phone, a settings panel.
  *  Focus stays inside until it closes. */
 export function Drawer({ open, onOpenChange, title, description, children, footer, side = "right", size = "md", className }) {
+    const tr = useLabels();
     const ref = useRef(null);
     const returnTo = useRef(null);
     const titleId = useId();
@@ -84,11 +86,12 @@ export function Drawer({ open, onOpenChange, title, description, children, foote
         }, onCancel: (e) => {
             e.preventDefault();
             onOpenChange(false);
-        }, onClick: (e) => e.target === e.currentTarget && onOpenChange(false), children: open && (_jsxs("div", { className: "nv-drawer__box", children: [_jsxs("div", { className: "nv-drawer__head", children: [_jsxs("div", { className: "nv-drawer__titles", children: [_jsx("h2", { id: titleId, className: "nv-drawer__title", children: title }), description && (_jsx("p", { id: descId, className: "nv-drawer__description", children: description }))] }), _jsx("button", { type: "button", className: "nv-drawer__close", "aria-label": "Close", onClick: () => onOpenChange(false), children: _jsx(Icon, { name: "close" }) })] }), _jsx("div", { className: "nv-drawer__body", children: children }), footer && _jsx("footer", { className: "nv-drawer__foot", children: footer })] })) }));
+        }, onClick: (e) => e.target === e.currentTarget && onOpenChange(false), children: open && (_jsxs("div", { className: "nv-drawer__box", children: [_jsxs("div", { className: "nv-drawer__head", children: [_jsxs("div", { className: "nv-drawer__titles", children: [_jsx("h2", { id: titleId, className: "nv-drawer__title", children: title }), description && (_jsx("p", { id: descId, className: "nv-drawer__description", children: description }))] }), _jsx("button", { type: "button", className: "nv-drawer__close", "aria-label": tr("Close"), onClick: () => onOpenChange(false), children: _jsx(Icon, { name: "close" }) })] }), _jsx("div", { className: "nv-drawer__body", children: children }), footer && _jsx("footer", { className: "nv-drawer__foot", children: footer })] })) }));
 }
 /** A short tour that dims the page and lights up one thing at a time, with a card that explains it.
  *  Use it for two to five steps, once, after a real change. People can skip at any point. */
 export function Spotlight({ steps, open, onClose, startAt = 0, className }) {
+    const tr = useLabels();
     const [index, setIndex] = useState(startAt);
     const [rect, setRect] = useState(null);
     const [cardSize, setCardSize] = useState({ w: 320, h: 200 });
@@ -160,5 +163,5 @@ export function Spotlight({ steps, open, onClose, startAt = 0, className }) {
     return (_jsx("dialog", { ref: dialog, className: cx("nv-spotlight", className), "aria-labelledby": titleId, onCancel: (e) => {
             e.preventDefault();
             onClose("skip");
-        }, children: open && step && (_jsxs(_Fragment, { children: [_jsx("div", { className: "nv-spotlight__hole", "aria-hidden": "true", style: hole ?? { top: "50%", left: "50%", width: 0, height: 0 } }), _jsxs("div", { ref: card, className: "nv-spotlight__card", style: cardPos ?? undefined, "data-centred": cardPos ? undefined : "", children: [step.image && _jsx("div", { className: "nv-spotlight__image", children: step.image }), _jsx("h2", { id: titleId, className: "nv-spotlight__title", children: step.title }), _jsx("div", { className: "nv-spotlight__content", children: step.content }), _jsxs("div", { className: "nv-spotlight__foot", children: [steps.length > 1 && _jsx(ProgressDots, { count: steps.length, selected: index, size: "sm", label: "Step" }), _jsxs("div", { className: "nv-spotlight__buttons", children: [!last && (_jsx(Button, { size: "sm", variant: "ghost", onClick: () => onClose("skip"), children: "Skip" })), index > 0 && (_jsx(Button, { size: "sm", onClick: () => setIndex(index - 1), children: "Back" })), _jsx(Button, { size: "sm", variant: "primary", className: "nv-spotlight__next", onClick: () => (last ? onClose("done") : setIndex(index + 1)), children: last ? "Done" : "Next" })] })] })] })] })) }));
+        }, children: open && step && (_jsxs(_Fragment, { children: [_jsx("div", { className: "nv-spotlight__hole", "aria-hidden": "true", style: hole ?? { top: "50%", left: "50%", width: 0, height: 0 } }), _jsxs("div", { ref: card, className: "nv-spotlight__card", style: cardPos ?? undefined, "data-centred": cardPos ? undefined : "", children: [step.image && _jsx("div", { className: "nv-spotlight__image", children: step.image }), _jsx("h2", { id: titleId, className: "nv-spotlight__title", children: step.title }), _jsx("div", { className: "nv-spotlight__content", children: step.content }), _jsxs("div", { className: "nv-spotlight__foot", children: [steps.length > 1 && _jsx(ProgressDots, { count: steps.length, selected: index, size: "sm", label: tr("Step") }), _jsxs("div", { className: "nv-spotlight__buttons", children: [!last && (_jsx(Button, { size: "sm", variant: "ghost", onClick: () => onClose("skip"), children: tr("Skip") })), index > 0 && (_jsx(Button, { size: "sm", onClick: () => setIndex(index - 1), children: tr("Back") })), _jsx(Button, { size: "sm", variant: "primary", className: "nv-spotlight__next", onClick: () => (last ? onClose("done") : setIndex(index + 1)), children: last ? tr("Done") : tr("Next") })] })] })] })] })) }));
 }

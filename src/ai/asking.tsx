@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { useHeightMotion } from "../lib/motion.ts";
 import { Icon, type IconSource } from "../lib/icons.tsx";
 import { Button } from "../components/button.tsx";
@@ -34,13 +35,16 @@ const domainOf = (url: string) => {
 /** What the assistant searched for and what it found, so people can see where an answer comes from
  *  and open the pages themselves. */
 export function WebSearch({ queries, results, status, defaultOpen, className }: WebSearchProps) {
+  const tr = useLabels();
   const [open, setOpen] = useState<boolean | null>(defaultOpen ?? null);
   const isOpen = open ?? status === "searching";
   const id = useId();
   const head =
     status === "searching"
-      ? `Searching the web${queries.length ? ` for “${queries[queries.length - 1].text}”` : ""}`
-      : `Searched ${queries.length} ${queries.length === 1 ? "query" : "queries"}, found ${results.length} ${results.length === 1 ? "page" : "pages"}`;
+      ? queries.length
+        ? tr("Searching the web for “{query}”", { query: queries[queries.length - 1].text })
+        : tr("Searching the web")
+      : `${queries.length === 1 ? tr("Searched 1 query") : tr("Searched {count} queries", { count: queries.length })}, ${results.length === 1 ? tr("found 1 page") : tr("found {count} pages", { count: results.length })}`;
   const domains = [...new Set(results.map((r) => domainOf(r.url)))];
   const fold = useHeightMotion<HTMLDivElement>(isOpen);
   return (
@@ -61,17 +65,17 @@ export function WebSearch({ queries, results, status, defaultOpen, className }: 
       </button>
       {isOpen && (
         <div id={id} className="nv-websearch__body">
-          <ul className="nv-websearch__queries" aria-label="Searches">
+          <ul className="nv-websearch__queries" aria-label={tr("Searches")}>
             {queries.map((q) => (
               <li key={q.id} data-status={q.status}>
                 <Icon name={q.status === "running" ? "loader" : "search"} className={q.status === "running" ? "nv-spin" : undefined} />
                 {q.text}
-                {q.status === "running" && <span className="nv-sr-only">, searching</span>}
+                {q.status === "running" && <span className="nv-sr-only">{tr(", searching")}</span>}
               </li>
             ))}
           </ul>
           {results.length > 0 && (
-            <ol className="nv-websearch__results" aria-label="Pages found">
+            <ol className="nv-websearch__results" aria-label={tr("Pages found")}>
               {results.map((r) => (
                 <li key={r.id}>
                   <a href={r.url} target="_blank" rel="noreferrer">
@@ -83,7 +87,7 @@ export function WebSearch({ queries, results, status, defaultOpen, className }: 
                       <span className="nv-websearch__domain">{domainOf(r.url)}</span>{" "}
                       {r.snippet && <span className="nv-websearch__snippet">{r.snippet}</span>}
                     </span>
-                    <span className="nv-sr-only"> (opens in a new tab)</span>
+                    <span className="nv-sr-only"> {tr("(opens in a new tab)")}</span>
                   </a>
                 </li>
               ))}
@@ -92,7 +96,7 @@ export function WebSearch({ queries, results, status, defaultOpen, className }: 
         </div>
       )}
       <span className="nv-sr-only" role="status">
-        {status === "done" ? `Found ${results.length} pages` : ""}
+        {status === "done" ? tr("Found {count} pages", { count: results.length }) : ""}
       </span>
     </div>
   );
@@ -130,7 +134,9 @@ const OTHER = "__other__";
 
 /** Clarifying questions an assistant asks before it starts, one at a time, with choices where it
  *  can offer them. Every question can be skipped; the assistant should then use a sensible default. */
-export function Questionnaire({ questions, title, onSubmit, onSkip, submitLabel = "Send answers", className }: QuestionnaireProps) {
+export function Questionnaire({ questions, title, onSubmit, onSkip, submitLabel: submitLabelProp, className }: QuestionnaireProps) {
+  const tr = useLabels();
+  const submitLabel = submitLabelProp === undefined ? tr("Send answers") : submitLabelProp;
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<QuestionnaireAnswers>({});
   const [other, setOther] = useState<Record<string, string>>({});
@@ -149,7 +155,7 @@ export function Questionnaire({ questions, title, onSubmit, onSkip, submitLabel 
     return (
       <div className={cx("nv-quiz", className)} data-done="">
         <p className="nv-quiz__sent" role="status">
-          <Icon name="check-circle" /> Answers sent.
+          <Icon name="check-circle" /> {tr("Answers sent.")}
         </p>
       </div>
     );
@@ -183,7 +189,7 @@ export function Questionnaire({ questions, title, onSubmit, onSkip, submitLabel 
     else go(index + 1);
   };
   const otherChosen = value === OTHER || (Array.isArray(value) && value.includes(OTHER));
-  const options = [...(q.options ?? []), ...(q.allowOther ? [{ value: OTHER, label: "Something else" }] : [])];
+  const options = [...(q.options ?? []), ...(q.allowOther ? [{ value: OTHER, label: tr("Something else") }] : [])];
 
   return (
     <form className={cx("nv-quiz", className)} onSubmit={submit} aria-labelledby={title ? `${id}-t` : undefined}>
@@ -195,7 +201,7 @@ export function Questionnaire({ questions, title, onSubmit, onSkip, submitLabel 
         )}
         {questions.length > 1 && (
           <span className="nv-quiz__count">
-            {index + 1} of {questions.length}
+            {index + 1} {tr("of")} {questions.length}
           </span>
         )}
       </div>
@@ -238,8 +244,8 @@ export function Questionnaire({ questions, title, onSubmit, onSkip, submitLabel 
             {otherChosen && (
               <input
                 className="nv-field"
-                aria-label="Your answer"
-                placeholder="Type your answer"
+                aria-label={tr("Your answer")}
+                placeholder={tr("Type your answer")}
                 value={other[q.id] ?? ""}
                 onChange={(e) => setOther((o) => ({ ...o, [q.id]: e.target.value }))}
               />
@@ -257,17 +263,17 @@ export function Questionnaire({ questions, title, onSubmit, onSkip, submitLabel 
               onSkip();
             }}
           >
-            Skip, decide for me
+            {tr("Skip, decide for me")}
           </Button>
         )}
         <span className="nv-quiz__spacer" />
         {index > 0 && (
           <Button size="sm" onClick={() => go(index - 1)}>
-            Back
+            {tr("Back")}
           </Button>
         )}
         <Button size="sm" variant="primary" type="submit">
-          {last ? submitLabel : value === undefined ? "Skip question" : "Next"}
+          {last ? submitLabel : value === undefined ? tr("Skip question") : tr("Next")}
         </Button>
       </div>
     </form>
@@ -307,12 +313,14 @@ export const kindIcon = (type = "", name = ""): IconSource => {
 
 /** Files waiting to go with a message: pictures as thumbnails, other files as cards with their
  *  type and size, each with upload progress and a remove button. */
-export function AttachmentTray({ items, onRemove, label = "Attached files", className }: AttachmentTrayProps) {
+export function AttachmentTray({ items, onRemove, label: labelProp, className }: AttachmentTrayProps) {
+  const tr = useLabels();
+  const label = labelProp === undefined ? tr("Attached files") : labelProp;
   if (!items.length) return null;
   return (
     <ul className={cx("nv-tray", className)} aria-label={label}>
       {items.map((f) => {
-        const ext = f.name.includes(".") ? f.name.split(".").pop()!.toUpperCase() : f.type?.startsWith("audio/") ? "Recording" : "FILE";
+        const ext = f.name.includes(".") ? f.name.split(".").pop()!.toUpperCase() : f.type?.startsWith("audio/") ? tr("Recording") : tr("FILE");
         return (
           <li key={f.id} className="nv-tray__item" data-status={f.status ?? "done"} data-image={f.previewUrl ? "" : undefined}>
             {f.previewUrl ? (
@@ -325,18 +333,18 @@ export function AttachmentTray({ items, onRemove, label = "Attached files", clas
                 <span className="nv-tray__text">
                   <span className="nv-tray__name">{f.name}</span>
                   <span className="nv-tray__meta">
-                    {f.status === "error" ? f.error ?? "Upload failed" : f.status === "uploading" ? `Uploading ${Math.round((f.progress ?? 0) * 100)}%` : [ext, f.size !== undefined ? formatBytes(f.size) : ""].filter(Boolean).join(", ")}
+                    {f.status === "error" ? f.error ?? tr("Upload failed") : f.status === "uploading" ? tr("Uploading {percent}%", { percent: Math.round((f.progress ?? 0) * 100) }) : [ext, f.size !== undefined ? formatBytes(f.size) : ""].filter(Boolean).join(", ")}
                   </span>
                 </span>
               </>
             )}
             {f.status === "uploading" && (
-              <span className="nv-tray__bar" role="progressbar" aria-label={`Uploading ${f.name}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round((f.progress ?? 0) * 100)}>
+              <span className="nv-tray__bar" role="progressbar" aria-label={tr("Uploading {name}", { name: f.name })} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round((f.progress ?? 0) * 100)}>
                 <span style={{ width: `${Math.round((f.progress ?? 0) * 100)}%` }} />
               </span>
             )}
             {onRemove && (
-              <button type="button" className="nv-tray__remove" aria-label={`Remove ${f.name}`} onClick={() => onRemove(f.id)}>
+              <button type="button" className="nv-tray__remove" aria-label={tr("Remove {name}", { name: f.name })} onClick={() => onRemove(f.id)}>
                 <Icon name="close" />
               </button>
             )}
@@ -361,6 +369,7 @@ export type WorkingIndicatorProps = {
 /** A line above the composer while the assistant works: what it is doing, for how long, and a Stop
  *  button that is always in reach. */
 export function WorkingIndicator({ label, startedAt, onStop, className }: WorkingIndicatorProps) {
+  const tr = useLabels();
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     if (startedAt === undefined) return;
@@ -377,7 +386,7 @@ export function WorkingIndicator({ label, startedAt, onStop, className }: Workin
       {seconds !== undefined && <span className="nv-working__time">{formatDuration(seconds)}</span>}
       {onStop && (
         <Button size="xs" icon="stop" onClick={onStop}>
-          Stop
+          {tr("Stop")}
         </Button>
       )}
     </div>
@@ -404,21 +413,23 @@ export type PromptLibraryProps = {
 };
 
 /** Saved prompts and commands, searchable and grouped, for people who ask the same things often. */
-export function PromptLibrary({ prompts, onPick, title = "Prompt library", className }: PromptLibraryProps) {
+export function PromptLibrary({ prompts, onPick, title: titleProp, className }: PromptLibraryProps) {
+  const tr = useLabels();
+  const title = titleProp === undefined ? tr("Prompt library") : titleProp;
   const [query, setQuery] = useState("");
   const id = useId();
   const groups = useMemo(() => {
     const q = query.trim().toLowerCase();
     const shown = prompts.filter((p) => !q || `${p.title} ${p.prompt} ${p.category ?? ""}`.toLowerCase().includes(q));
     const map = new Map<string, SavedPrompt[]>();
-    for (const p of shown) map.set(p.category ?? "Saved", [...(map.get(p.category ?? "Saved") ?? []), p]);
+    for (const p of shown) map.set(p.category ?? tr("Saved"), [...(map.get(p.category ?? tr("Saved")) ?? []), p]);
     return [...map];
-  }, [prompts, query]);
+  }, [prompts, query, tr]);
   return (
     <section className={cx("nv-prompts-lib", className)} aria-labelledby={`${id}-t`}>
       <header className="nv-prompts-lib__head">
         <h3 id={`${id}-t`}>{title}</h3>
-        <input type="search" className="nv-field" data-size="sm" aria-label={`Search ${title.toLowerCase()}`} placeholder="Search prompts" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <input type="search" className="nv-field" data-size="sm" aria-label={tr("Search {title}", { title: title.toLowerCase() })} placeholder={tr("Search prompts")} value={query} onChange={(e) => setQuery(e.target.value)} />
       </header>
       {groups.length ? (
         groups.map(([cat, list]) => (
@@ -441,7 +452,7 @@ export function PromptLibrary({ prompts, onPick, title = "Prompt library", class
         ))
       ) : (
         <p className="nv-prompts-lib__empty" role="status">
-          No saved prompt matches “{query}”.
+          {tr("No saved prompt matches “")}{query}”.
         </p>
       )}
     </section>

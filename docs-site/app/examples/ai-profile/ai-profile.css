@@ -4,7 +4,7 @@
   align-items: start;
   gap: 3rem clamp(2rem, 5vw, 4.5rem);
 }
-@media (min-width: 1024px) {
+@media (min-width: 900px) {
   .aip {
     grid-template-columns: minmax(0, 1fr) 20rem;
   }

@@ -3,6 +3,7 @@
 import { WorkIndicator } from "./work.tsx";
 import { useEffect, useId, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { label, useLabels } from "../lib/labels.tsx";
 import { useHeightMotion } from "../lib/motion.ts";
 import { Icon } from "../lib/icons.tsx";
 import { NeevCharacter } from "../components/character.tsx";
@@ -78,6 +79,7 @@ export type AgentAvatarProps = {
 /** A drawn face for an AI agent: one of Neev's four characters, or a soft paper shape, with eyes that blink hello.
  *  Give each agent its own shape and colour, so people tell them apart without reading. */
 export function AgentAvatar({ name, shape = "round", expression = "calm", color = "own", size = "md", state = "idle", decorative, className }: AgentAvatarProps) {
+  const tr = useLabels();
   const id = useId();
   const face = FACE[expression];
   // A stable offset per name, so a row of agents doesn't blink in step.
@@ -89,7 +91,7 @@ export function AgentAvatar({ name, shape = "round", expression = "calm", color 
       data-state={state}
       style={{ "--size": `${SIZES[size]}px`, "--blink-delay": `${delay / 10}s` } as CSSProperties}
       role={decorative ? undefined : "img"}
-      aria-label={decorative ? undefined : `${name}${state === "thinking" ? ", thinking" : state === "speaking" ? ", speaking" : ""}`}
+      aria-label={decorative ? undefined : `${name}${state === "thinking" ? tr(", thinking") : state === "speaking" ? tr(", speaking") : ""}`}
       aria-hidden={decorative || undefined}
     >
       {isCharacter(shape) ? (
@@ -181,7 +183,7 @@ export type AgentCreatorProps = {
 };
 
 const LANGUAGES: [string, string][] = [
-  ["auto", "Detect from the chat"],
+  ["auto", label("Detect from the chat")],
   ["en", "English"],
   ["hi", "Hindi"],
   ["es", "Spanish"],
@@ -239,7 +241,9 @@ const noSubscribe = () => () => {};
 const hasSpeech = () => "speechSynthesis" in window;
 const noSpeech = () => false;
 
-export function AgentCreator({ agent, onChange, onClose, title = "Agent", languages = LANGUAGES, shapes = NEEV_CHARACTERS, bare, onPreview, className }: AgentCreatorProps) {
+export function AgentCreator({ agent, onChange, onClose, title: titleProp, languages = LANGUAGES, shapes = NEEV_CHARACTERS, bare, onPreview, className }: AgentCreatorProps) {
+  const tr = useLabels();
+  const title = titleProp === undefined ? tr("Agent") : titleProp;
   const id = useId();
   const { voices, status } = useVoices();
   const [playing, setPlaying] = useState(false);
@@ -254,7 +258,7 @@ export function AgentCreator({ agent, onChange, onClose, title = "Agent", langua
   const chosen = voices.find((v) => v.name === agent.voice);
   const usesBrowser = !onPreview;
   const canPlay = agent.voice !== "off" && (onPreview ? true : browserSpeech && status === "ready");
-  const text = (SAMPLES[lang] ?? SAMPLES.en)(agent.name || "your agent");
+  const text = (SAMPLES[lang] ?? SAMPLES.en)(agent.name || tr("your agent"));
 
   // Stop speaking if the panel closes mid-sample.
   useEffect(() => () => {
@@ -295,19 +299,19 @@ export function AgentCreator({ agent, onChange, onClose, title = "Agent", langua
 
   const voiceHelp =
     agent.voice === "off"
-      ? "Replies are shown as text only."
+      ? tr("Replies are shown as text only.")
       : onPreview
         ? undefined
         : !browserSpeech || status === "unsupported"
-          ? "This browser can't read text aloud. Replies are shown as text."
+          ? tr("This browser can't read text aloud. Replies are shown as text.")
           : status === "loading"
-            ? "Loading the voices on this device…"
+            ? tr("Loading the voices on this device…")
             : status === "none"
-              ? "This device has no voices installed. Add one in its speech settings, or choose No voice."
+              ? tr("This device has no voices installed. Add one in its speech settings, or choose No voice.")
               : chosen && !matches(chosen, lang)
-                ? `${chosen.name} isn't a ${langName} voice, so it may sound wrong.`
+                ? tr("{name} isn't a {language} voice, so it may sound wrong.", { name: chosen.name, language: langName })
                 : !fitting.length
-                  ? `This device has no ${langName} voice, so the sample uses another one.`
+                  ? tr("This device has no {language} voice, so the sample uses another one.", { language: langName })
                   : undefined;
 
   const swatches = <T extends string>(key: "shape" | "expression" | "color", options: readonly T[], label: string, render: (o: T) => ReactNode) => (
@@ -329,33 +333,33 @@ export function AgentCreator({ agent, onChange, onClose, title = "Agent", langua
     <section className={cx("nv-agent-creator", className)} aria-labelledby={bare ? undefined : `${id}-title`} aria-label={bare ? title : undefined} data-bare={bare || undefined}>
       <header className="nv-agent-creator__head" hidden={bare}>
         <h2 id={`${id}-title`}>{title}</h2>
-        {onClose && <Button size="icon-sm" variant="ghost" icon="close" aria-label="Close" onClick={onClose} />}
+        {onClose && <Button size="icon-sm" variant="ghost" icon="close" aria-label={tr("Close")} onClick={onClose} />}
       </header>
       <div className="nv-agent-creator__body">
         <div className="nv-agent-creator__hero">
-          <AgentAvatar name={agent.name || "New agent"} shape={agent.shape} expression={agent.expression} color={agent.color} size="xl" state={playing ? "speaking" : "idle"} />
-          <p className="nv-agent-creator__name">{agent.name || "New agent"}</p>
+          <AgentAvatar name={agent.name || tr("New agent")} shape={agent.shape} expression={agent.expression} color={agent.color} size="xl" state={playing ? "speaking" : "idle"} />
+          <p className="nv-agent-creator__name">{agent.name || tr("New agent")}</p>
           {agent.label && <p className="nv-agent-creator__label">{agent.label}</p>}
         </div>
-        {swatches("shape", shapes.includes(agent.shape) ? shapes : [agent.shape, ...shapes], "Character", (o) => <AgentAvatar name={o} shape={o} expression={agent.expression} color={agent.color} size="sm" decorative />)}
-        {swatches("expression", AGENT_EXPRESSIONS, "Expression", (o) => <AgentAvatar name={o} shape={agent.shape} expression={o} color={agent.color} size="sm" decorative />)}
-        {swatches("color", AGENT_COLORS, "Colour", (o) => <span className="nv-agent-creator__dot" data-color={o} data-kind={agent.shape} aria-hidden="true" />)}
+        {swatches("shape", shapes.includes(agent.shape) ? shapes : [agent.shape, ...shapes], tr("Character"), (o) => <AgentAvatar name={o} shape={o} expression={agent.expression} color={agent.color} size="sm" decorative />)}
+        {swatches("expression", AGENT_EXPRESSIONS, tr("Expression"), (o) => <AgentAvatar name={o} shape={agent.shape} expression={o} color={agent.color} size="sm" decorative />)}
+        {swatches("color", AGENT_COLORS, tr("Colour"), (o) => <span className="nv-agent-creator__dot" data-color={o} data-kind={agent.shape} aria-hidden="true" />)}
 
         <div className="nv-agent-creator__fields">
           <label className="nv-agent-creator__field">
-            <span>Name</span>
+            <span>{tr("Name")}</span>
             <Input value={agent.name} onChange={(e) => set("name", e.target.value)} maxLength={40} />
           </label>
           <label className="nv-agent-creator__field">
-            <span>Role</span>
-            <Input value={agent.label} onChange={(e) => set("label", e.target.value)} placeholder="Cloud engineer" maxLength={40} />
+            <span>{tr("Role")}</span>
+            <Input value={agent.label} onChange={(e) => set("label", e.target.value)} placeholder={tr("Cloud engineer")} maxLength={40} />
           </label>
           <label className="nv-agent-creator__field">
-            <span>What it helps with</span>
+            <span>{tr("What it helps with")}</span>
             <Textarea rows={3} value={agent.description} onChange={(e) => set("description", e.target.value)} maxLength={280} />
           </label>
           <label className="nv-agent-creator__field">
-            <span>Language</span>
+            <span>{tr("Language")}</span>
             <Select value={agent.language} onChange={(e) => set("language", e.target.value)}>
               {languages.map(([code, name]) => (
                 <option key={code} value={code}>
@@ -365,12 +369,12 @@ export function AgentCreator({ agent, onChange, onClose, title = "Agent", langua
             </Select>
           </label>
           <div className="nv-agent-creator__field">
-            <label htmlFor={`${id}-voice`}>Voice</label>
+            <label htmlFor={`${id}-voice`}>{tr("Voice")}</label>
             <div className="nv-agent-creator__voice">
               <Select id={`${id}-voice`} value={agent.voice} onChange={(e) => set("voice", e.target.value)} aria-describedby={voiceHelp ? `${id}-voice-help` : undefined}>
-                <option value="system">{fitting.length ? `Best ${langName} voice` : "Device default"}</option>
+                <option value="system">{fitting.length ? tr("Best {language} voice", { language: langName }) : tr("Device default")}</option>
                 {usesBrowser && fitting.length > 0 && (
-                  <optgroup label={`${langName} voices`}>
+                  <optgroup label={tr("{language} voices", { language: langName })}>
                     {fitting.map((v) => (
                       <option key={v.name} value={v.name}>
                         {v.name}
@@ -379,7 +383,7 @@ export function AgentCreator({ agent, onChange, onClose, title = "Agent", langua
                   </optgroup>
                 )}
                 {usesBrowser && others.length > 0 && (
-                  <optgroup label="Other voices">
+                  <optgroup label={tr("Other voices")}>
                     {others.map((v) => (
                       <option key={v.name} value={v.name}>
                         {v.name}
@@ -387,10 +391,10 @@ export function AgentCreator({ agent, onChange, onClose, title = "Agent", langua
                     ))}
                   </optgroup>
                 )}
-                <option value="off">No voice</option>
+                <option value="off">{tr("No voice")}</option>
               </Select>
               <Button icon={playing ? "stop" : "play"} disabled={!playing && !canPlay} onClick={playing ? stop : preview}>
-                {playing ? "Stop" : "Play sample"}
+                {playing ? tr("Stop") : tr("Play sample")}
               </Button>
             </div>
             {voiceHelp && (
@@ -400,10 +404,10 @@ export function AgentCreator({ agent, onChange, onClose, title = "Agent", langua
             )}
           </div>
           <div className="nv-agent-creator__field">
-            <span aria-hidden="true">Speaking speed</span>
-            <SegmentedControl label="Speaking speed" fullWidth value={String(agent.speed)} onValueChange={(v) => set("speed", Number(v))} options={SPEEDS.map((v) => ({ value: v, label: `${v}×` }))} />
+            <span aria-hidden="true">{tr("Speaking speed")}</span>
+            <SegmentedControl label={tr("Speaking speed")} fullWidth value={String(agent.speed)} onValueChange={(v) => set("speed", Number(v))} options={SPEEDS.map((v) => ({ value: v, label: `${v}×` }))} />
           </div>
-          <Switch label="Tell me when a reply is ready" checked={agent.notify} onCheckedChange={(v) => set("notify", v)} />
+          <Switch label={tr("Tell me when a reply is ready")} checked={agent.notify} onCheckedChange={(v) => set("notify", v)} />
         </div>
       </div>
     </section>
@@ -437,6 +441,7 @@ const tint = (i: number) => `color-mix(in srgb, var(--nv-accent) ${100 - i * 13}
 /** How full an agent's memory for this chat is, what fills it, and how much of the plan is left.
  *  Opens to a breakdown; the bar keeps its colours so the two read together. */
 export function AgentLimitsCard({ context, plan, planHref, limits = [], defaultExpanded = false, onExpandedChange, format = formatTokens, className }: AgentLimitsCardProps) {
+  const tr = useLabels();
   const id = useId();
   const [open, setOpen] = useState(defaultExpanded);
   const [groups, setGroups] = useState<Record<string, boolean>>({});
@@ -453,17 +458,17 @@ export function AgentLimitsCard({ context, plan, planHref, limits = [], defaultE
     <section ref={fold} className={cx("nv-limits", className)} aria-labelledby={`${id}-title`}>
       <button type="button" className="nv-limits__head" aria-expanded={open} aria-controls={`${id}-detail`} onClick={toggle}>
         <span id={`${id}-title`} className="nv-limits__title">
-          Context window
+          {tr("Context window")}
         </span>
         <span className="nv-limits__figure">
-          {format(used)} of {format(context.max)} ({Math.round((used / context.max) * 100)}%)
+          {format(used)} {tr("of")} {format(context.max)} ({Math.round((used / context.max) * 100)}%)
         </span>
         <Icon name="chevron-down" className="nv-limits__chev" />
       </button>
       <div
         className="nv-limits__bar"
         role="img"
-        aria-label={`${live.map((s) => `${s.label} ${format(s.tokens)}`).join(", ")}, free ${format(free)}`}
+        aria-label={tr("{label}, free {free}", { label: live.map((s) => `${s.label} ${format(s.tokens)}`).join(", "), free: format(free) })}
       >
         {live.map((s, i) => (
           <span key={s.label} style={{ width: pct(s.tokens), background: s.color ?? tint(i) }} />
@@ -481,7 +486,7 @@ export function AgentLimitsCard({ context, plan, planHref, limits = [], defaultE
           ))}
           <li data-free="">
             <span className="nv-limits__swatch" aria-hidden="true" />
-            <span className="nv-limits__label">Free space</span>
+            <span className="nv-limits__label">{tr("Free space")}</span>
             <span className="nv-limits__tokens">{format(free)}</span>
             <span className="nv-limits__pct">{pct(free)}</span>
           </li>
@@ -491,10 +496,10 @@ export function AgentLimitsCard({ context, plan, planHref, limits = [], defaultE
               <li key={s.label} data-deferred="">
                 <span className="nv-limits__swatch" aria-hidden="true" />
                 <span className="nv-limits__label">
-                  {s.label} <span className="nv-limits__note">loads when used</span>
+                  {s.label} <span className="nv-limits__note">{tr("loads when used")}</span>
                 </span>
                 <span className="nv-limits__tokens">{format(s.tokens)}</span>
-                <span className="nv-limits__pct" aria-label="not counted">
+                <span className="nv-limits__pct" aria-label={tr("not counted")}>
                   –
                 </span>
               </li>
@@ -527,10 +532,10 @@ export function AgentLimitsCard({ context, plan, planHref, limits = [], defaultE
       {limits.length > 0 && (
         <div className="nv-limits__plan">
           <p className="nv-limits__plan-head">
-            <span>Plan limits{plan && `, ${plan}`}</span>
+            <span>{tr("Plan limits")}{plan && `, ${plan}`}</span>
             {planHref && (
               <a href={planHref} className="nv-limits__link">
-                Manage plan
+                {tr("Manage plan")}
               </a>
             )}
           </p>
@@ -539,10 +544,10 @@ export function AgentLimitsCard({ context, plan, planHref, limits = [], defaultE
               <li key={l.label}>
                 <div className="nv-limits__limit-text">
                   <span className="nv-limits__label">{l.label}</span>
-                  {l.resets && <span className="nv-limits__note">Resets {l.resets}</span>}
+                  {l.resets && <span className="nv-limits__note">{tr("Resets")} {l.resets}</span>}
                   <span className="nv-limits__pct">{Math.round(l.used * 100)}%</span>
                 </div>
-                <ProgressBar label={`${l.label}: ${Math.round(l.used * 100)}% used`} value={l.used} appearance={l.used >= 0.9 ? "danger" : "default"} />
+                <ProgressBar label={tr("{label}: {percent}% used", { label: l.label, percent: Math.round(l.used * 100) })} value={l.used} appearance={l.used >= 0.9 ? "danger" : "default"} />
               </li>
             ))}
           </ul>
@@ -571,7 +576,9 @@ export type AgentThinkingProps = {
 
 /** The line that shows an agent is working, above the composer. The same as WorkIndicator, with a
  *  timer from the moment it appears. */
-export function AgentThinking({ label = "Thinking", showTimer = true, startedAt, className }: AgentThinkingProps) {
+export function AgentThinking({ label: labelProp, showTimer = true, startedAt, className }: AgentThinkingProps) {
+  const tr = useLabels();
+  const label = labelProp === undefined ? tr("Thinking") : labelProp;
   const [start] = useState(() => startedAt ?? Date.now());
   return (
     <WorkIndicator className={className} startedAt={showTimer ? start : undefined}>

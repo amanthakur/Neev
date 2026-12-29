@@ -1,23 +1,25 @@
 "use client";
+import { english, useLabels } from "./labels.js";
 // Voice hooks: the microphone, recording, speech to text and text to speech. They use only the
 // browser; nothing is uploaded. Each one says plainly when a browser can't do something.
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 /** Turns a getUserMedia error into a sentence that says what to do. */
-export function micErrorMessage(e) {
+export function micErrorMessage(e, tr = english) {
     const name = e instanceof DOMException ? e.name : "";
     if (name === "NotAllowedError" || name === "PermissionDeniedError")
-        return { status: "blocked", message: "Microphone blocked. Allow it in your browser’s site settings, then try again." };
+        return { status: "blocked", message: tr("Microphone blocked. Allow it in your browser’s site settings, then try again.") };
     if (name === "NotFoundError" || name === "DevicesNotFoundError")
-        return { status: "unavailable", message: "No microphone found. Connect one, or type instead." };
+        return { status: "unavailable", message: tr("No microphone found. Connect one, or type instead.") };
     if (name === "NotReadableError" || name === "TrackStartError")
-        return { status: "error", message: "Your microphone is busy in another app. Close it there and try again." };
+        return { status: "error", message: tr("Your microphone is busy in another app. Close it there and try again.") };
     if (name === "SecurityError")
-        return { status: "unavailable", message: "The microphone only works on a secure (https) page." };
+        return { status: "unavailable", message: tr("The microphone only works on a secure (https) page.") };
     if (name === "OverconstrainedError")
-        return { status: "error", message: "That microphone isn’t available. Choose another one in settings." };
-    return { status: "error", message: "The microphone couldn’t start. Try again, or type instead." };
+        return { status: "error", message: tr("That microphone isn’t available. Choose another one in settings.") };
+    return { status: "error", message: tr("The microphone couldn’t start. Try again, or type instead.") };
 }
 export function useMicrophone({ deviceId } = {}) {
+    const tr = useLabels();
     const [status, setStatus] = useState("idle");
     const [error, setError] = useState();
     const [stream, setStream] = useState(null);
@@ -40,7 +42,7 @@ export function useMicrophone({ deviceId } = {}) {
             return live.current;
         if (typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia) {
             setStatus("unavailable");
-            setError("This browser can’t use a microphone. Try a recent Chrome, Edge, Safari or Firefox.");
+            setError(tr("This browser can’t use a microphone. Try a recent Chrome, Edge, Safari or Firefox."));
             return null;
         }
         setStatus("asking");
@@ -69,12 +71,12 @@ export function useMicrophone({ deviceId } = {}) {
             return s;
         }
         catch (e) {
-            const { status: st, message } = micErrorMessage(e);
+            const { status: st, message } = micErrorMessage(e, tr);
             setStatus(st);
             setError(message);
             return null;
         }
-    }, [deviceId]);
+    }, [deviceId, tr]);
     const setMuted = useCallback((m) => {
         live.current?.getAudioTracks().forEach((t) => (t.enabled = !m));
         setMutedState(m);
@@ -217,6 +219,7 @@ export async function getPeaks(blob, count = 64) {
 export const formatClock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const getSR = () => typeof window === "undefined" ? undefined : (window.SpeechRecognition ?? window.webkitSpeechRecognition);
 export function useSpeechToText({ lang = "en-IN", continuous = true, onFinal, onSpeechStart } = {}) {
+    const tr = useLabels();
     const [listening, setListening] = useState(false);
     const [interim, setInterim] = useState("");
     const [error, setError] = useState();
@@ -240,7 +243,7 @@ export function useSpeechToText({ lang = "en-IN", continuous = true, onFinal, on
     const start = useCallback(() => {
         const Ctor = getSR();
         if (!Ctor)
-            return setError("This browser can’t turn speech into text. Try Chrome, Edge or Safari, or type instead.");
+            return setError(tr("This browser can’t turn speech into text. Try Chrome, Edge or Safari, or type instead."));
         setError(undefined);
         const r = new Ctor();
         r.lang = lang;
@@ -270,10 +273,10 @@ export function useSpeechToText({ lang = "en-IN", continuous = true, onFinal, on
             if (e.error === "no-speech" || e.error === "aborted")
                 return;
             setError(e.error === "not-allowed" || e.error === "service-not-allowed"
-                ? "Microphone blocked. Allow it in your browser’s site settings, then try again."
+                ? tr("Microphone blocked. Allow it in your browser’s site settings, then try again.")
                 : e.error === "network"
-                    ? "Speech to text needs an internet connection in this browser."
-                    : "Listening stopped. Press Talk to try again.");
+                    ? tr("Speech to text needs an internet connection in this browser.")
+                    : tr("Listening stopped. Press Talk to try again."));
             wanted.current = false;
         };
         // Browsers stop listening after a while; start again while people still want it.
@@ -294,7 +297,7 @@ export function useSpeechToText({ lang = "en-IN", continuous = true, onFinal, on
         wanted.current = true;
         r.start();
         setListening(true);
-    }, [lang, continuous]);
+    }, [lang, continuous, tr]);
     useEffect(() => () => {
         wanted.current = false;
         sr.current?.abort();

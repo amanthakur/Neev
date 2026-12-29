@@ -12,7 +12,7 @@ export type WritingInPlaceProps = Omit<ComponentProps<"div">, "children"> & {
 };
 /** Text that arrives where it will live, with the space it needs already held open, so the page
  *  does not jump. Screen readers hear that it started, and can read the text when it is done. */
-export declare function WritingInPlace({ text, writing, lines, label, onStop, className, ...props }: WritingInPlaceProps): import("react").JSX.Element;
+export declare function WritingInPlace({ text, writing, lines, label: labelProp, onStop, className, ...props }: WritingInPlaceProps): import("react").JSX.Element;
 export type DocumentCanvasProps = Omit<ComponentProps<"section">, "title"> & {
     title: string;
     /** Beside the title: “Version 3”, “Saved”. */
@@ -27,7 +27,7 @@ export type DocumentCanvasProps = Omit<ComponentProps<"section">, "title"> & {
 };
 /** The document a chat is working on, kept beside the conversation. The chat explains; the canvas
  *  holds the result, so nobody scrolls back through messages to find the latest version. */
-export declare function DocumentCanvas({ title, meta, actions, onClose, closeLabel, working, className, children, ...props }: DocumentCanvasProps): import("react").JSX.Element;
+export declare function DocumentCanvas({ title, meta, actions, onClose, closeLabel: closeLabelProp, working, className, children, ...props }: DocumentCanvasProps): import("react").JSX.Element;
 export type ChangeState = "pending" | "kept" | "undone";
 export type ChangeReviewProps = Omit<ComponentProps<"div">, "children"> & {
     before: string;
@@ -42,7 +42,7 @@ export type ChangeReviewProps = Omit<ComponentProps<"div">, "children"> & {
 };
 /** One edit to a piece of text, shown word by word inside the text itself. People keep it or undo
  *  it, and can change their mind after. */
-export declare function ChangeReview({ before, after, state, onKeep, onUndo, by, reason, className, ...props }: ChangeReviewProps): import("react").JSX.Element;
+export declare function ChangeReview({ before, after, state, onKeep, onUndo, by: byProp, reason, className, ...props }: ChangeReviewProps): import("react").JSX.Element;
 export type RunEvent = {
     id: string;
     /** What was done, starting with a verb: “Compared supplier prices”. */
@@ -57,7 +57,7 @@ export type RunEvent = {
 };
 /** What an agent did while nobody was watching, in order, with what came of each step. Put the
  *  decision it is waiting for in `children`, right under the step that needs it. */
-export declare function RunHistory({ events, label, className, children, ...props }: ComponentProps<"div"> & {
+export declare function RunHistory({ events, label: labelProp, className, children, ...props }: ComponentProps<"div"> & {
     events: RunEvent[];
     label?: string;
 }): import("react").JSX.Element;
@@ -72,7 +72,7 @@ export type NeedsYouItem = {
 };
 /** The few things waiting for a person. Start an assistant with this instead of a blank box: people
  *  see what is ready before they have to think of a question. */
-export declare function NeedsYou({ items, label, empty, className }: {
+export declare function NeedsYou({ items, label: labelProp, empty: emptyProp, className }: {
     items: NeedsYouItem[];
     label?: string;
     empty?: ReactNode;

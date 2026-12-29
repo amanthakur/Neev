@@ -45,7 +45,7 @@ export type SelectPanelProps = {
 };
 /** A button that opens a searchable list to pick one or several items, like labels or people.
  *  With multiple, choices apply only when people press Apply, so a stray click changes nothing. */
-export declare function SelectPanel({ items, title, selected, onSelectedChange, selectionMode, placeholder, empty, renderTrigger, className }: SelectPanelProps): import("react").JSX.Element;
+export declare function SelectPanel({ items, title, selected, onSelectedChange, selectionMode, placeholder: placeholderProp, empty: emptyProp, renderTrigger, className }: SelectPanelProps): import("react").JSX.Element;
 export type TokenInputProps = {
     /** The tokens so far. You own the list. */
     tokens: {

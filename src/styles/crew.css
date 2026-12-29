@@ -108,7 +108,7 @@
 }
 .nv-agent-avatar-group > .nv-agent-avatar + .nv-agent-avatar,
 .nv-agent-avatar-group__more {
-  margin-inline-start: calc(var(--size, 32px) * -0.2);
+  margin-inline-start: calc(var(--size, var(--nv-space-3xl)) * -0.2);
 }
 .nv-agent-avatar-group > .nv-agent-avatar {
   border-radius: 50%;
@@ -119,7 +119,7 @@
   min-width: 1.5rem;
   height: 1.5rem;
   place-items: center;
-  padding: 0 0.25rem;
+  padding: 0 var(--nv-space-2xs);
   border: 2px solid var(--nv-surface);
   border-radius: var(--nv-radius-pill);
   background: var(--nv-surface-2);
@@ -163,7 +163,7 @@
 .nv-agent-creator__hero {
   display: grid;
   justify-items: center;
-  gap: 0.125rem;
+  gap: var(--nv-space-3xs);
   text-align: center;
 }
 .nv-agent-creator__name {
@@ -338,7 +338,7 @@
 .nv-limits__bar {
   display: flex;
   height: 0.5rem;
-  gap: 2px;
+  gap: var(--nv-space-3xs);
   overflow: hidden;
   border-radius: var(--nv-radius-pill);
   background: var(--nv-surface-2);
@@ -412,7 +412,7 @@
   cursor: pointer;
 }
 .nv-limits__group ul li {
-  padding-inline-start: 1.5rem;
+  padding-inline-start: var(--nv-space-2xl);
 }
 .nv-limits__plan {
   display: grid;
@@ -439,7 +439,7 @@
   display: flex;
   align-items: baseline;
   gap: var(--nv-space-s);
-  margin-bottom: 0.25rem;
+  margin-bottom: var(--nv-space-2xs);
 }
 .nv-limits__limit-text .nv-limits__label {
   flex: none;

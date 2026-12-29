@@ -6,6 +6,7 @@ import { ModelPicker } from "../components/blocks.tsx";
 import { Popup } from "../components/overlays.tsx";
 import { Tooltip } from "../components/tooltip.tsx";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { isRtl, useIsoLayoutEffect } from "../lib/hooks.ts";
 import { waveform } from "../icons/media.ts";
 import { Icon, type IconSource } from "../lib/icons.tsx";
@@ -33,6 +34,7 @@ export type Mention = {
 
 /** The small label a mention becomes inside the message. */
 export function MentionTag({ mention, onRemove, className }: { mention: Mention; onRemove?: () => void; className?: string }) {
+  const tr = useLabels();
   const entering = useEntrance();
   return (
     <span className={cx("nv-mention", className)} data-enter={entering || undefined}>
@@ -40,7 +42,7 @@ export function MentionTag({ mention, onRemove, className }: { mention: Mention;
       <span className="nv-mention__label">{mention.label}</span>
       {mention.meta && <span className="nv-mention__meta">{mention.meta}</span>}
       {onRemove && (
-        <button type="button" className="nv-mention__remove" aria-label={`Remove ${mention.label}`} onClick={onRemove}>
+        <button type="button" className="nv-mention__remove" aria-label={tr("Remove {label}", { label: mention.label })} onClick={onRemove}>
           <Icon name="close" />
         </button>
       )}
@@ -52,6 +54,7 @@ const optionId = (id: string, m: Mention) => `${id}-${m.id.replace(/[^\w-]/g, "_
 
 /** The list that opens on “@”. The text box keeps the focus; `active` is the row it points at. */
 export function MentionList({ id, items, query = "", active, onPick, side = "top", className }: { id: string; items: Mention[]; query?: string; active: number; onPick: (m: Mention) => void; side?: "top" | "bottom"; className?: string }) {
+  const tr = useLabels();
   const list = useRef<HTMLDivElement>(null);
   const entering = useEntrance();
   useIsoLayoutEffect(() => {
@@ -60,14 +63,14 @@ export function MentionList({ id, items, query = "", active, onPick, side = "top
   if (!items.length)
     return (
       <p className={cx("nv-mentions", "nv-mentions--none", className)} data-side={side} role="status">
-        Nothing called “{query}”. Keep typing to leave it as text.
+        {tr("Nothing called “")}{query}{tr("”. Keep typing to leave it as text.")}
       </p>
     );
   const groups = [...new Set(items.map((m) => m.group ?? ""))];
   return (
-    <div ref={list} id={id} role="listbox" aria-label="Add to your message" className={cx("nv-mentions", className)} data-side={side} data-enter={entering || undefined}>
+    <div ref={list} id={id} role="listbox" aria-label={tr("Add to your message")} className={cx("nv-mentions", className)} data-side={side} data-enter={entering || undefined}>
       {groups.map((g) => (
-        <div key={g} role="group" aria-label={g || "Suggestions"}>
+        <div key={g} role="group" aria-label={g || tr("Suggestions")}>
           {g && (
             <p className="nv-mentions__group" aria-hidden="true">
               {g}
@@ -103,7 +106,9 @@ export function MentionList({ id, items, query = "", active, onPick, side = "top
 export type Idea = { prompt: string; /** Shorter words for the button. */ label?: string; icon?: IconSource };
 
 /** What to ask next, in one line that scrolls sideways. */
-export function IdeaStrip({ ideas, onPick, label = "Ideas for what to ask next", className }: { ideas: Idea[]; onPick: (prompt: string) => void; label?: string; className?: string }) {
+export function IdeaStrip({ ideas, onPick, label: labelProp, className }: { ideas: Idea[]; onPick: (prompt: string) => void; label?: string; className?: string }) {
+  const tr = useLabels();
+  const label = labelProp === undefined ? tr("Ideas for what to ask next") : labelProp;
   const row = useRef<HTMLUListElement>(null);
   const [edge, setEdge] = useState({ start: true, end: true });
   const entering = useEntrance();
@@ -125,7 +130,7 @@ export function IdeaStrip({ ideas, onPick, label = "Ideas for what to ask next",
   return (
     <div className={cx("nv-ideas", className)} data-start={edge.start || undefined} data-end={edge.end || undefined} data-enter={entering || undefined}>
       {!edge.start && (
-        <button type="button" className="nv-ideas__go" aria-label="Earlier ideas" onClick={() => go(-1)}>
+        <button type="button" className="nv-ideas__go" aria-label={tr("Earlier ideas")} onClick={() => go(-1)}>
           <Icon name="chevron-left" />
         </button>
       )}
@@ -140,7 +145,7 @@ export function IdeaStrip({ ideas, onPick, label = "Ideas for what to ask next",
         ))}
       </ul>
       {!edge.end && (
-        <button type="button" className="nv-ideas__go" aria-label="More ideas" onClick={() => go(1)}>
+        <button type="button" className="nv-ideas__go" aria-label={tr("More ideas")} onClick={() => go(1)}>
           <Icon name="chevron-right" />
         </button>
       )}
@@ -182,7 +187,10 @@ export type DropAreaProps = {
 };
 
 /** The doorway for files. The arch opens while something is held over it. Dragging is never the only way. */
-export function DropArea({ onFiles, onLink, accept, title = "Drop it here", hint = "Photos, documents, voice notes and links", over: given, onClose, children, className }: DropAreaProps) {
+export function DropArea({ onFiles, onLink, accept, title: titleProp, hint: hintProp, over: given, onClose, children, className }: DropAreaProps) {
+  const tr = useLabels();
+  const title = titleProp === undefined ? tr("Drop it here") : titleProp;
+  const hint = hintProp === undefined ? tr("Photos, documents, voice notes and links") : hintProp;
   const id = useId();
   const [own, setOwn] = useState(false);
   const [link, setLink] = useState<string | null>(null);
@@ -237,24 +245,24 @@ export function DropArea({ onFiles, onLink, accept, title = "Drop it here", hint
       {link === null ? (
         <>
           <p className="nv-drop__text">
-            <strong>{over ? "Let go to add it" : title}</strong>
+            <strong>{over ? tr("Let go to add it") : title}</strong>
             <span>{hint}</span>
           </p>
           <div ref={ways} className="nv-drop__ways">
             <button type="button" className="nv-drop__way" onClick={() => pick.current?.click()}>
-              Browse
+              {tr("Browse")}
             </button>
             {onLink && (
               <button type="button" className="nv-drop__way" onClick={() => setLink("")}>
-                Paste a link
+                {tr("Paste a link")}
               </button>
             )}
             <button type="button" className="nv-drop__way nv-drop__way--touch" onClick={() => photo.current?.click()}>
-              Take a photo
+              {tr("Take a photo")}
             </button>
             {children}
             {onClose && (
-              <button type="button" className="nv-ask__icon nv-drop__close" aria-label="Close" onClick={onClose}>
+              <button type="button" className="nv-ask__icon nv-drop__close" aria-label={tr("Close")} onClick={onClose}>
                 <Icon name="close" />
               </button>
             )}
@@ -263,7 +271,7 @@ export function DropArea({ onFiles, onLink, accept, title = "Drop it here", hint
       ) : (
         <div className="nv-drop__link">
           <label htmlFor={`${id}-link`} className="nv-sr-only">
-            Web address
+            {tr("Web address")}
           </label>
           <input
             id={`${id}-link`}
@@ -289,14 +297,14 @@ export function DropArea({ onFiles, onLink, accept, title = "Drop it here", hint
             }}
           />
           <button type="button" className="nv-drop__way" onClick={addLink}>
-            Add link
+            {tr("Add link")}
           </button>
-          <button type="button" className="nv-ask__icon" aria-label="Back" onClick={closeLink}>
+          <button type="button" className="nv-ask__icon" aria-label={tr("Back")} onClick={closeLink}>
             <Icon name="close" />
           </button>
           {bad && (
             <p id={`${id}-bad`} role="alert">
-              Enter a web address, like example.com/price-list.
+              {tr("Enter a web address, like example.com/price-list.")}
             </p>
           )}
         </div>
@@ -328,32 +336,34 @@ export type RecordingBarProps = {
 };
 
 /** A note being recorded, in one line: cancel, the time, the sound, pause, and use it. */
-export function RecordingBar({ state, elapsed, analyser, peaks, error, onCancel, onPause, onResume, onDone, doneLabel = "Use this note", className }: RecordingBarProps) {
+export function RecordingBar({ state, elapsed, analyser, peaks, error, onCancel, onPause, onResume, onDone, doneLabel: doneLabelProp, className }: RecordingBarProps) {
+  const tr = useLabels();
+  const doneLabel = doneLabelProp === undefined ? tr("Use this note") : doneLabelProp;
   const entering = useEntrance();
   const done = useRef<HTMLButtonElement>(null);
   const paused = state === "paused";
   return (
-    <div className={cx("nv-recbar", className)} data-state={error ? "error" : state} data-enter={entering || undefined} role="group" aria-label="Voice note">
+    <div className={cx("nv-recbar", className)} data-state={error ? "error" : state} data-enter={entering || undefined} role="group" aria-label={tr("Voice note")}>
       <button type="button" className="nv-recbar__cancel" onClick={onCancel}>
-        {error ? "Close" : "Cancel"}
+        {error ? tr("Close") : tr("Cancel")}
       </button>
       {error ? (
         <p role="alert">{error}</p>
       ) : state === "asking" ? (
-        <p role="status">Allow the microphone to start</p>
+        <p role="status">{tr("Allow the microphone to start")}</p>
       ) : (
         <div className="nv-recbar__live">
           <span className="nv-recbar__dot" aria-hidden="true" />
           <span className="nv-sr-only" role="status">
-            {paused ? "Paused" : "Recording"}
+            {paused ? tr("Paused") : tr("Recording")}
           </span>
           <time>{formatClock(elapsed)}</time>
-          <Waveform analyser={paused ? null : analyser} peaks={peaks} label={paused ? "Paused" : "Sound level"} />
+          <Waveform analyser={paused ? null : analyser} peaks={peaks} label={paused ? tr("Paused") : tr("Sound level")} />
         </div>
       )}
       {!error && (
         <>
-          <button type="button" className="nv-ask__icon nv-ask__icon--line" aria-label={paused ? "Resume" : "Pause"} disabled={state === "asking"} onClick={paused ? onResume : onPause}>
+          <button type="button" className="nv-ask__icon nv-ask__icon--line" aria-label={paused ? tr("Resume") : tr("Pause")} disabled={state === "asking"} onClick={paused ? onResume : onPause}>
             <Icon key={state} name={paused ? "mic" : "pause"} />
           </button>
           <button ref={done} type="button" className="nv-ask__send" aria-label={doneLabel} disabled={state === "asking"} onClick={onDone}>
@@ -429,8 +439,8 @@ export function AskComposer({
   onSend,
   busy = false,
   onStop,
-  placeholder = "Ask anything",
-  label = "Message",
+  placeholder: placeholderProp,
+  label: labelProp,
   mentions = [],
   models,
   defaultModel,
@@ -451,6 +461,9 @@ export function AskComposer({
   autoFocus,
   className,
 }: AskComposerProps) {
+  const tr = useLabels();
+  const placeholder = placeholderProp === undefined ? tr("Ask anything") : placeholderProp;
+  const label = labelProp === undefined ? tr("Message") : labelProp;
   const id = useId();
   const form = useRef<HTMLFormElement>(null);
   const area = useRef<HTMLTextAreaElement>(null);
@@ -514,7 +527,7 @@ export function AskComposer({
     for (const f of next) if (f.type.startsWith("image/") && !urls.current.has(f.id) && typeof URL.createObjectURL === "function") urls.current.set(f.id, URL.createObjectURL(f.file));
     setThumbs(Object.fromEntries(urls.current));
     setFiles((all) => [...all, ...next.filter((n) => !all.some((a) => a.id === n.id))]);
-    if (next.length) setNote(next.length === 1 ? `Added ${next[0].name}` : `Added ${next.length} files`);
+    if (next.length) setNote(next.length === 1 ? tr("Added {name}", { name: next[0].name }) : tr("Added {count} files", { count: next.length }));
   };
 
   /* Going from one shape to another keeps the keyboard where the person is. */
@@ -571,7 +584,7 @@ export function AskComposer({
   const receive = (list: File[]) => {
     const good = list.filter(accepted);
     addFiles(good);
-    if (good.length < list.length) setNote(`${list.length - good.length} not added. This takes ${attachments}.`);
+    if (good.length < list.length) setNote(tr("{count} not added. This takes {attachments}.", { count: list.length - good.length, attachments: String(attachments) }));
   };
   const drop = {
     onDragOver: (e: DragEvent) => {
@@ -618,7 +631,7 @@ export function AskComposer({
           const words = await transcribe(r);
           if (alive.current) setText((t) => (t ? `${t.trimEnd()} ${words}` : words));
         } catch {
-          if (alive.current) setNote("That couldn’t be turned into words. The recording is attached instead.");
+          if (alive.current) setNote(tr("That couldn’t be turned into words. The recording is attached instead."));
           if (alive.current) keepNote(r);
         }
         if (alive.current) setWriting(false);
@@ -626,10 +639,10 @@ export function AskComposer({
     },
   });
   const keepNote = (r: Recording) => {
-    const name = `Voice note ${formatClock(r.duration)}`;
+    const name = tr("Voice note {time}", { time: formatClock(r.duration) });
     const file = new File([r.blob], name, { type: r.mimeType });
     setFiles((all) => [...all, { id: `voice-${r.url}`, name, size: file.size, type: file.type, file }]);
-    setNote(`${name} added`);
+    setNote(tr("{name} added", { name }));
   };
   const record = () => {
     go("record");
@@ -688,7 +701,7 @@ export function AskComposer({
     const caret = e.currentTarget;
     if (e.key === "Backspace" && caret.selectionStart === 0 && caret.selectionEnd === 0 && added.length) {
       e.preventDefault();
-      setNote(`Removed ${added[added.length - 1].label}`);
+      setNote(tr("Removed {name}", { name: added[added.length - 1].label }));
       return setAdded(added.slice(0, -1));
     }
     if (e.key === "Enter" && !e.shiftKey) {
@@ -703,7 +716,7 @@ export function AskComposer({
     <form
       ref={form}
       className={cx("nv-ask", className)}
-      aria-label="Send a message"
+      aria-label={tr("Send a message")}
       data-mode={mode}
       data-wide={wide || undefined}
       onSubmit={(e: FormEvent) => {
@@ -725,7 +738,7 @@ export function AskComposer({
             onFiles={(list) => (receive(list), go("write"))}
             onLink={(link) => (addMention(link), go("write"))}
             accept={typeof attachments === "string" ? attachments : undefined}
-            title={dragging ? "Drop it here" : "Add files or links"}
+            title={dragging ? tr("Drop it here") : tr("Add files or links")}
             over={over}
             onClose={() => go("write")}
           />
@@ -734,7 +747,7 @@ export function AskComposer({
             state={recState}
             elapsed={recorder.elapsed}
             analyser={recorder.mic.analyser}
-            error={recorder.supported ? recorder.mic.error : "This browser can’t record. Try a recent Chrome, Edge, Safari or Firefox."}
+            error={recorder.supported ? recorder.mic.error : tr("This browser can’t record. Try a recent Chrome, Edge, Safari or Firefox.")}
             onCancel={cancelNote}
             onPause={recorder.pause}
             onResume={recorder.resume}
@@ -744,7 +757,7 @@ export function AskComposer({
           <>
             <div className="nv-ask__field" data-long={text.length > 44 || text.includes("\n") || undefined}>
               <AttachmentTray
-                label="Files to send"
+                label={tr("Files to send")}
                 items={files.map((f) => ({ id: f.id, name: f.name, size: f.size, type: f.type, previewUrl: thumbs[f.id] }))}
                 onRemove={(fid) => {
                   forget(fid);
@@ -770,7 +783,7 @@ export function AskComposer({
                 id={id}
                 rows={1}
                 value={text}
-                placeholder={writing ? "Writing out your note…" : added.length || files.length ? "What should happen with this?" : placeholder}
+                placeholder={writing ? tr("Writing out your note…") : added.length || files.length ? tr("What should happen with this?") : placeholder}
                 disabled={disabled}
                 autoFocus={autoFocus}
                 aria-describedby={disclaimer ? `${id}-d` : undefined}
@@ -789,12 +802,12 @@ export function AskComposer({
               />
             </div>
             {showIdeas ? (
-              <button type="button" className="nv-ask__icon nv-ask__first" aria-label="Hide ideas" onClick={() => (setClosedIdeas(ideaKey), area.current?.focus())}>
+              <button type="button" className="nv-ask__icon nv-ask__first" aria-label={tr("Hide ideas")} onClick={() => (setClosedIdeas(ideaKey), area.current?.focus())}>
                 <Icon name="close" />
               </button>
             ) : (
               attachments && (
-                <button type="button" className="nv-ask__icon nv-ask__first" aria-label="Add files or links" disabled={disabled} onClick={() => go("add")}>
+                <button type="button" className="nv-ask__icon nv-ask__first" aria-label={tr("Add files or links")} disabled={disabled} onClick={() => go("add")}>
                   <Icon name="plus" />
                 </button>
               )
@@ -826,15 +839,15 @@ export function AskComposer({
                     ))}
                     {tools.length > 0 && (
                       <Popup
-                        label="Tools"
+                        label={tr("Tools")}
                         className="nv-ask__menu"
                         trigger={(p) => (
-                          <button {...p} type="button" className="nv-ask__icon" data-few={tools.length <= 2 || undefined} disabled={disabled} aria-label={on.length ? `Tools, ${on.length} on` : "Tools"}>
+                          <button {...p} type="button" className="nv-ask__icon" data-few={tools.length <= 2 || undefined} disabled={disabled} aria-label={on.length ? tr("Tools, {count} on", { count: on.length }) : tr("Tools")}>
                             <Icon name="more" />
                           </button>
                         )}
                       >
-                        <ActionList label="Tools" selectionMode="multiple" selected={on} onSelectedChange={setOn} items={tools.map((t) => ({ id: t.id, label: t.label, description: t.description, leading: t.icon }))} />
+                        <ActionList label={tr("Tools")} selectionMode="multiple" selected={on} onSelectedChange={setOn} items={tools.map((t) => ({ id: t.id, label: t.label, description: t.description, leading: t.icon }))} />
                       </Popup>
                     )}
                   </>
@@ -843,20 +856,20 @@ export function AskComposer({
             )}
             <div className="nv-ask__end">
               {voice && (
-                <button type="button" className="nv-ask__icon" aria-label="Record a note" disabled={disabled || writing} onClick={record}>
+                <button type="button" className="nv-ask__icon" aria-label={tr("Record a note")} disabled={disabled || writing} onClick={record}>
                   <Icon name="mic" />
                 </button>
               )}
               {busy ? (
-                <button key="stop" type="button" className="nv-ask__send" aria-label="Stop answering" onClick={onStop}>
+                <button key="stop" type="button" className="nv-ask__send" aria-label={tr("Stop answering")} onClick={onStop}>
                   <SwapIcon name="stop" />
                 </button>
               ) : onTalk && !filled ? (
-                <button key="talk" type="button" className="nv-ask__send nv-ask__talk" aria-label="Talk instead of writing" disabled={disabled} onClick={onTalk}>
+                <button key="talk" type="button" className="nv-ask__send nv-ask__talk" aria-label={tr("Talk instead of writing")} disabled={disabled} onClick={onTalk}>
                   <SwapIcon name={waveform} />
                 </button>
               ) : (
-                <button key="send" type="submit" className="nv-ask__send" aria-label="Send" disabled={!canSend}>
+                <button key="send" type="submit" className="nv-ask__send" aria-label={tr("Send")} disabled={!canSend}>
                   <SwapIcon name="arrow-up" />
                 </button>
               )}

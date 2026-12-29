@@ -2,6 +2,7 @@
 
 import { useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { useControllable, useFloating, useIsoLayoutEffect, useOutsidePress } from "../lib/hooks.ts";
 import { Icon, type IconSource } from "../lib/icons.tsx";
 
@@ -50,17 +51,18 @@ export type ComboboxProps = Common &
  *  field and Backspace removes the last one. For a short list with no search, the native Select is
  *  simpler and works better on phones. */
 export function Combobox(props: ComboboxProps) {
+  const tr = useLabels();
   const {
     id,
     name,
     options,
-    placeholder = "Choose…",
+    placeholder = tr("Choose…"),
     disabled,
     required,
     clearable,
     onSearch,
     loading,
-    noOptionsMessage = (q: string) => (q ? `Nothing matches “${q}”` : "No options"),
+    noOptionsMessage = (q: string) => (q ? tr("Nothing matches “{q}”", { q }) : tr("No options")),
     className,
   } = props;
   const invalid = props.invalid || props["aria-invalid"] === true || props["aria-invalid"] === "true";
@@ -122,7 +124,7 @@ export function Combobox(props: ComboboxProps) {
   };
 
   const single = !multiple ? byValue.get(selected[0] ?? "") : undefined;
-  const announce = open ? (loading ? "Loading" : `${pickable.length} ${pickable.length === 1 ? "option" : "options"}`) : "";
+  const announce = open ? (loading ? tr("Loading") : `${pickable.length} ${pickable.length === 1 ? "option" : "options"}`) : "";
 
   return (
     <div className={cx("nv-picker nv-combobox", className)} data-invalid={invalid ? "" : undefined} data-disabled={disabled ? "" : undefined} data-multiple={multiple ? "" : undefined}>
@@ -137,11 +139,11 @@ export function Combobox(props: ComboboxProps) {
         }}
       >
         {multiple && selected.length > 0 && (
-          <ul className="nv-combobox__tags" aria-label="Selected">
+          <ul className="nv-combobox__tags" aria-label={tr("Selected")}>
             {selected.map((v) => (
               <li key={v} className="nv-combobox__tag">
                 <span>{byValue.get(v)?.label ?? v}</span>
-                <button type="button" aria-label={`Remove ${byValue.get(v)?.label ?? v}`} disabled={disabled} onClick={() => setSelected(selected.filter((x) => x !== v))}>
+                <button type="button" aria-label={tr("Remove {label}", { label: byValue.get(v)?.label ?? v })} disabled={disabled} onClick={() => setSelected(selected.filter((x) => x !== v))}>
                   <Icon name="close" />
                 </button>
               </li>
@@ -210,7 +212,7 @@ export function Combobox(props: ComboboxProps) {
           }}
         />
         {clearable && selected.length > 0 && !disabled && (
-          <button type="button" className="nv-picker__clear" aria-label="Clear" onClick={() => (setSelected([]), input.current?.focus())}>
+          <button type="button" className="nv-picker__clear" aria-label={tr("Clear")} onClick={() => (setSelected([]), input.current?.focus())}>
             <Icon name="close" />
           </button>
         )}
@@ -223,9 +225,9 @@ export function Combobox(props: ComboboxProps) {
         {announce}
       </span>
       <div ref={popup} id={`${listId}-popup`} popover="manual" className="nv-listbox nv-picker__popup" style={{ top: pos.top, left: pos.left, minWidth: shell.current?.offsetWidth }}>
-        {open && (loading || filtered.length === 0) && <p className="nv-listbox__empty">{loading ? "Loading…" : noOptionsMessage(query)}</p>}
+        {open && (loading || filtered.length === 0) && <p className="nv-listbox__empty">{loading ? tr("Loading…") : noOptionsMessage(query)}</p>}
         {open && !loading && filtered.length > 0 && (
-          <ul id={listId} role="listbox" aria-multiselectable={multiple || undefined} aria-label="Options">
+          <ul id={listId} role="listbox" aria-multiselectable={multiple || undefined} aria-label={tr("Options")}>
             {groups.map((g, gi) =>
               g.name ? (
                 <li key={`${g.name}-${gi}`} role="presentation">

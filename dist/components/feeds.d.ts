@@ -58,4 +58,4 @@ export type NotificationListProps = {
     className?: string;
 };
 /** A list of notifications with unread ones marked, usually inside a Popup from a bell button. */
-export declare function NotificationList({ items, onMarkAllRead, onOpen, title, empty, footer, className }: NotificationListProps): import("react").JSX.Element;
+export declare function NotificationList({ items, onMarkAllRead, onOpen, title: titleProp, empty: emptyProp, footer, className }: NotificationListProps): import("react").JSX.Element;

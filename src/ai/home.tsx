@@ -6,6 +6,7 @@ import { Checkbox } from "../components/choice.tsx";
 import { SearchField } from "../components/controls.tsx";
 import { AvatarGroup } from "../components/images.tsx";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { useIsoLayoutEffect } from "../lib/hooks.ts";
 import { Icon, type IconSource } from "../lib/icons.tsx";
 import { reducedMotion, useHeightMotion } from "../lib/motion.ts";
@@ -63,6 +64,7 @@ const moveTo = (ids: string[], id: string, to: number) => {
  *  and the others make room. From the keyboard: Space picks a card up, the arrow keys move it, Space
  *  puts it down and Escape puts it back. */
 export function CardBoard({ cards, onReorder, label, className }: CardBoardProps) {
+  const tr = useLabels();
   const howto = useId();
   const ids = cards.map((c) => c.id);
   const [held, setHeld] = useState<{ id: string; from: string[]; by: "pointer" | "keys" } | null>(null);
@@ -70,7 +72,7 @@ export function CardBoard({ cards, onReorder, label, className }: CardBoardProps
   const drag = useRef<{ el: HTMLElement; dx: number; dy: number; x: number; y: number; over: string | null } | null>(null);
   const latest = useRef(ids);
   const board = useOrderMotion<HTMLUListElement>(ids.join("|"), held?.by === "pointer" ? held.id : null);
-  const nameOf = (id: string) => cards.find((c) => c.id === id)?.label ?? "Card";
+  const nameOf = (id: string) => cards.find((c) => c.id === id)?.label ?? tr("Card");
 
   /* Keeps the card under the pointer, wherever the grid has put its place. */
   const follow = () => {
@@ -129,7 +131,7 @@ export function CardBoard({ cards, onReorder, label, className }: CardBoardProps
         if (from && !reducedMotion() && typeof d.el.animate === "function") d.el.animate([{ translate: from, zIndex: 2 }, { translate: "0px 0px", zIndex: 2 }], { duration: 480, easing: getComputedStyle(d.el).getPropertyValue("--nv-spring-soft") || GLIDE });
       }
       if (up instanceof KeyboardEvent_) onReorder(before);
-      else setSaid(`${nameOf(id)} is now ${latest.current.indexOf(id) + 1} of ${latest.current.length}.`);
+      else setSaid(tr("{card} is now {position} of {count}.", { card: nameOf(id), position: latest.current.indexOf(id) + 1, count: latest.current.length }));
       setHeld(null);
     };
     const KeyboardEvent_ = window.KeyboardEvent;
@@ -151,19 +153,19 @@ export function CardBoard({ cards, onReorder, label, className }: CardBoardProps
     if (e.key === " " || e.key === "Enter") {
       e.preventDefault();
       setHeld(holding ? null : { id, from: ids, by: "keys" });
-      setSaid(holding ? `Put down ${nameOf(id)}, ${at + 1} of ${ids.length}.` : `Picked up ${nameOf(id)}, ${at + 1} of ${ids.length}.`);
+      setSaid(holding ? tr("Put down {card}, {position} of {count}.", { card: nameOf(id), position: at + 1, count: ids.length }) : tr("Picked up {card}, {position} of {count}.", { card: nameOf(id), position: at + 1, count: ids.length }));
     } else if (holding && /^Arrow/.test(e.key)) {
       e.preventDefault();
       const to = at + (e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 1);
       if (to < 0 || to >= ids.length) return;
       onReorder(moveTo(ids, id, to));
-      setSaid(`${nameOf(id)} is now ${to + 1} of ${ids.length}.`);
+      setSaid(tr("{card} is now {position} of {count}.", { card: nameOf(id), position: to + 1, count: ids.length }));
       setRefocus({ id });
     } else if (holding && e.key === "Escape") {
       e.preventDefault();
       onReorder(held.from);
       setHeld(null);
-      setSaid(`Cancelled. ${nameOf(id)} is back where it was.`);
+      setSaid(tr("Cancelled. {card} is back where it was.", { card: nameOf(id) }));
       setRefocus({ id });
     }
   };
@@ -171,7 +173,7 @@ export function CardBoard({ cards, onReorder, label, className }: CardBoardProps
   return (
     <div className={cx("nv-board", className)} data-holding={held ? "" : undefined}>
       <p id={howto} className="nv-sr-only">
-        Press Space to pick up a card, the arrow keys to move it, Space to put it down, or Escape to cancel.
+        {tr("Press Space to pick up a card, the arrow keys to move it, Space to put it down, or Escape to cancel.")}
       </p>
       <ul ref={board} aria-label={label} className="nv-board__cards">
         {cards.map((c) => (
@@ -180,7 +182,7 @@ export function CardBoard({ cards, onReorder, label, className }: CardBoardProps
             <button
               type="button"
               className="nv-board__grip"
-              aria-label={`Move ${c.label}`}
+              aria-label={tr("Move {label}", { label: c.label })}
               aria-describedby={howto}
               aria-pressed={held?.id === c.id}
               onPointerDown={(e) => start(e, c.id)}
@@ -206,7 +208,9 @@ export type RecentFile = { id: string; name: string; /** When it was last open: 
 export type RecentFilesProps = { files: RecentFile[]; title?: string; headingLevel?: 2 | 3; className?: string };
 
 /** The files somebody was in last, so they can carry on. */
-export function RecentFiles({ files, title = "Pick up where you left off", headingLevel = 2, className }: RecentFilesProps) {
+export function RecentFiles({ files, title: titleProp, headingLevel = 2, className }: RecentFilesProps) {
+  const tr = useLabels();
+  const title = titleProp === undefined ? tr("Pick up where you left off") : titleProp;
   const H = `h${headingLevel}` as "h2";
   return (
     <section className={cx("nv-homecard", className)} aria-label={title}>
@@ -258,14 +262,16 @@ export type CallCardProps = {
 };
 
 /** The last call, one press away from its summary. The card opens to show it. */
-export function CallCard({ name, when, people, title = "Your last call", headingLevel = 2, onSummarise, summarising, summary, className }: CallCardProps) {
+export function CallCard({ name, when, people, title: titleProp, headingLevel = 2, onSummarise, summarising, summary, className }: CallCardProps) {
+  const tr = useLabels();
+  const title = titleProp === undefined ? tr("Your last call") : titleProp;
   const H = `h${headingLevel}` as "h2";
   const fold = useHeightMotion<HTMLDivElement>(!!summary);
   return (
     <section className={cx("nv-homecard", className)} aria-label={title}>
       <H className="nv-homecard__title">{title}</H>
       <div className="nv-call">
-        <AvatarGroup people={people} max={3} label="On the call" />
+        <AvatarGroup people={people} max={3} label={tr("On the call")} />
         <p>
           <strong>{name}</strong>
           <span>{when}</span>
@@ -277,7 +283,7 @@ export function CallCard({ name, when, people, title = "Your last call", heading
         ) : (
           onSummarise && (
             <Button size="sm" className="nv-homecard__pill" loading={summarising} onClick={onSummarise}>
-              {summarising ? "Reading the call" : "Summarise the call"}
+              {summarising ? tr("Reading the call") : tr("Summarise the call")}
             </Button>
           )
         )}
@@ -340,7 +346,9 @@ export type TaskPanelProps = {
 
 /** A list of tasks to search and tick off, that the AI can put in order. It says how it chose, and
  *  one press puts the old order back. */
-export function TaskPanel({ tasks, onDoneChange, title = "Tasks", headingLevel = 2, onArrange, arranging, arranged, onUndoArrange, limit, className }: TaskPanelProps) {
+export function TaskPanel({ tasks, onDoneChange, title: titleProp, headingLevel = 2, onArrange, arranging, arranged, onUndoArrange, limit, className }: TaskPanelProps) {
+  const tr = useLabels();
+  const title = titleProp === undefined ? tr("Tasks") : titleProp;
   const H = `h${headingLevel}` as "h2";
   const [query, setQuery] = useState("");
   const [searching, setSearching] = useState(false);
@@ -363,7 +371,7 @@ export function TaskPanel({ tasks, onDoneChange, title = "Tasks", headingLevel =
       <header>
         <H className="nv-homecard__title">
           {title} <span className="nv-taskpanel__count">{open}</span>
-          <span className="nv-sr-only"> to do</span>
+          <span className="nv-sr-only"> {tr("to do")}</span>
         </H>
         <div className="nv-taskpanel__tools">
           {searching ? (
@@ -378,16 +386,16 @@ export function TaskPanel({ tasks, onDoneChange, title = "Tasks", headingLevel =
               }}
               onBlur={(e) => !query && !e.currentTarget.contains(e.relatedTarget) && closeSearch()}
             >
-              <SearchField size="sm" label={`Search ${title.toLowerCase()}`} placeholder="Name, person or day" value={query} onChange={setQuery} />
+              <SearchField size="sm" label={tr("Search {title}", { title: title.toLowerCase() })} placeholder={tr("Name, person or day")} value={query} onChange={setQuery} />
             </div>
           ) : (
             <Button size="sm" icon="search" className="nv-homecard__pill nv-taskpanel__find" onClick={() => (setSearching(true), focusIn(".nv-taskpanel__search input"))}>
-              Search
+              {tr("Search")}
             </Button>
           )}
           {onArrange && (
             <Button size="sm" className="nv-homecard__pill" loading={arranging} onClick={onArrange}>
-              {arranging ? "Putting in order" : "Put in order for me"}
+              {arranging ? tr("Putting in order") : tr("Put in order for me")}
             </Button>
           )}
         </div>
@@ -398,7 +406,7 @@ export function TaskPanel({ tasks, onDoneChange, title = "Tasks", headingLevel =
             <span>{arranged}</span>
             {onUndoArrange && (
               <Button size="xs" variant="ghost" icon="undo" onClick={onUndoArrange}>
-                Undo
+                {tr("Undo")}
               </Button>
             )}
           </p>
@@ -419,11 +427,11 @@ export function TaskPanel({ tasks, onDoneChange, title = "Tasks", headingLevel =
           ))}
         </ul>
       ) : (
-        <p className="nv-taskpanel__none">{q ? `No task matches “${query.trim()}”.` : "Nothing to do."}</p>
+        <p className="nv-taskpanel__none">{q ? tr("No task matches “{query}”.", { query: query.trim() }) : tr("Nothing to do.")}</p>
       )}
       {limit !== undefined && !q && found.length > limit && (
         <button type="button" className="nv-taskpanel__all" aria-expanded={all} onClick={() => setAll(!all)}>
-          {all ? "Show fewer" : `Show all ${found.length}`}
+          {all ? tr("Show fewer") : tr("Show all {count}", { count: found.length })}
         </button>
       )}
     </section>

@@ -49,7 +49,7 @@ export type BarListProps = {
 };
 /** A ranked list with a bar behind each row: top pages, top products, top cities. Easier to read
  *  than a bar chart when the names are long. */
-export declare function BarList({ items, title, valueLabel, format, showShare, className }: BarListProps): import("react").JSX.Element;
+export declare function BarList({ items, title, valueLabel: valueLabelProp, format, showShare, className }: BarListProps): import("react").JSX.Element;
 export type FunnelStage = {
     label: string;
     value: number;

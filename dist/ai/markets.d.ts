@@ -42,7 +42,7 @@ export type WatchlistProps = {
     className?: string;
 };
 /** The shares someone follows: price, today's change and the day's line. */
-export declare function Watchlist({ items, title, currency, locale, onSelect, source, className }: WatchlistProps): import("react").JSX.Element;
+export declare function Watchlist({ items, title: titleProp, currency, locale, onSelect, source, className }: WatchlistProps): import("react").JSX.Element;
 export type MarketSummaryProps = {
     /** The day: “Thursday, 17 December”. */
     title: string;

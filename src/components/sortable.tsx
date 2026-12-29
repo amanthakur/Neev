@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { useIsoLayoutEffect } from "../lib/hooks.ts";
 import { Icon } from "../lib/icons.tsx";
 
@@ -28,6 +29,7 @@ function move<T>(list: T[], from: number, to: number) {
 /** A list people put in order by dragging the handle, or with the keyboard: Space picks an item up,
  *  the arrow keys move it, Space drops it and Escape puts it back. Each move is announced. */
 export function SortableList<T>({ items, getKey, getLabel, renderItem, onReorder, label, className }: SortableListProps<T>) {
+  const tr = useLabels();
   const [grabbed, setGrabbed] = useState<{ key: string; from: number } | null>(null);
   const [drag, setDrag] = useState<{ key: string; over: number; dy: number } | null>(null);
   const [message, setMessage] = useState("");
@@ -50,7 +52,7 @@ export function SortableList<T>({ items, getKey, getLabel, renderItem, onReorder
   return (
     <div className={cx("nv-sortable", className)}>
       <p id={howto} className="nv-sr-only">
-        Press Space to pick up an item, the arrow keys to move it, Space to drop it, or Escape to cancel.
+        {tr("Press Space to pick up an item, the arrow keys to move it, Space to drop it, or Escape to cancel.")}
       </p>
       <ol ref={list} aria-label={label} className="nv-sortable__list">
         {shown.map((item, index) => {
@@ -61,7 +63,7 @@ export function SortableList<T>({ items, getKey, getLabel, renderItem, onReorder
               <button
                 type="button"
                 className="nv-sortable__handle"
-                aria-label={`Reorder ${getLabel(item)}`}
+                aria-label={tr("Reorder {item}", { item: getLabel(item) })}
                 aria-describedby={howto}
                 aria-pressed={grabbed?.key === key}
                 onKeyDown={(e) => {
@@ -70,23 +72,23 @@ export function SortableList<T>({ items, getKey, getLabel, renderItem, onReorder
                     e.preventDefault();
                     if (grabbed?.key === key) {
                       setGrabbed(null);
-                      say(`Dropped ${getLabel(item)} at position ${i + 1} of ${items.length}.`);
+                      say(tr("Dropped {item} at position {position} of {count}.", { item: getLabel(item), position: i + 1, count: items.length }));
                     } else {
                       setGrabbed({ key, from: i });
-                      say(`Picked up ${getLabel(item)}, position ${i + 1} of ${items.length}.`);
+                      say(tr("Picked up {item}, position {position} of {count}.", { item: getLabel(item), position: i + 1, count: items.length }));
                     }
                   } else if (grabbed?.key === key && (e.key === "ArrowUp" || e.key === "ArrowDown")) {
                     e.preventDefault();
                     const to = e.key === "ArrowUp" ? i - 1 : i + 1;
                     if (to < 0 || to >= items.length) return;
                     onReorder(move(items, i, to));
-                    say(`Moved ${getLabel(item)} to position ${to + 1} of ${items.length}.`);
+                    say(tr("Moved {item} to position {position} of {count}.", { item: getLabel(item), position: to + 1, count: items.length }));
                     focusHandle(key);
                   } else if (grabbed?.key === key && (e.key === "Escape" || e.key === "Tab")) {
                     if (e.key === "Escape") e.preventDefault();
                     onReorder(move(items, i, grabbed.from));
                     setGrabbed(null);
-                    say(`Cancelled. ${getLabel(item)} is back at position ${grabbed.from + 1}.`);
+                    say(tr("Cancelled. {item} is back at position {position}.", { item: getLabel(item), position: grabbed.from + 1 }));
                     focusHandle(key);
                   }
                 }}
@@ -111,7 +113,7 @@ export function SortableList<T>({ items, getKey, getLabel, renderItem, onReorder
                     const from = start.current.index;
                     if (drag.over !== from) {
                       onReorder(move(items, from, drag.over));
-                      say(`Moved ${getLabel(item)} to position ${drag.over + 1} of ${items.length}.`);
+                      say(tr("Moved {item} to position {position} of {count}.", { item: getLabel(item), position: drag.over + 1, count: items.length }));
                     }
                   }
                   start.current = null;

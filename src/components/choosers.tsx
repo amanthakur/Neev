@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { useSlide } from "../lib/motion.ts";
 import { useControllable } from "../lib/hooks.ts";
 import { Icon, type IconSource } from "../lib/icons.tsx";
@@ -77,7 +78,10 @@ export type SelectPanelProps = {
 
 /** A button that opens a searchable list to pick one or several items, like labels or people.
  *  With multiple, choices apply only when people press Apply, so a stray click changes nothing. */
-export function SelectPanel({ items, title, selected, onSelectedChange, selectionMode = "multiple", placeholder = "Filter", empty = (q) => `Nothing matches “${q}”.`, renderTrigger, className }: SelectPanelProps) {
+export function SelectPanel({ items, title, selected, onSelectedChange, selectionMode = "multiple", placeholder: placeholderProp, empty: emptyProp, renderTrigger, className }: SelectPanelProps) {
+  const tr = useLabels();
+  const placeholder = placeholderProp === undefined ? tr("Filter") : placeholderProp;
+  const empty = emptyProp ?? ((q) => tr("Nothing matches “{q}”.", { q }));
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [draft, setDraft] = useState(selected);
@@ -123,7 +127,7 @@ export function SelectPanel({ items, title, selected, onSelectedChange, selectio
               type="search"
               className="nv-field"
               data-size="sm"
-              aria-label={`Filter ${title.toLowerCase()}`}
+              aria-label={tr("Filter {title}", { title: title.toLowerCase() })}
               placeholder={placeholder}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -153,7 +157,7 @@ export function SelectPanel({ items, title, selected, onSelectedChange, selectio
           {selectionMode === "multiple" && (
             <div className="nv-select-panel__foot">
               <Button size="sm" variant="ghost" onClick={close}>
-                Cancel
+                {tr("Cancel")}
               </Button>
               <Button
                 size="sm"
@@ -163,7 +167,7 @@ export function SelectPanel({ items, title, selected, onSelectedChange, selectio
                   close();
                 }}
               >
-                Apply
+                {tr("Apply")}
               </Button>
             </div>
           )}
@@ -195,6 +199,7 @@ export type TokenInputProps = {
 /** A text field that turns what people type into removable tokens: email addresses, tags,
  *  keywords. Enter or a comma adds one; Backspace in an empty field removes the last. */
 export function TokenInput({ tokens, onAdd, onRemove, id, placeholder, size, disabled, invalid, className, ...aria }: TokenInputProps) {
+  const tr = useLabels();
   const own = useId();
   const inputId = id ?? own;
   const [text, setText] = useState("");
@@ -218,13 +223,13 @@ export function TokenInput({ tokens, onAdd, onRemove, id, placeholder, size, dis
     // A press anywhere in the box puts the cursor in the field; the field itself is the keyboard target.
     <div className={cx("nv-token-input", className)} data-size={size} data-invalid={invalid ? "" : undefined} data-disabled={disabled ? "" : undefined} onClick={() => input.current?.focus()}>
       {tokens.length > 0 && (
-        <ul className="nv-token-input__tokens" aria-label="Added">
+        <ul className="nv-token-input__tokens" aria-label={tr("Added")}>
           {tokens.map((t) => (
             <li key={t.id} className="nv-token-input__token">
               <span>{t.label}</span>
               <button
                 type="button"
-                aria-label={`Remove ${t.label}`}
+                aria-label={tr("Remove {label}", { label: t.label })}
                 disabled={disabled}
                 onClick={(e) => {
                   e.stopPropagation();

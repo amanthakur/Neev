@@ -133,8 +133,8 @@
   height: 1.75rem;
   flex: none;
   place-items: center;
-  margin-block: -0.25rem 0;
-  margin-inline: 0 -0.25rem;
+  margin-block: var(--nv-space-neg-2xs) 0;
+  margin-inline: 0 var(--nv-space-neg-2xs);
   padding: 0;
   border: 0;
   border-radius: var(--nv-radius-sm);
@@ -342,7 +342,7 @@
   height: var(--nv-control-h);
   flex: none;
   place-items: center;
-  margin: -0.25rem -0.5rem 0 0;
+  margin: var(--nv-space-neg-2xs) var(--nv-space-neg-s) 0 0;
   padding: 0;
   border: 0;
   border-radius: var(--nv-radius-md);

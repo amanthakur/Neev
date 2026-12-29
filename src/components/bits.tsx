@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { label, useLabels, type LabelText } from "../lib/labels.tsx";
 import { useIsoLayoutEffect } from "../lib/hooks.ts";
 import { Icon, type IconSource } from "../lib/icons.tsx";
 import { Button, type ButtonSize } from "./button.tsx";
@@ -25,36 +26,37 @@ export type CounterLabelProps = {
 
 /** A small count next to a tab, a nav item or a button. */
 export function CounterLabel({ count, max = 99, tone = "neutral", label, hideZero, className }: CounterLabelProps) {
+  const tr = useLabels();
   if (hideZero && count === 0) return null;
   const shown = count > max ? `${max}+` : count.toLocaleString();
   return (
     <span className={cx("nv-counter", className)} data-tone={tone}>
       <span aria-hidden={label ? true : undefined}>{shown}</span>
-      {label && <span className="nv-sr-only">{`${count > max ? `More than ${max}` : count.toLocaleString()} ${label}`}</span>}
+      {label && <span className="nv-sr-only">{`${count > max ? tr("More than {max}", { max }) : count.toLocaleString()} ${label}`}</span>}
     </span>
   );
 }
 
 /* ---------- Keybinding hint ---------- */
 
-const NAMES: Record<string, [mac: string, other: string, spoken: string]> = {
-  mod: ["⌘", "Ctrl", "Command"],
-  meta: ["⌘", "Win", "Command"],
-  ctrl: ["⌃", "Ctrl", "Control"],
-  control: ["⌃", "Ctrl", "Control"],
-  alt: ["⌥", "Alt", "Option"],
-  option: ["⌥", "Alt", "Option"],
-  shift: ["⇧", "Shift", "Shift"],
-  enter: ["↵", "Enter", "Enter"],
-  escape: ["Esc", "Esc", "Escape"],
-  esc: ["Esc", "Esc", "Escape"],
-  backspace: ["⌫", "Backspace", "Backspace"],
-  tab: ["⇥", "Tab", "Tab"],
-  up: ["↑", "↑", "Up"],
-  down: ["↓", "↓", "Down"],
-  left: ["←", "←", "Left"],
-  right: ["→", "→", "Right"],
-  space: ["Space", "Space", "Space"],
+const NAMES: Record<string, [mac: string, other: string, spoken: LabelText]> = {
+  mod: ["⌘", "Ctrl", label("Command")],
+  meta: ["⌘", "Win", label("Command")],
+  ctrl: ["⌃", "Ctrl", label("Control")],
+  control: ["⌃", "Ctrl", label("Control")],
+  alt: ["⌥", "Alt", label("Option")],
+  option: ["⌥", "Alt", label("Option")],
+  shift: ["⇧", "Shift", label("Shift")],
+  enter: ["↵", "Enter", label("Enter")],
+  escape: ["Esc", "Esc", label("Escape")],
+  esc: ["Esc", "Esc", label("Escape")],
+  backspace: ["⌫", "Backspace", label("Backspace")],
+  tab: ["⇥", "Tab", label("Tab")],
+  up: ["↑", "↑", label("Up")],
+  down: ["↓", "↓", label("Down")],
+  left: ["←", "←", label("Left")],
+  right: ["→", "→", label("Right")],
+  space: ["Space", "Space", label("Space")],
 };
 
 function useIsMac() {
@@ -76,9 +78,10 @@ export type KeybindingHintProps = {
 
 /** Shows a keyboard shortcut. Say it in words too where people need it; this is a hint. */
 export function KeybindingHint({ keys, size = "md", className }: KeybindingHintProps) {
+  const tr = useLabels();
   const mac = useIsMac();
   const chords = keys.trim().split(/\s+/).map((c) => c.split("+").filter(Boolean));
-  const spoken = chords.map((c) => c.map((k) => NAMES[k.toLowerCase()]?.[2] ?? k.toUpperCase()).join(" ")).join(", then ");
+  const spoken = chords.map((c) => c.map((k) => NAMES[k.toLowerCase()] ? tr(NAMES[k.toLowerCase()][2]) : k.toUpperCase()).join(" ")).join(tr(", then "));
   return (
     <kbd className={cx("nv-kbd-hint", className)} data-size={size}>
       <span className="nv-sr-only">{spoken}</span>
@@ -160,7 +163,9 @@ export type CopyButtonProps = {
 };
 
 /** Copies a value and confirms it with a tick and “Copied”, said to screen readers too. */
-export function CopyButton({ value, label = "Copy", iconOnly, size = "md", variant = "secondary", onCopy, className }: CopyButtonProps) {
+export function CopyButton({ value, label: labelProp, iconOnly, size = "md", variant = "secondary", onCopy, className }: CopyButtonProps) {
+  const tr = useLabels();
+  const label = labelProp === undefined ? tr("Copy") : labelProp;
   const [state, setState] = useState<"idle" | "done" | "failed">("idle");
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -175,7 +180,7 @@ export function CopyButton({ value, label = "Copy", iconOnly, size = "md", varia
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setState("idle"), 2000);
   };
-  const shown = state === "done" ? "Copied" : state === "failed" ? "Couldn’t copy" : label;
+  const shown = state === "done" ? tr("Copied") : state === "failed" ? tr("Couldn’t copy") : label;
   const icon: IconSource = state === "done" ? "check" : state === "failed" ? "x-circle" : "copy";
   const iconSize = (size === "md" ? "icon" : `icon-${size}`) as ButtonSize;
   return (
@@ -193,7 +198,7 @@ export function CopyButton({ value, label = "Copy", iconOnly, size = "md", varia
         {!iconOnly && shown}
       </Button>
       <span className="nv-sr-only" role="status">
-        {state === "done" ? "Copied" : state === "failed" ? "Couldn’t copy. Select the text and copy it yourself." : ""}
+        {state === "done" ? tr("Copied") : state === "failed" ? tr("Couldn’t copy. Select the text and copy it yourself.") : ""}
       </span>
     </>
   );
@@ -276,7 +281,10 @@ export type ConfirmationDialogProps = ConfirmOptions & {
 
 /** A short dialog that asks people to confirm one action. Focus starts on Cancel, so Enter never
  *  deletes anything by accident. */
-export function ConfirmationDialog({ open, onClose, title, description, confirmLabel = "Confirm", cancelLabel = "Cancel", tone = "default", children }: ConfirmationDialogProps) {
+export function ConfirmationDialog({ open, onClose, title, description, confirmLabel: confirmLabelProp, cancelLabel: cancelLabelProp, tone = "default", children }: ConfirmationDialogProps) {
+  const tr = useLabels();
+  const confirmLabel = confirmLabelProp === undefined ? tr("Confirm") : confirmLabelProp;
+  const cancelLabel = cancelLabelProp === undefined ? tr("Cancel") : cancelLabelProp;
   const answered = useRef(false);
   const cancel = useRef<HTMLButtonElement>(null);
   // Runs after the dialog opens (its effect runs first), so focus starts on Cancel.
@@ -348,6 +356,7 @@ export type UnderlineNavProps = {
 /** Links across the top of a page, with a line under the current one. What doesn't fit moves into
  *  a More menu; the current page always stays in view. For switching panels on one page, use Tabs. */
 export function UnderlineNav({ items, label, className }: UnderlineNavProps) {
+  const tr = useLabels();
   const list = useRef<HTMLUListElement>(null);
   const widths = useRef<number[] | null>(null);
   const [shown, setShown] = useState(items.length);
@@ -423,9 +432,9 @@ export function UnderlineNav({ items, label, className }: UnderlineNavProps) {
           <li>
             <DropdownMenu>
               <DropdownMenuTrigger variant="ghost" size="sm" iconEnd="chevron-down">
-                More
+                {tr("More")}
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" label={`More in ${label.toLowerCase()}`}>
+              <DropdownMenuContent align="end" label={tr("More in {label}", { label: label.toLowerCase() })}>
                 {hidden.map((i) => (
                   <DropdownMenuItem
                     key={i}

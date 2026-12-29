@@ -2,6 +2,7 @@
 
 import { type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import type { Source } from "./types.ts";
 import { Citation } from "./sources.tsx";
 
@@ -148,6 +149,7 @@ export type MarkdownProps = {
 /** Renders an AI answer: paragraphs, headings, lists, quotes, tables, code blocks with copy, links and
  *  citations. It builds React elements, never HTML, so model output cannot run script. */
 export function Markdown({ children, sources, headingLevel = 3, className }: MarkdownProps) {
+  const tr = useLabels();
   const blocks = parse(children);
   const largest = Math.min(...blocks.map((b) => (b.kind === "h" ? b.level : 9)));
   return (
@@ -185,7 +187,7 @@ export function Markdown({ children, sources, headingLevel = 3, className }: Mar
             );
           case "table":
             return (
-              <div key={k} className="nv-markdown__table" tabIndex={0} role="region" aria-label="Table">
+              <div key={k} className="nv-markdown__table" tabIndex={0} role="region" aria-label={tr("Table")}>
                 <table>
                   <thead>
                     <tr>

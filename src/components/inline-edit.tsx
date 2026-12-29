@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { useControllable, useIsoLayoutEffect } from "../lib/hooks.ts";
 import { Icon } from "../lib/icons.tsx";
 
@@ -44,7 +45,7 @@ export function InlineEdit({
   onCancel,
   validate,
   multiline,
-  placeholder = "Add a value",
+  placeholder: placeholderProp,
   readView,
   confirmOnBlur = true,
   hideActions,
@@ -52,6 +53,8 @@ export function InlineEdit({
   disabled,
   className,
 }: InlineEditProps) {
+  const tr = useLabels();
+  const placeholder = placeholderProp === undefined ? tr("Add a value") : placeholderProp;
   const [saved, setSaved] = useControllable<string>(value, defaultValue);
   const [editing, setEditing] = useState(startEditing);
   const [draft, setDraft] = useState(saved);
@@ -131,7 +134,7 @@ export function InlineEdit({
         <button ref={readButton} type="button" className="nv-inline-edit__read" onClick={start} disabled={disabled} data-empty={saved ? undefined : ""}>
           <span className="nv-inline-edit__value">
             {saved ? (readView ? readView(saved) : saved) : placeholder}
-            <span className="nv-sr-only">, edit {label}</span>
+            <span className="nv-sr-only">{tr(", edit")} {label}</span>
           </span>
           <Icon name="pen" className="nv-inline-edit__pen" />
         </button>
@@ -178,10 +181,10 @@ export function InlineEdit({
         />
         {!hideActions && (
           <div className="nv-inline-edit__actions">
-            <button type="button" className="nv-inline-edit__action" aria-label="Confirm" aria-disabled={saving || undefined} onClick={() => void confirm()}>
+            <button type="button" className="nv-inline-edit__action" aria-label={tr("Confirm")} aria-disabled={saving || undefined} onClick={() => void confirm()}>
               <Icon name={saving ? "loader" : "check"} className={saving ? "nv-spin" : undefined} />
             </button>
-            <button type="button" className="nv-inline-edit__action" aria-label="Cancel" aria-disabled={saving || undefined} onClick={() => !saving && cancel()}>
+            <button type="button" className="nv-inline-edit__action" aria-label={tr("Cancel")} aria-disabled={saving || undefined} onClick={() => !saving && cancel()}>
               <Icon name="close" />
             </button>
           </div>

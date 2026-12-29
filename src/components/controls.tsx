@@ -2,6 +2,7 @@
 
 import { Children, useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { arrowKey, isRtl, useControllable } from "../lib/hooks.ts";
 import { Icon, type IconSource } from "../lib/icons.tsx";
 import { KeybindingHint } from "./bits.tsx";
@@ -20,7 +21,9 @@ export type CloseButtonProps = {
 };
 
 /** The ✕ that closes a panel, dialog or message, with a name screen readers can say. */
-export function CloseButton({ onClick, label = "Close", size = "sm", className }: CloseButtonProps) {
+export function CloseButton({ onClick, label: labelProp, size = "sm", className }: CloseButtonProps) {
+  const tr = useLabels();
+  const label = labelProp === undefined ? tr("Close") : labelProp;
   const s = (size === "md" ? "icon" : `icon-${size}`) as ButtonSize;
   return <Button variant="ghost" size={s} icon="close" aria-label={label} className={cx("nv-close", className)} onClick={onClick} />;
 }
@@ -53,7 +56,9 @@ const matches = (e: globalThis.KeyboardEvent, keys: string) => {
 
 /** A search box with a clear button, an optional keyboard shortcut, and a loading state. Escape
  *  clears it. */
-export function SearchField({ value, onChange, onSubmit, label, placeholder = "Search", shortcut, loading, size, className }: SearchFieldProps) {
+export function SearchField({ value, onChange, onSubmit, label, placeholder: placeholderProp, shortcut, loading, size, className }: SearchFieldProps) {
+  const tr = useLabels();
+  const placeholder = placeholderProp === undefined ? tr("Search") : placeholderProp;
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (!shortcut) return;
@@ -92,7 +97,7 @@ export function SearchField({ value, onChange, onSubmit, label, placeholder = "S
         <button
           type="button"
           className="nv-search__clear"
-          aria-label="Clear search"
+          aria-label={tr("Clear search")}
           onClick={() => {
             onChange("");
             input.current?.focus();
@@ -133,6 +138,7 @@ const decimals = (n: number) => (String(n).split(".")[1] ?? "").length;
 /** A number with − and + buttons. Arrow keys step, Page Up and Down step by ten, Home and End jump to
  *  the limits. People can also type the number. */
 export function NumberField({ value, defaultValue = null, onValueChange, min, max, step = 1, unit, size, disabled, invalid, className, ...aria }: NumberFieldProps) {
+  const tr = useLabels();
   const [current, setCurrent] = useControllable<number | null>(value, defaultValue, onValueChange);
   const [text, setText] = useState<string | null>(null);
   const shown = text ?? (current === null ? "" : String(current));
@@ -161,7 +167,7 @@ export function NumberField({ value, defaultValue = null, onValueChange, min, ma
   };
   return (
     <div className={cx("nv-number", className)} data-size={size} data-invalid={invalid ? "" : undefined} data-disabled={disabled ? "" : undefined}>
-      <button type="button" tabIndex={-1} aria-label="Decrease" disabled={disabled || (min !== undefined && (current ?? min) <= min)} onClick={() => by(-step)}>
+      <button type="button" tabIndex={-1} aria-label={tr("Decrease")} disabled={disabled || (min !== undefined && (current ?? min) <= min)} onClick={() => by(-step)}>
         <Icon name="minus" />
       </button>
       <input
@@ -171,7 +177,7 @@ export function NumberField({ value, defaultValue = null, onValueChange, min, ma
         aria-valuenow={current ?? undefined}
         aria-valuemin={min}
         aria-valuemax={max}
-        aria-valuetext={current === null ? "Empty" : `${current}${unit ? ` ${unit}` : ""}`}
+        aria-valuetext={current === null ? tr("Empty") : `${current}${unit ? ` ${unit}` : ""}`}
         aria-invalid={invalid || undefined}
         value={shown}
         disabled={disabled}
@@ -185,7 +191,7 @@ export function NumberField({ value, defaultValue = null, onValueChange, min, ma
           {unit}
         </span>
       )}
-      <button type="button" tabIndex={-1} aria-label="Increase" disabled={disabled || (max !== undefined && (current ?? -Infinity) >= max)} onClick={() => by(step)}>
+      <button type="button" tabIndex={-1} aria-label={tr("Increase")} disabled={disabled || (max !== undefined && (current ?? -Infinity) >= max)} onClick={() => by(step)}>
         <Icon name="plus" />
       </button>
     </div>
@@ -288,6 +294,7 @@ const normal = (h: string) => {
 
 /** A swatch that opens preset colours, a hex field and the system colour picker. */
 export function ColorPicker({ value, onChange, label, swatches = [], className }: ColorPickerProps) {
+  const tr = useLabels();
   const id = useId();
   const [draft, setDraft] = useState<string | null>(null);
   const bad = draft !== null && !HEX.test(draft);
@@ -308,7 +315,7 @@ export function ColorPicker({ value, onChange, label, swatches = [], className }
     >
       <div className="nv-color__panel">
         {list.length > 0 && (
-          <div role="radiogroup" aria-label="Preset colours" className="nv-color__grid">
+          <div role="radiogroup" aria-label={tr("Preset colours")} className="nv-color__grid">
             {list.map((s) => (
               <button
                 key={s.hex}
@@ -331,7 +338,7 @@ export function ColorPicker({ value, onChange, label, swatches = [], className }
         )}
         <div className="nv-color__custom">
           <label htmlFor={`${id}-hex`} className="nv-label">
-            Hex
+            {tr("Hex")}
           </label>
           <div className="nv-color__row">
             <input
@@ -349,14 +356,14 @@ export function ColorPicker({ value, onChange, label, swatches = [], className }
               onBlur={() => !bad && setDraft(null)}
             />
             <label className="nv-color__native">
-              <span className="nv-sr-only">More colours</span>
+              <span className="nv-sr-only">{tr("More colours")}</span>
               <input type="color" value={normal(value).length === 7 ? normal(value) : "#000000"} onChange={(e) => onChange(e.target.value)} />
               <Icon name="palette" />
             </label>
           </div>
           {bad && (
             <p id={`${id}-err`} className="nv-color__err">
-              Use 3 or 6 hex digits, like #4f46e5.
+              {tr("Use 3 or 6 hex digits, like #4f46e5.")}
             </p>
           )}
         </div>
@@ -386,6 +393,7 @@ function startOffset(slide: Element, track: Element) {
 }
 
 export function Carousel({ children, label, perView = 1, className }: CarouselProps) {
+  const tr = useLabels();
   const slides = Children.toArray(children);
   const track = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
@@ -417,7 +425,7 @@ export function Carousel({ children, label, perView = 1, className }: CarouselPr
   return (
     <section
       className={cx("nv-carousel", className)}
-      aria-roledescription="carousel"
+      aria-roledescription={tr("carousel")}
       aria-label={label}
       style={{ "--per-view": perView } as CSSProperties}
       onKeyDown={(e) => {
@@ -427,23 +435,23 @@ export function Carousel({ children, label, perView = 1, className }: CarouselPr
       }}
     >
       <div className="nv-carousel__controls">
-        <Button size="icon-sm" icon="chevron-left" aria-label="Previous slide" disabled={index === 0} onClick={() => go(index - 1)} />
-        <Button size="icon-sm" icon="chevron-right" aria-label="Next slide" disabled={index >= pages - 1} onClick={() => go(index + 1)} />
+        <Button size="icon-sm" icon="chevron-left" aria-label={tr("Previous slide")} disabled={index === 0} onClick={() => go(index - 1)} />
+        <Button size="icon-sm" icon="chevron-right" aria-label={tr("Next slide")} disabled={index >= pages - 1} onClick={() => go(index + 1)} />
       </div>
-      <div ref={track} className="nv-carousel__track" tabIndex={0} role="group" aria-label="Slides, scroll sideways">
+      <div ref={track} className="nv-carousel__track" tabIndex={0} role="group" aria-label={tr("Slides, scroll sideways")}>
         {slides.map((s, i) => (
-          <div key={i} className="nv-carousel__slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`}>
+          <div key={i} className="nv-carousel__slide" role="group" aria-roledescription={tr("slide")} aria-label={tr("{position} of {count}", { position: i + 1, count: slides.length })}>
             {s}
           </div>
         ))}
       </div>
       <span className="nv-sr-only" role="status">
-        {index > 0 ? `Slide ${index + 1} of ${slides.length}` : ""}
+        {index > 0 ? tr("Slide {position} of {count}", { position: index + 1, count: slides.length }) : ""}
       </span>
       {pages > 1 && (
         <div className="nv-carousel__dots">
           {Array.from({ length: pages }, (_, i) => (
-            <button key={i} type="button" aria-label={`Go to slide ${i + 1}`} aria-current={i === index || undefined} onClick={() => go(i)} />
+            <button key={i} type="button" aria-label={tr("Go to slide {position}", { position: i + 1 })} aria-current={i === index || undefined} onClick={() => go(i)} />
           ))}
         </div>
       )}

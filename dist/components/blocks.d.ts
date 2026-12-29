@@ -19,7 +19,7 @@ export type SettingsModalProps = {
 };
 /** Settings in a dialog: sections down the side, the chosen one beside them. On a phone the list
  *  and the section take turns, with a back button. Each section saves on its own. */
-export declare function SettingsModal({ open, onOpenChange, sections, title, section, defaultSection, onSectionChange, className }: SettingsModalProps): import("react").JSX.Element;
+export declare function SettingsModal({ open, onOpenChange, sections, title: titleProp, section, defaultSection, onSectionChange, className }: SettingsModalProps): import("react").JSX.Element;
 export type CalendarEvent = {
     id: string;
     title: string;
@@ -92,7 +92,7 @@ export type SocialButtonProps = {
 };
 /** “Continue with Google”, full width, with the provider's mark. Use the mark and colours the
  *  provider's brand rules give you; Neev only draws the button. */
-export declare function SocialButton({ provider, icon, action, onClick, href, loading, disabled, className }: SocialButtonProps): import("react").JSX.Element;
+export declare function SocialButton({ provider, icon, action: actionProp, onClick, href, loading, disabled, className }: SocialButtonProps): import("react").JSX.Element;
 export type ComposerPanelProps = {
     title: ReactNode;
     icon?: IconSource;
@@ -115,7 +115,7 @@ export type ModelPickerProps = {
 };
 /** Picks the model for the next message. Each option says what it's good at, so people choose by
  *  the task, not by the name. */
-export declare function ModelPicker({ models, value, onChange, label, className }: ModelPickerProps): import("react").JSX.Element;
+export declare function ModelPicker({ models, value, onChange, label: labelProp, className }: ModelPickerProps): import("react").JSX.Element;
 export type ComposerToolProps = {
     label: string;
     icon: IconSource;

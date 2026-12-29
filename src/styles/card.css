@@ -2,7 +2,7 @@
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: var(--nv-space-xl);
   padding: 1.625rem;
   border: var(--nv-border-thin) solid var(--nv-card-line);
   border-radius: var(--nv-radius-lg);
@@ -39,12 +39,12 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 1rem;
+  gap: var(--nv-space-l);
 }
 .nv-card__titles {
   display: grid;
   min-width: 0;
-  gap: 0.3rem;
+  gap: var(--nv-space-2xs);
 }
 .nv-card__title {
   margin: 0;
@@ -70,5 +70,5 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
+  gap: var(--nv-space-m);
 }

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { CodeBlock } from "@/components/code-block";
 import { PageHeader, Section } from "@/components/prose";
+import { SpecTable } from "@/components/spec";
+
+const SIZES = { styles: "52 KB", core: "32 KB", charts: "3 KB", ai: "18 KB" };
 
 export const metadata: Metadata = { title: "Installation" };
 
@@ -36,6 +39,24 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 const TAILWIND = `@layer theme, base, neev, components, utilities;
 @import "tailwindcss";
 @import "@amanthakur/neev/styles.css";`;
+
+const LABELS = `"use client";
+import { LabelsProvider, ThemeProvider } from "@amanthakur/neev";
+import type { ReactNode } from "react";
+
+const hindi = {
+  Close: "बंद करें",
+  "Next month": "अगला महीना",
+  "Remove {name}": "{name} हटाएँ",
+};
+
+export function Providers({ children }: { children: ReactNode }) {
+  return (
+    <LabelsProvider labels={hindi}>
+      <ThemeProvider>{children}</ThemeProvider>
+    </LabelsProvider>
+  );
+}`;
 
 const OVERRIDE = `/* Your own CSS, anywhere after Neev. */
 :root,
@@ -88,6 +109,38 @@ export default function Installation() {
       <Section title="3. Use components" id="use">
         <CodeBlock code={`import { Button, DataTable, StatCard } from "@amanthakur/neev";`} />
         <p>Interactive components are marked “use client”, so you can import them from Next.js server components.</p>
+      </Section>
+
+      <Section title="Smaller downloads" id="css">
+        <p>
+          <code>@amanthakur/neev/styles.css</code> has every component. An app that uses only a part can load less. Put <code>core.css</code> first.
+        </p>
+        <SpecTable
+          label="Style files"
+          head={["File", "What is in it", "Size, minified and gzipped"]}
+          rows={[
+            [<code key="a">styles.css</code>, "Everything, with the 567 palette colours", SIZES.styles],
+            [<code key="b">core.css</code>, "Fonts, tokens and every component except charts and AI", SIZES.core],
+            [<code key="c">charts.css</code>, "Line, area, bar and the other charts", SIZES.charts],
+            [<code key="d">ai.css</code>, "Everything from @amanthakur/neev/ai", SIZES.ai],
+          ]}
+        />
+        <p>
+          The split files leave out the palette. Add <code>@amanthakur/neev/tokens.css</code> if you use colours like <code>--nv-teal-100</code>. The
+          JavaScript needs no choice: your bundler takes only the components you import.
+        </p>
+      </Section>
+
+      <Section title="In other languages" id="languages">
+        <p>
+          Neev’s components say a few words themselves, like “Close” or “Next month”, mostly for screen readers. <code>LabelsProvider</code> puts them in your
+          language, all in one place. The key is the English text, and your editor completes it. What you leave out stays English.
+        </p>
+        <CodeBlock code={LABELS} title="app/providers.tsx" />
+        <p>
+          The full list for a translator is in <code>@amanthakur/neev/labels.json</code>. Keep words in braces, like <code>{"{name}"}</code>: they are filled in.
+          For languages written from right to left, set <code>dir="rtl"</code> on the page.
+        </p>
       </Section>
 
       <Section title="Make it yours" id="customise">

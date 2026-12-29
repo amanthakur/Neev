@@ -122,7 +122,7 @@
     row-gap: 0;
   }
   .nv-tag-group {
-    gap: 0.75rem 0.5rem;
+    gap: var(--nv-space-m) var(--nv-space-s);
   }
   .nv-ai-skill,
   .nv-combobox__tag,
@@ -133,16 +133,16 @@
   .nv-combobox .nv-picker__field,
   .nv-filter-bar__applied,
   .nv-filter-bar__applied ul {
-    row-gap: 0.5rem;
+    row-gap: var(--nv-space-s);
   }
   .nv-filter-bar__applied {
     row-gap: 0.875rem;
   }
   .nv-uploader__actions {
-    gap: 1rem;
+    gap: var(--nv-space-l);
   }
   .nv-section-message__actions {
-    row-gap: 1.5rem;
+    row-gap: var(--nv-space-2xl);
   }
   .nv-event-cal__agenda li {
     align-items: center;

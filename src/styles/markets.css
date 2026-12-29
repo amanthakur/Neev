@@ -27,7 +27,7 @@
 .nv-change {
   display: inline-flex;
   align-items: center;
-  gap: 0.125rem;
+  gap: var(--nv-space-3xs);
   font: 550 var(--nv-text-sm)/1.4 var(--nv-font-sans);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -82,7 +82,7 @@
   font: var(--nv-font-heading-sm);
 }
 .nv-compare__lead {
-  margin: 0.125rem 0 0;
+  margin: var(--nv-space-3xs) 0 0;
   color: var(--nv-ink-2);
 }
 .nv-compare__legend {
@@ -205,7 +205,7 @@ button.nv-watch__row:focus-visible {
 }
 .nv-market__indices li {
   display: grid;
-  gap: 0.125rem;
+  gap: var(--nv-space-3xs);
 }
 .nv-market__name {
   color: var(--nv-ink-2);

@@ -35,7 +35,7 @@ export type RecentFilesProps = {
     className?: string;
 };
 /** The files somebody was in last, so they can carry on. */
-export declare function RecentFiles({ files, title, headingLevel, className }: RecentFilesProps): import("react").JSX.Element;
+export declare function RecentFiles({ files, title: titleProp, headingLevel, className }: RecentFilesProps): import("react").JSX.Element;
 export type CallCardProps = {
     /** Who it was with, or what it was about. */
     name: string;
@@ -55,7 +55,7 @@ export type CallCardProps = {
     className?: string;
 };
 /** The last call, one press away from its summary. The card opens to show it. */
-export declare function CallCard({ name, when, people, title, headingLevel, onSummarise, summarising, summary, className }: CallCardProps): import("react").JSX.Element;
+export declare function CallCard({ name, when, people, title: titleProp, headingLevel, onSummarise, summarising, summary, className }: CallCardProps): import("react").JSX.Element;
 export type SuggestedTaskProps = {
     /** What it would do: “Write to the two customers”. */
     task: string;
@@ -94,4 +94,4 @@ export type TaskPanelProps = {
 };
 /** A list of tasks to search and tick off, that the AI can put in order. It says how it chose, and
  *  one press puts the old order back. */
-export declare function TaskPanel({ tasks, onDoneChange, title, headingLevel, onArrange, arranging, arranged, onUndoArrange, limit, className }: TaskPanelProps): import("react").JSX.Element;
+export declare function TaskPanel({ tasks, onDoneChange, title: titleProp, headingLevel, onArrange, arranging, arranged, onUndoArrange, limit, className }: TaskPanelProps): import("react").JSX.Element;

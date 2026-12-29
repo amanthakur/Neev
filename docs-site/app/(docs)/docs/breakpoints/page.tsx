@@ -29,7 +29,8 @@ export default function GridPage() {
         />
         <p>
           Each name starts a range: <code>md</code> means 900px and wider. Use them in JavaScript with <code>breakpoints</code>, <code>useBreakpoint()</code> and{" "}
-          <code>useMediaQuery()</code>, or in markup with <Link href="/docs/responsive/">Show and Hide</Link>.
+          <code>useMediaQuery()</code>, or in markup with <Link href="/docs/responsive/">Show and Hide</Link>. Inside its own styles Neev also uses 480px, where a few controls stack on the
+          smallest phones. It has no name, because pages shouldn’t need it.
         </p>
       </Section>
 

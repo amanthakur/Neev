@@ -33,4 +33,4 @@ export type NotificationMatrixProps = {
 };
 /** Which updates reach people, and where: events in groups down the side, channels across the
  *  top. Changes apply at once, so there is no Save button. Locked channels stay on. */
-export declare function NotificationMatrix({ groups, channels, value, onChange, defaults, label, actions, className }: NotificationMatrixProps): import("react").JSX.Element;
+export declare function NotificationMatrix({ groups, channels, value, onChange, defaults, label: labelProp, actions, className }: NotificationMatrixProps): import("react").JSX.Element;

@@ -2,6 +2,7 @@
 
 import { useId, useMemo, useState, type ComponentProps, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { useControllable } from "../lib/hooks.ts";
 import { Icon } from "../lib/icons.tsx";
 import { Button } from "./button.tsx";
@@ -77,7 +78,7 @@ export function DataTable<T>({
   rowKey,
   label,
   searchable = true,
-  searchPlaceholder = "Search",
+  searchPlaceholder: searchPlaceholderProp,
   pageSize: initialPageSize = 10,
   pageSizes = [10, 20, 50],
   initialSort,
@@ -91,6 +92,8 @@ export function DataTable<T>({
   rowLabel,
   className,
 }: DataTableProps<T>) {
+  const tr = useLabels();
+  const searchPlaceholder = searchPlaceholderProp === undefined ? tr("Search") : searchPlaceholderProp;
   const id = useId();
   const [picked, setPicked] = useControllable<string[]>(selected, defaultSelected, onSelectionChange);
   const [query, setQuery] = useState("");
@@ -154,7 +157,7 @@ export function DataTable<T>({
           {searchable && (
             <div className="nv-data-table__search">
               <label htmlFor={`${id}-search`} className="nv-sr-only">
-                Search {label.toLowerCase()}
+                {tr("Search")} {label.toLowerCase()}
               </label>
               <Input
                 id={`${id}-search`}
@@ -170,11 +173,11 @@ export function DataTable<T>({
             </div>
           )}
           {selectable && picked.length > 0 ? (
-            <div className="nv-data-table__bulk" role="group" aria-label="Selected rows">
-              <span className="nv-data-table__bulk-count">{picked.length} selected</span>
+            <div className="nv-data-table__bulk" role="group" aria-label={tr("Selected rows")}>
+              <span className="nv-data-table__bulk-count">{picked.length} {tr("selected")}</span>
               {bulkActions?.(picked, clearPicked)}
               <Button size="sm" variant="ghost" onClick={clearPicked}>
-                Clear
+                {tr("Clear")}
               </Button>
             </div>
           ) : (
@@ -190,7 +193,7 @@ export function DataTable<T>({
               {selectable && (
                 <th scope="col" className="nv-data-table__check">
                   <Checkbox
-                    aria-label={`Select all ${matchingKeys.length} ${label.toLowerCase()}`}
+                    aria-label={tr("Select all {count} {items}", { count: matchingKeys.length, items: label.toLowerCase() })}
                     checked={allState === true}
                     indeterminate={allState === "mixed"}
                     disabled={matchingKeys.length === 0}
@@ -229,7 +232,7 @@ export function DataTable<T>({
                 <tr key={key} data-selected={isPicked ? "" : undefined}>
                   {selectable && (
                     <td className="nv-data-table__check">
-                      <Checkbox aria-label={`Select ${rowLabel ? rowLabel(row) : key}`} checked={isPicked} onChange={() => togglePick(key)} />
+                      <Checkbox aria-label={tr("Select {row}", { row: rowLabel ? rowLabel(row) : key })} checked={isPicked} onChange={() => togglePick(key)} />
                     </td>
                   )}
                   {columns.map((c) => (
@@ -246,16 +249,16 @@ export function DataTable<T>({
                   {query ? (
                     <EmptyState
                       icon="search"
-                      title="No matches"
+                      title={tr("No matches")}
                       description={`Nothing in ${label.toLowerCase()} matches “${query}”. Check the spelling, or search for something else.`}
                       action={
                         <Button size="sm" onClick={() => setQuery("")}>
-                          Clear search
+                          {tr("Clear search")}
                         </Button>
                       }
                     />
                   ) : (
-                    (empty ?? <EmptyState icon="inbox" title="Nothing here yet" />)
+                    (empty ?? <EmptyState icon="inbox" title={tr("Nothing here yet")} />)
                   )}
                 </td>
               </tr>
@@ -266,12 +269,12 @@ export function DataTable<T>({
 
       <div className="nv-data-table__footer">
         <p aria-live="polite" className="nv-data-table__count">
-          {sorted.length ? `${from}–${to} of ${sorted.length}` : "No rows"}
+          {sorted.length ? tr("{from}–{to} of {count}", { from, to, count: sorted.length }) : tr("No rows")}
         </p>
         <div className="nv-data-table__pager">
           <Select
             size="sm"
-            aria-label="Rows per page"
+            aria-label={tr("Rows per page")}
             value={String(pageSize)}
             onChange={(e) => {
               setPageSize(Number(e.target.value));
@@ -280,15 +283,15 @@ export function DataTable<T>({
           >
             {pageSizes.map((n) => (
               <option key={n} value={n}>
-                {n} per page
+                {n} {tr("per page")}
               </option>
             ))}
           </Select>
-          <Button size="icon-sm" icon="chevron-left" aria-label="Previous page" disabled={current === 0} onClick={() => setPage(current - 1)} />
+          <Button size="icon-sm" icon="chevron-left" aria-label={tr("Previous page")} disabled={current === 0} onClick={() => setPage(current - 1)} />
           <span className="nv-data-table__page">
-            Page {current + 1} of {pages}
+            {tr("Page")} {current + 1} {tr("of")} {pages}
           </span>
-          <Button size="icon-sm" icon="chevron-right" aria-label="Next page" disabled={current >= pages - 1} onClick={() => setPage(current + 1)} />
+          <Button size="icon-sm" icon="chevron-right" aria-label={tr("Next page")} disabled={current >= pages - 1} onClick={() => setPage(current + 1)} />
         </div>
       </div>
     </div>

@@ -1,0 +1,86 @@
+/* ---------- Code ---------- */
+.nv-code {
+  overflow: hidden;
+  border-radius: var(--nv-radius-menu);
+  background: var(--nv-surface-sunken);
+  box-shadow: inset 0 0 0 1px var(--nv-line);
+}
+.nv-code__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--nv-space-xs) 0;
+  padding-inline: var(--nv-space-l) var(--nv-space-s);
+  color: var(--nv-ink-3);
+  font: 500 var(--nv-text-sm)/1 var(--nv-font-sans);
+}
+.nv-code__copy {
+  display: inline-flex;
+  height: 1.85rem;
+  align-items: center;
+  gap: var(--nv-space-2xs);
+  padding: 0 var(--nv-space-s);
+  border: 0;
+  border-radius: var(--nv-radius-sm);
+  background: none;
+  color: var(--nv-ink-3);
+  font: 500 var(--nv-text-sm)/1 var(--nv-font-sans);
+  cursor: pointer;
+}
+.nv-code__copy:hover {
+  background: var(--nv-hover);
+  color: var(--nv-ink);
+}
+.nv-code__copy .nv-icon {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+.nv-code pre {
+  margin: 0;
+  padding: var(--nv-space-m) var(--nv-space-l) var(--nv-space-l);
+  overflow-x: auto;
+  font: 400 var(--nv-text-sm)/1.6 var(--nv-font-mono);
+}
+
+/* ---------- Code block: lines, highlights, wrapping ---------- */
+.nv-code__lines {
+  display: grid;
+  min-width: max-content;
+}
+.nv-code[data-wrap] .nv-code__lines {
+  min-width: 0;
+}
+.nv-code[data-wrap] pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.nv-code__line {
+  display: flex;
+  margin: 0 var(--nv-space-neg-l);
+  padding: 0 var(--nv-space-l);
+}
+.nv-code__line[data-marked] {
+  background: color-mix(in srgb, var(--nv-accent) 12%, transparent);
+}
+.nv-code__line[data-marked] .nv-code__num {
+  color: var(--nv-ink-2);
+}
+.nv-code__num {
+  width: 2.5ch;
+  flex: none;
+  margin-inline-end: 1.25ch;
+  color: var(--nv-ink-3);
+  text-align: end;
+  user-select: none;
+}
+.nv-code__text {
+  min-width: 0;
+}
+.nv-code-inline {
+  padding: 0.1em 0.35em;
+  border-radius: var(--nv-radius-xs);
+  background: var(--nv-surface-2);
+  color: var(--nv-ink);
+  font: 0.875em/1 var(--nv-font-mono);
+  overflow-wrap: anywhere;
+}

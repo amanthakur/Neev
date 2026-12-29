@@ -101,7 +101,7 @@
   flex-wrap: nowrap;
 }
 .nv-avatar-group[data-appearance="stack"] > li + li {
-  margin-inline-start: -0.375rem;
+  margin-inline-start: var(--nv-space-neg-xs);
 }
 .nv-avatar-group[data-appearance="stack"][data-size="lg"] > li + li,
 .nv-avatar-group[data-appearance="stack"][data-size="xl"] > li + li {

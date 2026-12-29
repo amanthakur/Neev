@@ -3,6 +3,7 @@
 import { useId, useState, type CSSProperties, type PointerEvent } from "react";
 import { curve } from "../lib/curve.ts";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { _ChartFrame as ChartFrame, _colorOf as colorOf, _num as num, _PAD as PAD, _yAxis as yAxis, type _Common as Common, type _Datum as Datum } from "./chart.tsx";
 
 const nearest = (e: PointerEvent<SVGSVGElement>, left: number, w: number, n: number) => {
@@ -185,6 +186,7 @@ export type ScatterChartProps<T extends Datum> = Omit<Common<T>, "series"> & {
 
 /** How two numbers relate, one dot per item: price against units sold, say. */
 export function ScatterChart<T extends Datum>(props: ScatterChartProps<T>) {
+  const tr = useLabels();
   const { data, x, y, xLabel, yLabel, group, format = (v: number) => v.toLocaleString(), formatX = (v: number) => v.toLocaleString(), height = 280 } = props;
   const [active, setActive] = useState<number | null>(null);
   // Read points from left to right with the keyboard.
@@ -264,7 +266,7 @@ export function ScatterChart<T extends Datum>(props: ScatterChartProps<T>) {
         </ul>
       )}
       <p className="nv-scatter__axes" aria-hidden="true">
-        Across: {xLabel}. Up: {yLabel}.
+        {tr("Across:")} {xLabel}{tr(". Up:")} {yLabel}.
       </p>
     </div>
   );
@@ -357,7 +359,9 @@ export type BarListProps = {
 
 /** A ranked list with a bar behind each row: top pages, top products, top cities. Easier to read
  *  than a bar chart when the names are long. */
-export function BarList({ items, title, valueLabel = "Value", format = (v) => v.toLocaleString(), showShare, className }: BarListProps) {
+export function BarList({ items, title, valueLabel: valueLabelProp, format = (v) => v.toLocaleString(), showShare, className }: BarListProps) {
+  const tr = useLabels();
+  const valueLabel = valueLabelProp === undefined ? tr("Value") : valueLabelProp;
   const id = useId();
   const sorted = [...items].sort((a, b) => b.value - a.value);
   const max = Math.max(1, ...sorted.map((i) => i.value));
@@ -405,6 +409,7 @@ export type FunnelChartProps = {
 /** How many people make it through each step, like visits, carts and orders, with the drop between
  *  steps spelled out. */
 export function FunnelChart({ stages, title, description, hideCaption, format = (v) => v.toLocaleString(), className }: FunnelChartProps) {
+  const tr = useLabels();
   const id = useId();
   const first = stages[0]?.value || 1;
   return (
@@ -432,7 +437,7 @@ export function FunnelChart({ stages, title, description, hideCaption, format = 
               <div className="nv-funnel__bar" aria-hidden="true">
                 <span />
               </div>
-              <span className="nv-funnel__rate">{prev ? `${kept.toFixed(1)}% of the step before` : `${Math.round((s.value / first) * 100)}% start here`}</span>
+              <span className="nv-funnel__rate">{prev ? tr("{percent}% of the step before", { percent: kept.toFixed(1) }) : tr("{percent}% start here", { percent: Math.round((s.value / first) * 100) })}</span>
             </li>
           );
         })}
@@ -462,6 +467,7 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
 /** Activity per day across weeks, darker for busier days, like a contributions graph. Each cell
  *  says its date and count to screen readers, and the busiest day is named in the caption. */
 export function Heatmap({ days, title, unit = "items", from, to, locale, className }: HeatmapProps) {
+  const tr = useLabels();
   const id = useId();
   const map = new Map(days.map((d) => [d.date, d.value]));
   const dates = days.map((d) => d.date).sort();
@@ -486,11 +492,11 @@ export function Heatmap({ days, title, unit = "items", from, to, locale, classNa
           {title}
         </span>
         <span id={`${id}-d`} className="nv-chart__description">
-          {total.toLocaleString()} {unit} in total
-          {busiest.date && busiest.value > 0 && `. Busiest: ${fmt(new Date(`${busiest.date}T00:00:00Z`))}, with ${busiest.value.toLocaleString()}.`}
+          {total.toLocaleString()} {unit} {tr("in total")}
+          {busiest.date && busiest.value > 0 && tr(". Busiest: {date}, with {count}.", { date: fmt(new Date(`${busiest.date}T00:00:00Z`)), count: busiest.value.toLocaleString() })}
         </span>
       </figcaption>
-      <div className="nv-heatmap__scroll">
+      <div className="nv-heatmap__scroll" tabIndex={0} role="region" aria-label={title}>
         <div className="nv-heatmap__months" aria-hidden="true" style={{ "--weeks": weeks.length } as CSSProperties}>
           {weeks.map((w, i) => (
             <span key={i}>{w[0] && w[0].getUTCDate() <= 7 ? month(w[0]) : ""}</span>
@@ -517,11 +523,11 @@ export function Heatmap({ days, title, unit = "items", from, to, locale, classNa
         </div>
       </div>
       <div className="nv-heatmap__key" aria-hidden="true">
-        Less
+        {tr("Less")}
         {[0, 1, 2, 3, 4].map((l) => (
           <span key={l} className="nv-heatmap__cell" data-level={l} />
         ))}
-        More
+        {tr("More")}
       </div>
     </figure>
   );

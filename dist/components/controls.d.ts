@@ -9,7 +9,7 @@ export type CloseButtonProps = {
     className?: string;
 };
 /** The ✕ that closes a panel, dialog or message, with a name screen readers can say. */
-export declare function CloseButton({ onClick, label, size, className }: CloseButtonProps): import("react").JSX.Element;
+export declare function CloseButton({ onClick, label: labelProp, size, className }: CloseButtonProps): import("react").JSX.Element;
 export type SearchFieldProps = {
     value: string;
     onChange: (value: string) => void;
@@ -27,7 +27,7 @@ export type SearchFieldProps = {
 };
 /** A search box with a clear button, an optional keyboard shortcut, and a loading state. Escape
  *  clears it. */
-export declare function SearchField({ value, onChange, onSubmit, label, placeholder, shortcut, loading, size, className }: SearchFieldProps): import("react").JSX.Element;
+export declare function SearchField({ value, onChange, onSubmit, label, placeholder: placeholderProp, shortcut, loading, size, className }: SearchFieldProps): import("react").JSX.Element;
 export type NumberFieldProps = {
     value?: number | null;
     defaultValue?: number | null;

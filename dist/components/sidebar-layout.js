@@ -2,6 +2,7 @@
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
 import { createContext, useContext, useEffect, useMemo, useRef, useState, } from "react";
 import { cx } from "../lib/cx.js";
+import { useLabels } from "../lib/labels.js";
 import { Icon } from "../lib/icons.js";
 const SidebarCtx = createContext(null);
 export function useSidebar() {
@@ -10,7 +11,7 @@ export function useSidebar() {
         throw new Error("useSidebar must be used inside <SidebarLayout>.");
     return ctx;
 }
-/** The app shell: a sidebar and a main area. Below 1024px the sidebar becomes a drawer opened by
+/** The app shell: a sidebar and a main area. Below 900px the sidebar becomes a drawer opened by
  *  <SidebarTrigger />. On wider screens the same button folds it into a rail of icons. */
 export function SidebarLayout({ defaultCollapsed = false, className, ...props }) {
     const [drawer, setDrawer] = useState(false);
@@ -19,7 +20,9 @@ export function SidebarLayout({ defaultCollapsed = false, className, ...props })
     return (_jsx(SidebarCtx.Provider, { value: value, children: _jsx("div", { className: cx("nv-shell", className), "data-collapsed": collapsed || undefined, ...props }) }));
 }
 /** The sidebar. Its content shows in a fixed column on desktop and in a drawer on phones. */
-export function Sidebar({ label = "Main", className, children }) {
+export function Sidebar({ label: labelProp, className, children }) {
+    const tr = useLabels();
+    const label = labelProp === undefined ? tr("Main") : labelProp;
     const { drawer, setDrawer } = useSidebar();
     const ref = useRef(null);
     useEffect(() => {
@@ -31,18 +34,20 @@ export function Sidebar({ label = "Main", className, children }) {
         if (!drawer && d.open)
             d.close();
     }, [drawer]);
-    return (_jsxs(_Fragment, { children: [_jsx("aside", { className: cx("nv-sidebar", className), "aria-label": label, children: _jsx("div", { className: "nv-sidebar__inner", children: children }) }), _jsx("dialog", { ref: ref, className: cx("nv-sidebar-drawer", className), "aria-label": `${label} menu`, onClose: () => setDrawer(false), onClick: (e) => {
+    return (_jsxs(_Fragment, { children: [_jsx("aside", { className: cx("nv-sidebar", className), "aria-label": label, children: _jsx("div", { className: "nv-sidebar__inner", children: children }) }), _jsx("dialog", { ref: ref, className: cx("nv-sidebar-drawer", className), "aria-label": tr("{label} menu", { label }), onClose: () => setDrawer(false), onClick: (e) => {
                     if (e.target === e.currentTarget)
                         setDrawer(false);
                     // Choosing a page closes the drawer.
                     if (e.target.closest("a, .nv-sidebar__item"))
                         setDrawer(false);
-                }, children: drawer && (_jsxs("div", { className: "nv-sidebar__inner", children: [_jsx("button", { type: "button", className: "nv-sidebar-drawer__close", "aria-label": "Close menu", onClick: () => setDrawer(false), children: _jsx(Icon, { name: "close" }) }), children] })) })] }));
+                }, children: drawer && (_jsxs("div", { className: "nv-sidebar__inner", children: [_jsx("button", { type: "button", className: "nv-sidebar-drawer__close", "aria-label": tr("Close menu"), onClick: () => setDrawer(false), children: _jsx(Icon, { name: "close" }) }), children] })) })] }));
 }
 export function SidebarHeader({ className, ...props }) {
     return _jsx("div", { className: cx("nv-sidebar__header", className), ...props });
 }
-export function SidebarNav({ label = "Main", className, ...props }) {
+export function SidebarNav({ label: labelProp, className, ...props }) {
+    const tr = useLabels();
+    const label = labelProp === undefined ? tr("Main") : labelProp;
     const ref = useRef(null);
     const last = useRef(null);
     // A long list can hold the current page far down. Bring it into view when it changes, but never move
@@ -77,16 +82,17 @@ export function SidebarFooter({ className, ...props }) {
 }
 /** Opens the drawer on phones and folds the sidebar into a rail on desktop. */
 export function SidebarTrigger({ className, ...props }) {
+    const tr = useLabels();
     const { drawer, setDrawer, collapsed, setCollapsed } = useSidebar();
     const [wide, setWide] = useState(false);
     useEffect(() => {
-        const mq = window.matchMedia("(min-width: 1024px)");
+        const mq = window.matchMedia("(min-width: 900px)");
         const update = () => setWide(mq.matches);
         update();
         mq.addEventListener("change", update);
         return () => mq.removeEventListener("change", update);
     }, []);
-    return (_jsx("button", { type: "button", className: cx("nv-sidebar-trigger", className), "aria-label": wide ? (collapsed ? "Expand sidebar" : "Collapse sidebar") : "Open menu", "aria-expanded": wide ? !collapsed : drawer, onClick: () => (wide ? setCollapsed(!collapsed) : setDrawer(true)), ...props, children: _jsx(Icon, { name: "panel" }) }));
+    return (_jsx("button", { type: "button", className: cx("nv-sidebar-trigger", className), "aria-label": wide ? (collapsed ? tr("Expand sidebar") : tr("Collapse sidebar")) : tr("Open menu"), "aria-expanded": wide ? !collapsed : drawer, onClick: () => (wide ? setCollapsed(!collapsed) : setDrawer(true)), ...props, children: _jsx(Icon, { name: "panel" }) }));
 }
 /** The main area beside the sidebar. */
 export function SidebarInset({ className, ...props }) {

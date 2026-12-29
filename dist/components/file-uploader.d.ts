@@ -32,4 +32,4 @@ export type FileUploaderProps = {
 export declare function formatBytes(n: number): string;
 /** A drop zone and a list of files with their progress. People drop files or press to choose them;
  *  files that are the wrong type or too big are refused with a reason before upload starts. */
-export declare function FileUploader({ files, onAdd, onRemove, onRetry, accept, maxSize, multiple, hint, disabled, label, className }: FileUploaderProps): import("react").JSX.Element;
+export declare function FileUploader({ files, onAdd, onRemove, onRetry, accept, maxSize, multiple, hint, disabled, label: labelProp, className }: FileUploaderProps): import("react").JSX.Element;

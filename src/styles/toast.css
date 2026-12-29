@@ -11,7 +11,7 @@
 .nv-toaster ol {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--nv-space-s);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -22,9 +22,9 @@
 .nv-toast {
   display: flex;
   align-items: flex-start;
-  gap: 0.75rem;
+  gap: var(--nv-space-m);
   padding-block: 0.875rem;
-  padding-inline: 1rem 0.75rem;
+  padding-inline: var(--nv-space-l) var(--nv-space-m);
   border-radius: var(--nv-radius-md);
   background: var(--nv-surface);
   color: var(--nv-ink);
@@ -43,7 +43,7 @@
 .nv-toast__icon {
   width: 1.1rem;
   height: 1.1rem;
-  margin-top: 0.05rem;
+  margin-top: 0.0625rem;
 }
 .nv-toast[data-tone="success"] .nv-toast__icon { color: var(--nv-success); }
 .nv-toast[data-tone="error"] .nv-toast__icon { color: var(--nv-danger); }
@@ -52,7 +52,7 @@
 .nv-toast__text {
   display: grid;
   flex: 1;
-  gap: 0.2rem;
+  gap: 0.1875rem;
   min-width: 0;
 }
 .nv-toast__title {
@@ -70,7 +70,7 @@
 .nv-toast__action {
   flex: none;
   height: 2rem;
-  padding: 0 0.75rem;
+  padding: 0 var(--nv-space-m);
   border: 0;
   border-radius: var(--nv-radius-md);
   background: var(--nv-fill);
@@ -83,7 +83,7 @@
   flex: none;
   width: 2rem;
   height: 2rem;
-  margin: -0.25rem 0;
+  margin: var(--nv-space-neg-2xs) 0;
   place-items: center;
   border: 0;
   border-radius: 50%;

@@ -49,7 +49,7 @@ export default function Principles() {
         <ul>
           <li>Text has at least 4.5:1 contrast; the borders of fields and checkboxes, focus rings and chart colours at least 3:1. A test checks every pair in both themes.</li>
           <li>Every control works with a keyboard and shows the same purple focus ring.</li>
-          <li>Menus, tabs and dialogs follow the WAI-ARIA patterns, and every component is tested with axe.</li>
+          <li>Menus, tabs and dialogs follow the WAI-ARIA patterns, and axe checks every component in a real browser, in light, in dark and at 320px.</li>
           <li>Layouts hold from 320px wide. Animation stops with prefers-reduced-motion; the blurred top bar turns solid with prefers-reduced-transparency.</li>
         </ul>
       </Section>

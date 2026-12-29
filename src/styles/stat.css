@@ -3,7 +3,7 @@
   min-width: 0;
   flex-direction: column;
   gap: var(--nv-space-2xs);
-  padding: 1.375rem 1.5rem;
+  padding: 1.375rem var(--nv-space-2xl);
   border: var(--nv-border-thin) solid var(--nv-card-line);
   border-radius: var(--nv-radius-lg);
   background: var(--nv-surface);
@@ -18,22 +18,22 @@
 }
 .nv-stat__actions {
   display: flex;
-  margin-block: -0.25rem;
-  margin-inline: 0 -0.5rem;
+  margin-block: var(--nv-space-neg-2xs);
+  margin-inline: 0 var(--nv-space-neg-s);
 }
 .nv-stat__footer {
   display: flex;
   justify-content: flex-end;
   /* Sits at the bottom, so footers line up across a row of cards. */
-  margin: auto -1.5rem -1.375rem;
-  padding: var(--nv-space-m) 1.5rem;
+  margin: auto var(--nv-space-neg-2xl) -1.375rem;
+  padding: var(--nv-space-m) var(--nv-space-2xl);
   border-top: var(--nv-border-thin) solid var(--nv-line);
 }
 .nv-stat__top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: var(--nv-space-m);
   color: var(--nv-ink-3);
 }
 .nv-stat__top > .nv-icon {
@@ -58,7 +58,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.25rem 0.5rem;
+  gap: var(--nv-space-2xs) var(--nv-space-s);
   margin: 0;
   color: var(--nv-ink-3);
   font-size: var(--nv-text-md);
@@ -66,7 +66,7 @@
 .nv-stat__delta {
   display: inline-flex;
   align-items: center;
-  gap: 0.2rem;
+  gap: 0.1875rem;
   color: var(--nv-ink-2);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -131,7 +131,7 @@
 .nv-stat[data-size="hero"] .nv-stat__note {
   color: var(--nv-ink-2);
 }
-@media (max-width: 600px) {
+@media (max-width: 639.98px) {
   .nv-stat[data-size="hero"] .nv-stat__value {
     font-size: 2.75rem;
     line-height: 1.1;
@@ -139,13 +139,13 @@
 }
 .nv-stat-row {
   display: grid;
-  gap: 1.75rem 2rem;
+  gap: 1.75rem var(--nv-space-3xl);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
 }
-@media (max-width: 600px) {
+@media (max-width: 639.98px) {
   .nv-stat-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem 1rem;
+    gap: var(--nv-space-2xl) var(--nv-space-l);
   }
   .nv-stat-row .nv-stat__label {
     white-space: normal;

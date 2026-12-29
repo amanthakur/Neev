@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { arrowKey, useControllable, useIsoLayoutEffect } from "../lib/hooks.ts";
 import { Icon } from "../lib/icons.tsx";
 
@@ -33,6 +34,7 @@ type Flat<T> = { item: T; key: string; level: number; size: number; pos: number;
  *  its items. The first column expands and collapses. Keyboard: arrows move between rows, Right
  *  opens or goes into a row, Left closes it or goes to its parent, Home and End to the ends. */
 export function TableTree<T>({ columns, items, getKey, getChildren, label, expanded, defaultExpanded = [], onExpandedChange, className }: TableTreeProps<T>) {
+  const tr = useLabels();
   const [open, setOpen] = useControllable<string[]>(expanded, defaultExpanded, onExpandedChange);
   const [focusKey, setFocusKey] = useState<string | null>(null);
   const body = useRef<HTMLDivElement>(null);
@@ -130,7 +132,7 @@ export function TableTree<T>({ columns, items, getKey, getChildren, label, expan
                         type="button"
                         tabIndex={-1}
                         className="nv-table-tree__toggle"
-                        aria-label={openSet.has(r.key) ? "Collapse" : "Expand"}
+                        aria-label={openSet.has(r.key) ? tr("Collapse") : tr("Expand")}
                         onClick={() => toggle(r.key)}
                       >
                         <Icon name="chevron-right" />

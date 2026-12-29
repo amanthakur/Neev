@@ -2,6 +2,7 @@
 
 import { Fragment, useRef, useState, type KeyboardEvent } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { arrowKey, useIsoLayoutEffect } from "../lib/hooks.ts";
 import { type IconSource } from "../lib/icons.tsx";
 import { Button } from "./button.tsx";
@@ -33,6 +34,7 @@ const isDivider = (x: ActionBarItem): x is { id: string; divider: true } => "div
 /** A row of icon buttons that moves what doesn't fit into a More menu. For editors, tables and
  *  panels where the space changes. Arrow keys move between buttons; Tab leaves the bar. */
 export function ActionBar({ items, label, size, className }: ActionBarProps) {
+  const tr = useLabels();
   const bar = useRef<HTMLDivElement>(null);
   const sizes = useRef<{ widths: number[]; button: number; gap: number } | null>(null);
   const measured = useRef("");
@@ -123,11 +125,11 @@ export function ActionBar({ items, label, size, className }: ActionBarProps) {
               variant="ghost"
               size={size === "sm" ? "icon-sm" : size === "lg" ? "icon-lg" : "icon"}
               icon="more"
-              aria-label={`More ${label.toLowerCase()}`}
+              aria-label={tr("More {label}", { label: label.toLowerCase() })}
               tabIndex={actions - 1 === stop ? 0 : -1}
               onFocus={() => setActive(actions - 1)}
             />
-            <DropdownMenuContent align="end" label={`More ${label.toLowerCase()}`}>
+            <DropdownMenuContent align="end" label={tr("More {label}", { label: label.toLowerCase() })}>
               {hidden.map((x) =>
                 isDivider(x) ? (
                   <DropdownMenuSeparator key={x.id} />
@@ -135,7 +137,7 @@ export function ActionBar({ items, label, size, className }: ActionBarProps) {
                   <Fragment key={x.id}>
                     <DropdownMenuItem icon={x.icon} disabled={x.disabled} onSelect={x.onSelect}>
                       {x.label}
-                      {x.pressed !== undefined && <span className="nv-sr-only">{x.pressed ? ", on" : ", off"}</span>}
+                      {x.pressed !== undefined && <span className="nv-sr-only">{x.pressed ? tr(", on") : tr(", off")}</span>}
                     </DropdownMenuItem>
                   </Fragment>
                 ),

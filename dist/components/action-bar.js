@@ -2,6 +2,7 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { Fragment, useRef, useState } from "react";
 import { cx } from "../lib/cx.js";
+import { useLabels } from "../lib/labels.js";
 import { arrowKey, useIsoLayoutEffect } from "../lib/hooks.js";
 import {} from "../lib/icons.js";
 import { Button } from "./button.js";
@@ -11,6 +12,7 @@ const isDivider = (x) => "divider" in x;
 /** A row of icon buttons that moves what doesn't fit into a More menu. For editors, tables and
  *  panels where the space changes. Arrow keys move between buttons; Tab leaves the bar. */
 export function ActionBar({ items, label, size, className }) {
+    const tr = useLabels();
     const bar = useRef(null);
     const sizes = useRef(null);
     const measured = useRef("");
@@ -78,5 +80,5 @@ export function ActionBar({ items, label, size, className }) {
                     return _jsx("span", { "data-index": i, className: "nv-action-bar__divider", "aria-hidden": "true" }, x.id);
                 const index = order[i];
                 return (_jsx("span", { "data-index": i, className: "nv-action-bar__item", children: _jsx(Tooltip, { content: x.label, describes: false, children: _jsx(Button, { variant: "ghost", size: size === "sm" ? "icon-sm" : size === "lg" ? "icon-lg" : "icon", icon: x.icon, "aria-label": x.label, "aria-pressed": x.pressed, disabled: x.disabled, tabIndex: index === stop ? 0 : -1, onFocus: () => setActive(index), onClick: x.onSelect }) }) }, x.id));
-            }), hidden.length > 0 && (_jsx("span", { className: "nv-action-bar__item", children: _jsxs(DropdownMenu, { children: [_jsx(DropdownMenuTrigger, { variant: "ghost", size: size === "sm" ? "icon-sm" : size === "lg" ? "icon-lg" : "icon", icon: "more", "aria-label": `More ${label.toLowerCase()}`, tabIndex: actions - 1 === stop ? 0 : -1, onFocus: () => setActive(actions - 1) }), _jsx(DropdownMenuContent, { align: "end", label: `More ${label.toLowerCase()}`, children: hidden.map((x) => isDivider(x) ? (_jsx(DropdownMenuSeparator, {}, x.id)) : (_jsx(Fragment, { children: _jsxs(DropdownMenuItem, { icon: x.icon, disabled: x.disabled, onSelect: x.onSelect, children: [x.label, x.pressed !== undefined && _jsx("span", { className: "nv-sr-only", children: x.pressed ? ", on" : ", off" })] }) }, x.id))) })] }) }))] }));
+            }), hidden.length > 0 && (_jsx("span", { className: "nv-action-bar__item", children: _jsxs(DropdownMenu, { children: [_jsx(DropdownMenuTrigger, { variant: "ghost", size: size === "sm" ? "icon-sm" : size === "lg" ? "icon-lg" : "icon", icon: "more", "aria-label": tr("More {label}", { label: label.toLowerCase() }), tabIndex: actions - 1 === stop ? 0 : -1, onFocus: () => setActive(actions - 1) }), _jsx(DropdownMenuContent, { align: "end", label: tr("More {label}", { label: label.toLowerCase() }), children: hidden.map((x) => isDivider(x) ? (_jsx(DropdownMenuSeparator, {}, x.id)) : (_jsx(Fragment, { children: _jsxs(DropdownMenuItem, { icon: x.icon, disabled: x.disabled, onSelect: x.onSelect, children: [x.label, x.pressed !== undefined && _jsx("span", { className: "nv-sr-only", children: x.pressed ? tr(", on") : tr(", off") })] }) }, x.id))) })] }) }))] }));
 }

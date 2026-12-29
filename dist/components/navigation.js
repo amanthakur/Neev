@@ -2,16 +2,19 @@
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
 import { useState } from "react";
 import { cx } from "../lib/cx.js";
+import { useLabels } from "../lib/labels.js";
 import { Icon } from "../lib/icons.js";
 /** Where the current page sits in the product, with a link to each level above it. */
-export function Breadcrumbs({ items, maxItems = 5, label = "Breadcrumbs", className }) {
+export function Breadcrumbs({ items, maxItems = 5, label: labelProp, className }) {
+    const tr = useLabels();
+    const label = labelProp === undefined ? tr("Breadcrumbs") : labelProp;
     const [expanded, setExpanded] = useState(false);
     const fold = !expanded && items.length > maxItems;
     const shown = fold ? [items[0], "fold", ...items.slice(items.length - (maxItems - 2))] : items;
     return (_jsx("nav", { "aria-label": label, className: cx("nv-breadcrumbs", className), children: _jsx("ol", { children: shown.map((c, i) => {
                 const last = i === shown.length - 1;
                 if (c === "fold") {
-                    return (_jsx("li", { children: _jsx("button", { type: "button", className: "nv-breadcrumbs__fold", "aria-label": `Show ${items.length - maxItems + 1} more levels`, onClick: () => setExpanded(true), children: "\u2026" }) }, "fold"));
+                    return (_jsx("li", { children: _jsx("button", { type: "button", className: "nv-breadcrumbs__fold", "aria-label": tr("Show {count} more levels", { count: items.length - maxItems + 1 }), onClick: () => setExpanded(true), children: "\u2026" }) }, "fold"));
                 }
                 return (_jsx("li", { children: last ? (_jsx("span", { "aria-current": "page", className: "nv-breadcrumbs__current", children: c.label })) : c.href ? (_jsx("a", { href: c.href, className: "nv-breadcrumbs__link", children: c.label })) : (_jsx("button", { type: "button", className: "nv-breadcrumbs__link", onClick: c.onClick, children: c.label })) }, `${c.label}-${i}`));
             }) }) }));
@@ -29,7 +32,9 @@ export function pageItems(page, total) {
 }
 /** Moves between pages of a long list. Shows the first and last pages and the ones around the
  *  current page. Use it under lists people browse; for tables, DataTable has its own. */
-export function Pagination({ page, total, onChange, getHref, label = "Pagination", className }) {
+export function Pagination({ page, total, onChange, getHref, label: labelProp, className }) {
+    const tr = useLabels();
+    const label = labelProp === undefined ? tr("Pagination") : labelProp;
     const go = (p) => onChange?.(p);
     const control = (p, content, aria, extra) => {
         const props = {
@@ -43,7 +48,7 @@ export function Pagination({ page, total, onChange, getHref, label = "Pagination
         }
         return getHref ? (_jsx("a", { ...props, href: getHref(p), onClick: onChange ? (e) => (e.preventDefault(), go(p)) : undefined, children: content })) : (_jsx("button", { ...props, type: "button", onClick: () => go(p), children: content }));
     };
-    return (_jsx("nav", { "aria-label": label, className: cx("nv-pagination", className), children: _jsxs("ul", { children: [_jsx("li", { children: control(page - 1, _jsx(Icon, { name: "chevron-left" }), "Previous page", { kind: "arrow", disabled: page <= 1 }) }), pageItems(page, total).map((p, i) => (_jsx("li", { children: p === "gap" ? (_jsx("span", { className: "nv-pagination__gap", "aria-hidden": "true", children: "\u2026" })) : (control(p, p, `Page ${p}`, { kind: "page", current: p === page })) }, p === "gap" ? `gap-${i}` : p))), _jsx("li", { children: control(page + 1, _jsx(Icon, { name: "chevron-right" }), "Next page", { kind: "arrow", disabled: page >= total }) })] }) }));
+    return (_jsx("nav", { "aria-label": label, className: cx("nv-pagination", className), children: _jsxs("ul", { children: [_jsx("li", { children: control(page - 1, _jsx(Icon, { name: "chevron-left" }), tr("Previous page"), { kind: "arrow", disabled: page <= 1 }) }), pageItems(page, total).map((p, i) => (_jsx("li", { children: p === "gap" ? (_jsx("span", { className: "nv-pagination__gap", "aria-hidden": "true", children: "\u2026" })) : (control(p, p, tr("Page {p}", { p }), { kind: "page", current: p === page })) }, p === "gap" ? `gap-${i}` : p))), _jsx("li", { children: control(page + 1, _jsx(Icon, { name: "chevron-right" }), tr("Next page"), { kind: "arrow", disabled: page >= total }) })] }) }));
 }
 /* ---------- Menu (a static list of actions or links) ---------- */
 /** A list of actions or links shown in place, like a settings sidebar or the inside of a popup.

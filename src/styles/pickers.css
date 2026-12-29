@@ -223,7 +223,7 @@ button.nv-picker__button:hover,
 /* ---------- Combobox ---------- */
 .nv-combobox .nv-picker__field {
   flex-wrap: wrap;
-  padding-block: 2px;
+  padding-block: var(--nv-space-3xs);
 }
 .nv-combobox__lead {
   width: 1rem;
@@ -241,9 +241,9 @@ button.nv-picker__button:hover,
   max-width: 12rem;
   height: 1.5rem;
   align-items: center;
-  gap: 2px;
+  gap: var(--nv-space-3xs);
   padding-block: 0;
-  padding-inline: var(--nv-space-xs) 2px;
+  padding-inline: var(--nv-space-xs) var(--nv-space-3xs);
   border-radius: var(--nv-radius-sm);
   background: var(--nv-surface-2);
   font: var(--nv-font-body-sm);
@@ -398,7 +398,7 @@ button.nv-picker__button:hover,
   max-width: 100%;
   box-sizing: border-box;
 }
-@media (max-width: 380px) {
+@media (max-width: 479.98px) {
   .nv-datetime {
     grid-template-columns: 1fr;
   }
@@ -450,7 +450,7 @@ button.nv-picker__button:hover,
 .nv-range__input::-webkit-slider-thumb {
   width: 1rem;
   height: 1rem;
-  margin-top: -6px;
+  margin-top: var(--nv-space-neg-xs);
   border: 2px solid var(--nv-accent);
   border-radius: 50%;
   background: var(--nv-surface);
@@ -481,7 +481,7 @@ button.nv-picker__button:hover,
 .nv-range__marks {
   position: relative;
   height: 1rem;
-  margin: calc(var(--nv-space-xs) * -1) 0.5rem 0;
+  margin: calc(var(--nv-space-xs) * -1) var(--nv-space-s) 0;
   color: var(--nv-ink-3);
   font: var(--nv-font-body-sm);
 }

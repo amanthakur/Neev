@@ -12,6 +12,7 @@ import {
   type ReactNode,
 } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { Icon, type IconSource } from "../lib/icons.tsx";
 
 type SidebarState = { drawer: boolean; setDrawer: (v: boolean) => void; collapsed: boolean; setCollapsed: (v: boolean) => void };
@@ -23,7 +24,7 @@ export function useSidebar() {
   return ctx;
 }
 
-/** The app shell: a sidebar and a main area. Below 1024px the sidebar becomes a drawer opened by
+/** The app shell: a sidebar and a main area. Below 900px the sidebar becomes a drawer opened by
  *  <SidebarTrigger />. On wider screens the same button folds it into a rail of icons. */
 export function SidebarLayout({ defaultCollapsed = false, className, ...props }: ComponentProps<"div"> & { defaultCollapsed?: boolean }) {
   const [drawer, setDrawer] = useState(false);
@@ -37,7 +38,9 @@ export function SidebarLayout({ defaultCollapsed = false, className, ...props }:
 }
 
 /** The sidebar. Its content shows in a fixed column on desktop and in a drawer on phones. */
-export function Sidebar({ label = "Main", className, children }: { label?: string; className?: string; children: ReactNode }) {
+export function Sidebar({ label: labelProp, className, children }: { label?: string; className?: string; children: ReactNode }) {
+  const tr = useLabels();
+  const label = labelProp === undefined ? tr("Main") : labelProp;
   const { drawer, setDrawer } = useSidebar();
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -54,7 +57,7 @@ export function Sidebar({ label = "Main", className, children }: { label?: strin
       <dialog
         ref={ref}
         className={cx("nv-sidebar-drawer", className)}
-        aria-label={`${label} menu`}
+        aria-label={tr("{label} menu", { label })}
         onClose={() => setDrawer(false)}
         onClick={(e) => {
           if (e.target === e.currentTarget) setDrawer(false);
@@ -64,7 +67,7 @@ export function Sidebar({ label = "Main", className, children }: { label?: strin
       >
         {drawer && (
           <div className="nv-sidebar__inner">
-            <button type="button" className="nv-sidebar-drawer__close" aria-label="Close menu" onClick={() => setDrawer(false)}>
+            <button type="button" className="nv-sidebar-drawer__close" aria-label={tr("Close menu")} onClick={() => setDrawer(false)}>
               <Icon name="close" />
             </button>
             {children}
@@ -79,7 +82,9 @@ export function SidebarHeader({ className, ...props }: ComponentProps<"div">) {
   return <div className={cx("nv-sidebar__header", className)} {...props} />;
 }
 
-export function SidebarNav({ label = "Main", className, ...props }: ComponentProps<"nav"> & { label?: string }) {
+export function SidebarNav({ label: labelProp, className, ...props }: ComponentProps<"nav"> & { label?: string }) {
+  const tr = useLabels();
+  const label = labelProp === undefined ? tr("Main") : labelProp;
   const ref = useRef<HTMLElement>(null);
   const last = useRef<Element | null>(null);
   // A long list can hold the current page far down. Bring it into view when it changes, but never move
@@ -137,10 +142,11 @@ export function SidebarFooter({ className, ...props }: ComponentProps<"div">) {
 
 /** Opens the drawer on phones and folds the sidebar into a rail on desktop. */
 export function SidebarTrigger({ className, ...props }: ComponentProps<"button">) {
+  const tr = useLabels();
   const { drawer, setDrawer, collapsed, setCollapsed } = useSidebar();
   const [wide, setWide] = useState(false);
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
+    const mq = window.matchMedia("(min-width: 900px)");
     const update = () => setWide(mq.matches);
     update();
     mq.addEventListener("change", update);
@@ -150,7 +156,7 @@ export function SidebarTrigger({ className, ...props }: ComponentProps<"button">
     <button
       type="button"
       className={cx("nv-sidebar-trigger", className)}
-      aria-label={wide ? (collapsed ? "Expand sidebar" : "Collapse sidebar") : "Open menu"}
+      aria-label={wide ? (collapsed ? tr("Expand sidebar") : tr("Collapse sidebar")) : tr("Open menu")}
       aria-expanded={wide ? !collapsed : drawer}
       onClick={() => (wide ? setCollapsed(!collapsed) : setDrawer(true))}
       {...props}

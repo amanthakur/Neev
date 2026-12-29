@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { useIsoLayoutEffect } from "../lib/hooks.ts";
 import { Icon, type IconSource } from "../lib/icons.tsx";
 
@@ -44,12 +45,16 @@ export function CommandMenu({
   open,
   onOpenChange,
   hotkey = "k",
-  placeholder = "Search for an action or a page",
-  label = "Command menu",
-  empty = (q) => (q ? `Nothing matches “${q}”` : "Type to search"),
+  placeholder: placeholderProp,
+  label: labelProp,
+  empty: emptyProp,
   onSearch,
   className,
 }: CommandMenuProps) {
+  const tr = useLabels();
+  const placeholder = placeholderProp === undefined ? tr("Search for an action or a page") : placeholderProp;
+  const label = labelProp === undefined ? tr("Command menu") : labelProp;
+  const empty = emptyProp ?? ((q) => (q ? tr("Nothing matches “{q}”", { q }) : tr("Type to search")));
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);
@@ -161,9 +166,9 @@ export function CommandMenu({
                 }
               }}
             />
-            <kbd className="nv-command__esc">Esc</kbd>
+            <kbd className="nv-command__esc">{tr("Esc")}</kbd>
           </div>
-          <div ref={list} id={`${id}-list`} role="listbox" aria-label="Results" className="nv-command__list">
+          <div ref={list} id={`${id}-list`} role="listbox" aria-label={tr("Results")} className="nv-command__list">
             {shown.length === 0 && (
               <p className="nv-command__empty" role="presentation">
                 {empty(query)}
@@ -193,7 +198,7 @@ export function CommandMenu({
                       {item.description && <span className="nv-command__desc">{item.description}</span>}
                     </span>
                     {item.shortcut && (
-                      <span className="nv-command__keys" aria-label={`Shortcut ${item.shortcut.join(" ")}`}>
+                      <span className="nv-command__keys" aria-label={tr("Shortcut {keys}", { keys: item.shortcut.join(" ") })}>
                         {item.shortcut.map((k) => (
                           <kbd key={k}>{k}</kbd>
                         ))}
@@ -207,13 +212,13 @@ export function CommandMenu({
           <div className="nv-command__foot" aria-hidden="true">
             <span>
               <kbd>↑</kbd>
-              <kbd>↓</kbd> to move
+              <kbd>↓</kbd> {tr("to move")}
             </span>
             <span>
-              <kbd>↵</kbd> to open
+              <kbd>↵</kbd> {tr("to open")}
             </span>
             <span>
-              <kbd>Esc</kbd> to close
+              <kbd>{tr("Esc")}</kbd> {tr("to close")}
             </span>
           </div>
         </div>

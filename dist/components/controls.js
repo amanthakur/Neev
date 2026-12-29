@@ -2,13 +2,16 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { Children, useEffect, useId, useRef, useState } from "react";
 import { cx } from "../lib/cx.js";
+import { useLabels } from "../lib/labels.js";
 import { arrowKey, isRtl, useControllable } from "../lib/hooks.js";
 import { Icon } from "../lib/icons.js";
 import { KeybindingHint } from "./bits.js";
 import { Button } from "./button.js";
 import { Popup } from "./overlays.js";
 /** The ✕ that closes a panel, dialog or message, with a name screen readers can say. */
-export function CloseButton({ onClick, label = "Close", size = "sm", className }) {
+export function CloseButton({ onClick, label: labelProp, size = "sm", className }) {
+    const tr = useLabels();
+    const label = labelProp === undefined ? tr("Close") : labelProp;
     const s = (size === "md" ? "icon" : `icon-${size}`);
     return _jsx(Button, { variant: "ghost", size: s, icon: "close", "aria-label": label, className: cx("nv-close", className), onClick: onClick });
 }
@@ -22,7 +25,9 @@ const matches = (e, keys) => {
 };
 /** A search box with a clear button, an optional keyboard shortcut, and a loading state. Escape
  *  clears it. */
-export function SearchField({ value, onChange, onSubmit, label, placeholder = "Search", shortcut, loading, size, className }) {
+export function SearchField({ value, onChange, onSubmit, label, placeholder: placeholderProp, shortcut, loading, size, className }) {
+    const tr = useLabels();
+    const placeholder = placeholderProp === undefined ? tr("Search") : placeholderProp;
     const input = useRef(null);
     useEffect(() => {
         if (!shortcut)
@@ -45,7 +50,7 @@ export function SearchField({ value, onChange, onSubmit, label, placeholder = "S
                         e.preventDefault();
                         onChange("");
                     }
-                } }), value ? (_jsx("button", { type: "button", className: "nv-search__clear", "aria-label": "Clear search", onClick: () => {
+                } }), value ? (_jsx("button", { type: "button", className: "nv-search__clear", "aria-label": tr("Clear search"), onClick: () => {
                     onChange("");
                     input.current?.focus();
                 }, children: _jsx(Icon, { name: "close" }) })) : (shortcut && _jsx(KeybindingHint, { keys: shortcut, size: "sm", className: "nv-search__hint" }))] }));
@@ -55,6 +60,7 @@ const decimals = (n) => (String(n).split(".")[1] ?? "").length;
 /** A number with − and + buttons. Arrow keys step, Page Up and Down step by ten, Home and End jump to
  *  the limits. People can also type the number. */
 export function NumberField({ value, defaultValue = null, onValueChange, min, max, step = 1, unit, size, disabled, invalid, className, ...aria }) {
+    const tr = useLabels();
     const [current, setCurrent] = useControllable(value, defaultValue, onValueChange);
     const [text, setText] = useState(null);
     const shown = text ?? (current === null ? "" : String(current));
@@ -84,7 +90,7 @@ export function NumberField({ value, defaultValue = null, onValueChange, min, ma
         else if (e.key === "Enter")
             commit();
     };
-    return (_jsxs("div", { className: cx("nv-number", className), "data-size": size, "data-invalid": invalid ? "" : undefined, "data-disabled": disabled ? "" : undefined, children: [_jsx("button", { type: "button", tabIndex: -1, "aria-label": "Decrease", disabled: disabled || (min !== undefined && (current ?? min) <= min), onClick: () => by(-step), children: _jsx(Icon, { name: "minus" }) }), _jsx("input", { type: "text", inputMode: step % 1 === 0 && (min ?? 0) % 1 === 0 ? "numeric" : "decimal", role: "spinbutton", "aria-valuenow": current ?? undefined, "aria-valuemin": min, "aria-valuemax": max, "aria-valuetext": current === null ? "Empty" : `${current}${unit ? ` ${unit}` : ""}`, "aria-invalid": invalid || undefined, value: shown, disabled: disabled, onChange: (e) => setText(e.target.value), onBlur: commit, onKeyDown: onKeyDown, ...aria }), unit && (_jsx("span", { className: "nv-number__unit", "aria-hidden": "true", children: unit })), _jsx("button", { type: "button", tabIndex: -1, "aria-label": "Increase", disabled: disabled || (max !== undefined && (current ?? -Infinity) >= max), onClick: () => by(step), children: _jsx(Icon, { name: "plus" }) })] }));
+    return (_jsxs("div", { className: cx("nv-number", className), "data-size": size, "data-invalid": invalid ? "" : undefined, "data-disabled": disabled ? "" : undefined, children: [_jsx("button", { type: "button", tabIndex: -1, "aria-label": tr("Decrease"), disabled: disabled || (min !== undefined && (current ?? min) <= min), onClick: () => by(-step), children: _jsx(Icon, { name: "minus" }) }), _jsx("input", { type: "text", inputMode: step % 1 === 0 && (min ?? 0) % 1 === 0 ? "numeric" : "decimal", role: "spinbutton", "aria-valuenow": current ?? undefined, "aria-valuemin": min, "aria-valuemax": max, "aria-valuetext": current === null ? tr("Empty") : `${current}${unit ? ` ${unit}` : ""}`, "aria-invalid": invalid || undefined, value: shown, disabled: disabled, onChange: (e) => setText(e.target.value), onBlur: commit, onKeyDown: onKeyDown, ...aria }), unit && (_jsx("span", { className: "nv-number__unit", "aria-hidden": "true", children: unit })), _jsx("button", { type: "button", tabIndex: -1, "aria-label": tr("Increase"), disabled: disabled || (max !== undefined && (current ?? -Infinity) >= max), onClick: () => by(step), children: _jsx(Icon, { name: "plus" }) })] }));
 }
 /** A measurement inside a known range, like storage used or a password's strength. For the progress of
  *  a task, use ProgressBar. */
@@ -112,19 +118,20 @@ const normal = (h) => {
 };
 /** A swatch that opens preset colours, a hex field and the system colour picker. */
 export function ColorPicker({ value, onChange, label, swatches = [], className }) {
+    const tr = useLabels();
     const id = useId();
     const [draft, setDraft] = useState(null);
     const bad = draft !== null && !HEX.test(draft);
     const list = swatches.map((s) => (typeof s === "string" ? { hex: normal(s), name: normal(s) } : { hex: normal(s.hex), name: s.name }));
     const named = list.find((s) => s.hex === normal(value))?.name;
-    return (_jsx(Popup, { label: label, className: cx("nv-color", className), trigger: (p) => (_jsxs("button", { ...p, type: "button", className: "nv-color__trigger", children: [_jsx("span", { className: "nv-color__swatch", style: { "--c": value } }), _jsx("span", { className: "nv-color__value", children: named && named !== normal(value) ? `${named}, ${normal(value)}` : normal(value) }), _jsxs("span", { className: "nv-sr-only", children: [", ", label] }), _jsx(Icon, { name: "chevron-down" })] })), children: _jsxs("div", { className: "nv-color__panel", children: [list.length > 0 && (_jsx("div", { role: "radiogroup", "aria-label": "Preset colours", className: "nv-color__grid", children: list.map((s) => (_jsx("button", { type: "button", role: "radio", "aria-checked": s.hex === normal(value), "aria-label": s.name, title: s.name, className: "nv-color__preset", style: { "--c": s.hex }, onClick: () => {
+    return (_jsx(Popup, { label: label, className: cx("nv-color", className), trigger: (p) => (_jsxs("button", { ...p, type: "button", className: "nv-color__trigger", children: [_jsx("span", { className: "nv-color__swatch", style: { "--c": value } }), _jsx("span", { className: "nv-color__value", children: named && named !== normal(value) ? `${named}, ${normal(value)}` : normal(value) }), _jsxs("span", { className: "nv-sr-only", children: [", ", label] }), _jsx(Icon, { name: "chevron-down" })] })), children: _jsxs("div", { className: "nv-color__panel", children: [list.length > 0 && (_jsx("div", { role: "radiogroup", "aria-label": tr("Preset colours"), className: "nv-color__grid", children: list.map((s) => (_jsx("button", { type: "button", role: "radio", "aria-checked": s.hex === normal(value), "aria-label": s.name, title: s.name, className: "nv-color__preset", style: { "--c": s.hex }, onClick: () => {
                             onChange(s.hex);
                             setDraft(null);
-                        }, children: s.hex === normal(value) && _jsx(Icon, { name: "check" }) }, s.hex))) })), _jsxs("div", { className: "nv-color__custom", children: [_jsx("label", { htmlFor: `${id}-hex`, className: "nv-label", children: "Hex" }), _jsxs("div", { className: "nv-color__row", children: [_jsx("input", { id: `${id}-hex`, className: "nv-field", "data-size": "sm", value: draft ?? normal(value), "aria-invalid": bad || undefined, "aria-describedby": bad ? `${id}-err` : undefined, spellCheck: false, onChange: (e) => {
+                        }, children: s.hex === normal(value) && _jsx(Icon, { name: "check" }) }, s.hex))) })), _jsxs("div", { className: "nv-color__custom", children: [_jsx("label", { htmlFor: `${id}-hex`, className: "nv-label", children: tr("Hex") }), _jsxs("div", { className: "nv-color__row", children: [_jsx("input", { id: `${id}-hex`, className: "nv-field", "data-size": "sm", value: draft ?? normal(value), "aria-invalid": bad || undefined, "aria-describedby": bad ? `${id}-err` : undefined, spellCheck: false, onChange: (e) => {
                                         setDraft(e.target.value);
                                         if (HEX.test(e.target.value))
                                             onChange(normal(e.target.value));
-                                    }, onBlur: () => !bad && setDraft(null) }), _jsxs("label", { className: "nv-color__native", children: [_jsx("span", { className: "nv-sr-only", children: "More colours" }), _jsx("input", { type: "color", value: normal(value).length === 7 ? normal(value) : "#000000", onChange: (e) => onChange(e.target.value) }), _jsx(Icon, { name: "palette" })] })] }), bad && (_jsx("p", { id: `${id}-err`, className: "nv-color__err", children: "Use 3 or 6 hex digits, like #4f46e5." }))] })] }) }));
+                                    }, onBlur: () => !bad && setDraft(null) }), _jsxs("label", { className: "nv-color__native", children: [_jsx("span", { className: "nv-sr-only", children: tr("More colours") }), _jsx("input", { type: "color", value: normal(value).length === 7 ? normal(value) : "#000000", onChange: (e) => onChange(e.target.value) }), _jsx(Icon, { name: "palette" })] })] }), bad && (_jsx("p", { id: `${id}-err`, className: "nv-color__err", children: tr("Use 3 or 6 hex digits, like #4f46e5.") }))] })] }) }));
 }
 /** Slides people move through with buttons, dots, swipe or the arrow keys. It never moves by itself,
  *  so nobody loses what they were reading. */
@@ -134,6 +141,7 @@ function startOffset(slide, track) {
     return isRtl(track) ? s.right - t.right : s.left - t.left;
 }
 export function Carousel({ children, label, perView = 1, className }) {
+    const tr = useLabels();
     const slides = Children.toArray(children);
     const track = useRef(null);
     const [index, setIndex] = useState(0);
@@ -163,11 +171,11 @@ export function Carousel({ children, label, perView = 1, className }) {
         el.addEventListener("scroll", onScroll, { passive: true });
         return () => el.removeEventListener("scroll", onScroll);
     }, [pages]);
-    return (_jsxs("section", { className: cx("nv-carousel", className), "aria-roledescription": "carousel", "aria-label": label, style: { "--per-view": perView }, onKeyDown: (e) => {
+    return (_jsxs("section", { className: cx("nv-carousel", className), "aria-roledescription": tr("carousel"), "aria-label": label, style: { "--per-view": perView }, onKeyDown: (e) => {
             const key = arrowKey(e);
             if (key === "ArrowRight")
                 go(index + 1);
             if (key === "ArrowLeft")
                 go(index - 1);
-        }, children: [_jsxs("div", { className: "nv-carousel__controls", children: [_jsx(Button, { size: "icon-sm", icon: "chevron-left", "aria-label": "Previous slide", disabled: index === 0, onClick: () => go(index - 1) }), _jsx(Button, { size: "icon-sm", icon: "chevron-right", "aria-label": "Next slide", disabled: index >= pages - 1, onClick: () => go(index + 1) })] }), _jsx("div", { ref: track, className: "nv-carousel__track", tabIndex: 0, role: "group", "aria-label": "Slides, scroll sideways", children: slides.map((s, i) => (_jsx("div", { className: "nv-carousel__slide", role: "group", "aria-roledescription": "slide", "aria-label": `${i + 1} of ${slides.length}`, children: s }, i))) }), _jsx("span", { className: "nv-sr-only", role: "status", children: index > 0 ? `Slide ${index + 1} of ${slides.length}` : "" }), pages > 1 && (_jsx("div", { className: "nv-carousel__dots", children: Array.from({ length: pages }, (_, i) => (_jsx("button", { type: "button", "aria-label": `Go to slide ${i + 1}`, "aria-current": i === index || undefined, onClick: () => go(i) }, i))) }))] }));
+        }, children: [_jsxs("div", { className: "nv-carousel__controls", children: [_jsx(Button, { size: "icon-sm", icon: "chevron-left", "aria-label": tr("Previous slide"), disabled: index === 0, onClick: () => go(index - 1) }), _jsx(Button, { size: "icon-sm", icon: "chevron-right", "aria-label": tr("Next slide"), disabled: index >= pages - 1, onClick: () => go(index + 1) })] }), _jsx("div", { ref: track, className: "nv-carousel__track", tabIndex: 0, role: "group", "aria-label": tr("Slides, scroll sideways"), children: slides.map((s, i) => (_jsx("div", { className: "nv-carousel__slide", role: "group", "aria-roledescription": tr("slide"), "aria-label": tr("{position} of {count}", { position: i + 1, count: slides.length }), children: s }, i))) }), _jsx("span", { className: "nv-sr-only", role: "status", children: index > 0 ? tr("Slide {position} of {count}", { position: index + 1, count: slides.length }) : "" }), pages > 1 && (_jsx("div", { className: "nv-carousel__dots", children: Array.from({ length: pages }, (_, i) => (_jsx("button", { type: "button", "aria-label": tr("Go to slide {position}", { position: i + 1 }), "aria-current": i === index || undefined, onClick: () => go(i) }, i))) }))] }));
 }

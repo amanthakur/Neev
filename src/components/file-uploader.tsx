@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { Icon, type IconSource } from "../lib/icons.tsx";
 import { FeaturedIcon } from "./featured-icon.tsx";
 import { ProgressBar } from "./progress.tsx";
@@ -65,7 +66,9 @@ function accepts(file: File, accept?: string) {
 
 /** A drop zone and a list of files with their progress. People drop files or press to choose them;
  *  files that are the wrong type or too big are refused with a reason before upload starts. */
-export function FileUploader({ files, onAdd, onRemove, onRetry, accept, maxSize, multiple = true, hint, disabled, label = "Upload files", className }: FileUploaderProps) {
+export function FileUploader({ files, onAdd, onRemove, onRetry, accept, maxSize, multiple = true, hint, disabled, label: labelProp, className }: FileUploaderProps) {
+  const tr = useLabels();
+  const label = labelProp === undefined ? tr("Upload files") : labelProp;
   const input = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
   const [refused, setRefused] = useState<string[]>([]);
@@ -76,8 +79,8 @@ export function FileUploader({ files, onAdd, onRemove, onRetry, accept, maxSize,
     const ok: File[] = [];
     const no: string[] = [];
     for (const f of Array.from(list).slice(0, multiple ? undefined : 1)) {
-      if (!accepts(f, accept)) no.push(`${f.name} isn’t a type you can upload here.`);
-      else if (maxSize && f.size > maxSize) no.push(`${f.name} is ${formatBytes(f.size)}; the limit is ${formatBytes(maxSize)}.`);
+      if (!accepts(f, accept)) no.push(tr("{name} isn’t a type you can upload here.", { name: f.name }));
+      else if (maxSize && f.size > maxSize) no.push(tr("{name} is {size}; the limit is {limit}.", { name: f.name, size: formatBytes(f.size), limit: formatBytes(maxSize) }));
       else ok.push(f);
     }
     setRefused(no);
@@ -103,9 +106,9 @@ export function FileUploader({ files, onAdd, onRemove, onRetry, accept, maxSize,
         <FeaturedIcon icon="upload" appearance="tile" size="md" />
         <p className="nv-uploader__cta">
           <button type="button" className="nv-uploader__pick" onClick={() => input.current?.click()} disabled={disabled} aria-describedby={hintId}>
-            Choose {multiple ? "files" : "a file"}
+            {tr("Choose")} {multiple ? "files" : tr("a file")}
           </button>{" "}
-          or drag and drop
+          {tr("or drag and drop")}
         </p>
         {hint && (
           <p id={hintId} className="nv-uploader__hint">
@@ -138,7 +141,7 @@ export function FileUploader({ files, onAdd, onRemove, onRetry, accept, maxSize,
         </div>
       )}
       {files.length > 0 && (
-        <ul className="nv-uploader__list" aria-label="Files">
+        <ul className="nv-uploader__list" aria-label={tr("Files")}>
           {files.map((f) => (
             <li key={f.id} className="nv-uploader__file" data-status={f.status}>
               <span className="nv-uploader__type" aria-hidden="true">
@@ -152,21 +155,21 @@ export function FileUploader({ files, onAdd, onRemove, onRetry, accept, maxSize,
                   {f.status === "done" && (
                     <span className="nv-uploader__done">
                       <Icon name="check-circle" />
-                      Uploaded
+                      {tr("Uploaded")}
                     </span>
                   )}
-                  {f.status === "error" && <span className="nv-uploader__error">{f.error ?? "Upload failed."}</span>}
+                  {f.status === "error" && <span className="nv-uploader__error">{f.error ?? tr("Upload failed.")}</span>}
                 </p>
-                {f.status === "uploading" && <ProgressBar label={`Uploading ${f.name}`} value={f.progress} />}
+                {f.status === "uploading" && <ProgressBar label={tr("Uploading {name}", { name: f.name })} value={f.progress} />}
               </div>
               <div className="nv-uploader__actions">
                 {f.status === "error" && onRetry && (
                   <button type="button" className="nv-uploader__btn" onClick={() => onRetry(f.id)}>
-                    Try again
+                    {tr("Try again")}
                   </button>
                 )}
                 {onRemove && (
-                  <button type="button" className="nv-uploader__icon" aria-label={f.status === "uploading" ? `Cancel ${f.name}` : `Remove ${f.name}`} onClick={() => onRemove(f.id)}>
+                  <button type="button" className="nv-uploader__icon" aria-label={f.status === "uploading" ? tr("Cancel {name}", { name: f.name }) : tr("Remove {name}", { name: f.name })} onClick={() => onRemove(f.id)}>
                     <Icon name={f.status === "uploading" ? "close" : "trash"} />
                   </button>
                 )}

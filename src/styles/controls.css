@@ -1,6 +1,6 @@
 /* ---------- Search field ---------- */
 .nv-search > .nv-field {
-  padding-inline-end: calc(var(--nv-c-px) + 1.5rem);
+  padding-inline-end: calc(var(--nv-c-px) + var(--nv-space-2xl));
 }
 .nv-search > .nv-field::-webkit-search-cancel-button {
   display: none;
@@ -170,9 +170,9 @@
   display: inline-flex;
   height: 1.75rem;
   align-items: center;
-  gap: 0.25rem;
+  gap: var(--nv-space-2xs);
   padding-block: 0;
-  padding-inline: 0.5rem 0.625rem;
+  padding-inline: var(--nv-space-s) 0.625rem;
   border: 1px solid var(--nv-line-strong);
   border-radius: var(--nv-radius-pill);
   background: var(--nv-surface);
@@ -198,7 +198,7 @@
   height: 0.875rem;
 }
 .nv-chip__count {
-  margin-inline-start: 0.125rem;
+  margin-inline-start: var(--nv-space-3xs);
   color: var(--nv-ink-3);
   font-variant-numeric: tabular-nums;
 }
@@ -219,7 +219,7 @@
   align-items: center;
   gap: var(--nv-space-s);
   padding-block: 0;
-  padding-inline: 0.25rem var(--nv-space-s);
+  padding-inline: var(--nv-space-2xs) var(--nv-space-s);
   border: 1px solid var(--nv-control-line);
   border-radius: var(--nv-radius-md);
   background: var(--nv-surface);
@@ -259,7 +259,7 @@
 .nv-color__grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  gap: 0.375rem;
+  gap: var(--nv-space-xs);
 }
 .nv-color__preset {
   display: grid;
@@ -363,7 +363,7 @@
 .nv-carousel__track::-webkit-scrollbar {
   display: none;
 }
-@media (max-width: 639px) {
+@media (max-width: 639.98px) {
   .nv-carousel__track {
     grid-auto-columns: 85%;
   }
@@ -375,7 +375,7 @@
 .nv-carousel__dots {
   display: flex;
   justify-content: center;
-  gap: 0.25rem;
+  gap: var(--nv-space-2xs);
 }
 .nv-carousel__dots button {
   display: grid;

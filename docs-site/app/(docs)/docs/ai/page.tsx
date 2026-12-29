@@ -141,7 +141,7 @@ export default function DesigningForAi() {
 
       <Section title="Voice and tone" id="writing">
         <p>The AI’s words are part of the interface. Write the status lines, labels and system messages around it with the same care.</p>
-        <div className="table-scroll">
+        <div className="table-scroll" role="region" aria-label="Table, scrolls sideways" tabIndex={0}>
           <table className="ai-writing">
             <thead>
               <tr>

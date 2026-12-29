@@ -46,7 +46,7 @@ th.nv-notify-matrix__channel {
 .nv-notify-matrix__channel .nv-icon {
   width: 0.875rem;
   height: 0.875rem;
-  margin-inline-end: 0.25rem;
+  margin-inline-end: var(--nv-space-2xs);
   vertical-align: -2px;
 }
 .nv-notify-matrix__group {
@@ -79,11 +79,11 @@ th.nv-notify-matrix__channel {
 .nv-notify-matrix__lock {
   width: 0.75rem;
   height: 0.75rem;
-  margin-inline-start: 0.25rem;
+  margin-inline-start: var(--nv-space-2xs);
   color: var(--nv-ink-3);
   vertical-align: middle;
 }
-@media (max-width: 479px) {
+@media (max-width: 479.98px) {
   .nv-notify-matrix thead th,
   .nv-notify-matrix__event,
   .nv-notify-matrix__group {

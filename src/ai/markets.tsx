@@ -2,6 +2,7 @@
 
 import { useId, type CSSProperties } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels, type Say } from "../lib/labels.tsx";
 import { Icon } from "../lib/icons.tsx";
 
 const pctText = (p: number) => `${p >= 0 ? "+" : "−"}${Math.abs(p).toFixed(2)}%`;
@@ -33,7 +34,7 @@ function MiniSpark({ values, up }: { values: number[]; up: boolean }) {
 
 /* ---------- Compare ---------- */
 
-const listNames = (n: string[]) => (n.length < 3 ? n.join(" and ") : `${n.slice(0, -1).join(", ")} and ${n[n.length - 1]}`);
+const listNames = (n: string[], tr: Say) => (n.length < 2 ? n.join("") : tr("{names} and {last}", { names: n.slice(0, -1).join(", "), last: n[n.length - 1] }));
 
 export type StockCompareCardProps = {
   /** Two to four shares. Values are prices over the same dates; the card compares % change. */
@@ -50,6 +51,7 @@ export type StockCompareCardProps = {
 /** Two or more shares on one chart, as % change from the same start, so different prices compare
  *  fairly. Each line also reads as text: “Apple +12.40% this year”. */
 export function StockCompareCard({ series, period, from, to, source, className }: StockCompareCardProps) {
+  const tr = useLabels();
   const id = useId();
   const changes = series.map((s) => s.values.map((v) => ((v - s.values[0]) / s.values[0]) * 100));
   const all = changes.flat();
@@ -62,10 +64,10 @@ export function StockCompareCard({ series, period, from, to, source, className }
     <article className={cx("nv-answer", "nv-compare", className)} aria-labelledby={`${id}-t`}>
       <header>
         <p id={`${id}-t`} className="nv-compare__title">
-          {listNames(series.map((s) => s.name))}, {period}
+          {listNames(series.map((s) => s.name), tr)}, {period}
         </p>
         <p className="nv-compare__lead">
-          {series[best]?.name} did best, {pctText(ends[best] ?? 0)}.
+          {series[best]?.name} {tr("did best,")} {pctText(ends[best] ?? 0)}.
         </p>
       </header>
       <ul className="nv-compare__legend">
@@ -115,7 +117,9 @@ export type WatchlistProps = {
 };
 
 /** The shares someone follows: price, today's change and the day's line. */
-export function Watchlist({ items, title = "Watchlist", currency = "USD", locale, onSelect, source, className }: WatchlistProps) {
+export function Watchlist({ items, title: titleProp, currency = "USD", locale, onSelect, source, className }: WatchlistProps) {
+  const tr = useLabels();
+  const title = titleProp === undefined ? tr("Watchlist") : titleProp;
   const id = useId();
   const money = (n: number) => n.toLocaleString(locale, { style: "currency", currency, maximumFractionDigits: 2 });
   const up = items.filter((i) => i.change >= 0).length;
@@ -126,7 +130,7 @@ export function Watchlist({ items, title = "Watchlist", currency = "USD", locale
           {title}
         </p>
         <p className="nv-watch__sum">
-          {up} up, {items.length - up} down today
+          {up} {tr("up,")} {items.length - up} {tr("down today")}
         </p>
       </header>
       <ul className="nv-watch__list">
@@ -182,6 +186,7 @@ export type MarketSummaryProps = {
 
 /** How the market closed: the main indices, the biggest moves and one line on why. */
 export function MarketSummary({ title, indices, movers, note, locale, source, className }: MarketSummaryProps) {
+  const tr = useLabels();
   const id = useId();
   return (
     <article className={cx("nv-answer", "nv-market", className)} aria-labelledby={`${id}-t`}>
@@ -204,7 +209,7 @@ export function MarketSummary({ title, indices, movers, note, locale, source, cl
       {note && <p className="nv-market__note">{note}</p>}
       {movers && movers.length > 0 && (
         <div className="nv-market__movers">
-          <p className="nv-market__sub">Biggest moves</p>
+          <p className="nv-market__sub">{tr("Biggest moves")}</p>
           <ul>
             {[...movers]
               .sort((a, b) => Math.abs(b.change) - Math.abs(a.change))

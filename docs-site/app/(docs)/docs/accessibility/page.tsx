@@ -47,7 +47,7 @@ export default function Accessibility() {
         <ul>
           <li>Use the page with only a keyboard. Can you reach everything, and always see where you are?</li>
           <li>Zoom to 200% and narrow the window to 320px. Is anything cut off?</li>
-          <li>Run an automated check like axe; Neev’s own tests run it on every component.</li>
+          <li>Run an automated check like axe. Neev runs it on every page of these docs in a real browser: in light, in dark and at 320px.</li>
           <li>Try VoiceOver or NVDA on the main tasks. Automated checks find about a third of real problems.</li>
         </ul>
       </Section>

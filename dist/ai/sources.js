@@ -2,12 +2,14 @@
 import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
 import { useId, useState } from "react";
 import { cx } from "../lib/cx.js";
+import { useLabels } from "../lib/labels.js";
 import { useHeightMotion } from "../lib/motion.js";
 import { Icon } from "../lib/icons.js";
 import { Tooltip } from "../components/tooltip.js";
 /** A numbered citation inside an answer. It links to the source, and names it on hover and focus. */
 export function Citation({ index, source }) {
-    const label = `Source ${index}: ${source.title}`;
+    const tr = useLabels();
+    const label = tr("Source {index}: {title}", { index, title: source.title });
     const inner = _jsx("span", { "aria-hidden": "true", children: index });
     return (_jsx(Tooltip, { content: source.meta ? `${source.title}, ${source.meta}` : source.title, children: source.url ? (_jsx("a", { className: "nv-cite", href: source.url, target: "_blank", rel: "noreferrer", "aria-label": label, children: inner })) : (_jsx("span", { className: "nv-cite", role: "note", tabIndex: 0, "aria-label": label, children: inner })) }));
 }
@@ -21,7 +23,9 @@ function Highlighted({ text, mark }) {
 }
 /** Where an answer came from, numbered to match its citations, with the supporting words highlighted.
  *  People can check any claim in one click. */
-export function SourceList({ sources, label = "Sources", folded, className, ...props }) {
+export function SourceList({ sources, label: labelProp, folded, className, ...props }) {
+    const tr = useLabels();
+    const label = labelProp === undefined ? tr("Sources") : labelProp;
     const id = useId();
     const [open, setOpen] = useState(!folded);
     const fold = useHeightMotion(open);

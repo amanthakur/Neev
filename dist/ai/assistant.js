@@ -2,6 +2,7 @@
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { cx } from "../lib/cx.js";
+import { useLabels } from "../lib/labels.js";
 import { useIsoLayoutEffect } from "../lib/hooks.js";
 import { Icon } from "../lib/icons.js";
 import { Select } from "../components/field.js";
@@ -11,11 +12,12 @@ import { AiMark, PromptSuggestions } from "./parts.js";
 import { SourceList } from "./sources.js";
 import { useChat } from "./use-chat.js";
 const newId = () => `c${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
-const titleOf = (messages) => {
+const titleOf = (messages, empty) => {
     const first = messages.find((m) => m.role === "user")?.content.trim() ?? "";
-    return first ? (first.length > 48 ? `${first.slice(0, 46)}…` : first) : "New chat";
+    return first ? (first.length > 48 ? `${first.slice(0, 46)}…` : first) : empty;
 };
 function Thread({ conversation, respond, model, onChange, assistantName, greeting, start, suggestions, limits, attachments, disclaimer, tools, renderPart, answerLevel, commands, }) {
+    const tr = useLabels();
     const modelRef = useRef(model);
     useIsoLayoutEffect(() => {
         modelRef.current = model;
@@ -40,11 +42,15 @@ function Thread({ conversation, respond, model, onChange, assistantName, greetin
     return (_jsxs("div", { className: "nv-assistant__body", children: [_jsxs("div", { className: "nv-assistant__column", children: [_jsx(ChatThread, { className: "nv-assistant__thread", messages: chat.messages, activity: chat.activity, assistantName: assistantName, onRetry: chat.retry, onEdit: chat.edit, onFeedback: chat.setFeedback, renderPart: renderPart, headingLevel: answerLevel, label: conversation.title, empty: _jsxs("div", { className: "nv-assistant__empty", children: [_jsx("h2", { children: greeting }), start, suggestions.length > 0 && _jsx(PromptSuggestions, { suggestions: suggestions, limits: limits, onPick: (p) => {
                                         chat.send(p);
                                         composerRef.current?.querySelector("textarea")?.focus();
-                                    } })] }) }), _jsxs("div", { className: "nv-assistant__composer", ref: composerRef, children: [settled && last.followUps && last.followUps.length > 0 && (_jsx(PromptSuggestions, { layout: "chips", label: "Ask next", suggestions: last.followUps.map((prompt) => ({ prompt })), onPick: chat.send })), _jsx(ChatComposer, { onSend: chat.send, busy: chat.status === "streaming", onStop: chat.stop, attachments: attachments, placeholder: `Message ${assistantName}`, tools: tools, disclaimer: disclaimer, commands: commands, autoFocus: true })] })] }), cited?.sources && (_jsx("aside", { className: "nv-assistant__rail", "aria-label": "Sources of the latest answer", children: _jsx(SourceList, { sources: cited.sources }) }))] }));
+                                    } })] }) }), _jsxs("div", { className: "nv-assistant__composer", ref: composerRef, children: [settled && last.followUps && last.followUps.length > 0 && (_jsx(PromptSuggestions, { layout: "chips", label: tr("Ask next"), suggestions: last.followUps.map((prompt) => ({ prompt })), onPick: chat.send })), _jsx(ChatComposer, { onSend: chat.send, busy: chat.status === "streaming", onStop: chat.stop, attachments: attachments, placeholder: `Message ${assistantName}`, tools: tools, disclaimer: disclaimer, commands: commands, autoFocus: true })] })] }), cited?.sources && (_jsx("aside", { className: "nv-assistant__rail", "aria-label": tr("Sources of the latest answer"), children: _jsx(SourceList, { sources: cited.sources }) }))] }));
 }
 /** A full-page AI assistant: conversation history, a model picker, streaming answers with reasoning,
  *  steps and sources, attachments, stop, retry, edit and feedback. Plug in your AI with `respond`. */
-export function AssistantChat({ respond, assistantName = "Assistant", greeting = "What can I help with?", start, mark, suggestions = [], limits, models, defaultModel, attachments = true, storageKey, initialConversations, defaultConversation, disclaimer = "AI can make mistakes. Check important information.", headingLevel = 1, renderPart, commands, className, }) {
+export function AssistantChat({ respond, assistantName: assistantNameProp, greeting: greetingProp, start, mark, suggestions = [], limits, models, defaultModel, attachments = true, storageKey, initialConversations, defaultConversation, disclaimer: disclaimerProp, headingLevel = 1, renderPart, commands, className, }) {
+    const tr = useLabels();
+    const assistantName = assistantNameProp === undefined ? tr("Assistant") : assistantNameProp;
+    const greeting = greetingProp === undefined ? tr("What can I help with?") : greetingProp;
+    const disclaimer = disclaimerProp === undefined ? tr("AI can make mistakes. Check important information.") : disclaimerProp;
     const Heading = headingLevel === 2 ? "h2" : "h1";
     const [conversations, setConversations] = useState(() => initialConversations ?? []);
     const [activeId, setActiveId] = useState(() => defaultConversation ?? newId());
@@ -75,12 +81,12 @@ export function AssistantChat({ respond, assistantName = "Assistant", greeting =
         if (!historyOpen && d.open)
             d.close();
     }, [historyOpen]);
-    const active = conversations.find((c) => c.id === activeId) ?? { id: activeId, title: "New chat", messages: [], updatedAt: 0 };
+    const active = conversations.find((c) => c.id === activeId) ?? { id: activeId, title: tr("New chat"), messages: [], updatedAt: 0 };
     const save = (messages) => {
         if (!messages.length)
             return;
         setConversations((all) => {
-            const next = [{ ...active, messages, title: active.messages.length ? active.title : titleOf(messages), updatedAt: Date.now() }, ...all.filter((c) => c.id !== active.id)];
+            const next = [{ ...active, messages, title: active.messages.length ? active.title : titleOf(messages, tr("New chat")), updatedAt: Date.now() }, ...all.filter((c) => c.id !== active.id)];
             if (storageKey) {
                 try {
                     localStorage.setItem(storageKey, JSON.stringify(next.slice(0, 50).map((c) => ({ ...c, messages: c.messages.map((m) => ({ ...m, attachments: undefined })) }))));
@@ -96,10 +102,10 @@ export function AssistantChat({ respond, assistantName = "Assistant", greeting =
         setActiveId(newId());
         setHistoryOpen(false);
     };
-    const history = (_jsxs("nav", { className: "nv-assistant__history", "aria-label": "Chats", children: [_jsxs("p", { className: "nv-assistant__brand", children: [mark ?? _jsx(AiMark, { size: "sm" }), assistantName] }), _jsxs("button", { type: "button", className: "nv-assistant__new", onClick: startNew, children: [_jsx(Icon, { name: "new-chat" }), "New chat"] }), conversations.length > 0 && _jsx("p", { className: "nv-assistant__history-label", children: "Recent" }), _jsx("ul", { children: conversations.map((c) => (_jsx("li", { children: _jsx("button", { type: "button", "aria-current": c.id === activeId ? "page" : undefined, onClick: () => {
+    const history = (_jsxs("nav", { className: "nv-assistant__history", "aria-label": tr("Chats"), children: [_jsxs("p", { className: "nv-assistant__brand", children: [mark ?? _jsx(AiMark, { size: "sm" }), assistantName] }), _jsxs("button", { type: "button", className: "nv-assistant__new", onClick: startNew, children: [_jsx(Icon, { name: "new-chat" }), tr("New chat")] }), conversations.length > 0 && _jsx("p", { className: "nv-assistant__history-label", children: tr("Recent") }), _jsx("ul", { children: conversations.map((c) => (_jsx("li", { children: _jsx("button", { type: "button", "aria-current": c.id === activeId ? "page" : undefined, onClick: () => {
                             setActiveId(c.id);
                             setHistoryOpen(false);
                         }, children: c.title }) }, c.id))) })] }));
-    const tools = models && models.length > 1 && (_jsxs(_Fragment, { children: [_jsx("label", { htmlFor: modelId, className: "nv-sr-only", children: "Model" }), _jsx(Select, { id: modelId, size: "sm", value: model, onChange: (e) => setModel(e.target.value), className: "nv-assistant__model", children: models.map((m) => (_jsx("option", { value: m.id, children: m.label }, m.id))) })] }));
-    return (_jsxs("div", { className: cx("nv-assistant", className), children: [_jsx("aside", { className: "nv-assistant__side", children: history }), _jsx("dialog", { ref: drawer, className: "nv-assistant__drawer", "aria-label": "Chats", onClose: () => setHistoryOpen(false), onClick: (e) => e.target === e.currentTarget && setHistoryOpen(false), children: historyOpen && history }), _jsxs("section", { className: "nv-assistant__main", "aria-label": assistantName, children: [_jsxs("header", { className: "nv-assistant__bar", children: [_jsx(Tooltip, { content: "Chats", children: _jsx("button", { type: "button", className: "nv-assistant__icon nv-assistant__history-btn", "aria-label": "Show chats", onClick: () => setHistoryOpen(true), children: _jsx(Icon, { name: "menu" }) }) }), _jsx(Heading, { className: "nv-assistant__title", children: active.title }), _jsx(Tooltip, { content: "New chat", children: _jsx("button", { type: "button", className: "nv-assistant__icon", "aria-label": "New chat", onClick: startNew, children: _jsx(Icon, { name: "new-chat" }) }) })] }), _jsx(Thread, { conversation: active, respond: respond, model: model, onChange: save, assistantName: assistantName, greeting: greeting, answerLevel: headingLevel === 2 ? 3 : 2, start: start, suggestions: suggestions, limits: limits, attachments: attachments, disclaimer: disclaimer, tools: tools, renderPart: renderPart, commands: commands }, active.id)] })] }));
+    const tools = models && models.length > 1 && (_jsxs(_Fragment, { children: [_jsx("label", { htmlFor: modelId, className: "nv-sr-only", children: tr("Model") }), _jsx(Select, { id: modelId, size: "sm", value: model, onChange: (e) => setModel(e.target.value), className: "nv-assistant__model", children: models.map((m) => (_jsx("option", { value: m.id, children: m.label }, m.id))) })] }));
+    return (_jsxs("div", { className: cx("nv-assistant", className), children: [_jsx("aside", { className: "nv-assistant__side", children: history }), _jsx("dialog", { ref: drawer, className: "nv-assistant__drawer", "aria-label": tr("Chats"), onClose: () => setHistoryOpen(false), onClick: (e) => e.target === e.currentTarget && setHistoryOpen(false), children: historyOpen && history }), _jsxs("section", { className: "nv-assistant__main", "aria-label": assistantName, children: [_jsxs("header", { className: "nv-assistant__bar", children: [_jsx(Tooltip, { content: "Chats", children: _jsx("button", { type: "button", className: "nv-assistant__icon nv-assistant__history-btn", "aria-label": tr("Show chats"), onClick: () => setHistoryOpen(true), children: _jsx(Icon, { name: "menu" }) }) }), _jsx(Heading, { className: "nv-assistant__title", children: active.title }), _jsx(Tooltip, { content: "New chat", children: _jsx("button", { type: "button", className: "nv-assistant__icon", "aria-label": tr("New chat"), onClick: startNew, children: _jsx(Icon, { name: "new-chat" }) }) })] }), _jsx(Thread, { conversation: active, respond: respond, model: model, onChange: save, assistantName: assistantName, greeting: greeting, answerLevel: headingLevel === 2 ? 3 : 2, start: start, suggestions: suggestions, limits: limits, attachments: attachments, disclaimer: disclaimer, tools: tools, renderPart: renderPart, commands: commands }, active.id)] })] }));
 }

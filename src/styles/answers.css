@@ -109,7 +109,7 @@
   width: 1rem;
   height: 1rem;
   flex: none;
-  margin-top: 0.15rem;
+  margin-top: var(--nv-space-3xs);
   color: var(--nv-ink-3);
 }
 .nv-agent-builder__tool > :last-child {
@@ -189,7 +189,7 @@
   font-variant-numeric: tabular-nums;
 }
 .nv-weather__unit {
-  margin-top: 0.25rem;
+  margin-top: var(--nv-space-2xs);
   color: var(--nv-ink-3);
   font-size: var(--nv-text-lg);
   letter-spacing: 0;
@@ -217,7 +217,7 @@
 .nv-weather__details dt {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: var(--nv-space-2xs);
   color: var(--nv-ink-3);
   font: var(--nv-font-body-sm);
 }
@@ -226,7 +226,7 @@
   height: 0.75rem;
 }
 .nv-weather__details dd {
-  margin: 0.125rem 0 0;
+  margin: var(--nv-space-3xs) 0 0;
   color: var(--nv-ink);
   font-weight: 550;
   font-variant-numeric: tabular-nums;
@@ -245,7 +245,7 @@
   min-width: 3.25rem;
   flex: 1 0 auto;
   justify-items: center;
-  gap: 0.25rem;
+  gap: var(--nv-space-2xs);
   padding: var(--nv-space-s) var(--nv-space-xs);
   border-radius: var(--nv-radius-md);
   scroll-snap-align: start;
@@ -342,8 +342,8 @@
 .nv-stock__change {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
-  margin: 0.25rem 0 0;
+  gap: var(--nv-space-2xs);
+  margin: var(--nv-space-2xs) 0 0;
   font: 500 var(--nv-text-sm)/1.4 var(--nv-font-sans);
   font-variant-numeric: tabular-nums;
 }

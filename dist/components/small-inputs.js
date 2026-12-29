@@ -2,11 +2,13 @@
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
 import { useId, useRef, useState } from "react";
 import { cx } from "../lib/cx.js";
+import { useLabels } from "../lib/labels.js";
 import { useControllable, useIsoLayoutEffect, useOutsidePress } from "../lib/hooks.js";
 import { Icon } from "../lib/icons.js";
 /** Boxes for a one-time code from a text or email. Typing moves to the next box, Backspace goes
  *  back, and pasting the whole code fills every box. Phones offer the code from the message. */
 export function CodeInput({ length = 6, value, defaultValue = "", onChange, onComplete, type = "number", label, invalid, disabled, autoFocus, className }) {
+    const tr = useLabels();
     const [code, setCode] = useControllable(value, defaultValue, onChange);
     const boxes = useRef([]);
     const groupId = useId();
@@ -23,7 +25,7 @@ export function CodeInput({ length = 6, value, defaultValue = "", onChange, onCo
     };
     return (_jsxs("div", { role: "group", "aria-labelledby": groupId, className: cx("nv-code-input", className), "data-invalid": invalid ? "" : undefined, children: [_jsx("span", { id: groupId, className: "nv-sr-only", children: label }), Array.from({ length }, (_, i) => (_jsx("input", { ref: (el) => {
                     boxes.current[i] = el;
-                }, className: "nv-code-input__box", value: code[i]?.trim() ?? "", inputMode: type === "number" ? "numeric" : "text", autoComplete: i === 0 ? "one-time-code" : "off", autoFocus: autoFocus && i === 0, maxLength: length, disabled: disabled, "aria-label": `${label}, character ${i + 1} of ${length}`, "aria-invalid": invalid || undefined, onFocus: (e) => e.target.select(), onChange: (e) => {
+                }, className: "nv-code-input__box", value: code[i]?.trim() ?? "", inputMode: type === "number" ? "numeric" : "text", autoComplete: i === 0 ? "one-time-code" : "off", autoFocus: autoFocus && i === 0, maxLength: length, disabled: disabled, "aria-label": tr("{label}, character {position} of {count}", { label, position: i + 1, count: length }), "aria-invalid": invalid || undefined, onFocus: (e) => e.target.select(), onChange: (e) => {
                     const typed = clean(e.target.value);
                     if (!typed)
                         return;
@@ -63,11 +65,12 @@ export function CodeInput({ length = 6, value, defaultValue = "", onChange, onCo
 /** Stars for a score out of five: shown read-only for reviews, or as a choice when people rate
  *  something. As a choice it is a radio group, so arrow keys move between stars. */
 export function Rating({ value, defaultValue = 0, onChange, max = 5, readOnly, label, size = "md", className }) {
+    const tr = useLabels();
     const [v, setV] = useControllable(value, defaultValue, onChange);
     const [hover, setHover] = useState(null);
     const name = useId();
     if (readOnly) {
-        return (_jsx("span", { className: cx("nv-rating", className), "data-size": size, role: "img", "aria-label": `${label}: ${v} out of ${max}`, children: Array.from({ length: max }, (_, i) => {
+        return (_jsx("span", { className: cx("nv-rating", className), "data-size": size, role: "img", "aria-label": tr("{label}: {stars} out of {max}", { label, stars: v, max }), children: Array.from({ length: max }, (_, i) => {
                 const fill = Math.max(0, Math.min(1, v - i));
                 return (_jsxs("span", { className: "nv-rating__star", style: { ["--fill"]: `${fill * 100}%` }, "aria-hidden": "true", children: [_jsx(Icon, { name: "star" }), _jsx(Icon, { name: "star", className: "nv-rating__on" })] }, i));
             }) }));

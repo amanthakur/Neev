@@ -1,5 +1,6 @@
 import { useId, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { LabelWords } from "../lib/labels.tsx";
 
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
 
@@ -115,7 +116,7 @@ export type DonutChartProps = {
 /** Parts of a whole, like orders by channel. Keep it to five parts or fewer; for more, or to compare
  *  sizes closely, use a BarChart. The legend lists every value and share, so the chart never relies
  *  on colour alone. */
-export function DonutChart({ data, title, summary, format = (v) => v.toLocaleString(), centre, centreLabel = "Total", className }: DonutChartProps) {
+export function DonutChart({ data, title, summary, format = (v) => v.toLocaleString(), centre, centreLabel, className }: DonutChartProps) {
   const id = useId();
   const parts = data.slice(0, 5);
   const total = parts.reduce((s, d) => s + Math.max(0, d.value), 0) || 1;
@@ -148,7 +149,7 @@ export function DonutChart({ data, title, summary, format = (v) => v.toLocaleStr
         </svg>
         <span className="nv-donut__centre">
           <strong>{centre ?? format(total)}</strong>
-          <span>{centreLabel}</span>
+          <span>{centreLabel ?? <LabelWords text="Total" />}</span>
         </span>
       </div>
       <ul className="nv-donut__legend">

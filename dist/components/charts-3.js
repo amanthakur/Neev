@@ -2,6 +2,7 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useId, useState } from "react";
 import { cx } from "../lib/cx.js";
+import { useLabels } from "../lib/labels.js";
 import { _useWidth as useWidth } from "./chart.js";
 const tone = (i) => `var(--nv-chart-${(i % 5) + 1})`;
 function Caption({ id, title, description, hidden }) {
@@ -10,6 +11,7 @@ function Caption({ id, title, description, hidden }) {
 /** How an amount splits and flows between stages: traffic to sign-ups, money in to money out.
  *  Every flow is also listed in a table for screen readers. */
 export function SankeyChart({ hideCaption, nodes, links, title, description, format = (v) => v.toLocaleString(), height = 320, className }) {
+    const tr = useLabels();
     const id = useId();
     const [ref, width] = useWidth();
     const [hover, setHover] = useState(null);
@@ -54,12 +56,12 @@ export function SankeyChart({ hideCaption, nodes, links, title, description, for
         const x1 = t.x;
         const mid = (x0 + x1) / 2;
         const d = `M${x0} ${y0} C${mid} ${y0} ${mid} ${y1} ${x1} ${y1} L${x1} ${y1 + w} C${mid} ${y1 + w} ${mid} ${y0 + w} ${x0} ${y0 + w} Z`;
-        return { d, color: s.color, label: `${s.label} to ${t.label}: ${format(l.value)}` };
+        return { d, color: s.color, label: tr("{from} to {to}: {amount}", { from: s.label, to: t.label, amount: format(l.value) }) };
     });
     return (_jsxs("figure", { className: cx("nv-sankey", className), "aria-labelledby": `${id}-t`, "aria-describedby": description ? `${id}-d` : undefined, children: [_jsx(Caption, { id: id, title: title, description: description, hidden: hideCaption }), _jsxs("div", { ref: ref, className: "nv-sankey__plot", style: { height }, children: [width > 0 && (_jsxs("svg", { width: width, height: height, "aria-hidden": "true", children: [bands.map((b, i) => b ? (_jsx("path", { d: b.d, fill: b.color, className: "nv-sankey__link", "data-dim": hover !== null && hover !== i ? "" : undefined, onPointerEnter: () => setHover(i), onPointerLeave: () => setHover(null), children: _jsx("title", { children: b.label }) }, i)) : null), [...placed.values()].map((n) => {
                                 const right = n.col < cols - 1;
                                 return (_jsxs("g", { children: [_jsx("rect", { x: n.x, y: n.y, width: nodeW, height: n.h, rx: "3", fill: n.color }), _jsx("text", { className: "nv-sankey__label", x: right ? n.x + nodeW + 8 : n.x - 8, y: n.y + n.h / 2, dy: "-0.2em", textAnchor: right ? "start" : "end", children: n.label }), _jsx("text", { className: "nv-sankey__value", x: right ? n.x + nodeW + 8 : n.x - 8, y: n.y + n.h / 2, dy: "1em", textAnchor: right ? "start" : "end", children: format(n.value) })] }, n.id));
-                            })] })), hover !== null && bands[hover] && (_jsx("p", { className: "nv-sankey__tip", "aria-hidden": "true", children: bands[hover].label }))] }), _jsx("div", { className: "nv-sr-only", children: _jsxs("table", { children: [_jsx("caption", { children: title }), _jsx("thead", { children: _jsxs("tr", { children: [_jsx("th", { scope: "col", children: "From" }), _jsx("th", { scope: "col", children: "To" }), _jsx("th", { scope: "col", children: "Amount" })] }) }), _jsx("tbody", { children: links.map((l, i) => (_jsxs("tr", { children: [_jsx("td", { children: placed.get(l.source)?.label ?? l.source }), _jsx("td", { children: placed.get(l.target)?.label ?? l.target }), _jsx("td", { children: format(l.value) })] }, i))) })] }) })] }));
+                            })] })), hover !== null && bands[hover] && (_jsx("p", { className: "nv-sankey__tip", "aria-hidden": "true", children: bands[hover].label }))] }), _jsx("div", { className: "nv-sr-only", children: _jsxs("table", { children: [_jsx("caption", { children: title }), _jsx("thead", { children: _jsxs("tr", { children: [_jsx("th", { scope: "col", children: tr("From") }), _jsx("th", { scope: "col", children: tr("To") }), _jsx("th", { scope: "col", children: tr("Amount") })] }) }), _jsx("tbody", { children: links.map((l, i) => (_jsxs("tr", { children: [_jsx("td", { children: placed.get(l.source)?.label ?? l.source }), _jsx("td", { children: placed.get(l.target)?.label ?? l.target }), _jsx("td", { children: format(l.value) })] }, i))) })] }) })] }));
 }
 /** A half-circle meter split into parts: devices, plans, budget used. The legend gives every
  *  value, so nothing depends on colour or the arc. */

@@ -2,6 +2,7 @@
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
 import { useId, useRef, useState } from "react";
 import { cx } from "../lib/cx.js";
+import { useLabels } from "../lib/labels.js";
 import { arrowKey, useControllable, useIsoLayoutEffect } from "../lib/hooks.js";
 import { Icon } from "../lib/icons.js";
 import { ActionList } from "./action-list.js";
@@ -11,7 +12,9 @@ import { Popup } from "./overlays.js";
 import { Spinner } from "./progress.js";
 /** Settings in a dialog: sections down the side, the chosen one beside them. On a phone the list
  *  and the section take turns, with a back button. Each section saves on its own. */
-export function SettingsModal({ open, onOpenChange, sections, title = "Settings", section, defaultSection, onSectionChange, className }) {
+export function SettingsModal({ open, onOpenChange, sections, title: titleProp, section, defaultSection, onSectionChange, className }) {
+    const tr = useLabels();
+    const title = titleProp === undefined ? tr("Settings") : titleProp;
     const id = useId();
     const [current, setCurrent] = useControllable(section, defaultSection ?? sections[0]?.id ?? "", onSectionChange);
     const [showList, setShowList] = useState(true);
@@ -30,7 +33,7 @@ export function SettingsModal({ open, onOpenChange, sections, title = "Settings"
     return (_jsx(Dialog, { open: open, onOpenChange: onOpenChange, children: _jsx(DialogContent, { title: title, size: "xl", className: cx("nv-settings-modal", className), "data-view": showList ? "list" : "section", children: _jsxs("div", { className: "nv-settings-modal__body", children: [_jsx("div", { ref: tabs, role: "tablist", "aria-orientation": "vertical", "aria-label": title, className: "nv-settings-modal__nav", onKeyDown: onKeyDown, children: sections.map((s) => (_jsxs("button", { type: "button", role: "tab", "data-id": s.id, id: `${id}-tab-${s.id}`, "aria-selected": s.id === active?.id, "aria-controls": `${id}-panel`, tabIndex: s.id === active?.id ? 0 : -1, className: "nv-settings-modal__tab", onClick: () => {
                                 setCurrent(s.id);
                                 setShowList(false);
-                            }, children: [s.icon && _jsx(Icon, { name: s.icon }), _jsx("span", { children: s.label }), _jsx(Icon, { name: "chevron-right", className: "nv-settings-modal__more" })] }, s.id))) }), active && (_jsxs("div", { role: "tabpanel", id: `${id}-panel`, "aria-labelledby": `${id}-tab-${active.id}`, className: "nv-settings-modal__panel", tabIndex: 0, children: [_jsxs("div", { className: "nv-settings-modal__head", children: [_jsx(Button, { variant: "ghost", size: "icon-sm", icon: "chevron-left", "aria-label": `Back to ${title.toLowerCase()}`, className: "nv-settings-modal__back", onClick: () => setShowList(true) }), _jsx("h3", { children: active.label })] }), active.content] }))] }) }) }));
+                            }, children: [s.icon && _jsx(Icon, { name: s.icon }), _jsx("span", { children: s.label }), _jsx(Icon, { name: "chevron-right", className: "nv-settings-modal__more" })] }, s.id))) }), active && (_jsxs("div", { role: "tabpanel", id: `${id}-panel`, "aria-labelledby": `${id}-tab-${active.id}`, className: "nv-settings-modal__panel", tabIndex: 0, children: [_jsxs("div", { className: "nv-settings-modal__head", children: [_jsx(Button, { variant: "ghost", size: "icon-sm", icon: "chevron-left", "aria-label": tr("Back to {title}", { title: title.toLowerCase() }), className: "nv-settings-modal__back", onClick: () => setShowList(true) }), _jsx("h3", { children: active.label })] }), active.content] }))] }) }) }));
 }
 const pad = (n) => String(n).padStart(2, "0");
 const isoDay = (d) => `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
@@ -41,6 +44,7 @@ const today = () => {
 /** A month of events: a grid on wide screens and dots on phones, with the chosen day's events
  *  listed below. Arrow keys move between days. */
 export function EventCalendar({ events, month, defaultMonth, onMonthChange, selected, defaultSelected, onSelect, onEventClick, weekStartsOn = 1, locale, maxPerDay = 2, className }) {
+    const tr = useLabels();
     const id = useId();
     const [shown, setShown] = useControllable(month, defaultMonth ?? today().slice(0, 7), onMonthChange);
     const [day, setDay] = useControllable(selected, defaultSelected ?? today(), onSelect);
@@ -59,7 +63,7 @@ export function EventCalendar({ events, month, defaultMonth, onMonthChange, sele
     }
     const title = first.toLocaleDateString(locale, { month: "long", year: "numeric", timeZone: "UTC" });
     const long = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
-    const time = (e) => (e.start.length > 10 ? new Date(e.start).toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit" }) : "All day");
+    const time = (e) => (e.start.length > 10 ? new Date(e.start).toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit" }) : tr("All day"));
     const shift = (by) => {
         const d = new Date(Date.UTC(y, m - 1 + by, 1));
         setShown(`${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}`);
@@ -88,12 +92,12 @@ export function EventCalendar({ events, month, defaultMonth, onMonthChange, sele
     };
     const list = byDay.get(day) ?? [];
     const weekdays = days.slice(0, 7).map((d) => [d.toLocaleDateString(locale, { weekday: "short", timeZone: "UTC" }), d.toLocaleDateString(locale, { weekday: "long", timeZone: "UTC" })]);
-    return (_jsxs("section", { className: cx("nv-event-cal", className), "aria-labelledby": `${id}-title`, children: [_jsxs("header", { className: "nv-event-cal__head", children: [_jsx("h3", { id: `${id}-title`, "aria-live": "polite", children: title }), _jsxs("div", { className: "nv-event-cal__nav", children: [_jsx(Button, { size: "sm", onClick: () => pick(today()), children: "Today" }), _jsx(Button, { size: "icon-sm", variant: "ghost", icon: "chevron-left", "aria-label": "Previous month", onClick: () => shift(-1) }), _jsx(Button, { size: "icon-sm", variant: "ghost", icon: "chevron-right", "aria-label": "Next month", onClick: () => shift(1) })] })] }), _jsxs("table", { ref: grid, className: "nv-event-cal__grid", "aria-labelledby": `${id}-title`, onKeyDown: onKeyDown, children: [_jsx("thead", { children: _jsx("tr", { children: weekdays.map(([short, full]) => (_jsx("th", { scope: "col", abbr: full, children: short }, full))) }) }), _jsx("tbody", { children: weeks.map((w, wi) => (_jsx("tr", { children: w.map((d) => {
+    return (_jsxs("section", { className: cx("nv-event-cal", className), "aria-labelledby": `${id}-title`, children: [_jsxs("header", { className: "nv-event-cal__head", children: [_jsx("h3", { id: `${id}-title`, "aria-live": "polite", children: title }), _jsxs("div", { className: "nv-event-cal__nav", children: [_jsx(Button, { size: "sm", onClick: () => pick(today()), children: tr("Today") }), _jsx(Button, { size: "icon-sm", variant: "ghost", icon: "chevron-left", "aria-label": tr("Previous month"), onClick: () => shift(-1) }), _jsx(Button, { size: "icon-sm", variant: "ghost", icon: "chevron-right", "aria-label": tr("Next month"), onClick: () => shift(1) })] })] }), _jsxs("table", { ref: grid, className: "nv-event-cal__grid", "aria-labelledby": `${id}-title`, onKeyDown: onKeyDown, children: [_jsx("thead", { children: _jsx("tr", { children: weekdays.map(([short, full]) => (_jsx("th", { scope: "col", abbr: full, children: short }, full))) }) }), _jsx("tbody", { children: weeks.map((w, wi) => (_jsx("tr", { children: w.map((d) => {
                                 const iso = isoDay(d);
                                 const evs = byDay.get(iso) ?? [];
                                 const extra = evs.length - maxPerDay;
-                                return (_jsxs("td", { "data-out": d.getUTCMonth() !== m - 1 || undefined, "data-today": iso === today() || undefined, "data-selected": iso === day || undefined, children: [_jsx("button", { type: "button", className: "nv-event-cal__day", "data-day": iso, tabIndex: iso === day ? 0 : -1, "aria-label": `${long(iso)}${evs.length ? `, ${evs.length} event${evs.length > 1 ? "s" : ""}` : ""}`, "aria-pressed": iso === day, onClick: () => pick(iso), children: d.getUTCDate() }), evs.length > 0 && (_jsxs("ul", { className: "nv-event-cal__events", "aria-hidden": "true", children: [evs.slice(0, maxPerDay).map((e) => (_jsx("li", { "data-tone": e.tone ?? "accent", children: e.title }, e.id))), extra > 0 && _jsxs("li", { className: "nv-event-cal__more", children: ["+", extra, " more"] })] })), evs.length > 0 && _jsx("span", { className: "nv-event-cal__dots", "aria-hidden": "true", "data-count": Math.min(3, evs.length) })] }, iso));
-                            }) }, wi))) })] }), _jsxs("div", { className: "nv-event-cal__agenda", children: [_jsx("h4", { children: long(day) }), list.length ? (_jsx("ul", { children: list.map((e) => (_jsxs("li", { "data-tone": e.tone ?? "accent", children: [_jsx("span", { className: "nv-event-cal__time", children: time(e) }), onEventClick ? (_jsx("button", { type: "button", onClick: () => onEventClick(e), children: e.title })) : (_jsx("span", { children: e.title }))] }, e.id))) })) : (_jsx("p", { className: "nv-event-cal__empty", children: "Nothing planned." }))] })] }));
+                                return (_jsxs("td", { "data-out": d.getUTCMonth() !== m - 1 || undefined, "data-today": iso === today() || undefined, "data-selected": iso === day || undefined, children: [_jsx("button", { type: "button", className: "nv-event-cal__day", "data-day": iso, tabIndex: iso === day ? 0 : -1, "aria-label": evs.length === 0 ? long(iso) : evs.length === 1 ? tr("{date}, 1 event", { date: long(iso) }) : tr("{date}, {count} events", { date: long(iso), count: evs.length }), "aria-pressed": iso === day, onClick: () => pick(iso), children: d.getUTCDate() }), evs.length > 0 && (_jsxs("ul", { className: "nv-event-cal__events", "aria-hidden": "true", children: [evs.slice(0, maxPerDay).map((e) => (_jsx("li", { "data-tone": e.tone ?? "accent", children: e.title }, e.id))), extra > 0 && _jsxs("li", { className: "nv-event-cal__more", children: ["+", extra, " ", tr("more")] })] })), evs.length > 0 && _jsx("span", { className: "nv-event-cal__dots", "aria-hidden": "true", "data-count": Math.min(3, evs.length) })] }, iso));
+                            }) }, wi))) })] }), _jsxs("div", { className: "nv-event-cal__agenda", children: [_jsx("h4", { children: long(day) }), list.length ? (_jsx("ul", { children: list.map((e) => (_jsxs("li", { "data-tone": e.tone ?? "accent", children: [_jsx("span", { className: "nv-event-cal__time", children: time(e) }), onEventClick ? (_jsx("button", { type: "button", onClick: () => onEventClick(e), children: e.title })) : (_jsx("span", { children: e.title }))] }, e.id))) })) : (_jsx("p", { className: "nv-event-cal__empty", children: tr("Nothing planned.") }))] })] }));
 }
 /** A table people edit in place, like a small spreadsheet. Arrow keys move between cells; Enter
  *  or typing starts an edit, Enter saves and moves down, Tab saves and moves right, Escape cancels. */
@@ -193,20 +197,25 @@ export function DataGrid({ columns, rows, onRowsChange, label, className }) {
 }
 /** “Continue with Google”, full width, with the provider's mark. Use the mark and colours the
  *  provider's brand rules give you; Neev only draws the button. */
-export function SocialButton({ provider, icon, action = "Continue with", onClick, href, loading, disabled, className }) {
-    const inner = (_jsxs(_Fragment, { children: [(icon || loading) && (_jsx("span", { className: "nv-social-button__mark", "aria-hidden": "true", children: loading ? _jsx(Spinner, { size: "sm", label: `Signing in with ${provider}` }) : icon })), _jsx("span", { children: `${action} ${provider}` })] }));
+export function SocialButton({ provider, icon, action: actionProp, onClick, href, loading, disabled, className }) {
+    const tr = useLabels();
+    const action = actionProp === undefined ? tr("Continue with") : actionProp;
+    const inner = (_jsxs(_Fragment, { children: [(icon || loading) && (_jsx("span", { className: "nv-social-button__mark", "aria-hidden": "true", children: loading ? _jsx(Spinner, { size: "sm", label: tr("Signing in with {provider}", { provider }) }) : icon })), _jsx("span", { children: `${action} ${provider}` })] }));
     const press = (e) => (loading ? e.preventDefault() : onClick?.());
     return href && !disabled ? (_jsx("a", { className: cx("nv-social-button", className), href: href, onClick: press, "aria-disabled": loading || undefined, "aria-busy": loading || undefined, children: inner })) : (_jsx("button", { type: "button", className: cx("nv-social-button", className), onClick: press, disabled: disabled, "aria-disabled": loading || undefined, "aria-busy": loading || undefined, children: inner }));
 }
 /** A panel that sits on top of a ChatComposer, joined to it: files in context, a plan to approve,
  *  a reply being quoted. Put it right before the composer. */
 export function ComposerPanel({ title, icon, children, actions, onClose, className }) {
+    const tr = useLabels();
     const id = useId();
-    return (_jsxs("section", { className: cx("nv-composer-panel", className), "aria-labelledby": id, children: [_jsxs("header", { className: "nv-composer-panel__head", children: [icon && _jsx(Icon, { name: icon }), _jsx("h3", { id: id, children: title }), actions, onClose && _jsx(Button, { variant: "ghost", size: "icon-xs", icon: "close", "aria-label": "Close panel", onClick: onClose })] }), _jsx("div", { className: "nv-composer-panel__body", children: children })] }));
+    return (_jsxs("section", { className: cx("nv-composer-panel", className), "aria-labelledby": id, children: [_jsxs("header", { className: "nv-composer-panel__head", children: [icon && _jsx(Icon, { name: icon }), _jsx("h3", { id: id, children: title }), actions, onClose && _jsx(Button, { variant: "ghost", size: "icon-xs", icon: "close", "aria-label": tr("Close panel"), onClick: onClose })] }), _jsx("div", { className: "nv-composer-panel__body", children: children })] }));
 }
 /** Picks the model for the next message. Each option says what it's good at, so people choose by
  *  the task, not by the name. */
-export function ModelPicker({ models, value, onChange, label = "Model", className }) {
+export function ModelPicker({ models, value, onChange, label: labelProp, className }) {
+    const tr = useLabels();
+    const label = labelProp === undefined ? tr("Model") : labelProp;
     const current = models.find((m) => m.id === value);
     return (_jsx(Popup, { label: label, className: cx("nv-model-picker", className), trigger: (p) => (_jsx(Button, { ...p, variant: "ghost", size: "sm", iconEnd: "chevron-down", "aria-label": `${label}: ${current?.label ?? "none"}`, children: current?.label ?? label })), children: (close) => (_jsx(ActionList, { label: label, selectionMode: "single", selected: [value], onSelectedChange: (ids) => {
                 if (ids[0])

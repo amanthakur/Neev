@@ -32,7 +32,7 @@ export type MessageProps = {
 };
 /** One turn of a conversation. People's messages sit on the right in a quiet bubble. Replies use the
  *  whole column, like a page, with their steps, sources and actions. */
-export declare function Message({ message, assistantName, avatar, activity, isLast, onRetry, onEdit, onFeedback, renderPart, headingLevel, className }: MessageProps): import("react").JSX.Element;
+export declare function Message({ message, assistantName: assistantNameProp, avatar, activity, isLast, onRetry, onEdit, onFeedback, renderPart, headingLevel, className }: MessageProps): import("react").JSX.Element;
 export type ChatThreadProps = Omit<ComponentProps<"div">, "children"> & {
     messages: ChatMessage[];
     activity?: string;
@@ -53,7 +53,7 @@ export type ChatThreadProps = Omit<ComponentProps<"div">, "children"> & {
 /** The scrolling conversation. It follows a streaming reply while you are at the bottom, leaves you
  *  alone when you scroll up, and offers a button back to the latest message. Screen readers hear
  *  each reply once, when it is complete, instead of every word as it streams. */
-export declare function ChatThread({ messages, activity, assistantName, avatar, onRetry, onEdit, onFeedback, renderPart, empty, label, headingLevel, className, ...props }: ChatThreadProps): import("react").JSX.Element;
+export declare function ChatThread({ messages, activity, assistantName: assistantNameProp, avatar, onRetry, onEdit, onFeedback, renderPart, empty, label: labelProp, headingLevel, className, ...props }: ChatThreadProps): import("react").JSX.Element;
 /** A command people pick by typing “/” at the start of the message. */
 export type SlashCommand = {
     id: string;
@@ -89,4 +89,4 @@ export type ChatComposerProps = {
 };
 /** Where people write to the AI. Enter sends, Shift+Enter starts a new line, and Escape stops a reply
  *  that is streaming. The box grows with the text. */
-export declare function ChatComposer({ onSend, busy, onStop, placeholder, label, attachments, tools, disclaimer, draft, draftKey, disabled, autoFocus, commands, className, }: ChatComposerProps): import("react").JSX.Element;
+export declare function ChatComposer({ onSend, busy, onStop, placeholder: placeholderProp, label: labelProp, attachments, tools, disclaimer: disclaimerProp, draft, draftKey, disabled, autoFocus, commands, className, }: ChatComposerProps): import("react").JSX.Element;

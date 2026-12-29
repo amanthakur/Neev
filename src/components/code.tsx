@@ -2,6 +2,7 @@
 
 import { useState, type ComponentProps } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { Icon } from "../lib/icons.tsx";
 
 /** A short piece of code inside a sentence, like a file name or a command. */
@@ -44,6 +45,7 @@ export type CodeBlockProps = {
 /** A block of code with a copy button, optional line numbers and highlighted lines. It shows code
  *  as text, with no colouring, so it is safe for any input. */
 export function CodeBlock({ code, language, title, showLineNumbers, highlight, wrap, hideCopy, className }: CodeBlockProps) {
+  const tr = useLabels();
   const [copied, setCopied] = useState(false);
   const marked = parseLines(highlight);
   const lines = code.replace(/\n$/, "").split("\n");
@@ -63,11 +65,11 @@ export function CodeBlock({ code, language, title, showLineNumbers, highlight, w
             }}
           >
             <Icon name={copied ? "check" : "copy"} />
-            <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+            <span aria-live="polite">{copied ? tr("Copied") : tr("Copy")}</span>
           </button>
         )}
       </div>
-      <pre tabIndex={0} aria-label={title ?? (language ? `${language} code` : "Code")}>
+      <pre tabIndex={0} aria-label={title ?? (language ? tr("{language} code", { language }) : tr("Code"))}>
         {lined ? (
           <code className="nv-code__lines" data-numbers={showLineNumbers ? "" : undefined}>
             {lines.map((l, i) => (

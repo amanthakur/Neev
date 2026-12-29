@@ -2,6 +2,7 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { createContext, useContext, useEffect, useId, useRef } from "react";
 import { cx } from "../lib/cx.js";
+import { useLabels } from "../lib/labels.js";
 import { useControllable } from "../lib/hooks.js";
 import { Icon } from "../lib/icons.js";
 import { Button } from "./button.js";
@@ -28,6 +29,7 @@ export function DialogTrigger({ onClick, ...props }) {
         }, ...props }));
 }
 export function DialogContent({ title, description, showClose = true, size = "md", appearance = "default", className, children, ...props }) {
+    const tr = useLabels();
     const { open, setOpen, titleId, descriptionId } = useDialog();
     const ref = useRef(null);
     const returnTo = useRef(null);
@@ -53,7 +55,7 @@ export function DialogContent({ title, description, showClose = true, size = "md
             // A click on the backdrop lands on the <dialog> itself, outside its inner box.
             if (e.target === e.currentTarget)
                 setOpen(false);
-        }, ...props, children: open && (_jsxs("div", { className: "nv-dialog__box", children: [_jsxs("div", { className: "nv-dialog__header", children: [_jsxs("h2", { id: titleId, className: "nv-dialog__title", children: [appearance !== "default" && _jsx(Icon, { name: appearance === "danger" ? "alert-circle" : "alert", className: "nv-dialog__title-icon" }), title] }), description && (_jsx("p", { id: descriptionId, className: "nv-dialog__description", children: description }))] }), children, showClose && (_jsx("button", { type: "button", className: "nv-dialog__close", "aria-label": "Close", onClick: () => setOpen(false), children: _jsx(Icon, { name: "close" }) }))] })) }));
+        }, ...props, children: open && (_jsxs("div", { className: "nv-dialog__box", children: [_jsxs("div", { className: "nv-dialog__header", children: [_jsxs("h2", { id: titleId, className: "nv-dialog__title", children: [appearance !== "default" && _jsx(Icon, { name: appearance === "danger" ? "alert-circle" : "alert", className: "nv-dialog__title-icon" }), title] }), description && (_jsx("p", { id: descriptionId, className: "nv-dialog__description", children: description }))] }), children, showClose && (_jsx("button", { type: "button", className: "nv-dialog__close", "aria-label": tr("Close"), onClick: () => setOpen(false), children: _jsx(Icon, { name: "close" }) }))] })) }));
 }
 /** The row of buttons at the bottom. Primary action last, so it sits on the right. */
 export function DialogFooter({ className, ...props }) {

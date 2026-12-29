@@ -50,4 +50,4 @@ export type DataTableProps<T> = {
 };
 /** A table people can search, sort and page through. Sortable headers are buttons and report
  *  aria-sort; the row count is announced as it changes. */
-export declare function DataTable<T>({ columns, data, rowKey, label, searchable, searchPlaceholder, pageSize: initialPageSize, pageSizes, initialSort, empty, toolbar, selectable, selected, defaultSelected, onSelectionChange, bulkActions, rowLabel, className, }: DataTableProps<T>): import("react").JSX.Element;
+export declare function DataTable<T>({ columns, data, rowKey, label, searchable, searchPlaceholder: searchPlaceholderProp, pageSize: initialPageSize, pageSizes, initialSort, empty, toolbar, selectable, selected, defaultSelected, onSelectionChange, bulkActions, rowLabel, className, }: DataTableProps<T>): import("react").JSX.Element;

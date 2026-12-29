@@ -13,6 +13,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { Icon } from "../lib/icons.tsx";
 import { responsiveVars, type Breakpoint, type Responsive } from "../lib/responsive.ts";
 
@@ -340,6 +341,7 @@ export type LinkProps = ComponentProps<"a"> & {
 
 /** A text link. Links go somewhere; use a Button for actions. */
 export function Link({ appearance = "default", external, className, children, target, rel, ...props }: LinkProps) {
+  const tr = useLabels();
   return (
     <a
       className={cx("nv-link", className)}
@@ -351,7 +353,7 @@ export function Link({ appearance = "default", external, className, children, ta
       {children}
       {external && (
         <>
-          <span className="nv-sr-only">, opens in a new tab</span>
+          <span className="nv-sr-only">{tr(", opens in a new tab")}</span>
           <Icon name="arrow-up-right" />
         </>
       )}

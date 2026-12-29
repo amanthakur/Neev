@@ -2,6 +2,7 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import {} from "react";
 import { cx } from "../lib/cx.js";
+import { useLabels } from "../lib/labels.js";
 import { Citation } from "./sources.js";
 import { CodeBlock } from "../components/code.js";
 export { CodeBlock };
@@ -127,6 +128,7 @@ function parse(src) {
 /** Renders an AI answer: paragraphs, headings, lists, quotes, tables, code blocks with copy, links and
  *  citations. It builds React elements, never HTML, so model output cannot run script. */
 export function Markdown({ children, sources, headingLevel = 3, className }) {
+    const tr = useLabels();
     const blocks = parse(children);
     const largest = Math.min(...blocks.map((b) => (b.kind === "h" ? b.level : 9)));
     return (_jsx("div", { className: cx("nv-markdown", className), children: blocks.map((b, i) => {
@@ -149,7 +151,7 @@ export function Markdown({ children, sources, headingLevel = 3, className }) {
                             .filter((t) => t.trim())
                             .map((t, j) => (_jsx("p", { children: inline(t.replace(/\n/g, " "), sources, `${k}-${j}`) }, j))) }, k));
                 case "table":
-                    return (_jsx("div", { className: "nv-markdown__table", tabIndex: 0, role: "region", "aria-label": "Table", children: _jsxs("table", { children: [_jsx("thead", { children: _jsx("tr", { children: b.head.map((h, j) => (_jsx("th", { scope: "col", style: { textAlign: b.align[j] }, children: inline(h, sources, `${k}-h${j}`) }, j))) }) }), _jsx("tbody", { children: b.rows.map((r, ri) => (_jsx("tr", { children: b.head.map((_, j) => (_jsx("td", { style: { textAlign: b.align[j] }, children: inline(r[j] ?? "", sources, `${k}-${ri}-${j}`) }, j))) }, ri))) })] }) }, k));
+                    return (_jsx("div", { className: "nv-markdown__table", tabIndex: 0, role: "region", "aria-label": tr("Table"), children: _jsxs("table", { children: [_jsx("thead", { children: _jsx("tr", { children: b.head.map((h, j) => (_jsx("th", { scope: "col", style: { textAlign: b.align[j] }, children: inline(h, sources, `${k}-h${j}`) }, j))) }) }), _jsx("tbody", { children: b.rows.map((r, ri) => (_jsx("tr", { children: b.head.map((_, j) => (_jsx("td", { style: { textAlign: b.align[j] }, children: inline(r[j] ?? "", sources, `${k}-${ri}-${j}`) }, j))) }, ri))) })] }) }, k));
                 case "hr":
                     return _jsx("hr", {}, k);
                 default:

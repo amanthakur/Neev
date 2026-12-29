@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useId, useRef, type ComponentProps, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { useControllable } from "../lib/hooks.ts";
 import { Icon } from "../lib/icons.tsx";
 import { Button, type ButtonProps } from "./button.tsx";
@@ -56,6 +57,7 @@ export type DialogContentProps = Omit<ComponentProps<"dialog">, "open" | "title"
 };
 
 export function DialogContent({ title, description, showClose = true, size = "md", appearance = "default", className, children, ...props }: DialogContentProps) {
+  const tr = useLabels();
   const { open, setOpen, titleId, descriptionId } = useDialog();
   const ref = useRef<HTMLDialogElement>(null);
   const returnTo = useRef<HTMLElement | null>(null);
@@ -108,7 +110,7 @@ export function DialogContent({ title, description, showClose = true, size = "md
           </div>
           {children}
           {showClose && (
-            <button type="button" className="nv-dialog__close" aria-label="Close" onClick={() => setOpen(false)}>
+            <button type="button" className="nv-dialog__close" aria-label={tr("Close")} onClick={() => setOpen(false)}>
               <Icon name="close" />
             </button>
           )}

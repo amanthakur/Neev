@@ -25,3 +25,31 @@ jobs:
       # dist/ is committed so people can install from GitHub; this fails if it is out of date.
       - run: pnpm build:check
       - run: pnpm --filter neev-docs build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: docs
+          path: docs-site/out
+          retention-days: 1
+
+  # Every page of the docs in a real browser: axe with colour contrast, script errors and sideways scrolling.
+  browser:
+    needs: check
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [light, dark, 320px]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: docs
+          path: docs-site/out
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:browser --mode=${{ matrix.mode }}

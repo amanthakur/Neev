@@ -86,7 +86,7 @@ export type AgentTaskListProps = {
     className?: string;
 };
 /** The to-do list an agent writes for itself and ticks off as it works. Updates as tasks change. */
-export declare function AgentTaskList({ tasks, title, defaultOpen, className }: AgentTaskListProps): import("react").JSX.Element;
+export declare function AgentTaskList({ tasks, title: titleProp, defaultOpen, className }: AgentTaskListProps): import("react").JSX.Element;
 export type ToolCallProps = {
     /** What the tool does, as people would say it: "Search orders". */
     name: string;

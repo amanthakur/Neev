@@ -14,12 +14,9 @@ const STYLES = readdirSync(path.join(ROOT, "src/styles")).map((f) => {
 const COMMON = new Set(["src/styles/z-motion.css", "src/styles/z-z-forced.css"]);
 
 const index = new Map<string, string>();
-for (const m of read("src/index.ts").matchAll(/export \{([^}]*)\} from "(\.[^"]+)"/g))
-  for (const name of m[1].split(",")) index.set(name.trim().replace(/^type /, "").split(" as ").at(-1)!, path.posix.join("src", m[2]));
-for (const m of read("src/index.ts").matchAll(/export \* from "(\.[^"]+)"/g)) {
-  const f = path.posix.join("src", m[1]);
-  for (const x of read(f).matchAll(/export (?:function|const|class) (\w+)/g)) index.set(x[1], f);
-}
+for (const entry of ["src/ai/index.ts", "src/index.ts"])
+  for (const m of read(entry).matchAll(/export \{([^}]*)\} from "(\.[^"]+)"/g))
+    for (const name of m[1].split(",")) index.set(name.trim().replace(/^type /, "").split(" as ").at(-1)!, path.posix.join(path.posix.dirname(entry), m[2]));
 
 /** Groups of files, the component's own first. */
 export function filesOf(imports: string[]): [string, string[]][] {

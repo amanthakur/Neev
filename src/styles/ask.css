@@ -3,7 +3,7 @@
 .nv-ask {
   position: relative;
   display: grid;
-  gap: 0.5rem;
+  gap: var(--nv-space-s);
   font-family: var(--nv-font-sans);
   container-type: inline-size;
 }
@@ -15,8 +15,8 @@
   grid-template:
     "field field field" 1fr
     "first middle end" auto / auto minmax(0, 1fr) auto;
-  column-gap: 0.25rem;
-  row-gap: 0.75rem;
+  column-gap: var(--nv-space-2xs);
+  row-gap: var(--nv-space-m);
   padding: 0.625rem;
   border-radius: 1.625rem;
   background: var(--nv-surface);
@@ -40,13 +40,13 @@
   align-self: start;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.375rem 0.5rem;
+  gap: var(--nv-space-xs) var(--nv-space-s);
   grid-area: field;
-  padding: 0.375rem 0.5rem 0;
+  padding: var(--nv-space-xs) var(--nv-space-s) 0;
 }
 .nv-ask:not([data-wide]) .nv-ask__field {
   align-self: center;
-  padding: 0 0.25rem;
+  padding: 0 var(--nv-space-2xs);
 }
 .nv-ask__field > .nv-tray {
   flex-basis: 100%;
@@ -58,7 +58,7 @@
   max-height: 12rem;
   box-sizing: border-box;
   flex: 1 1 12rem;
-  padding: 0.125rem 0;
+  padding: var(--nv-space-3xs) 0;
   border: 0;
   outline: none;
   background: none;
@@ -86,13 +86,13 @@
   display: flex;
   min-width: 0;
   align-items: center;
-  gap: 0.25rem;
+  gap: var(--nv-space-2xs);
   grid-area: middle;
 }
 .nv-ask__end {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: var(--nv-space-2xs);
   grid-area: end;
 }
 .nv-ask__icon,
@@ -191,6 +191,25 @@
   }
 }
 
+/* On the smallest phones a long model name is cut, so it never slides under the buttons beside it. */
+@container (max-width: 19rem) {
+  .nv-ask__middle,
+  .nv-ask__model {
+    min-width: 0;
+  }
+  .nv-ask .nv-ask__model .nv-button {
+    display: block;
+    overflow: hidden;
+    max-width: 100%;
+    text-overflow: ellipsis;
+    padding: 0 var(--nv-space-s);
+    font-size: var(--nv-text-sm);
+  }
+  .nv-ask__model .nv-button .nv-icon {
+    display: none;
+  }
+}
+
 /* ---------- Mention ---------- */
 .nv-mention {
   display: inline-flex;
@@ -198,7 +217,7 @@
   min-height: 1.875rem;
   box-sizing: border-box;
   align-items: center;
-  gap: 0.375rem;
+  gap: var(--nv-space-xs);
   padding: 0 0.625rem;
   border-radius: 0.625rem;
   background: var(--nv-surface-2);
@@ -207,7 +226,7 @@
   line-height: 1.3;
 }
 .nv-mention:has(.nv-mention__remove) {
-  padding-inline-end: 0.25rem;
+  padding-inline-end: var(--nv-space-2xs);
 }
 .nv-mention > .nv-icon {
   width: 1rem;
@@ -257,7 +276,7 @@
   box-sizing: border-box;
   overflow: auto;
   margin: 0;
-  padding: 0.375rem;
+  padding: var(--nv-space-xs);
   border: 1px solid var(--nv-line);
   border-radius: 1.125rem;
   background: var(--nv-surface);
@@ -271,13 +290,13 @@
   transform-origin: 1.5rem top;
 }
 .nv-mentions--none {
-  padding: 0.875rem 1rem;
+  padding: 0.875rem var(--nv-space-l);
   color: var(--nv-ink-2);
   font-size: var(--nv-text-md);
 }
 .nv-mentions__group {
   margin: 0;
-  padding: 0.625rem 0.625rem 0.25rem;
+  padding: 0.625rem 0.625rem var(--nv-space-2xs);
   color: var(--nv-ink-3);
   font-size: var(--nv-text-sm);
 }
@@ -324,17 +343,17 @@
   min-width: 0;
   flex: 1;
   align-items: center;
-  gap: 0.25rem;
+  gap: var(--nv-space-2xs);
 }
 .nv-ideas > ul {
   display: flex;
   min-width: 0;
   flex: 1;
-  gap: 0.375rem;
+  gap: var(--nv-space-xs);
   overflow: auto hidden;
   margin: 0;
   /* Room for the focus ring, which the scroller would cut. */
-  padding: 0.25rem;
+  padding: var(--nv-space-2xs);
   list-style: none;
   mask: linear-gradient(calc(90deg * var(--nv-way)), transparent, #000 var(--nv-fade-l, 0rem), #000 calc(100% - var(--nv-fade-r, 0rem)), transparent);
   scroll-snap-type: x proximity;
@@ -358,7 +377,7 @@
   display: inline-flex;
   height: 2.375rem;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--nv-space-s);
   padding: 0 0.875rem;
   border: 0;
   border-radius: var(--nv-radius-pill);
@@ -395,9 +414,9 @@
   box-sizing: border-box;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem 1rem;
-  padding-block: 1rem;
-  padding-inline: 1.25rem 0.875rem;
+  gap: var(--nv-space-m) var(--nv-space-l);
+  padding-block: var(--nv-space-l);
+  padding-inline: var(--nv-space-xl) 0.875rem;
   border: 1.5px dashed color-mix(in oklab, var(--nv-accent) 55%, transparent);
   border-radius: 1.125rem;
   background: var(--nv-accent-soft);
@@ -438,7 +457,7 @@
   display: grid;
   min-width: 9rem;
   flex: 1;
-  gap: 0.125rem;
+  gap: var(--nv-space-3xs);
   margin: 0;
 }
 .nv-drop__text strong {
@@ -456,7 +475,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.375rem;
+  gap: var(--nv-space-xs);
 }
 .nv-drop__way {
   box-shadow: 0 0 0 1px var(--nv-line);
@@ -476,7 +495,7 @@
   flex: 1;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.375rem;
+  gap: var(--nv-space-xs);
 }
 .nv-drop__link .nv-field {
   min-width: 9rem;
@@ -498,7 +517,7 @@
     position: relative;
   }
   .nv-drop:has(.nv-drop__close) .nv-drop__text {
-    padding-inline-end: 2.5rem;
+    padding-inline-end: var(--nv-space-4xl);
   }
   .nv-drop__close {
     position: absolute;
@@ -511,7 +530,7 @@
 .nv-recbar {
   display: flex;
   align-items: center;
-  gap: 0.375rem;
+  gap: var(--nv-space-xs);
   min-width: 0;
   font-family: var(--nv-font-sans);
 }
@@ -526,7 +545,7 @@
   text-align: center;
 }
 .nv-recbar[data-state="error"] > p {
-  padding-inline-start: 0.5rem;
+  padding-inline-start: var(--nv-space-s);
   color: var(--nv-ink);
   text-align: start;
 }
@@ -544,8 +563,8 @@
   flex: 1;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  padding: 0 0.75rem;
+  gap: var(--nv-space-m);
+  padding: 0 var(--nv-space-m);
 }
 .nv-recbar__live .nv-wave {
   max-width: 20rem;

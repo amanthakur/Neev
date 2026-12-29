@@ -84,7 +84,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 | Text and data | DataTable (search, sort, pages, row selection, bulk actions), Table, TableTree, SortableList, StatCard, LineChart, BarChart, DonutChart, ActivityFeed, RelativeTime, Truncate, Code, CodeBlock, Comment, AreaChart, ComboChart, ScatterChart, RadarChart, BarList, FunnelChart, Heatmap, SankeyChart, RadialBarChart, StageBars, EventCalendar, DataGrid (edit in place) |
 | AI | Chatbot, AssistantChat, ChatThread, Message, ChatComposer, useChat, Markdown, SourceList, Citation, ApprovalCard, Confidence, PromptSuggestions, AiMark, AiLabel, AiStatus, Reasoning, AgentSteps, GeneratingBorder, AiButton, AiSkillTag, AiSuggestion, AiRules and AiRulePanel, generative UI in messages (MessagePart), ThinkingTrace, AgentProgress, AgentTaskList, ToolCall, WebSearch, Questionnaire, AttachmentTray, WorkingIndicator, PromptLibrary, slash commands, UsageLimit, AgentBuilder, WeatherCard, StockCard, PlacesCard, ComposerPanel, ComposerTool, ModelPicker, VoiceOrb, Waveform, AudioMessage, VoiceRecorder, PushToTalk, AgentAvatar and AgentAvatarGroup, AgentCreator, AgentLimitsCard, AgentThinking, useStepRunner, StockCompareCard, Watchlist, MarketSummary |
 | Example pages | Dashboard, Finance dashboard, Marketing dashboard, Project board, AI chat, Chat starter, AI profile, Agent house, Agent timeline, Multi-agent chat, AI image generation, Agent builder, AI assistant, Settings, Workspace settings (company, team, notifications), Billing, Team members, Integrations, Help and support, Sign in, Page not found |
-| Also | ThemeProvider, ThemeScript, useTheme, tokens as CSS (`@amanthakur/neev/tokens.css`) and JSON (`@amanthakur/neev/tokens.json`) |
+| Also | ThemeProvider, ThemeScript, useTheme, LabelsProvider and useLabels (built-in texts in your language), smaller styles (`core.css`, `charts.css`, `ai.css`), all AI parts in `@amanthakur/neev/ai`, tokens as CSS (`@amanthakur/neev/tokens.css`) and JSON (`@amanthakur/neev/tokens.json`) |
 
 The [example dashboard](https://amanthakur.github.io/Neev/examples/dashboard/) uses the basic and dashboard
 components, with a chatbot in the corner. The [example AI assistant](https://amanthakur.github.io/Neev/examples/assistant/)
@@ -165,7 +165,8 @@ You need Node.js 22 and pnpm 10.
 ```bash
 pnpm install
 pnpm docs:dev     # docs site at http://localhost:3000
-pnpm check        # type check, lint, tests, dist check and docs build: what CI runs
+pnpm check        # type check, lint, tests, dist check and docs build
+pnpm test:browser # axe on every docs page in a real browser, after pnpm docs:build
 ```
 
 ```
@@ -184,3 +185,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 
 [MIT](LICENSE). Use Neev in commercial work, change it and ship it without asking. The bundled fonts, Geist and
 Geist Mono (© Vercel) and Anek (© The Anek Project Authors), are under the [SIL Open Font License](src/fonts/OFL.txt).
+
+### Releasing
+
+1. Raise the version in `package.json`, date the changelog, run `pnpm build` and push.
+2. On GitHub, open **Actions**, **Release**, **Run workflow**. It adds the tag and the GitHub release.
+3. To publish on npm, run `npm login` and `npm publish` in a clean copy of that tag.

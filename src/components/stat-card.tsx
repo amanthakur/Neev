@@ -1,6 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 import { curve } from "../lib/curve.ts";
 import { cx } from "../lib/cx.ts";
+import { LabelWords } from "../lib/labels.tsx";
 import { Icon, type IconSource } from "../lib/icons.tsx";
 import { FeaturedIcon } from "./featured-icon.tsx";
 import { Skeleton } from "./feedback.tsx";
@@ -51,7 +52,7 @@ function Sparkline({ points }: { points: number[] }) {
 
 /** One number that matters, how it changed, and whether that change is good. The direction is also
  *  said in words, so it never depends on colour or the arrow alone. */
-export function StatCard({ label, value, change, changeLabel = "vs last period", goodWhen = "up", icon, featured, actions, footer, trend, loading = false, highlight = false, plain, size = "md", note, className, ...props }: StatCardProps) {
+export function StatCard({ label, value, change, changeLabel, goodWhen = "up", icon, featured, actions, footer, trend, loading = false, highlight = false, plain, size = "md", note, className, ...props }: StatCardProps) {
   const dir = change === undefined || change === 0 ? "flat" : change > 0 ? "up" : "down";
   const tone = dir === "flat" ? "neutral" : dir === goodWhen ? "good" : "bad";
   const amount = change === undefined ? "" : `${Math.abs(change).toLocaleString("en", { maximumFractionDigits: 1 })}%`;
@@ -81,10 +82,10 @@ export function StatCard({ label, value, change, changeLabel = "vs last period",
             <p className="nv-stat__change">
               <span className="nv-stat__delta" data-tone={tone}>
                 <Icon name={dir === "up" ? "arrow-up-right" : dir === "down" ? "arrow-down-right" : "arrow-right"} />
-                <span className="nv-sr-only">{dir === "flat" ? "No change" : dir === "up" ? "Up" : "Down"}</span>
+                <span className="nv-sr-only">{dir === "flat" ? <LabelWords text="No change" /> : dir === "up" ? <LabelWords text="Up" /> : <LabelWords text="Down" />}</span>
                 {dir !== "flat" && amount}
               </span>
-              <span>{changeLabel}</span>
+              <span>{changeLabel ?? <LabelWords text="vs last period" />}</span>
             </p>
           )}
           {trend && <Sparkline points={trend} />}

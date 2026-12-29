@@ -2,6 +2,7 @@
 import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
 import { Children, useSyncExternalStore } from "react";
 import { cx } from "../lib/cx.js";
+import { useLabels } from "../lib/labels.js";
 import { formatDate, todayISO } from "../lib/dates.js";
 import { Icon } from "../lib/icons.js";
 /** A compact status, like “In progress” or “Shipped”. One or two words, in sentence case. For
@@ -24,8 +25,9 @@ export function TagGroup({ children, label, align = "start", className }) {
 const noSubscribe = () => () => { };
 /** A date as a compact label, like a due date on a task. Due dates change colour as they pass. */
 export function DateLabel({ value, due, tone, locale, format = { day: "numeric", month: "short" }, className }) {
+    const tr = useLabels();
     const today = useSyncExternalStore(noSubscribe, todayISO, () => null);
     const state = due && today ? (value < today ? "overdue" : value === today ? "today" : undefined) : undefined;
     const t = tone ?? (state === "overdue" ? "danger" : state === "today" ? "warning" : "neutral");
-    return (_jsxs("time", { className: cx("nv-date-label", className), dateTime: value, "data-tone": t, children: [_jsx(Icon, { name: "calendar" }), formatDate(value, locale, format), state && _jsxs("span", { className: "nv-sr-only", children: [", ", state === "overdue" ? "overdue" : "due today"] })] }));
+    return (_jsxs("time", { className: cx("nv-date-label", className), dateTime: value, "data-tone": t, children: [_jsx(Icon, { name: "calendar" }), formatDate(value, locale, format), state && _jsxs("span", { className: "nv-sr-only", children: [", ", state === "overdue" ? "overdue" : tr("due today")] })] }));
 }

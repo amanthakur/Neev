@@ -2,6 +2,7 @@
 
 import { useState, type ComponentProps, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { label as labelOf, useLabels, type LabelText } from "../lib/labels.tsx";
 import { Icon, type IconSource } from "../lib/icons.tsx";
 import { Tooltip } from "./tooltip.tsx";
 
@@ -31,8 +32,8 @@ export type AvatarProps = {
   className?: string;
 };
 
-const PRESENCE_TEXT: Record<Presence, string> = { online: "online", busy: "busy", focus: "focusing", offline: "offline" };
-const STATUS_TEXT: Record<AvatarStatus, string> = { approved: "approved", declined: "declined", locked: "locked" };
+const PRESENCE_TEXT: Record<Presence, LabelText> = { online: labelOf("online"), busy: labelOf("busy"), focus: labelOf("focusing"), offline: labelOf("offline") };
+const STATUS_TEXT: Record<AvatarStatus, LabelText> = { approved: labelOf("approved"), declined: labelOf("declined"), locked: labelOf("locked") };
 const STATUS_ICON: Record<AvatarStatus, IconSource> = { approved: "check", declined: "close", locked: "lock" };
 
 /** Up to two letters from a name: "Meera Joshi" → "MJ", "Neev Studio" → "NS", "kabir" → "K". */
@@ -44,8 +45,9 @@ export function initials(name: string) {
 
 /** A picture of a person or thing, or their initials when there is no picture or it fails to load. */
 export function Avatar({ name, src, size = "md", appearance = "circle", presence, status, href, onClick, decorative, className }: AvatarProps) {
+  const tr = useLabels();
   const [failed, setFailed] = useState(false);
-  const extra = [presence && PRESENCE_TEXT[presence], status && STATUS_TEXT[status]].filter(Boolean).join(", ");
+  const extra = [presence && tr(PRESENCE_TEXT[presence]), status && tr(STATUS_TEXT[status])].filter(Boolean).join(", ");
   const label = extra ? `${name} (${extra})` : name;
   const face =
     src && !failed ? (
@@ -107,7 +109,9 @@ export type AvatarGroupProps = {
 };
 
 /** Several avatars together: who is on a team, watching an order, or editing now. */
-export function AvatarGroup({ people, size = "md", max = 5, appearance = "stack", label = "People", className }: AvatarGroupProps) {
+export function AvatarGroup({ people, size = "md", max = 5, appearance = "stack", label: labelProp, className }: AvatarGroupProps) {
+  const tr = useLabels();
+  const label = labelProp === undefined ? tr("People") : labelProp;
   const shown = people.length > max ? people.slice(0, max - 1) : people;
   const rest = people.slice(shown.length);
   return (
@@ -122,7 +126,7 @@ export function AvatarGroup({ people, size = "md", max = 5, appearance = "stack"
       {rest.length > 0 && (
         <li>
           <Tooltip content={rest.map((p) => p.name).join(", ")}>
-            <span className="nv-avatar nv-avatar--more" data-size={size} data-shape="circle" tabIndex={0} role="img" aria-label={`${rest.length} more: ${rest.map((p) => p.name).join(", ")}`}>
+            <span className="nv-avatar nv-avatar--more" data-size={size} data-shape="circle" tabIndex={0} role="img" aria-label={tr("{count} more: {names}", { count: rest.length, names: rest.map((p) => p.name).join(", ") })}>
               <span className="nv-avatar__initials" aria-hidden="true">
                 +{rest.length}
               </span>

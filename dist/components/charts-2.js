@@ -3,6 +3,7 @@ import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-run
 import { useId, useState } from "react";
 import { curve } from "../lib/curve.js";
 import { cx } from "../lib/cx.js";
+import { useLabels } from "../lib/labels.js";
 import { _ChartFrame as ChartFrame, _colorOf as colorOf, _num as num, _PAD as PAD, _yAxis as yAxis } from "./chart.js";
 const nearest = (e, left, w, n) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -70,6 +71,7 @@ export function ComboChart(props) {
 }
 /** How two numbers relate, one dot per item: price against units sold, say. */
 export function ScatterChart(props) {
+    const tr = useLabels();
     const { data, x, y, xLabel, yLabel, group, format = (v) => v.toLocaleString(), formatX = (v) => v.toLocaleString(), height = 280 } = props;
     const [active, setActive] = useState(null);
     // Read points from left to right with the keyboard.
@@ -101,7 +103,7 @@ export function ScatterChart(props) {
                                 return (_jsx("circle", { className: "nv-scatter__dot", cx: X(num(d[x])), cy: Y(num(d[y])), r: active === i ? 6 : 4.5, fill: `var(--nv-chart-${(gi % 5) + 1})`, "data-active": active === i || undefined }, i));
                             })] }));
                     return { svg, tipX: active !== null ? X(num(sorted[active][x])) : 0, tipY: active !== null ? Math.max(PAD.top, Y(num(sorted[active][y])) - 64) : 0 };
-                } }), group && (_jsx("ul", { className: "nv-chart__legend", "aria-hidden": "true", children: groups.map((g, i) => (_jsxs("li", { children: [_jsx("i", { style: { background: `var(--nv-chart-${(i % 5) + 1})` } }), g] }, g))) })), _jsxs("p", { className: "nv-scatter__axes", "aria-hidden": "true", children: ["Across: ", xLabel, ". Up: ", yLabel, "."] })] }));
+                } }), group && (_jsx("ul", { className: "nv-chart__legend", "aria-hidden": "true", children: groups.map((g, i) => (_jsxs("li", { children: [_jsx("i", { style: { background: `var(--nv-chart-${(i % 5) + 1})` } }), g] }, g))) })), _jsxs("p", { className: "nv-scatter__axes", "aria-hidden": "true", children: [tr("Across:"), " ", xLabel, tr(". Up:"), " ", yLabel, "."] })] }));
 }
 /** Several measures around a circle, to compare a profile at a glance: how two products score on
  *  price, speed, support and so on. Best with 4 to 8 spokes. */
@@ -136,7 +138,9 @@ export function RadarChart(props) {
 }
 /** A ranked list with a bar behind each row: top pages, top products, top cities. Easier to read
  *  than a bar chart when the names are long. */
-export function BarList({ items, title, valueLabel = "Value", format = (v) => v.toLocaleString(), showShare, className }) {
+export function BarList({ items, title, valueLabel: valueLabelProp, format = (v) => v.toLocaleString(), showShare, className }) {
+    const tr = useLabels();
+    const valueLabel = valueLabelProp === undefined ? tr("Value") : valueLabelProp;
     const id = useId();
     const sorted = [...items].sort((a, b) => b.value - a.value);
     const max = Math.max(1, ...sorted.map((i) => i.value));
@@ -150,18 +154,20 @@ export function BarList({ items, title, valueLabel = "Value", format = (v) => v.
 /** How many people make it through each step, like visits, carts and orders, with the drop between
  *  steps spelled out. */
 export function FunnelChart({ stages, title, description, hideCaption, format = (v) => v.toLocaleString(), className }) {
+    const tr = useLabels();
     const id = useId();
     const first = stages[0]?.value || 1;
     return (_jsxs("figure", { className: cx("nv-funnel", className), "aria-labelledby": `${id}-t`, "aria-describedby": description ? `${id}-d` : undefined, children: [_jsxs("figcaption", { className: hideCaption ? "nv-sr-only" : "nv-chart__caption", children: [_jsx("span", { id: `${id}-t`, className: "nv-chart__title", children: title }), description && (_jsx("span", { id: `${id}-d`, className: "nv-chart__description", children: description }))] }), _jsx("ol", { className: "nv-funnel__stages", children: stages.map((s, i) => {
                     const prev = stages[i - 1];
                     const kept = prev ? (s.value / (prev.value || 1)) * 100 : 100;
-                    return (_jsxs("li", { style: { "--w": `${Math.max(4, (s.value / first) * 100)}%`, "--i": i }, children: [_jsxs("div", { className: "nv-funnel__row", children: [_jsx("span", { className: "nv-funnel__label", children: s.label }), _jsx("span", { className: "nv-funnel__value", children: format(s.value) })] }), _jsx("div", { className: "nv-funnel__bar", "aria-hidden": "true", children: _jsx("span", {}) }), _jsx("span", { className: "nv-funnel__rate", children: prev ? `${kept.toFixed(1)}% of the step before` : `${Math.round((s.value / first) * 100)}% start here` })] }, s.label));
+                    return (_jsxs("li", { style: { "--w": `${Math.max(4, (s.value / first) * 100)}%`, "--i": i }, children: [_jsxs("div", { className: "nv-funnel__row", children: [_jsx("span", { className: "nv-funnel__label", children: s.label }), _jsx("span", { className: "nv-funnel__value", children: format(s.value) })] }), _jsx("div", { className: "nv-funnel__bar", "aria-hidden": "true", children: _jsx("span", {}) }), _jsx("span", { className: "nv-funnel__rate", children: prev ? tr("{percent}% of the step before", { percent: kept.toFixed(1) }) : tr("{percent}% start here", { percent: Math.round((s.value / first) * 100) }) })] }, s.label));
                 }) })] }));
 }
 const iso = (d) => d.toISOString().slice(0, 10);
 /** Activity per day across weeks, darker for busier days, like a contributions graph. Each cell
  *  says its date and count to screen readers, and the busiest day is named in the caption. */
 export function Heatmap({ days, title, unit = "items", from, to, locale, className }) {
+    const tr = useLabels();
     const id = useId();
     const map = new Map(days.map((d) => [d.date, d.value]));
     const dates = days.map((d) => d.date).sort();
@@ -180,10 +186,10 @@ export function Heatmap({ days, title, unit = "items", from, to, locale, classNa
     const busiest = days.reduce((a, b) => (b.value > a.value ? b : a), days[0] ?? { date: "", value: 0 });
     const fmt = (d) => d.toLocaleDateString(locale, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
     const month = (d) => d.toLocaleDateString(locale, { month: "short", timeZone: "UTC" });
-    return (_jsxs("figure", { className: cx("nv-heatmap", className), "aria-labelledby": `${id}-t`, "aria-describedby": `${id}-d`, children: [_jsxs("figcaption", { className: "nv-chart__caption", children: [_jsx("span", { id: `${id}-t`, className: "nv-chart__title", children: title }), _jsxs("span", { id: `${id}-d`, className: "nv-chart__description", children: [total.toLocaleString(), " ", unit, " in total", busiest.date && busiest.value > 0 && `. Busiest: ${fmt(new Date(`${busiest.date}T00:00:00Z`))}, with ${busiest.value.toLocaleString()}.`] })] }), _jsxs("div", { className: "nv-heatmap__scroll", children: [_jsx("div", { className: "nv-heatmap__months", "aria-hidden": "true", style: { "--weeks": weeks.length }, children: weeks.map((w, i) => (_jsx("span", { children: w[0] && w[0].getUTCDate() <= 7 ? month(w[0]) : "" }, i))) }), _jsx("div", { className: "nv-heatmap__grid", style: { "--weeks": weeks.length }, children: weeks.flat().map((d) => {
+    return (_jsxs("figure", { className: cx("nv-heatmap", className), "aria-labelledby": `${id}-t`, "aria-describedby": `${id}-d`, children: [_jsxs("figcaption", { className: "nv-chart__caption", children: [_jsx("span", { id: `${id}-t`, className: "nv-chart__title", children: title }), _jsxs("span", { id: `${id}-d`, className: "nv-chart__description", children: [total.toLocaleString(), " ", unit, " ", tr("in total"), busiest.date && busiest.value > 0 && tr(". Busiest: {date}, with {count}.", { date: fmt(new Date(`${busiest.date}T00:00:00Z`)), count: busiest.value.toLocaleString() })] })] }), _jsxs("div", { className: "nv-heatmap__scroll", tabIndex: 0, role: "region", "aria-label": title, children: [_jsx("div", { className: "nv-heatmap__months", "aria-hidden": "true", style: { "--weeks": weeks.length }, children: weeks.map((w, i) => (_jsx("span", { children: w[0] && w[0].getUTCDate() <= 7 ? month(w[0]) : "" }, i))) }), _jsx("div", { className: "nv-heatmap__grid", style: { "--weeks": weeks.length }, children: weeks.flat().map((d) => {
                             const key = iso(d);
                             const v = map.get(key) ?? 0;
                             const out = d > end || (from !== undefined && key < from);
                             return (_jsx("span", { className: "nv-heatmap__cell", "data-level": out ? undefined : level(v), "data-out": out || undefined, style: { gridRow: d.getUTCDay() + 1 }, title: out ? undefined : `${fmt(d)}: ${v.toLocaleString()} ${unit}`, role: out ? undefined : "img", "aria-label": out ? undefined : `${fmt(d)}: ${v.toLocaleString()} ${unit}` }, key));
-                        }) })] }), _jsxs("div", { className: "nv-heatmap__key", "aria-hidden": "true", children: ["Less", [0, 1, 2, 3, 4].map((l) => (_jsx("span", { className: "nv-heatmap__cell", "data-level": l }, l))), "More"] })] }));
+                        }) })] }), _jsxs("div", { className: "nv-heatmap__key", "aria-hidden": "true", children: [tr("Less"), [0, 1, 2, 3, 4].map((l) => (_jsx("span", { className: "nv-heatmap__cell", "data-level": l }, l))), tr("More")] })] }));
 }

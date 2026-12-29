@@ -37,7 +37,7 @@ code {
   color: var(--nv-ink);
   text-decoration: none;
 }
-@media (min-width: 1024px) {
+@media (min-width: 900px) {
   .nv-shell:has(.nv-sidebar .nv-sidebar-trigger) .docs-bar .nv-sidebar-trigger {
     display: none;
   }
@@ -68,7 +68,7 @@ code {
   margin-inline-end: auto;
   font: 550 0.875rem/1 var(--nv-font-display);
 }
-@media (min-width: 1024px) {
+@media (min-width: 900px) {
   .docs-bar__name {
     visibility: hidden;
   }
@@ -1717,8 +1717,16 @@ code {
 .index-group li a {
   font-weight: 550;
 }
-.index-group li span {
+.index-group li p {
+  margin: 0;
   color: var(--nv-ink-2);
+}
+.index-group__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-self: start;
+  gap: 0.25rem 0.5rem;
 }
 @media (min-width: 700px) {
   .index-group li {
@@ -1995,4 +2003,31 @@ code {
 .lost h1,
 .lost p {
   margin: 0;
+}
+
+/* When to use a component, and when not to */
+.guide {
+  display: grid;
+  gap: var(--nv-space-l) var(--nv-space-2xl);
+  margin: 0;
+}
+@media (min-width: 640px) {
+  .guide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.guide dt {
+  margin-bottom: var(--nv-space-2xs);
+  font-weight: var(--nv-weight-bold);
+}
+.guide dd {
+  margin: 0;
+  color: var(--nv-ink-2);
+}
+.tags {
+  align-items: center;
+}
+.tags__note {
+  color: var(--nv-ink-2);
+  font: var(--nv-font-body-sm);
 }

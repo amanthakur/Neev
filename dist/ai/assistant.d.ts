@@ -47,4 +47,4 @@ export type AssistantChatProps = {
 };
 /** A full-page AI assistant: conversation history, a model picker, streaming answers with reasoning,
  *  steps and sources, attachments, stop, retry, edit and feedback. Plug in your AI with `respond`. */
-export declare function AssistantChat({ respond, assistantName, greeting, start, mark, suggestions, limits, models, defaultModel, attachments, storageKey, initialConversations, defaultConversation, disclaimer, headingLevel, renderPart, commands, className, }: AssistantChatProps): import("react").JSX.Element;
+export declare function AssistantChat({ respond, assistantName: assistantNameProp, greeting: greetingProp, start, mark, suggestions, limits, models, defaultModel, attachments, storageKey, initialConversations, defaultConversation, disclaimer: disclaimerProp, headingLevel, renderPart, commands, className, }: AssistantChatProps): import("react").JSX.Element;

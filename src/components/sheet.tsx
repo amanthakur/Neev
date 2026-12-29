@@ -4,6 +4,7 @@
 // down to close it, or grab it mid-flight. Built on <dialog>, so focus stays inside and Escape closes.
 import { useEffect, useId, useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { useSpring } from "../lib/motion.ts";
 import { Icon } from "../lib/icons.tsx";
 
@@ -26,6 +27,7 @@ export type SheetProps = {
 const HEIGHT: Record<SheetDetent, number> = { medium: 0.5, large: 0.92 };
 
 export function Sheet({ open, onOpenChange, title, description, detents = ["medium", "large"], defaultDetent, onDetentChange, children, className }: SheetProps) {
+  const tr = useLabels();
   const dialog = useRef<HTMLDialogElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const id = useId();
@@ -137,7 +139,7 @@ export function Sheet({ open, onOpenChange, title, description, detents = ["medi
       <div ref={panel} className="nv-sheet__panel" style={{ height: `${HEIGHT.large * 100}dvh` }}>
         <div className="nv-sheet__head" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
           {detents.length > 1 && (
-            <button type="button" className="nv-sheet__grabber" aria-label={`Resize sheet, now ${detent}`} onClick={cycle}>
+            <button type="button" className="nv-sheet__grabber" aria-label={tr("Resize sheet, now {detent}", { detent })} onClick={cycle}>
               <span aria-hidden="true" />
             </button>
           )}
@@ -145,7 +147,7 @@ export function Sheet({ open, onOpenChange, title, description, detents = ["medi
             <h2 id={`${id}-t`}>{title}</h2>
             {description && <p id={`${id}-d`}>{description}</p>}
           </div>
-          <button type="button" className="nv-sheet__close" aria-label="Close" onClick={() => dismiss()}>
+          <button type="button" className="nv-sheet__close" aria-label={tr("Close")} onClick={() => dismiss()}>
             <Icon name="close" />
           </button>
         </div>

@@ -7,6 +7,7 @@ export default function BreadcrumbsDemo() {
     <Stack gap="l">
       <Breadcrumbs items={[{ label: "Shop", href: "#" }, { label: "Products", href: "#" }, { label: "Indigo dabu quilt" }]} />
       <Breadcrumbs
+        label="Breadcrumbs, folded"
         maxItems={4}
         items={[
           { label: "Shop", href: "#" },

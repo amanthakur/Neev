@@ -1,4 +1,5 @@
 import { type ComponentProps } from "react";
+import { type Say } from "../lib/labels.tsx";
 import { type IconSource } from "../lib/icons.tsx";
 import type { ControlSize } from "./field.tsx";
 export type PasswordInputProps = Omit<ComponentProps<"input">, "size" | "type"> & {
@@ -17,7 +18,7 @@ export type PasswordScore = {
 };
 /** A quick guide to how strong a password is, from 0 to 4. It guides people as they type; your
  *  server should still check passwords against known leaks. */
-export declare function scorePassword(password: string, avoid?: string[], minLength?: number): PasswordScore;
+export declare function scorePassword(password: string, avoid?: string[], minLength?: number, tr?: Say): PasswordScore;
 export type PasswordStrengthProps = {
     /** The password being typed. */
     value: string;

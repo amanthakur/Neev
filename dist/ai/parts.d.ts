@@ -10,7 +10,7 @@ export declare function AiMark({ size, className, label, children }: {
     children?: ReactNode;
 }): import("react").JSX.Element;
 /** Says that something was made with AI, and that it can be wrong. Put it next to AI output. */
-export declare function AiLabel({ children, note, className, }: {
+export declare function AiLabel({ children: childrenProp, note: noteProp, className, }: {
     children?: ReactNode;
     /** The longer explanation, shown on hover and focus. */
     note?: string;
@@ -18,7 +18,7 @@ export declare function AiLabel({ children, note, className, }: {
 }): import("react").JSX.Element;
 /** What the AI is doing right now. Say what is actually happening: "Reading 3 contracts", not
  *  "Processing". Screen readers hear it as a polite status. */
-export declare function AiStatus({ children, className }: {
+export declare function AiStatus({ children: childrenProp, className }: {
     children?: ReactNode;
     className?: string;
 }): import("react").JSX.Element;
@@ -30,7 +30,7 @@ export declare function Reasoning({ children, durationMs, streaming, className }
     className?: string;
 }): import("react").JSX.Element;
 /** What an agent did, step by step: searching, reading, calling tools. Failed steps say why. */
-export declare function AgentSteps({ steps, label, className }: {
+export declare function AgentSteps({ steps, label: labelProp, className }: {
     steps: AgentStep[];
     label?: string;
     className?: string;
@@ -77,7 +77,7 @@ export type ApprovalCardProps = Omit<ComponentProps<"section">, "title"> & {
 };
 /** AI suggests, people decide. Anything that matters waits here for a person to approve, change or
  *  turn it down, and the card says clearly what happened next. */
-export declare function ApprovalCard({ title, description, children, facts, risk, state, onApprove, onReject, onEdit, editLabel, approveLabel, rejectLabel, approvedMessage, rejectedMessage, className, ...props }: ApprovalCardProps): import("react").JSX.Element;
+export declare function ApprovalCard({ title, description, children, facts, risk, state, onApprove, onReject, onEdit, editLabel: editLabelProp, approveLabel: approveLabelProp, rejectLabel: rejectLabelProp, approvedMessage: approvedMessageProp, rejectedMessage: rejectedMessageProp, className, ...props }: ApprovalCardProps): import("react").JSX.Element;
 export type PromptSuggestion = {
     /** The text sent when picked. */
     prompt: string;
@@ -86,7 +86,7 @@ export type PromptSuggestion = {
     icon?: IconSource;
 };
 /** Suggested prompts, so nobody has to guess what to type, and the limits stated plainly. */
-export declare function PromptSuggestions({ suggestions, onPick, limits, layout, label, className, }: {
+export declare function PromptSuggestions({ suggestions, onPick, limits, layout, label: labelProp, className, }: {
     suggestions: PromptSuggestion[];
     onPick: (prompt: string) => void;
     /** Things the assistant will not do, shown after the suggestions: "Can’t give legal advice". */

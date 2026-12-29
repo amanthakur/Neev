@@ -28,4 +28,4 @@ export type InlineEditProps = {
 };
 /** Text people can change where it is, without a separate form: a title, a price, a note.
  *  Press the text (or Enter on it) to edit; Enter confirms, Escape cancels. */
-export declare function InlineEdit({ label, showLabel, value, defaultValue, onConfirm, onCancel, validate, multiline, placeholder, readView, confirmOnBlur, hideActions, startEditing, disabled, className, }: InlineEditProps): import("react").JSX.Element;
+export declare function InlineEdit({ label, showLabel, value, defaultValue, onConfirm, onCancel, validate, multiline, placeholder: placeholderProp, readView, confirmOnBlur, hideActions, startEditing, disabled, className, }: InlineEditProps): import("react").JSX.Element;

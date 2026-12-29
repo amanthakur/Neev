@@ -2,6 +2,7 @@
 
 import { useId, useState, type ComponentProps } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { useHeightMotion } from "../lib/motion.ts";
 import { Icon } from "../lib/icons.tsx";
 import { Tooltip } from "../components/tooltip.tsx";
@@ -9,7 +10,8 @@ import type { Source } from "./types.ts";
 
 /** A numbered citation inside an answer. It links to the source, and names it on hover and focus. */
 export function Citation({ index, source }: { index: number; source: Source }) {
-  const label = `Source ${index}: ${source.title}`;
+  const tr = useLabels();
+  const label = tr("Source {index}: {title}", { index, title: source.title });
   const inner = <span aria-hidden="true">{index}</span>;
   return (
     <Tooltip content={source.meta ? `${source.title}, ${source.meta}` : source.title}>
@@ -41,7 +43,9 @@ function Highlighted({ text, mark }: { text: string; mark?: string }) {
 
 /** Where an answer came from, numbered to match its citations, with the supporting words highlighted.
  *  People can check any claim in one click. */
-export function SourceList({ sources, label = "Sources", folded, className, ...props }: ComponentProps<"section"> & { sources: Source[]; label?: string; /** Start as one line, “3 sources”, that opens. Good under an answer in a chat. */ folded?: boolean }) {
+export function SourceList({ sources, label: labelProp, folded, className, ...props }: ComponentProps<"section"> & { sources: Source[]; label?: string; /** Start as one line, “3 sources”, that opens. Good under an answer in a chat. */ folded?: boolean }) {
+  const tr = useLabels();
+  const label = labelProp === undefined ? tr("Sources") : labelProp;
   const id = useId();
   const [open, setOpen] = useState(!folded);
   const fold = useHeightMotion<HTMLElement>(open);

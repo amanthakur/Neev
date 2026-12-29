@@ -103,7 +103,7 @@
 .nat-me[aria-expanded="true"] .nat-me__sign {
   rotate: 180deg;
 }
-@media (min-width: 1024px) {
+@media (min-width: 900px) {
   .nat[data-collapsed] .nv-sidebar .nat-me {
     width: 2.75rem;
     min-height: 2.75rem;
@@ -647,7 +647,7 @@
 }
 
 /* ---------- Small and short screens ---------- */
-@media (min-width: 1024px) {
+@media (min-width: 900px) {
   .nat-bar .nv-sidebar-trigger {
     display: none;
   }

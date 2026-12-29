@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode, type MouseEvent } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { arrowKey, useControllable, useIsoLayoutEffect } from "../lib/hooks.ts";
 import { Icon, type IconSource } from "../lib/icons.tsx";
 import { ActionList } from "./action-list.tsx";
@@ -28,7 +29,9 @@ export type SettingsModalProps = {
 
 /** Settings in a dialog: sections down the side, the chosen one beside them. On a phone the list
  *  and the section take turns, with a back button. Each section saves on its own. */
-export function SettingsModal({ open, onOpenChange, sections, title = "Settings", section, defaultSection, onSectionChange, className }: SettingsModalProps) {
+export function SettingsModal({ open, onOpenChange, sections, title: titleProp, section, defaultSection, onSectionChange, className }: SettingsModalProps) {
+  const tr = useLabels();
+  const title = titleProp === undefined ? tr("Settings") : titleProp;
   const id = useId();
   const [current, setCurrent] = useControllable(section, defaultSection ?? sections[0]?.id ?? "", onSectionChange);
   const [showList, setShowList] = useState(true);
@@ -75,7 +78,7 @@ export function SettingsModal({ open, onOpenChange, sections, title = "Settings"
           {active && (
             <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${active.id}`} className="nv-settings-modal__panel" tabIndex={0}>
               <div className="nv-settings-modal__head">
-                <Button variant="ghost" size="icon-sm" icon="chevron-left" aria-label={`Back to ${title.toLowerCase()}`} className="nv-settings-modal__back" onClick={() => setShowList(true)} />
+                <Button variant="ghost" size="icon-sm" icon="chevron-left" aria-label={tr("Back to {title}", { title: title.toLowerCase() })} className="nv-settings-modal__back" onClick={() => setShowList(true)} />
                 <h3>{active.label}</h3>
               </div>
               {active.content}
@@ -127,6 +130,7 @@ const today = () => {
 /** A month of events: a grid on wide screens and dots on phones, with the chosen day's events
  *  listed below. Arrow keys move between days. */
 export function EventCalendar({ events, month, defaultMonth, onMonthChange, selected, defaultSelected, onSelect, onEventClick, weekStartsOn = 1, locale, maxPerDay = 2, className }: EventCalendarProps) {
+  const tr = useLabels();
   const id = useId();
   const [shown, setShown] = useControllable(month, defaultMonth ?? today().slice(0, 7), onMonthChange);
   const [day, setDay] = useControllable(selected, defaultSelected ?? today(), onSelect);
@@ -146,7 +150,7 @@ export function EventCalendar({ events, month, defaultMonth, onMonthChange, sele
   }
   const title = first.toLocaleDateString(locale, { month: "long", year: "numeric", timeZone: "UTC" });
   const long = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
-  const time = (e: CalendarEvent) => (e.start.length > 10 ? new Date(e.start).toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit" }) : "All day");
+  const time = (e: CalendarEvent) => (e.start.length > 10 ? new Date(e.start).toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit" }) : tr("All day"));
   const shift = (by: number) => {
     const d = new Date(Date.UTC(y, m - 1 + by, 1));
     setShown(`${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}`);
@@ -184,10 +188,10 @@ export function EventCalendar({ events, month, defaultMonth, onMonthChange, sele
         </h3>
         <div className="nv-event-cal__nav">
           <Button size="sm" onClick={() => pick(today())}>
-            Today
+            {tr("Today")}
           </Button>
-          <Button size="icon-sm" variant="ghost" icon="chevron-left" aria-label="Previous month" onClick={() => shift(-1)} />
-          <Button size="icon-sm" variant="ghost" icon="chevron-right" aria-label="Next month" onClick={() => shift(1)} />
+          <Button size="icon-sm" variant="ghost" icon="chevron-left" aria-label={tr("Previous month")} onClick={() => shift(-1)} />
+          <Button size="icon-sm" variant="ghost" icon="chevron-right" aria-label={tr("Next month")} onClick={() => shift(1)} />
         </div>
       </header>
       <table ref={grid} className="nv-event-cal__grid" aria-labelledby={`${id}-title`} onKeyDown={onKeyDown}>
@@ -214,7 +218,7 @@ export function EventCalendar({ events, month, defaultMonth, onMonthChange, sele
                       className="nv-event-cal__day"
                       data-day={iso}
                       tabIndex={iso === day ? 0 : -1}
-                      aria-label={`${long(iso)}${evs.length ? `, ${evs.length} event${evs.length > 1 ? "s" : ""}` : ""}`}
+                      aria-label={evs.length === 0 ? long(iso) : evs.length === 1 ? tr("{date}, 1 event", { date: long(iso) }) : tr("{date}, {count} events", { date: long(iso), count: evs.length })}
                       aria-pressed={iso === day}
                       onClick={() => pick(iso)}
                     >
@@ -227,7 +231,7 @@ export function EventCalendar({ events, month, defaultMonth, onMonthChange, sele
                             {e.title}
                           </li>
                         ))}
-                        {extra > 0 && <li className="nv-event-cal__more">+{extra} more</li>}
+                        {extra > 0 && <li className="nv-event-cal__more">+{extra} {tr("more")}</li>}
                       </ul>
                     )}
                     {evs.length > 0 && <span className="nv-event-cal__dots" aria-hidden="true" data-count={Math.min(3, evs.length)} />}
@@ -256,7 +260,7 @@ export function EventCalendar({ events, month, defaultMonth, onMonthChange, sele
             ))}
           </ul>
         ) : (
-          <p className="nv-event-cal__empty">Nothing planned.</p>
+          <p className="nv-event-cal__empty">{tr("Nothing planned.")}</p>
         )}
       </div>
     </section>
@@ -461,12 +465,14 @@ export type SocialButtonProps = {
 
 /** “Continue with Google”, full width, with the provider's mark. Use the mark and colours the
  *  provider's brand rules give you; Neev only draws the button. */
-export function SocialButton({ provider, icon, action = "Continue with", onClick, href, loading, disabled, className }: SocialButtonProps) {
+export function SocialButton({ provider, icon, action: actionProp, onClick, href, loading, disabled, className }: SocialButtonProps) {
+  const tr = useLabels();
+  const action = actionProp === undefined ? tr("Continue with") : actionProp;
   const inner = (
     <>
       {(icon || loading) && (
         <span className="nv-social-button__mark" aria-hidden="true">
-          {loading ? <Spinner size="sm" label={`Signing in with ${provider}`} /> : icon}
+          {loading ? <Spinner size="sm" label={tr("Signing in with {provider}", { provider })} /> : icon}
         </span>
       )}
       <span>{`${action} ${provider}`}</span>
@@ -499,6 +505,7 @@ export type ComposerPanelProps = {
 /** A panel that sits on top of a ChatComposer, joined to it: files in context, a plan to approve,
  *  a reply being quoted. Put it right before the composer. */
 export function ComposerPanel({ title, icon, children, actions, onClose, className }: ComposerPanelProps) {
+  const tr = useLabels();
   const id = useId();
   return (
     <section className={cx("nv-composer-panel", className)} aria-labelledby={id}>
@@ -506,7 +513,7 @@ export function ComposerPanel({ title, icon, children, actions, onClose, classNa
         {icon && <Icon name={icon} />}
         <h3 id={id}>{title}</h3>
         {actions}
-        {onClose && <Button variant="ghost" size="icon-xs" icon="close" aria-label="Close panel" onClick={onClose} />}
+        {onClose && <Button variant="ghost" size="icon-xs" icon="close" aria-label={tr("Close panel")} onClick={onClose} />}
       </header>
       <div className="nv-composer-panel__body">{children}</div>
     </section>
@@ -525,7 +532,9 @@ export type ModelPickerProps = {
 
 /** Picks the model for the next message. Each option says what it's good at, so people choose by
  *  the task, not by the name. */
-export function ModelPicker({ models, value, onChange, label = "Model", className }: ModelPickerProps) {
+export function ModelPicker({ models, value, onChange, label: labelProp, className }: ModelPickerProps) {
+  const tr = useLabels();
+  const label = labelProp === undefined ? tr("Model") : labelProp;
   const current = models.find((m) => m.id === value);
   return (
     <Popup

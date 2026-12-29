@@ -13,6 +13,7 @@ import {
   type RefObject,
 } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { useControllable, useFloating, useIsoLayoutEffect, useOutsidePress, type Align, type Side } from "../lib/hooks.ts";
 import { Icon } from "../lib/icons.tsx";
 import { Button } from "./button.tsx";
@@ -172,6 +173,7 @@ export type DrawerProps = {
  *  popup but keeps people in context: order details, filters on a phone, a settings panel.
  *  Focus stays inside until it closes. */
 export function Drawer({ open, onOpenChange, title, description, children, footer, side = "right", size = "md", className }: DrawerProps) {
+  const tr = useLabels();
   const ref = useRef<HTMLDialogElement>(null);
   const returnTo = useRef<HTMLElement | null>(null);
   const titleId = useId();
@@ -217,7 +219,7 @@ export function Drawer({ open, onOpenChange, title, description, children, foote
                 </p>
               )}
             </div>
-            <button type="button" className="nv-drawer__close" aria-label="Close" onClick={() => onOpenChange(false)}>
+            <button type="button" className="nv-drawer__close" aria-label={tr("Close")} onClick={() => onOpenChange(false)}>
               <Icon name="close" />
             </button>
           </div>
@@ -254,6 +256,7 @@ type Rect = { top: number; left: number; width: number; height: number };
 /** A short tour that dims the page and lights up one thing at a time, with a card that explains it.
  *  Use it for two to five steps, once, after a real change. People can skip at any point. */
 export function Spotlight({ steps, open, onClose, startAt = 0, className }: SpotlightProps) {
+  const tr = useLabels();
   const [index, setIndex] = useState(startAt);
   const [rect, setRect] = useState<Rect | null>(null);
   const [cardSize, setCardSize] = useState({ w: 320, h: 200 });
@@ -340,20 +343,20 @@ export function Spotlight({ steps, open, onClose, startAt = 0, className }: Spot
             </h2>
             <div className="nv-spotlight__content">{step.content}</div>
             <div className="nv-spotlight__foot">
-              {steps.length > 1 && <ProgressDots count={steps.length} selected={index} size="sm" label="Step" />}
+              {steps.length > 1 && <ProgressDots count={steps.length} selected={index} size="sm" label={tr("Step")} />}
               <div className="nv-spotlight__buttons">
                 {!last && (
                   <Button size="sm" variant="ghost" onClick={() => onClose("skip")}>
-                    Skip
+                    {tr("Skip")}
                   </Button>
                 )}
                 {index > 0 && (
                   <Button size="sm" onClick={() => setIndex(index - 1)}>
-                    Back
+                    {tr("Back")}
                   </Button>
                 )}
                 <Button size="sm" variant="primary" className="nv-spotlight__next" onClick={() => (last ? onClose("done") : setIndex(index + 1))}>
-                  {last ? "Done" : "Next"}
+                  {last ? tr("Done") : tr("Next")}
                 </Button>
               </div>
             </div>

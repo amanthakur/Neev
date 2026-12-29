@@ -2,6 +2,7 @@
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cx } from "../lib/cx.js";
+import { label, useLabels } from "../lib/labels.js";
 import { useIsoLayoutEffect } from "../lib/hooks.js";
 import { Icon } from "../lib/icons.js";
 import { Button } from "./button.js";
@@ -9,30 +10,31 @@ import { Dialog, DialogContent, DialogFooter } from "./dialog.js";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./dropdown-menu.js";
 /** A small count next to a tab, a nav item or a button. */
 export function CounterLabel({ count, max = 99, tone = "neutral", label, hideZero, className }) {
+    const tr = useLabels();
     if (hideZero && count === 0)
         return null;
     const shown = count > max ? `${max}+` : count.toLocaleString();
-    return (_jsxs("span", { className: cx("nv-counter", className), "data-tone": tone, children: [_jsx("span", { "aria-hidden": label ? true : undefined, children: shown }), label && _jsx("span", { className: "nv-sr-only", children: `${count > max ? `More than ${max}` : count.toLocaleString()} ${label}` })] }));
+    return (_jsxs("span", { className: cx("nv-counter", className), "data-tone": tone, children: [_jsx("span", { "aria-hidden": label ? true : undefined, children: shown }), label && _jsx("span", { className: "nv-sr-only", children: `${count > max ? tr("More than {max}", { max }) : count.toLocaleString()} ${label}` })] }));
 }
 /* ---------- Keybinding hint ---------- */
 const NAMES = {
-    mod: ["⌘", "Ctrl", "Command"],
-    meta: ["⌘", "Win", "Command"],
-    ctrl: ["⌃", "Ctrl", "Control"],
-    control: ["⌃", "Ctrl", "Control"],
-    alt: ["⌥", "Alt", "Option"],
-    option: ["⌥", "Alt", "Option"],
-    shift: ["⇧", "Shift", "Shift"],
-    enter: ["↵", "Enter", "Enter"],
-    escape: ["Esc", "Esc", "Escape"],
-    esc: ["Esc", "Esc", "Escape"],
-    backspace: ["⌫", "Backspace", "Backspace"],
-    tab: ["⇥", "Tab", "Tab"],
-    up: ["↑", "↑", "Up"],
-    down: ["↓", "↓", "Down"],
-    left: ["←", "←", "Left"],
-    right: ["→", "→", "Right"],
-    space: ["Space", "Space", "Space"],
+    mod: ["⌘", "Ctrl", label("Command")],
+    meta: ["⌘", "Win", label("Command")],
+    ctrl: ["⌃", "Ctrl", label("Control")],
+    control: ["⌃", "Ctrl", label("Control")],
+    alt: ["⌥", "Alt", label("Option")],
+    option: ["⌥", "Alt", label("Option")],
+    shift: ["⇧", "Shift", label("Shift")],
+    enter: ["↵", "Enter", label("Enter")],
+    escape: ["Esc", "Esc", label("Escape")],
+    esc: ["Esc", "Esc", label("Escape")],
+    backspace: ["⌫", "Backspace", label("Backspace")],
+    tab: ["⇥", "Tab", label("Tab")],
+    up: ["↑", "↑", label("Up")],
+    down: ["↓", "↓", label("Down")],
+    left: ["←", "←", label("Left")],
+    right: ["→", "→", label("Right")],
+    space: ["Space", "Space", label("Space")],
 };
 function useIsMac() {
     const [mac, setMac] = useState(false);
@@ -43,9 +45,10 @@ function useIsMac() {
 }
 /** Shows a keyboard shortcut. Say it in words too where people need it; this is a hint. */
 export function KeybindingHint({ keys, size = "md", className }) {
+    const tr = useLabels();
     const mac = useIsMac();
     const chords = keys.trim().split(/\s+/).map((c) => c.split("+").filter(Boolean));
-    const spoken = chords.map((c) => c.map((k) => NAMES[k.toLowerCase()]?.[2] ?? k.toUpperCase()).join(" ")).join(", then ");
+    const spoken = chords.map((c) => c.map((k) => NAMES[k.toLowerCase()] ? tr(NAMES[k.toLowerCase()][2]) : k.toUpperCase()).join(" ")).join(tr(", then "));
     return (_jsxs("kbd", { className: cx("nv-kbd-hint", className), "data-size": size, children: [_jsx("span", { className: "nv-sr-only", children: spoken }), chords.map((c, i) => (_jsx("span", { className: "nv-kbd-hint__chord", "aria-hidden": "true", children: c.map((k, j) => {
                     const name = NAMES[k.toLowerCase()];
                     return _jsx("kbd", { children: name ? name[mac ? 0 : 1] : k.length === 1 ? k.toUpperCase() : k }, j);
@@ -87,7 +90,9 @@ export function RelativeTime({ date, switchAfterDays, locale, className }) {
     return (_jsx("time", { className: cx("nv-relative-time", className), dateTime: d.toISOString(), title: full, suppressHydrationWarning: true, children: text }));
 }
 /** Copies a value and confirms it with a tick and “Copied”, said to screen readers too. */
-export function CopyButton({ value, label = "Copy", iconOnly, size = "md", variant = "secondary", onCopy, className }) {
+export function CopyButton({ value, label: labelProp, iconOnly, size = "md", variant = "secondary", onCopy, className }) {
+    const tr = useLabels();
+    const label = labelProp === undefined ? tr("Copy") : labelProp;
     const [state, setState] = useState("idle");
     const timer = useRef(undefined);
     useEffect(() => () => clearTimeout(timer.current), []);
@@ -103,10 +108,10 @@ export function CopyButton({ value, label = "Copy", iconOnly, size = "md", varia
         clearTimeout(timer.current);
         timer.current = setTimeout(() => setState("idle"), 2000);
     };
-    const shown = state === "done" ? "Copied" : state === "failed" ? "Couldn’t copy" : label;
+    const shown = state === "done" ? tr("Copied") : state === "failed" ? tr("Couldn’t copy") : label;
     const icon = state === "done" ? "check" : state === "failed" ? "x-circle" : "copy";
     const iconSize = (size === "md" ? "icon" : `icon-${size}`);
-    return (_jsxs(_Fragment, { children: [_jsx(Button, { variant: variant, size: iconOnly ? iconSize : size, icon: icon, "aria-label": iconOnly ? label : undefined, title: iconOnly ? shown : undefined, className: cx("nv-copy", className), "data-state": state, onClick: copy, children: !iconOnly && shown }), _jsx("span", { className: "nv-sr-only", role: "status", children: state === "done" ? "Copied" : state === "failed" ? "Couldn’t copy. Select the text and copy it yourself." : "" })] }));
+    return (_jsxs(_Fragment, { children: [_jsx(Button, { variant: variant, size: iconOnly ? iconSize : size, icon: icon, "aria-label": iconOnly ? label : undefined, title: iconOnly ? shown : undefined, className: cx("nv-copy", className), "data-state": state, onClick: copy, children: !iconOnly && shown }), _jsx("span", { className: "nv-sr-only", role: "status", children: state === "done" ? tr("Copied") : state === "failed" ? tr("Couldn’t copy. Select the text and copy it yourself.") : "" })] }));
 }
 /** Cuts long text with an ellipsis, like a branch name or a file path, and keeps the full text in
  *  the title. Use it only where the start of the text is enough to recognise it. */
@@ -122,7 +127,10 @@ export function Details({ summary, children, defaultOpen, name, appearance = "de
 }
 /** A short dialog that asks people to confirm one action. Focus starts on Cancel, so Enter never
  *  deletes anything by accident. */
-export function ConfirmationDialog({ open, onClose, title, description, confirmLabel = "Confirm", cancelLabel = "Cancel", tone = "default", children }) {
+export function ConfirmationDialog({ open, onClose, title, description, confirmLabel: confirmLabelProp, cancelLabel: cancelLabelProp, tone = "default", children }) {
+    const tr = useLabels();
+    const confirmLabel = confirmLabelProp === undefined ? tr("Confirm") : confirmLabelProp;
+    const cancelLabel = cancelLabelProp === undefined ? tr("Cancel") : cancelLabelProp;
     const answered = useRef(false);
     const cancel = useRef(null);
     // Runs after the dialog opens (its effect runs first), so focus starts on Cancel.
@@ -154,6 +162,7 @@ export function useConfirm() {
 /** Links across the top of a page, with a line under the current one. What doesn't fit moves into
  *  a More menu; the current page always stays in view. For switching panels on one page, use Tabs. */
 export function UnderlineNav({ items, label, className }) {
+    const tr = useLabels();
     const list = useRef(null);
     const widths = useRef(null);
     const [shown, setShown] = useState(items.length);
@@ -203,7 +212,7 @@ export function UnderlineNav({ items, label, className }) {
     return (_jsx("nav", { "aria-label": label, className: cx("nv-underline-nav", className), children: _jsxs("ul", { ref: list, children: [visible.map((i) => {
                     const it = items[i];
                     return (_jsx("li", { "data-item": i, children: it.href ? (_jsx("a", { href: it.href, className: "nv-underline-nav__item", "aria-current": it.current ? "page" : undefined, onClick: it.onClick, children: content(it) })) : (_jsx("button", { type: "button", className: "nv-underline-nav__item", "aria-current": it.current ? "page" : undefined, onClick: it.onClick, children: content(it) })) }, i));
-                }), hidden.length > 0 && (_jsx("li", { children: _jsxs(DropdownMenu, { children: [_jsx(DropdownMenuTrigger, { variant: "ghost", size: "sm", iconEnd: "chevron-down", children: "More" }), _jsx(DropdownMenuContent, { align: "end", label: `More in ${label.toLowerCase()}`, children: hidden.map((i) => (_jsxs(DropdownMenuItem, { icon: items[i].icon, onSelect: () => {
+                }), hidden.length > 0 && (_jsx("li", { children: _jsxs(DropdownMenu, { children: [_jsx(DropdownMenuTrigger, { variant: "ghost", size: "sm", iconEnd: "chevron-down", children: tr("More") }), _jsx(DropdownMenuContent, { align: "end", label: tr("More in {label}", { label: label.toLowerCase() }), children: hidden.map((i) => (_jsxs(DropdownMenuItem, { icon: items[i].icon, onSelect: () => {
                                         if (items[i].onClick)
                                             items[i].onClick();
                                         else if (items[i].href)

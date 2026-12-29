@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { useIsoLayoutEffect } from "../lib/hooks.ts";
 import { Icon } from "../lib/icons.tsx";
 import { Select } from "../components/field.tsx";
@@ -47,9 +48,9 @@ export type AssistantChatProps = {
 };
 
 const newId = () => `c${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
-const titleOf = (messages: ChatMessage[]) => {
+const titleOf = (messages: ChatMessage[], empty: string) => {
   const first = messages.find((m) => m.role === "user")?.content.trim() ?? "";
-  return first ? (first.length > 48 ? `${first.slice(0, 46)}…` : first) : "New chat";
+  return first ? (first.length > 48 ? `${first.slice(0, 46)}…` : first) : empty;
 };
 
 function Thread({
@@ -85,6 +86,7 @@ function Thread({
   answerLevel: 2 | 3;
   commands?: SlashCommand[];
 }) {
+  const tr = useLabels();
   const modelRef = useRef(model);
   useIsoLayoutEffect(() => {
     modelRef.current = model;
@@ -134,7 +136,7 @@ function Thread({
         />
         <div className="nv-assistant__composer" ref={composerRef}>
           {settled && last.followUps && last.followUps.length > 0 && (
-            <PromptSuggestions layout="chips" label="Ask next" suggestions={last.followUps.map((prompt) => ({ prompt }))} onPick={chat.send} />
+            <PromptSuggestions layout="chips" label={tr("Ask next")} suggestions={last.followUps.map((prompt) => ({ prompt }))} onPick={chat.send} />
           )}
           <ChatComposer
             onSend={chat.send}
@@ -150,7 +152,7 @@ function Thread({
         </div>
       </div>
       {cited?.sources && (
-        <aside className="nv-assistant__rail" aria-label="Sources of the latest answer">
+        <aside className="nv-assistant__rail" aria-label={tr("Sources of the latest answer")}>
           <SourceList sources={cited.sources} />
         </aside>
       )}
@@ -162,8 +164,8 @@ function Thread({
  *  steps and sources, attachments, stop, retry, edit and feedback. Plug in your AI with `respond`. */
 export function AssistantChat({
   respond,
-  assistantName = "Assistant",
-  greeting = "What can I help with?",
+  assistantName: assistantNameProp,
+  greeting: greetingProp,
   start,
   mark,
   suggestions = [],
@@ -174,12 +176,16 @@ export function AssistantChat({
   storageKey,
   initialConversations,
   defaultConversation,
-  disclaimer = "AI can make mistakes. Check important information.",
+  disclaimer: disclaimerProp,
   headingLevel = 1,
   renderPart,
   commands,
   className,
 }: AssistantChatProps) {
+  const tr = useLabels();
+  const assistantName = assistantNameProp === undefined ? tr("Assistant") : assistantNameProp;
+  const greeting = greetingProp === undefined ? tr("What can I help with?") : greetingProp;
+  const disclaimer = disclaimerProp === undefined ? tr("AI can make mistakes. Check important information.") : disclaimerProp;
   const Heading = headingLevel === 2 ? "h2" : "h1";
   const [conversations, setConversations] = useState<Conversation[]>(() => initialConversations ?? []);
   const [activeId, setActiveId] = useState<string>(() => defaultConversation ?? newId());
@@ -207,12 +213,12 @@ export function AssistantChat({
     if (!historyOpen && d.open) d.close();
   }, [historyOpen]);
 
-  const active: Conversation = conversations.find((c) => c.id === activeId) ?? { id: activeId, title: "New chat", messages: [], updatedAt: 0 };
+  const active: Conversation = conversations.find((c) => c.id === activeId) ?? { id: activeId, title: tr("New chat"), messages: [], updatedAt: 0 };
 
   const save = (messages: ChatMessage[]) => {
     if (!messages.length) return;
     setConversations((all) => {
-      const next = [{ ...active, messages, title: active.messages.length ? active.title : titleOf(messages), updatedAt: Date.now() }, ...all.filter((c) => c.id !== active.id)];
+      const next = [{ ...active, messages, title: active.messages.length ? active.title : titleOf(messages, tr("New chat")), updatedAt: Date.now() }, ...all.filter((c) => c.id !== active.id)];
       if (storageKey) {
         try {
           localStorage.setItem(storageKey, JSON.stringify(next.slice(0, 50).map((c) => ({ ...c, messages: c.messages.map((m) => ({ ...m, attachments: undefined })) }))));
@@ -230,16 +236,16 @@ export function AssistantChat({
   };
 
   const history = (
-    <nav className="nv-assistant__history" aria-label="Chats">
+    <nav className="nv-assistant__history" aria-label={tr("Chats")}>
       <p className="nv-assistant__brand">
         {mark ?? <AiMark size="sm" />}
         {assistantName}
       </p>
       <button type="button" className="nv-assistant__new" onClick={startNew}>
         <Icon name="new-chat" />
-        New chat
+        {tr("New chat")}
       </button>
-      {conversations.length > 0 && <p className="nv-assistant__history-label">Recent</p>}
+      {conversations.length > 0 && <p className="nv-assistant__history-label">{tr("Recent")}</p>}
       <ul>
         {conversations.map((c) => (
           <li key={c.id}>
@@ -262,7 +268,7 @@ export function AssistantChat({
   const tools = models && models.length > 1 && (
     <>
       <label htmlFor={modelId} className="nv-sr-only">
-        Model
+        {tr("Model")}
       </label>
       <Select id={modelId} size="sm" value={model} onChange={(e) => setModel(e.target.value)} className="nv-assistant__model">
         {models.map((m) => (
@@ -277,19 +283,19 @@ export function AssistantChat({
   return (
     <div className={cx("nv-assistant", className)}>
       <aside className="nv-assistant__side">{history}</aside>
-      <dialog ref={drawer} className="nv-assistant__drawer" aria-label="Chats" onClose={() => setHistoryOpen(false)} onClick={(e) => e.target === e.currentTarget && setHistoryOpen(false)}>
+      <dialog ref={drawer} className="nv-assistant__drawer" aria-label={tr("Chats")} onClose={() => setHistoryOpen(false)} onClick={(e) => e.target === e.currentTarget && setHistoryOpen(false)}>
         {historyOpen && history}
       </dialog>
       <section className="nv-assistant__main" aria-label={assistantName}>
         <header className="nv-assistant__bar">
           <Tooltip content="Chats">
-            <button type="button" className="nv-assistant__icon nv-assistant__history-btn" aria-label="Show chats" onClick={() => setHistoryOpen(true)}>
+            <button type="button" className="nv-assistant__icon nv-assistant__history-btn" aria-label={tr("Show chats")} onClick={() => setHistoryOpen(true)}>
               <Icon name="menu" />
             </button>
           </Tooltip>
           <Heading className="nv-assistant__title">{active.title}</Heading>
           <Tooltip content="New chat">
-            <button type="button" className="nv-assistant__icon" aria-label="New chat" onClick={startNew}>
+            <button type="button" className="nv-assistant__icon" aria-label={tr("New chat")} onClick={startNew}>
               <Icon name="new-chat" />
             </button>
           </Tooltip>

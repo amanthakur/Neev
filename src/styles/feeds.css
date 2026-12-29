@@ -59,7 +59,7 @@
   min-width: 0;
   flex: 1;
   gap: var(--nv-space-xs);
-  padding-top: 0.35rem;
+  padding-top: var(--nv-space-xs);
 }
 .nv-activity__line {
   margin: 0;
@@ -183,7 +183,7 @@
   display: grid;
   min-width: 0;
   flex: 1;
-  gap: 2px;
+  gap: var(--nv-space-3xs);
 }
 .nv-notifications__item-title {
   color: var(--nv-ink);

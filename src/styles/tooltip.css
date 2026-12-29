@@ -7,7 +7,7 @@
   z-index: 60;
   max-width: 16rem;
   margin: 0;
-  padding: 0.4rem 0.65rem;
+  padding: var(--nv-space-xs) 0.625rem;
   border: 0;
   border-radius: var(--nv-radius-sm);
   background: var(--nv-fill);

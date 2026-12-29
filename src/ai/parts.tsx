@@ -2,6 +2,7 @@
 
 import { useId, useState, type ComponentProps, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { label as labelOf, useLabels, type LabelText } from "../lib/labels.tsx";
 import { useHeightMotion } from "../lib/motion.ts";
 import { Icon, type IconSource } from "../lib/icons.tsx";
 import { Button } from "../components/button.tsx";
@@ -28,8 +29,8 @@ export function AiMark({ size = "md", className, label, children }: { size?: "sm
 
 /** Says that something was made with AI, and that it can be wrong. Put it next to AI output. */
 export function AiLabel({
-  children = "AI",
-  note = "Made with AI. It can make mistakes, so check anything important.",
+  children: childrenProp,
+  note: noteProp,
   className,
 }: {
   children?: ReactNode;
@@ -37,9 +38,12 @@ export function AiLabel({
   note?: string;
   className?: string;
 }) {
+  const tr = useLabels();
+  const children = childrenProp === undefined ? tr("AI") : childrenProp;
+  const note = noteProp === undefined ? tr("Made with AI. It can make mistakes, so check anything important.") : noteProp;
   return (
     <Tooltip content={note}>
-      <span className={cx("nv-ai-label", className)} tabIndex={0} aria-label={`${typeof children === "string" ? children : "AI"}. ${note}`}>
+      <span className={cx("nv-ai-label", className)} tabIndex={0} aria-label={`${typeof children === "string" ? children : tr("AI")}. ${note}`}>
         {children}
       </span>
     </Tooltip>
@@ -50,7 +54,9 @@ export function AiLabel({
 
 /** What the AI is doing right now. Say what is actually happening: "Reading 3 contracts", not
  *  "Processing". Screen readers hear it as a polite status. */
-export function AiStatus({ children = "Thinking", className }: { children?: ReactNode; className?: string }) {
+export function AiStatus({ children: childrenProp, className }: { children?: ReactNode; className?: string }) {
+  const tr = useLabels();
+  const children = childrenProp === undefined ? tr("Thinking") : childrenProp;
   return (
     <p className={cx("nv-ai-status", className)} role="status">
       <WorkMark />
@@ -61,6 +67,7 @@ export function AiStatus({ children = "Thinking", className }: { children?: Reac
 
 /** The model's reasoning, folded away. Open while it streams, then it folds and says how long it took. */
 export function Reasoning({ children, durationMs, streaming = false, className }: { children: string; durationMs?: number; streaming?: boolean; className?: string }) {
+  const tr = useLabels();
   const [open, setOpen] = useState<boolean | null>(null);
   const isOpen = open ?? streaming;
   const seconds = durationMs ? Math.max(1, Math.round(durationMs / 1000)) : undefined;
@@ -70,7 +77,7 @@ export function Reasoning({ children, durationMs, streaming = false, className }
     <div ref={fold} className={cx("nv-reasoning", className)} data-open={isOpen || undefined}>
       <button type="button" aria-expanded={isOpen} aria-controls={id} onClick={() => setOpen(!isOpen)}>
         {streaming && <WorkMark />}
-        {streaming ? "Thinking" : seconds ? `Thought for ${seconds} second${seconds === 1 ? "" : "s"}` : "Reasoning"}
+        {streaming ? tr("Thinking") : seconds ? (seconds === 1 ? tr("Thought for 1 second") : tr("Thought for {seconds} seconds", { seconds })) : tr("Reasoning")}
         <Icon name="chevron-right" className="nv-reasoning__chev" />
       </button>
       {isOpen && (
@@ -83,7 +90,9 @@ export function Reasoning({ children, durationMs, streaming = false, className }
 }
 
 /** What an agent did, step by step: searching, reading, calling tools. Failed steps say why. */
-export function AgentSteps({ steps, label = "Steps", className }: { steps: AgentStep[]; label?: string; className?: string }) {
+export function AgentSteps({ steps, label: labelProp, className }: { steps: AgentStep[]; label?: string; className?: string }) {
+  const tr = useLabels();
+  const label = labelProp === undefined ? tr("Steps") : labelProp;
   if (!steps.length) return null;
   return (
     <ol className={cx("nv-steps", className)} aria-label={label}>
@@ -94,7 +103,7 @@ export function AgentSteps({ steps, label = "Steps", className }: { steps: Agent
             <span>{s.label}</span>
             {s.detail && <span className="nv-steps__detail">{s.detail}</span>}
           </span>
-          <span className="nv-sr-only">{s.status === "running" ? ", in progress" : s.status === "done" ? ", done" : ", failed"}</span>
+          <span className="nv-sr-only">{s.status === "running" ? tr(", in progress") : s.status === "done" ? tr(", done") : tr(", failed")}</span>
         </li>
       ))}
     </ol>
@@ -105,7 +114,7 @@ export function AgentSteps({ steps, label = "Steps", className }: { steps: Agent
 
 export type ConfidenceLevel = "high" | "medium" | "low";
 
-const LEVEL: Record<ConfidenceLevel, string> = { high: "Sure", medium: "Fairly sure", low: "Not sure" };
+const LEVEL: Record<ConfidenceLevel, LabelText> = { high: labelOf("Sure"), medium: labelOf("Fairly sure"), low: labelOf("Not sure") };
 
 /** How sure the AI is, in plain words, and why. A score or a meter looks exact when it isn't, so
  *  give the reason and a way to check. */
@@ -125,10 +134,11 @@ export function Confidence({
   action?: ReactNode;
   className?: string;
 }) {
+  const tr = useLabels();
   return (
     <div className={cx("nv-confidence", className)} data-level={level}>
       <p className="nv-confidence__label">
-        {label ?? LEVEL[level]}
+        {label ?? tr(LEVEL[level])}
       </p>
       {reason && <p className="nv-confidence__reason">{reason}</p>}
       {action && <div className="nv-confidence__action">{action}</div>}
@@ -175,21 +185,27 @@ export function ApprovalCard({
   onApprove,
   onReject,
   onEdit,
-  editLabel = "Change",
-  approveLabel = "Approve",
-  rejectLabel = "Not now",
-  approvedMessage = "Approved.",
-  rejectedMessage = "Nothing was changed.",
+  editLabel: editLabelProp,
+  approveLabel: approveLabelProp,
+  rejectLabel: rejectLabelProp,
+  approvedMessage: approvedMessageProp,
+  rejectedMessage: rejectedMessageProp,
   className,
   ...props
 }: ApprovalCardProps) {
+  const tr = useLabels();
+  const editLabel = editLabelProp === undefined ? tr("Change") : editLabelProp;
+  const approveLabel = approveLabelProp === undefined ? tr("Approve") : approveLabelProp;
+  const rejectLabel = rejectLabelProp === undefined ? tr("Not now") : rejectLabelProp;
+  const approvedMessage = approvedMessageProp === undefined ? tr("Approved.") : approvedMessageProp;
+  const rejectedMessage = rejectedMessageProp === undefined ? tr("Nothing was changed.") : rejectedMessageProp;
   const id = useId();
   const fold = useHeightMotion<HTMLElement>(state);
   return (
     <section ref={fold} className={cx("nv-approval", className)} data-state={state} aria-labelledby={id} {...props}>
       <div className="nv-approval__head">
         <h3 id={id}>{title}</h3>
-        {state === "pending" && <span className="nv-sr-only">Waiting for you</span>}
+        {state === "pending" && <span className="nv-sr-only">{tr("Waiting for you")}</span>}
         {description && <p className="nv-approval__description">{description}</p>}
       </div>
       {facts && facts.length > 0 && (
@@ -203,7 +219,7 @@ export function ApprovalCard({
         </dl>
       )}
       {children && <div className="nv-approval__body">{children}</div>}
-      {risk === "irreversible" && state === "pending" && <p className="nv-approval__risk">You can’t undo this after you approve it.</p>}
+      {risk === "irreversible" && state === "pending" && <p className="nv-approval__risk">{tr("You can’t undo this after you approve it.")}</p>}
       {state === "pending" ? (
         <div className="nv-approval__actions">
           <Button variant="primary" onClick={onApprove}>
@@ -240,7 +256,7 @@ export function PromptSuggestions({
   onPick,
   limits,
   layout = "list",
-  label = "Suggestions",
+  label: labelProp,
   className,
 }: {
   suggestions: PromptSuggestion[];
@@ -252,6 +268,8 @@ export function PromptSuggestions({
   label?: string;
   className?: string;
 }) {
+  const tr = useLabels();
+  const label = labelProp === undefined ? tr("Suggestions") : labelProp;
   return (
     <div className={cx("nv-prompts", className)} data-layout={layout}>
       <ul aria-label={label}>
@@ -268,7 +286,7 @@ export function PromptSuggestions({
         ))}
       </ul>
       {limits && limits.length > 0 && (
-        <ul className="nv-prompts__limits" aria-label="What it can’t do">
+        <ul className="nv-prompts__limits" aria-label={tr("What it can’t do")}>
           {limits.map((l) => (
             <li key={l}>
               {l}

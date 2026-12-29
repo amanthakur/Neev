@@ -42,7 +42,7 @@ export type AvatarGroupProps = {
     className?: string;
 };
 /** Several avatars together: who is on a team, watching an order, or editing now. */
-export declare function AvatarGroup({ people, size, max, appearance, label, className }: AvatarGroupProps): import("react").JSX.Element;
+export declare function AvatarGroup({ people, size, max, appearance, label: labelProp, className }: AvatarGroupProps): import("react").JSX.Element;
 export type ImageProps = Omit<ComponentProps<"img">, "alt"> & {
     /** Say what matters in the picture. Use "" only for pure decoration. */
     alt: string;

@@ -4,6 +4,7 @@ import { formatDuration } from "./duration.ts";
 import { StepMark, WorkMark } from "./work.tsx";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { label, useLabels, type LabelText } from "../lib/labels.tsx";
 import { useHeightMotion } from "../lib/motion.ts";
 import { Icon, type IconSource } from "../lib/icons.tsx";
 import { Button } from "../components/button.tsx";
@@ -44,6 +45,7 @@ export type ThinkingTraceProps = {
 /** The model's thinking as a short list of titled steps, with a timer. Use it for reasoning
  *  models; for a single block of reasoning text, use Reasoning. */
 export function ThinkingTrace({ steps, streaming = false, startedAt, durationMs, className }: ThinkingTraceProps) {
+  const tr = useLabels();
   const [open, setOpen] = useState<boolean | null>(null);
   const isOpen = open ?? streaming;
   const id = useId();
@@ -51,8 +53,10 @@ export function ThinkingTrace({ steps, streaming = false, startedAt, durationMs,
   const seconds = durationMs !== undefined ? Math.max(1, Math.round(durationMs / 1000)) : live;
   const current = steps.find((s) => s.status === "running");
   const head = streaming
-    ? `Thinking${seconds !== undefined ? ` for ${formatDuration(seconds)}` : ""}`
-    : `Thought${seconds !== undefined ? ` for ${formatDuration(seconds)}` : ""}, in ${steps.length} step${steps.length === 1 ? "" : "s"}`;
+    ? seconds === undefined
+      ? tr("Thinking")
+      : tr("Thinking for {seconds}", { seconds: formatDuration(seconds) })
+    : `${seconds === undefined ? tr("Thought") : tr("Thought for {seconds}", { seconds: formatDuration(seconds) })}, ${steps.length === 1 ? tr("in 1 step") : tr("in {count} steps", { count: steps.length })}`;
 
   const fold = useHeightMotion<HTMLDivElement>(isOpen);
   return (
@@ -113,17 +117,18 @@ export type AgentProgressProps = {
   className?: string;
 };
 
-const PROGRESS_WORD: Record<AgentProgressStep["status"], string> = {
-  pending: "not started",
-  running: "in progress",
-  done: "done",
-  error: "failed",
-  skipped: "skipped",
+const PROGRESS_WORD: Record<AgentProgressStep["status"], LabelText> = {
+  pending: label("not started"),
+  running: label("in progress"),
+  done: label("done"),
+  error: label("failed"),
+  skipped: label("skipped"),
 };
 
 /** A plan an agent works through, step by step, with how far it has got and a way to stop it.
  *  For a quick list of what happened while answering, AgentSteps is lighter. */
 export function AgentProgress({ title, steps, startedAt, onStop, actions, collapsible, defaultCollapsed, headingLevel = 3, className }: AgentProgressProps) {
+  const tr = useLabels();
   const H = `h${headingLevel}` as "h3";
   const listId = useId();
   const [collapsed, setCollapsed] = useState(!!defaultCollapsed);
@@ -133,7 +138,7 @@ export function AgentProgress({ title, steps, startedAt, onStop, actions, collap
   const running = steps.some((s) => s.status === "running");
   const failed = steps.find((s) => s.status === "error");
   const seconds = useElapsed(startedAt, running);
-  const state = failed ? "Stopped at an error" : running ? "Working" : finished === steps.length ? "Done" : "Waiting";
+  const state = failed ? tr("Stopped at an error") : running ? tr("Working") : finished === steps.length ? tr("Done") : tr("Waiting");
   const fold = useHeightMotion<HTMLElement>(collapsed);
   return (
     <section ref={fold} className={cx("nv-agent-progress", className)} aria-label={title} data-state={failed ? "error" : running ? "running" : "idle"}>
@@ -141,15 +146,15 @@ export function AgentProgress({ title, steps, startedAt, onStop, actions, collap
         <div>
           <H className="nv-agent-progress__title">{title}</H>
           <p className="nv-agent-progress__meta">
-            {running || (left > 0 && !failed) ? `${left} ${left === 1 ? "step" : "steps"} left` : `${state}, ${finished} of ${steps.length} steps`}
+            {running || (left > 0 && !failed) ? (left === 1 ? tr("1 step left") : tr("{left} steps left", { left })) : tr("{state}, {finished} of {count} steps", { state, finished, count: steps.length })}
             {seconds !== undefined && `, ${formatDuration(seconds)}`}
-            {collapsed && current && <span className="nv-agent-progress__now">. Now: {current.label}</span>}
+            {collapsed && current && <span className="nv-agent-progress__now">{tr(". Now:")} {current.label}</span>}
           </p>
         </div>
         <div className="nv-agent-progress__tools">
           {running && onStop && (
             <Button size="sm" onClick={onStop}>
-              Stop
+              {tr("Stop")}
             </Button>
           )}
           {collapsible && (
@@ -157,7 +162,7 @@ export function AgentProgress({ title, steps, startedAt, onStop, actions, collap
               size="icon-sm"
               variant="ghost"
               icon={collapsed ? "chevron-down" : "chevron-up"}
-              aria-label={collapsed ? "Show steps" : "Hide steps"}
+              aria-label={collapsed ? tr("Show steps") : tr("Hide steps")}
               aria-expanded={!collapsed}
               aria-controls={listId}
               onClick={() => setCollapsed(!collapsed)}
@@ -172,7 +177,7 @@ export function AgentProgress({ title, steps, startedAt, onStop, actions, collap
             <div className="nv-agent-progress__text">
               <span className="nv-agent-progress__label">
                 {s.label}
-                <span className="nv-sr-only">, {PROGRESS_WORD[s.status]}</span>
+                <span className="nv-sr-only">, {tr(PROGRESS_WORD[s.status])}</span>
               </span>
               {s.detail && <span className="nv-agent-progress__detail">{s.detail}</span>}
             </div>
@@ -265,7 +270,9 @@ export type AgentTaskListProps = {
 };
 
 /** The to-do list an agent writes for itself and ticks off as it works. Updates as tasks change. */
-export function AgentTaskList({ tasks, title = "Tasks", defaultOpen = true, className }: AgentTaskListProps) {
+export function AgentTaskList({ tasks, title: titleProp, defaultOpen = true, className }: AgentTaskListProps) {
+  const tr = useLabels();
+  const title = titleProp === undefined ? tr("Tasks") : titleProp;
   const [open, setOpen] = useState(defaultOpen);
   const id = useId();
   const done = tasks.filter((t) => t.status === "done").length;
@@ -276,12 +283,12 @@ export function AgentTaskList({ tasks, title = "Tasks", defaultOpen = true, clas
       <button type="button" className="nv-tasks__head" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
         <span className="nv-tasks__title">{title}</span>{" "}
         <span className="nv-tasks__count">
-          {done} of {tasks.length} done
+          {done} {tr("of")} {tasks.length} {tr("done")}
         </span>
         <Icon name="chevron-down" className="nv-tasks__chev" />
       </button>
       <span className="nv-sr-only" role="status">
-        {doing ? `Working on: ${doing.label}` : ""}
+        {doing ? tr("Working on: {label}", { label: doing.label }) : ""}
       </span>
       {open && (
         <ul id={id} className="nv-tasks__list">
@@ -291,7 +298,7 @@ export function AgentTaskList({ tasks, title = "Tasks", defaultOpen = true, clas
               <span className="nv-tasks__label">
                 {t.label}
                 <span className="nv-sr-only">
-                  , {t.status === "todo" ? "to do" : t.status === "doing" ? "in progress" : t.status === "done" ? "done" : "cancelled"}
+                  , {t.status === "todo" ? tr("to do") : t.status === "doing" ? tr("in progress") : t.status === "done" ? "done" : "cancelled"}
                 </span>
               </span>
               {t.owner && <span className="nv-tasks__owner">{t.owner}</span>}
@@ -331,9 +338,10 @@ function Payload({ value }: { value: unknown }) {
 /** One tool the agent used: its name, status and time, with the input and output folded inside.
  *  Shows people exactly what the agent did on their behalf. */
 export function ToolCall({ name, status, icon = "tool", input, output, error, durationMs, defaultOpen = false, className }: ToolCallProps) {
+  const tr = useLabels();
   const [open, setOpen] = useState(defaultOpen);
   const id = useId();
-  const verb = status === "running" ? "Using" : status === "error" ? "Couldn’t use" : "Used";
+  const verb = status === "running" ? tr("Using") : status === "error" ? tr("Couldn’t use") : tr("Used");
   const fold = useHeightMotion<HTMLDivElement>(open);
   return (
     <div ref={fold} className={cx("nv-tool", className)} data-status={status}>
@@ -349,22 +357,22 @@ export function ToolCall({ name, status, icon = "tool", input, output, error, du
         <div id={id} className="nv-tool__body">
           {input !== undefined && (
             <div>
-              <p className="nv-tool__label">Input</p>
+              <p className="nv-tool__label">{tr("Input")}</p>
               <Payload value={input} />
             </div>
           )}
           {status === "error" ? (
             <div>
-              <p className="nv-tool__label">Error</p>
-              <p className="nv-tool__error">{error ?? "The tool returned an error."}</p>
+              <p className="nv-tool__label">{tr("Error")}</p>
+              <p className="nv-tool__error">{error ?? tr("The tool returned an error.")}</p>
             </div>
           ) : output !== undefined ? (
             <div>
-              <p className="nv-tool__label">Output</p>
+              <p className="nv-tool__label">{tr("Output")}</p>
               <Payload value={output} />
             </div>
           ) : (
-            status === "running" && <p className="nv-tool__wait">Waiting for the result.</p>
+            status === "running" && <p className="nv-tool__wait">{tr("Waiting for the result.")}</p>
           )}
         </div>
       )}

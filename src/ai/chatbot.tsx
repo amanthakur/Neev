@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { Icon } from "../lib/icons.tsx";
 import { useControllable } from "../lib/hooks.ts";
 import { Tooltip } from "../components/tooltip.tsx";
@@ -38,12 +39,12 @@ export type ChatbotProps = {
  *  without blocking it, and Escape closes it and returns focus to where you were. */
 export function Chatbot({
   respond,
-  title = "Assistant",
-  subtitle = "AI assistant. Answers can be wrong.",
-  greeting = "Hi. Ask me anything about this app.",
+  title: titleProp,
+  subtitle: subtitleProp,
+  greeting: greetingProp,
   suggestions = [],
   limits,
-  launcherLabel = "Ask AI",
+  launcherLabel: launcherLabelProp,
   attachments = false,
   open,
   defaultOpen = false,
@@ -52,6 +53,11 @@ export function Chatbot({
   renderPart,
   className,
 }: ChatbotProps) {
+  const tr = useLabels();
+  const title = titleProp === undefined ? tr("Assistant") : titleProp;
+  const subtitle = subtitleProp === undefined ? tr("AI assistant. Answers can be wrong.") : subtitleProp;
+  const greeting = greetingProp === undefined ? tr("Hi. Ask me anything about this app.") : greetingProp;
+  const launcherLabel = launcherLabelProp === undefined ? tr("Ask AI") : launcherLabelProp;
   const [isOpen, setOpen] = useControllable(open, defaultOpen, onOpenChange);
   const chat = useChat({ respond });
   const titleId = useId();
@@ -89,13 +95,13 @@ export function Chatbot({
             </div>
             {chat.messages.length > 0 && (
               <Tooltip content="New chat">
-                <button type="button" className="nv-chatbot__icon" aria-label="New chat" onClick={chat.clear}>
+                <button type="button" className="nv-chatbot__icon" aria-label={tr("New chat")} onClick={chat.clear}>
                   <Icon name="new-chat" />
                 </button>
               </Tooltip>
             )}
             <Tooltip content="Close">
-              <button type="button" className="nv-chatbot__icon" aria-label={`Close ${title}`} onClick={() => setOpen(false)}>
+              <button type="button" className="nv-chatbot__icon" aria-label={tr("Close {title}", { title })} onClick={() => setOpen(false)}>
                 <Icon name="close" />
               </button>
             </Tooltip>
@@ -108,7 +114,7 @@ export function Chatbot({
             onEdit={chat.edit}
             onFeedback={chat.setFeedback}
             renderPart={renderPart}
-            label={`Conversation with ${title}`}
+            label={tr("Conversation with {title}", { title })}
             empty={
               <div className="nv-chatbot__empty">
                 <p>{greeting}</p>
@@ -132,7 +138,7 @@ export function Chatbot({
       {!hideLauncher && (
         <button ref={launcher} type="button" className="nv-chatbot__launcher" aria-expanded={isOpen} aria-haspopup="dialog" onClick={() => setOpen(!isOpen)}>
           {isOpen ? <Icon name="close" /> : <AiMark size="sm" />}
-          <span>{isOpen ? "Close" : launcherLabel}</span>
+          <span>{isOpen ? tr("Close") : launcherLabel}</span>
         </button>
       )}
     </div>

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { Icon, type IconSource } from "../lib/icons.tsx";
 import { reducedMotion, useFlipList } from "../lib/motion.ts";
 
@@ -61,6 +62,7 @@ const ICON: Record<ToastTone, IconSource | null> = {
 };
 
 function ToastCard({ item, paused }: { item: ToastItem; paused: boolean }) {
+  const tr = useLabels();
   const tone = item.tone ?? "neutral";
   const duration = item.duration ?? (tone === "error" ? 10000 : 5000);
   const left = useRef(duration);
@@ -110,7 +112,7 @@ function ToastCard({ item, paused }: { item: ToastItem; paused: boolean }) {
           ))}
         </div>
       )}
-      <button type="button" className="nv-toast__close" aria-label="Dismiss" onClick={leave}>
+      <button type="button" className="nv-toast__close" aria-label={tr("Dismiss")} onClick={leave}>
         <Icon name="close" />
       </button>
     </li>
@@ -120,11 +122,12 @@ function ToastCard({ item, paused }: { item: ToastItem; paused: boolean }) {
 /** Where toasts appear. Messages are read out by screen readers politely, without interrupting.
  *  Timers pause while the pointer or keyboard focus is on a toast. */
 export function Toaster({ position = "bottom-right", className }: { position?: "bottom-right" | "bottom-center" | "top-right" | "top-center"; className?: string }) {
+  const tr = useLabels();
   const list = useSyncExternalStore(subscribe, snapshot, () => empty);
   const [paused, setPaused] = useState(false);
   const stack = useFlipList<HTMLOListElement>({ duration: 320, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
   return (
-    <section aria-label="Notifications" className={cx("nv-toaster", className)} data-position={position}>
+    <section aria-label={tr("Notifications")} className={cx("nv-toaster", className)} data-position={position}>
       <ol
         ref={stack}
         aria-live="polite"

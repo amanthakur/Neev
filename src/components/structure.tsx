@@ -2,6 +2,7 @@
 
 import { type ComponentProps, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import { Icon } from "../lib/icons.tsx";
 
 /* ---------- ButtonGroup ---------- */
@@ -98,14 +99,15 @@ export type FilterBarProps = {
 /** Search and filters above a list or table, with the filters in use shown as chips people can
  *  remove one at a time or all at once. */
 export function FilterBar({ search, children, applied = [], onRemove, onClearAll, resultLabel, className }: FilterBarProps) {
+  const tr = useLabels();
   return (
     <div className={cx("nv-filter-bar", className)}>
       <div className="nv-filter-bar__row">
         {search && (
           <label className="nv-filter-bar__search">
-            <span className="nv-sr-only">{search.label ?? search.placeholder ?? "Search"}</span>
+            <span className="nv-sr-only">{search.label ?? search.placeholder ?? tr("Search")}</span>
             <Icon name="search" />
-            <input type="search" className="nv-filter-bar__input" value={search.value} placeholder={search.placeholder ?? "Search"} onChange={(e) => search.onChange(e.target.value)} />
+            <input type="search" className="nv-filter-bar__input" value={search.value} placeholder={search.placeholder ?? tr("Search")} onChange={(e) => search.onChange(e.target.value)} />
           </label>
         )}
         {children && <div className="nv-filter-bar__controls">{children}</div>}
@@ -117,12 +119,12 @@ export function FilterBar({ search, children, applied = [], onRemove, onClearAll
       </div>
       {applied.length > 0 && (
         <div className="nv-filter-bar__applied">
-          <ul aria-label="Filters in use">
+          <ul aria-label={tr("Filters in use")}>
             {applied.map((f) => (
               <li key={f.id} className="nv-filter-bar__chip">
                 <span>{f.label}</span>
                 {onRemove && (
-                  <button type="button" aria-label={`Remove filter ${typeof f.label === "string" ? f.label : f.id}`} onClick={() => onRemove(f.id)}>
+                  <button type="button" aria-label={tr("Remove filter {label}", { label: typeof f.label === "string" ? f.label : f.id })} onClick={() => onRemove(f.id)}>
                     <Icon name="close" />
                   </button>
                 )}
@@ -131,7 +133,7 @@ export function FilterBar({ search, children, applied = [], onRemove, onClearAll
           </ul>
           {onClearAll && (
             <button type="button" className="nv-filter-bar__clear" onClick={onClearAll}>
-              Clear all
+              {tr("Clear all")}
             </button>
           )}
         </div>

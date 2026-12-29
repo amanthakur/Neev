@@ -2,6 +2,7 @@
 
 import { useId, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { useLabels } from "../lib/labels.tsx";
 import {
   addDays,
   addMonths,
@@ -68,6 +69,7 @@ export function Calendar({
   className,
   onEscape,
 }: CalendarProps) {
+  const tr = useLabels();
   const [selected, setSelected] = useControllable<ISODate | null>(value, defaultValue, (d) => d && onChange?.(d));
   const today = useToday();
   const [focusDate, setFocusDate] = useState<ISODate | null>(selected ?? (defaultMonth ? `${defaultMonth}-01` : null));
@@ -121,13 +123,13 @@ export function Calendar({
   return (
     <div className={cx("nv-calendar", className)}>
       <div className="nv-calendar__head">
-        <button type="button" className="nv-calendar__nav" aria-label="Previous month" onClick={() => active && setFocusDate(addMonths(active, -1))}>
+        <button type="button" className="nv-calendar__nav" aria-label={tr("Previous month")} onClick={() => active && setFocusDate(addMonths(active, -1))}>
           <Icon name="chevron-left" />
         </button>
         <div id={headingId} className="nv-calendar__title" aria-live="polite">
           {title}
         </div>
-        <button type="button" className="nv-calendar__nav" aria-label="Next month" onClick={() => active && setFocusDate(addMonths(active, 1))}>
+        <button type="button" className="nv-calendar__nav" aria-label={tr("Next month")} onClick={() => active && setFocusDate(addMonths(active, 1))}>
           <Icon name="chevron-right" />
         </button>
       </div>
@@ -233,6 +235,7 @@ export function DatePicker({
   className,
   ...aria
 }: DatePickerProps) {
+  const tr = useLabels();
   invalid = invalid || aria["aria-invalid"] === true || aria["aria-invalid"] === "true";
   const [date, setDate] = useControllable<ISODate | null>(value, defaultValue, onChange);
   const [open, setOpen] = useState(false);
@@ -303,18 +306,18 @@ export function DatePicker({
             }
           }}
         />
-        <button type="button" className="nv-picker__button" aria-label={open ? "Close calendar" : "Choose a date"} disabled={disabled} onClick={() => setOpen((o) => !o)} tabIndex={-1}>
+        <button type="button" className="nv-picker__button" aria-label={open ? tr("Close calendar") : tr("Choose a date")} disabled={disabled} onClick={() => setOpen((o) => !o)} tabIndex={-1}>
           <Icon name="calendar" />
         </button>
         {name && <input type="hidden" name={name} value={date ?? ""} />}
       </div>
       {badText && (
         <p id={hintId} className="nv-picker__hint">
-          Enter a date like {example}
-          {min || max ? `, between ${min ? formatDate(min, locale) : "any date"} and ${max ? formatDate(max, locale) : "any date"}` : ""}.
+          {tr("Enter a date like")} {example}
+          {min || max ? tr(", between {from} and {to}", { from: min ? formatDate(min, locale) : tr("any date"), to: max ? formatDate(max, locale) : tr("any date") }) : ""}.
         </p>
       )}
-      <div ref={popup} id={popupId} popover="manual" role="dialog" aria-label="Choose a date" className="nv-picker__popup" style={{ top: pos.top, left: pos.left }}>
+      <div ref={popup} id={popupId} popover="manual" role="dialog" aria-label={tr("Choose a date")} className="nv-picker__popup" style={{ top: pos.top, left: pos.left }}>
         {open && (
           <Calendar
             value={date}
@@ -382,6 +385,7 @@ export function TimePicker({
   className,
   ...aria
 }: TimePickerProps) {
+  const tr = useLabels();
   invalid = invalid || aria["aria-invalid"] === true || aria["aria-invalid"] === "true";
   const [time, setTime] = useControllable<string | null>(value, defaultValue, onChange);
   const [open, setOpen] = useState(false);
@@ -493,11 +497,11 @@ export function TimePicker({
       </div>
       {badText && (
         <p id={hintId} className="nv-picker__hint">
-          Enter a time like {formatTime("09:30", locale)}
-          {min || max ? `, between ${formatTime(min ?? "00:00", locale)} and ${formatTime(max ?? "23:59", locale)}` : ""}.
+          {tr("Enter a time like")} {formatTime("09:30", locale)}
+          {min || max ? tr(", between {from} and {to}", { from: formatTime(min ?? "00:00", locale), to: formatTime(max ?? "23:59", locale) }) : ""}.
         </p>
       )}
-      <ul ref={popup} id={listId} role="listbox" aria-label="Times" popover="manual" className="nv-listbox nv-picker__popup" style={{ top: pos.top, left: pos.left }}>
+      <ul ref={popup} id={listId} role="listbox" aria-label={tr("Times")} popover="manual" className="nv-listbox nv-picker__popup" style={{ top: pos.top, left: pos.left }}>
         {open &&
           list.map((s, i) => (
             <li
@@ -545,6 +549,7 @@ export type DateTimePickerProps = {
 
 /** A date and a time side by side, for one moment like a delivery slot. */
 export function DateTimePicker({ id, name, value, defaultValue = null, onChange, min, max, interval, locale, disabled, invalid, label, className }: DateTimePickerProps) {
+  const tr = useLabels();
   const [v, setV] = useControllable<string | null>(value, defaultValue, onChange);
   const [date, time] = v ? v.split("T") : [null, null];
   const fallbackId = useId();
@@ -553,10 +558,10 @@ export function DateTimePicker({ id, name, value, defaultValue = null, onChange,
   return (
     <div className={cx("nv-datetime", className)} role="group" aria-label={label}>
       <span id={`${base}-dl`} className="nv-sr-only">
-        {label} date
+        {label} {tr("date")}
       </span>
       <span id={`${base}-tl`} className="nv-sr-only">
-        {label} time
+        {label} {tr("time")}
       </span>
       <DatePicker id={base} value={date} onChange={(d) => update(d, time)} min={min} max={max} locale={locale} disabled={disabled} invalid={invalid} aria-labelledby={`${base}-dl`} />
       <TimePicker value={time} onChange={(t) => update(date, t)} interval={interval} locale={locale} disabled={disabled || !date} invalid={invalid} aria-labelledby={`${base}-tl`} />

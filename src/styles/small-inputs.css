@@ -32,7 +32,7 @@
   background: var(--nv-surface-2);
   opacity: 0.6;
 }
-@media (max-width: 400px) {
+@media (max-width: 479.98px) {
   .nv-code-input { gap: var(--nv-space-xs); }
   .nv-code-input__box { width: 2.5rem; height: 3rem; font-size: 1.4rem; }
 }
@@ -41,7 +41,7 @@
 .nv-rating {
   --size: 1.25rem;
   display: inline-flex;
-  gap: 2px;
+  gap: var(--nv-space-3xs);
 }
 .nv-rating[data-size="sm"] { --size: 1rem; }
 .nv-rating[data-size="lg"] { --size: 1.75rem; }
