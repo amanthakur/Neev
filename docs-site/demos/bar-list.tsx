@@ -1,6 +1,6 @@
 "use client";
 
-import { BarList } from "neev";
+import { BarList } from "@amanthakur/neev";
 
 export default function BarListDemo() {
   return (

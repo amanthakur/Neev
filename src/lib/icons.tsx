@@ -113,9 +113,9 @@ const PATHS = {
 export type IconName = keyof typeof PATHS;
 export const iconNames = Object.keys(PATHS) as IconName[];
 
-/** An icon from "neev/icons". */
+/** An icon from "@amanthakur/neev/icons". */
 export type IconGlyph = { readonly name: string; readonly svg: string };
-/** What every `icon` prop takes: the name of an everyday icon, or an icon from "neev/icons". */
+/** What every `icon` prop takes: the name of an everyday icon, or an icon from "@amanthakur/neev/icons". */
 export type IconSource = IconName | IconGlyph;
 
 type IconProps = Omit<SVGProps<SVGSVGElement>, "children" | "name"> & {

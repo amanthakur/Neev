@@ -1,6 +1,6 @@
 "use client";
 
-import { Breadcrumbs, Stack } from "neev";
+import { Breadcrumbs, Stack } from "@amanthakur/neev";
 
 export default function BreadcrumbsDemo() {
   return (

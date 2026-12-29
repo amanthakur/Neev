@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import tokens from "neev/tokens.json";
+import tokens from "@amanthakur/neev/tokens.json";
 import { CodeBlock } from "@/components/code-block";
 import { PageHeader, Section } from "@/components/prose";
 
@@ -44,7 +44,7 @@ const GROUPS: { title: string; note: string; tokens: [string, string, string?][]
     note: "Purple only marks the thing to follow: the main line, the current step, a checked box, focus.",
     tokens: [
       ["accent", "Links, checked controls, focus rings, selection.", "bg"],
-      ["accent-soft", "Behind accent text."],
+      ["accent-soft", "Behind accent text. Mixed from the accent and the surface.", "accent"],
       ["fill", "Primary buttons and tooltips.", "fill-ink"],
       ["danger", "Errors and destructive actions.", "danger-soft"],
       ["success", "Paid, done, a good change.", "success-soft"],
@@ -70,7 +70,7 @@ const GROUPS: { title: string; note: string; tokens: [string, string, string?][]
   {
     title: "Charts",
     note: "For data only. Each has at least 3:1 against cards.",
-    tokens: [1, 2, 3, 4, 5].map((n) => [`chart-${n}`, `Series ${n}.`, "surface"] as [string, string, string]),
+    tokens: [1, 2, 3, 4, 5].map((n) => [`chart-${n}`, n === 1 ? "Series 1. Always the accent." : `Series ${n}.`, "surface"] as [string, string, string]),
   },
 ];
 

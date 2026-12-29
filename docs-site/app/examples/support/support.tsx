@@ -23,8 +23,8 @@ import {
   type IconSource,
   type Source,
   createMockResponder,
-} from "neev";
-import { team, truck } from "neev/icons";
+} from "@amanthakur/neev";
+import { team, truck } from "@amanthakur/neev/icons";
 import { AppShell } from "../_shell/app-shell";
 import "./support.css";
 

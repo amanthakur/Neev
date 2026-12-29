@@ -1,6 +1,6 @@
 "use client";
 
-import { StatCard, StatRow } from "neev";
+import { StatCard, StatRow } from "@amanthakur/neev";
 
 export default function StatCardDemo() {
   return (

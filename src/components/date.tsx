@@ -18,7 +18,7 @@ import {
   weekdayNames,
   type ISODate,
 } from "../lib/dates.ts";
-import { useControllable, useFloating, useIsoLayoutEffect, useOutsidePress } from "../lib/hooks.ts";
+import { arrowKey, useControllable, useFloating, useIsoLayoutEffect, useOutsidePress } from "../lib/hooks.ts";
 import { Icon } from "../lib/icons.tsx";
 
 /* Today is only read in the browser, so a page built on one day and opened on another hydrates
@@ -102,9 +102,10 @@ export function Calendar({
       Home: () => addDays(active, -((parseISO(active)!.getDay() - weekStartsOn + 7) % 7)),
       End: () => addDays(active, 6 - ((parseISO(active)!.getDay() - weekStartsOn + 7) % 7)),
     };
-    if (keys[e.key]) {
+    const go = keys[arrowKey(e)];
+    if (go) {
       e.preventDefault();
-      move(keys[e.key]());
+      move(go());
     } else if (e.key === "Escape" && onEscape) {
       e.preventDefault();
       e.stopPropagation();

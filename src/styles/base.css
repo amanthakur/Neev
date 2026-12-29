@@ -40,6 +40,28 @@ body {
   scrollbar-width: thin;
 }
 
+/* Which way the text runs: 1 from left to right, -1 from right to left. Things that slide or point
+   sideways multiply by it. Everything else uses start and end, which the browser turns by itself. */
+:root,
+[dir="ltr"] {
+  --nv-way: 1;
+}
+[dir="rtl"] {
+  --nv-way: -1;
+}
+/* Arrows that mean back and forward. */
+[dir="rtl"] .nv-icon:is([data-icon="chevron-left"], [data-icon="chevron-right"], [data-icon="arrow-left"], [data-icon="arrow-right"]) {
+  scale: var(--nv-way) 1;
+}
+/* Time in a chart or a recording, code, and one-time codes run from left to right in every language. */
+.nv-chart__plot,
+.nv-wave,
+.nv-code,
+.nv-code-block pre,
+.nv-code-input {
+  direction: ltr;
+}
+
 .nv-spin {
   animation: nv-spin 0.8s linear infinite;
 }

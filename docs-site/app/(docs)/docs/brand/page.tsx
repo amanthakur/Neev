@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Button, NEEV_CHARACTERS, NeevCharacter, NeevIcon, NeevMark, NeevWordmark } from "neev";
+import { Button, NEEV_CHARACTERS, NeevCharacter, NeevIcon, NeevMark, NeevWordmark } from "@amanthakur/neev";
 import { CodeBlock } from "@/components/code-block";
 import { Film } from "@/components/film";
 import { PageHeader, Section } from "@/components/prose";
@@ -86,7 +86,7 @@ export default function Brand() {
             <NeevWordmark size={26} />
           </div>
         </div>
-        <CodeBlock code={`import { NeevIcon, NeevWordmark } from "neev";\n\n<a href="/" aria-label="Neev, home">\n  <NeevIcon size={28} />\n  <NeevWordmark size={14} />\n</a>`} />
+        <CodeBlock code={`import { NeevIcon, NeevWordmark } from "@amanthakur/neev";\n\n<a href="/" aria-label="Neev, home">\n  <NeevIcon size={28} />\n  <NeevWordmark size={14} />\n</a>`} />
       </Section>
 
       <Section title="Characters" id="characters">

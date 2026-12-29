@@ -1,6 +1,6 @@
 "use client";
 
-import { Field, TimePicker } from "neev";
+import { Field, TimePicker } from "@amanthakur/neev";
 
 export default function TimePickerDemo() {
   return (

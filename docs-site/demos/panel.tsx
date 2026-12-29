@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Lozenge, Panel, Stack, Text } from "neev";
+import { Button, Lozenge, Panel, Stack, Text } from "@amanthakur/neev";
 import { useState } from "react";
 
 export default function PanelDemo() {

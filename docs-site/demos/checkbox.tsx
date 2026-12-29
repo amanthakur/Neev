@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Checkbox } from "neev";
+import { Checkbox } from "@amanthakur/neev";
 
 const ITEMS = ["Bedsheets", "Table runners", "Quilts"];
 

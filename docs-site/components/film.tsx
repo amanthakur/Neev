@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "neev";
+import { Button } from "@amanthakur/neev";
 import { useRef, useState } from "react";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";

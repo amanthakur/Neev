@@ -1,6 +1,6 @@
 "use client";
 
-import { DonutChart } from "neev";
+import { DonutChart } from "@amanthakur/neev";
 
 const rupees = (v: number) => `₹${v.toLocaleString("en-IN")}`;
 

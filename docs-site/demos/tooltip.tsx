@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Tooltip } from "neev";
+import { Button, Tooltip } from "@amanthakur/neev";
 
 export default function TooltipDemo() {
   return (

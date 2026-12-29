@@ -1,6 +1,6 @@
 "use client";
 
-import { Details } from "neev";
+import { Details } from "@amanthakur/neev";
 
 export default function DetailsDemo() {
   return (

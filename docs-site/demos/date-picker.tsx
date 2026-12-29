@@ -1,6 +1,6 @@
 "use client";
 
-import { DatePicker, Field } from "neev";
+import { DatePicker, Field } from "@amanthakur/neev";
 import { useState } from "react";
 
 export default function DatePickerDemo() {

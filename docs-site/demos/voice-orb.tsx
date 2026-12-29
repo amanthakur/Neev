@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { SegmentedControl, VoiceOrb, type VoiceState } from "neev";
+import { SegmentedControl, VoiceOrb, type VoiceState } from "@amanthakur/neev";
 
 export default function VoiceOrbDemo() {
   const [state, setState] = useState<VoiceState>("idle");

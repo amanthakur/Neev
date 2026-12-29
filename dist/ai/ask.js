@@ -6,7 +6,7 @@ import { ModelPicker } from "../components/blocks.js";
 import { Popup } from "../components/overlays.js";
 import { Tooltip } from "../components/tooltip.js";
 import { cx } from "../lib/cx.js";
-import { useIsoLayoutEffect } from "../lib/hooks.js";
+import { isRtl, useIsoLayoutEffect } from "../lib/hooks.js";
 import { waveform } from "../icons/media.js";
 import { Icon } from "../lib/icons.js";
 import { reducedMotion, useHeightMotion } from "../lib/motion.js";
@@ -43,8 +43,8 @@ export function IdeaStrip({ ideas, onPick, label = "Ideas for what to ask next",
         const el = row.current;
         if (!el)
             return;
-        const start = el.scrollLeft < 4;
-        const end = el.scrollLeft + el.clientWidth > el.scrollWidth - 4;
+        const start = Math.abs(el.scrollLeft) < 4;
+        const end = Math.abs(el.scrollLeft) + el.clientWidth > el.scrollWidth - 4;
         setEdge((e) => (e.start === start && e.end === end ? e : { start, end }));
     };
     useEffect(() => {
@@ -55,7 +55,7 @@ export function IdeaStrip({ ideas, onPick, label = "Ideas for what to ask next",
         ro.observe(el);
         return () => ro.disconnect();
     }, [ideas]);
-    const go = (way) => row.current?.scrollBy({ left: way * row.current.clientWidth * 0.7, behavior: reducedMotion() ? "auto" : "smooth" });
+    const go = (way) => row.current?.scrollBy({ left: way * (isRtl(row.current) ? -1 : 1) * row.current.clientWidth * 0.7, behavior: reducedMotion() ? "auto" : "smooth" });
     return (_jsxs("div", { className: cx("nv-ideas", className), "data-start": edge.start || undefined, "data-end": edge.end || undefined, "data-enter": entering || undefined, children: [!edge.start && (_jsx("button", { type: "button", className: "nv-ideas__go", "aria-label": "Earlier ideas", onClick: () => go(-1), children: _jsx(Icon, { name: "chevron-left" }) })), _jsx("ul", { ref: row, "aria-label": label, onScroll: measure, children: ideas.map((x, i) => (_jsx("li", { style: { animationDelay: `${i * 40}ms` }, children: _jsxs("button", { type: "button", className: "nv-ideas__idea", onClick: () => onPick(x.prompt), children: [x.icon && _jsx(Icon, { name: x.icon }), x.label ?? x.prompt] }) }, x.prompt))) }), !edge.end && (_jsx("button", { type: "button", className: "nv-ideas__go", "aria-label": "More ideas", onClick: () => go(1), children: _jsx(Icon, { name: "chevron-right" }) }))] }));
 }
 /* ---------- Drop area ---------- */

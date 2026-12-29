@@ -1,6 +1,6 @@
 "use client";
 
-import { Meter } from "neev";
+import { Meter } from "@amanthakur/neev";
 
 export default function MeterDemo() {
   return (

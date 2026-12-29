@@ -2,7 +2,7 @@
 
 // Example marketing page. Every figure is made up. The period changes the chart and the headline.
 import { useState } from "react";
-import { BarList, ComboChart, FunnelChart, Heatmap, RadialBarChart, SegmentedControl, StatCard, StatRow } from "neev";
+import { BarList, ComboChart, FunnelChart, Heatmap, RadialBarChart, SegmentedControl, StatCard, StatRow } from "@amanthakur/neev";
 import { AppShell, Section } from "../_shell/app-shell";
 import "../_shell/insights.css";
 

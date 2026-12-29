@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Grid, GridItem } from "neev";
+import { Grid, GridItem } from "@amanthakur/neev";
 import { CodeBlock } from "@/components/code-block";
 import { PageHeader, Section } from "@/components/prose";
 import { DoDont, SpecTable } from "@/components/spec";

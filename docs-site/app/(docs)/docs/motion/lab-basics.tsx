@@ -2,8 +2,8 @@
 
 // Motion lab, part 1: the curve playground, "grows from where you tapped" and the sheet you can throw.
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { Button, Select, SegmentedControl, useSpring } from "neev";
-import tokens from "neev/tokens.json";
+import { Button, Select, SegmentedControl, useSpring } from "@amanthakur/neev";
+import tokens from "@amanthakur/neev/tokens.json";
 
 const t = tokens.shared as Record<string, string>;
 

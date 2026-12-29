@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, DocumentCanvas } from "neev";
+import { Button, DocumentCanvas } from "@amanthakur/neev";
 
 export default function DocumentCanvasDemo() {
   return (

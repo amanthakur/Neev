@@ -1,6 +1,6 @@
 "use client";
 
-import { Bleed, Box, Text } from "neev";
+import { Bleed, Box, Text } from "@amanthakur/neev";
 
 export default function BleedDemo() {
   return (

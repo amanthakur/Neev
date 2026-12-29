@@ -1,4 +1,4 @@
-import type { ChatChunk, MockReply } from "neev";
+import type { ChatChunk, MockReply } from "@amanthakur/neev";
 
 /* Scripted answers for the example. A real app streams the same chunks from its AI. */
 

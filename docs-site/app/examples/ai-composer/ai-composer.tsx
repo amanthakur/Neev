@@ -3,7 +3,7 @@
 // One composer, and the four shapes it takes. The first one is live: write in it, type @, drop a
 // file on it, or record a note. Below, each shape is on its own so you can see and copy it.
 import { useEffect, useState, type ReactNode } from "react";
-import { NeevWordmark, NeevIcon, AskComposer, Button, ChatThread, DropArea, RecordingBar, ThemeToggle, Toaster, toast, useChat } from "neev";
+import { NeevWordmark, NeevIcon, AskComposer, Button, ChatThread, DropArea, RecordingBar, ThemeToggle, Toaster, toast, useChat } from "@amanthakur/neev";
 import { MENTIONS, MODELS, NEXT, TOOLS, pack, respond } from "../_shell/ask-data";
 import "./ai-composer.css";
 

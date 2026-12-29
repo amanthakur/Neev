@@ -93,8 +93,8 @@
   color: var(--nv-ink-3);
 }
 .nv-chart__tip-row b {
-  margin-left: auto;
-  padding-left: 0.75rem;
+  margin-inline-start: auto;
+  padding-inline-start: 0.75rem;
   color: var(--nv-ink);
   font: 550 var(--nv-text-sm)/1 var(--nv-font-sans);
   font-variant-numeric: tabular-nums;
@@ -212,7 +212,7 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 0;
+  inset-inline-start: 0;
   width: var(--w);
   border-radius: var(--nv-radius-sm);
   background: color-mix(in srgb, var(--nv-chart-1) 11%, transparent);
@@ -349,8 +349,8 @@
   font: var(--nv-font-body-sm);
 }
 .nv-heatmap__key > :first-of-type {
-  margin-left: 0.375rem;
+  margin-inline-start: 0.375rem;
 }
 .nv-heatmap__key > :last-of-type {
-  margin-right: 0.375rem;
+  margin-inline-end: 0.375rem;
 }

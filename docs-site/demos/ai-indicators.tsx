@@ -1,6 +1,6 @@
 "use client";
 
-import { AgentSteps, AiLabel, AiMark, AiStatus, Reasoning } from "neev";
+import { AgentSteps, AiLabel, AiMark, AiStatus, Reasoning } from "@amanthakur/neev";
 
 export default function AiIndicatorsDemo() {
   return (

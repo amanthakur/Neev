@@ -3,7 +3,7 @@
 // Example agent house. Every agent has a room. They work, talk to each other, and carry each report up to Neev, who
 // decides what happens next. The team is scripted: connect your own agents in ../_crew/jobs.ts.
 import { useEffect, useLayoutEffect, useRef, type CSSProperties, type RefObject } from "react";
-import { ProgressBar, useReducedMotion } from "neev";
+import { ProgressBar, useReducedMotion } from "@amanthakur/neev";
 import { ChoiceCard, CrewBar, Face, FinalReport, Line } from "../_crew/crew";
 import { TEAM, WORKERS, type AgentId } from "../_crew/jobs";
 import { CARRY, useRun, type Run } from "../_crew/use-run";

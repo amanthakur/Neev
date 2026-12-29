@@ -22,7 +22,7 @@ import {
   type ApprovalState,
   type ChangeState,
   type VoiceState,
-} from "neev";
+} from "@amanthakur/neev";
 import { Cloth, type ClothPrint } from "@/app/examples/_shell/cloth";
 import { daily, monthly, rupees } from "@/app/examples/dashboard/data";
 

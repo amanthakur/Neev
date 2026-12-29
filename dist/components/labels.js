@@ -1,6 +1,6 @@
 "use client";
 import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
-import { useSyncExternalStore } from "react";
+import { Children, useSyncExternalStore } from "react";
 import { cx } from "../lib/cx.js";
 import { formatDate, todayISO } from "../lib/dates.js";
 import { Icon } from "../lib/icons.js";
@@ -16,8 +16,9 @@ export function Tag({ children, tone = "neutral", icon, href, onRemove, removeLa
 }
 /** A row of tags that wraps. Each tag becomes a list item, so screen readers say how many. */
 export function TagGroup({ children, label, align = "start", className }) {
-    const items = Array.isArray(children) ? children : [children];
-    return (_jsx("ul", { className: cx("nv-tag-group", className), "aria-label": label, "data-align": align, children: items.filter(Boolean).map((c, i) => (_jsx("li", { children: c }, i))) }));
+    // Flattens lists made with map, so every tag gets an item of its own.
+    const items = Children.toArray(children);
+    return (_jsx("ul", { className: cx("nv-tag-group", className), "aria-label": label, "data-align": align, children: items.map((c, i) => (_jsx("li", { children: c }, i))) }));
 }
 /* ---------- DateLabel ---------- */
 const noSubscribe = () => () => { };

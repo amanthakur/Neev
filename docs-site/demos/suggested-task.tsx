@@ -1,6 +1,6 @@
 "use client";
 
-import { SuggestedTask, toast } from "neev";
+import { SuggestedTask, toast } from "@amanthakur/neev";
 
 export default function SuggestedTaskDemo() {
   return (

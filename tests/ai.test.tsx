@@ -304,7 +304,7 @@ describe("Generative parts", () => {
         </AiSuggestion>
       </>,
     );
-    expect(screen.getByRole("button", { name: "Summarise" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Summarise" })).toHaveAttribute("aria-disabled", "true");
     expect(screen.getByRole("button", { name: "Summarise" })).toHaveAttribute("aria-busy", "true");
     await userEvent.click(screen.getByRole("button", { name: "Turn off Search orders" }));
     expect(off).toHaveBeenCalled();

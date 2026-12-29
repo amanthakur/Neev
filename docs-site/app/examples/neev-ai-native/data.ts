@@ -1,7 +1,7 @@
 // The quick starts and what Neev answers. Everything here is made up. Replace `respond` with your
 // own AI and keep the rest.
-import { createMockResponder, type ChatMessage, type IconSource, type MockReply, type ModelOption, type Source } from "neev";
-import { lightbulb, listChecks, translate } from "neev/icons";
+import { createMockResponder, type ChatMessage, type IconSource, type MockReply, type ModelOption, type Source } from "@amanthakur/neev";
+import { lightbulb, listChecks, translate } from "@amanthakur/neev/icons";
 
 export const MODELS: ModelOption[] = [
   { id: "fast", label: "Neev Fast", description: "Quick answers for everyday questions" },

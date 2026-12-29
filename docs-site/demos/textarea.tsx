@@ -1,6 +1,6 @@
 "use client";
 
-import { Label, Textarea } from "neev";
+import { Label, Textarea } from "@amanthakur/neev";
 
 export default function TextareaDemo() {
   return (

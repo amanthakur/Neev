@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button, WorkingIndicator } from "neev";
+import { Button, WorkingIndicator } from "@amanthakur/neev";
 
 export default function WorkingIndicatorDemo() {
   const [start, setStart] = useState<number | null>(() => Date.now());

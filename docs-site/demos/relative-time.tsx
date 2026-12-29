@@ -1,6 +1,6 @@
 "use client";
 
-import { RelativeTime, Text } from "neev";
+import { RelativeTime, Text } from "@amanthakur/neev";
 
 const now = Date.now();
 const H = 3_600_000;

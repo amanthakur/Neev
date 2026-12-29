@@ -1,6 +1,6 @@
 "use client";
 
-import { NEEV_CHARACTERS, NeevCharacter, SegmentedControl, type NeevMood } from "neev";
+import { NEEV_CHARACTERS, NeevCharacter, SegmentedControl, type NeevMood } from "@amanthakur/neev";
 import { useState } from "react";
 
 export default function NeevCharacterDemo() {

@@ -21,7 +21,7 @@
   position: absolute;
   top: calc(2rem + var(--nv-space-2xs));
   bottom: var(--nv-space-2xs);
-  left: 1rem;
+  inset-inline-start: 1rem;
   width: 1px;
   background: var(--nv-line);
 }
@@ -33,7 +33,7 @@
   content: "";
   position: absolute;
   top: -1px;
-  right: -1px;
+  inset-inline-end: -1px;
   width: 0.5rem;
   height: 0.5rem;
   border: 2px solid var(--nv-bg);
@@ -70,7 +70,7 @@
   font-weight: 500;
 }
 .nv-activity__time {
-  margin-left: var(--nv-space-xs);
+  margin-inline-start: var(--nv-space-xs);
   color: var(--nv-ink-3);
   font: var(--nv-font-body-sm);
   white-space: nowrap;
@@ -142,13 +142,14 @@
   box-sizing: border-box;
   align-items: flex-start;
   gap: var(--nv-space-m);
-  padding: var(--nv-space-s) var(--nv-space-xl) var(--nv-space-s) var(--nv-space-xs);
+  padding-block: var(--nv-space-s);
+  padding-inline: var(--nv-space-xs) var(--nv-space-xl);
   border: 0;
   border-radius: var(--nv-radius-md);
   background: none;
   color: inherit;
   font: inherit;
-  text-align: left;
+  text-align: start;
   text-decoration: none;
   cursor: pointer;
 }
@@ -200,7 +201,7 @@ li[data-unread] .nv-notifications__item-title {
 .nv-notifications__dot {
   position: absolute;
   top: 1rem;
-  right: var(--nv-space-s);
+  inset-inline-end: var(--nv-space-s);
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 50%;
@@ -371,7 +372,7 @@ li[data-unread] .nv-notifications__item-title {
   font-variant-numeric: tabular-nums;
 }
 .nv-donut__pct {
-  margin-left: var(--nv-space-2xs);
+  margin-inline-start: var(--nv-space-2xs);
   color: var(--nv-ink-3);
   font-weight: var(--nv-weight-regular);
 }
@@ -403,7 +404,7 @@ li[data-unread] .nv-notifications__item-title {
   box-sizing: border-box;
   align-items: center;
   gap: var(--nv-space-2xs);
-  padding-right: var(--nv-space-s);
+  padding-inline-end: var(--nv-space-s);
   border-radius: var(--nv-radius-sm);
   color: var(--nv-ink-2);
   cursor: pointer;
@@ -440,7 +441,7 @@ li[data-unread] .nv-notifications__item-title {
   transition: rotate var(--nv-dur-fast) var(--nv-ease);
 }
 .nv-tree__item[aria-expanded="true"] > .nv-tree__row .nv-tree__chev .nv-icon {
-  rotate: 90deg;
+  rotate: calc(90deg * var(--nv-way));
 }
 .nv-tree__icon {
   width: 1rem;

@@ -1,6 +1,6 @@
 "use client";
 
-import { Avatar, Inline } from "neev";
+import { Avatar, Inline } from "@amanthakur/neev";
 
 export default function AvatarDemo() {
   return (

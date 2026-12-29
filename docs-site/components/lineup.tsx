@@ -1,6 +1,6 @@
 "use client";
 
-import { NEEV_CHARACTERS, NeevCharacter, type NeevCharacterKind } from "neev";
+import { NEEV_CHARACTERS, NeevCharacter, type NeevCharacterKind } from "@amanthakur/neev";
 import { useState } from "react";
 
 /** The four characters, standing on whatever is below them. Their eyes follow the pointer, and a press

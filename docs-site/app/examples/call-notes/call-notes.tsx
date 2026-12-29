@@ -2,8 +2,8 @@
 
 // After a call: what Lekha kept. Every note leads back to the words it came from, so people can check her.
 import { useMemo, useRef, useState, useSyncExternalStore, useEffect } from "react";
-import { Button, Checkbox, CopyButton, Dialog, DialogClose, DialogContent, DialogFooter, Icon, InlineEdit, SkipLink, ThemeToggle, Toaster, formatClock, toast, useTextToSpeech } from "neev";
-import { bookmark } from "neev/icons";
+import { Button, Checkbox, CopyButton, Dialog, DialogClose, DialogContent, DialogFooter, Icon, InlineEdit, SkipLink, ThemeToggle, Toaster, formatClock, toast, useTextToSpeech } from "@amanthakur/neev";
+import { bookmark } from "@amanthakur/neev/icons";
 import { LekhaFace, NoteMark } from "../_calls/lekha";
 import { Face, who, type PersonId } from "../_calls/people";
 import { dueText, forget, makeCall, ownerName, readKept, type CallKind, type Kept, type NoteKind } from "../_calls/scripts";

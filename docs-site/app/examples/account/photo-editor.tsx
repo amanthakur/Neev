@@ -2,7 +2,7 @@
 
 // Pick or drop a photo, move and zoom it inside the circle, and save a 256px square.
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
-import { Button, Dialog, DialogContent, DialogFooter, Range } from "neev";
+import { Button, Dialog, DialogContent, DialogFooter, Range } from "@amanthakur/neev";
 
 const P = 224; // preview size in px
 const OUT = 256;

@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Checkbox, Rating, SegmentedControl, StatCard, Switch, useDone } from "neev";
+import { Button, Checkbox, Rating, SegmentedControl, StatCard, Switch, useDone } from "@amanthakur/neev";
 import { useState } from "react";
 
 const SALES: Record<string, string> = { Day: "₹18,420", Week: "₹1,24,360", Month: "₹4,82,150" };

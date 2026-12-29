@@ -32,6 +32,14 @@ export function useReducedMotion() {
   return reduced;
 }
 
+/** True where the text runs from right to left. */
+export const isRtl = (el: Element) => getComputedStyle(el).direction === "rtl";
+
+/** The key that was pressed, with left and right swapped where the text runs from right to left. So
+ *  ArrowRight always means forward and ArrowLeft back. */
+export const arrowKey = (e: { key: string; currentTarget: Element }) =>
+  e.key === "ArrowRight" || e.key === "ArrowLeft" ? ((e.key === "ArrowRight") !== isRtl(e.currentTarget) ? "ArrowRight" : "ArrowLeft") : e.key;
+
 export type Side = "top" | "bottom";
 export type Align = "start" | "center" | "end";
 
@@ -63,7 +71,8 @@ export function usePosition(
       if (s === "bottom" && a.bottom + offset + h > vh && a.top - offset - h > 0) s = "top";
       if (s === "top" && a.top - offset - h < 0 && a.bottom + offset + h < vh) s = "bottom";
       const top = s === "bottom" ? a.bottom + offset : a.top - offset - h;
-      let left = align === "start" ? a.left : align === "end" ? a.right - w : a.left + a.width / 2 - w / 2;
+      const from = align === "center" || !isRtl(anchor.current!) ? align : align === "start" ? "end" : "start";
+      let left = from === "start" ? a.left : from === "end" ? a.right - w : a.left + a.width / 2 - w / 2;
       left = Math.max(8, Math.min(left, vw - w - 8));
       setPlaced({ top: Math.round(top), left: Math.round(left), side: s });
     };

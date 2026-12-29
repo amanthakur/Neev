@@ -20,7 +20,7 @@ import {
   Toaster,
   AiMark,
   useTextToSpeech,
-} from "neev";
+} from "@amanthakur/neev";
 import { Call } from "./call";
 import { Notes } from "./notes";
 import { Recordings } from "./recordings";

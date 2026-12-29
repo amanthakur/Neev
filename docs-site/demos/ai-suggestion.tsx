@@ -1,6 +1,6 @@
 "use client";
 
-import { AiSuggestion, Text } from "neev";
+import { AiSuggestion, Text } from "@amanthakur/neev";
 import { useState } from "react";
 
 const VERSIONS = [

@@ -1,6 +1,6 @@
 "use client";
 
-import { WeatherCard } from "neev";
+import { WeatherCard } from "@amanthakur/neev";
 
 export default function WeatherCardDemo() {
   return (

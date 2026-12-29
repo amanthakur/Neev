@@ -113,6 +113,8 @@
   gap: var(--nv-space-s);
 }
 .nv-command__label {
+  flex: none;
+  max-width: 100%;
   overflow: hidden;
   font-weight: var(--nv-weight-medium);
   text-overflow: ellipsis;
@@ -270,7 +272,7 @@
 .nv-uploader__type span {
   position: absolute;
   bottom: 0.2rem;
-  left: -0.35rem;
+  inset-inline-start: -0.35rem;
   padding: 1px 3px;
   border-radius: 2px;
   background: var(--nv-accent);
@@ -338,7 +340,8 @@
   width: var(--nv-control-h);
   height: var(--nv-control-h);
   place-items: center;
-  margin: -0.25rem -0.25rem 0 0;
+  margin-block: -0.25rem 0;
+  margin-inline: 0 -0.25rem;
   padding: 0;
   border: 0;
   border-radius: var(--nv-radius-sm);
@@ -372,13 +375,17 @@
   box-shadow: none;
 }
 .nv-button-group > .nv-button + .nv-button {
-  margin-left: -1px;
+  margin-inline-start: -1px;
 }
 .nv-button-group > .nv-button:first-child {
-  border-radius: var(--nv-radius-md) 0 0 var(--nv-radius-md);
+  border-radius: 0;
+  border-start-start-radius: var(--nv-radius-md);
+  border-end-start-radius: var(--nv-radius-md);
 }
 .nv-button-group > .nv-button:last-child {
-  border-radius: 0 var(--nv-radius-md) var(--nv-radius-md) 0;
+  border-radius: 0;
+  border-start-end-radius: var(--nv-radius-md);
+  border-end-end-radius: var(--nv-radius-md);
 }
 .nv-button-group > .nv-button:focus-visible {
   z-index: 1;
@@ -522,7 +529,8 @@
   gap: var(--nv-space-s);
 }
 .nv-filter-bar__count {
-  margin: 0 0 0 auto;
+  margin-block: 0;
+  margin-inline: auto 0;
   color: var(--nv-ink-3);
 }
 .nv-filter-bar__applied {
@@ -545,7 +553,8 @@
   box-sizing: border-box;
   align-items: center;
   gap: var(--nv-space-2xs);
-  padding: 0 var(--nv-space-2xs) 0 var(--nv-space-s);
+  padding-block: 0;
+  padding-inline: var(--nv-space-s) var(--nv-space-2xs);
   border: var(--nv-border-thin) solid var(--nv-line-strong);
   border-radius: var(--nv-radius-pill);
   background: var(--nv-surface);

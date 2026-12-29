@@ -3,7 +3,7 @@
 // Example sign in for an AI product. Before signing in, people can try it: pick a question on the
 // left and read a real answer with its sources.
 import { useState } from "react";
-import { NeevCharacter, AiMark, Markdown, PromptSuggestions, SourceList, type Source } from "neev";
+import { NeevCharacter, AiMark, Markdown, PromptSuggestions, SourceList, type Source } from "@amanthakur/neev";
 import { AuthFlow } from "../_auth/flow";
 import { AuthFrame } from "../_auth/frame";
 import "./ask-neev.css";

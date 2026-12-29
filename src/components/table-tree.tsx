@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
-import { useControllable, useIsoLayoutEffect } from "../lib/hooks.ts";
+import { arrowKey, useControllable, useIsoLayoutEffect } from "../lib/hooks.ts";
 import { Icon } from "../lib/icons.tsx";
 
 export type TreeColumn<T> = {
@@ -87,9 +87,10 @@ export function TableTree<T>({ columns, items, getKey, getChildren, label, expan
       },
       Enter: () => r.hasChildren && toggle(r.key),
     };
-    if (map[e.key]) {
+    const go = map[arrowKey(e)];
+    if (go) {
       e.preventDefault();
-      map[e.key]();
+      go();
     }
   };
 
@@ -123,7 +124,7 @@ export function TableTree<T>({ columns, items, getKey, getChildren, label, expan
             {columns.map((c, ci) => (
               <div key={c.key} role="gridcell" className="nv-table-tree__cell" data-align={c.align}>
                 {ci === 0 ? (
-                  <span className="nv-table-tree__first" style={{ paddingLeft: `${(r.level - 1) * 1.25}rem` }}>
+                  <span className="nv-table-tree__first" style={{ paddingInlineStart: `${(r.level - 1) * 1.25}rem` }}>
                     {r.hasChildren ? (
                       <button
                         type="button"

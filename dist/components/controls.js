@@ -2,7 +2,7 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { Children, useEffect, useId, useRef, useState } from "react";
 import { cx } from "../lib/cx.js";
-import { useControllable } from "../lib/hooks.js";
+import { arrowKey, isRtl, useControllable } from "../lib/hooks.js";
 import { Icon } from "../lib/icons.js";
 import { KeybindingHint } from "./bits.js";
 import { Button } from "./button.js";
@@ -128,6 +128,11 @@ export function ColorPicker({ value, onChange, label, swatches = [], className }
 }
 /** Slides people move through with buttons, dots, swipe or the arrow keys. It never moves by itself,
  *  so nobody loses what they were reading. */
+/** How far a slide is from the start edge of its track. */
+function startOffset(slide, track) {
+    const [s, t] = [slide.getBoundingClientRect(), track.getBoundingClientRect()];
+    return isRtl(track) ? s.right - t.right : s.left - t.left;
+}
 export function Carousel({ children, label, perView = 1, className }) {
     const slides = Children.toArray(children);
     const track = useRef(null);
@@ -139,7 +144,7 @@ export function Carousel({ children, label, perView = 1, className }) {
         if (!el || !target)
             return;
         const reduce = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
-        el.scrollTo?.({ left: target.offsetLeft - el.offsetLeft, behavior: reduce ? "auto" : "smooth" });
+        el.scrollBy?.({ left: startOffset(target, el), behavior: reduce ? "auto" : "smooth" });
         setIndex(Math.max(0, Math.min(pages - 1, i)));
     };
     useEffect(() => {
@@ -148,10 +153,9 @@ export function Carousel({ children, label, perView = 1, className }) {
             return;
         const onScroll = () => {
             const kids = [...el.children];
-            const left = el.scrollLeft;
             let best = 0;
             kids.forEach((k, i) => {
-                if (Math.abs(k.offsetLeft - el.offsetLeft - left) < Math.abs(kids[best].offsetLeft - el.offsetLeft - left))
+                if (Math.abs(startOffset(k, el)) < Math.abs(startOffset(kids[best], el)))
                     best = i;
             });
             setIndex(Math.min(best, pages - 1));
@@ -160,9 +164,10 @@ export function Carousel({ children, label, perView = 1, className }) {
         return () => el.removeEventListener("scroll", onScroll);
     }, [pages]);
     return (_jsxs("section", { className: cx("nv-carousel", className), "aria-roledescription": "carousel", "aria-label": label, style: { "--per-view": perView }, onKeyDown: (e) => {
-            if (e.key === "ArrowRight")
+            const key = arrowKey(e);
+            if (key === "ArrowRight")
                 go(index + 1);
-            if (e.key === "ArrowLeft")
+            if (key === "ArrowLeft")
                 go(index - 1);
         }, children: [_jsxs("div", { className: "nv-carousel__controls", children: [_jsx(Button, { size: "icon-sm", icon: "chevron-left", "aria-label": "Previous slide", disabled: index === 0, onClick: () => go(index - 1) }), _jsx(Button, { size: "icon-sm", icon: "chevron-right", "aria-label": "Next slide", disabled: index >= pages - 1, onClick: () => go(index + 1) })] }), _jsx("div", { ref: track, className: "nv-carousel__track", tabIndex: 0, role: "group", "aria-label": "Slides, scroll sideways", children: slides.map((s, i) => (_jsx("div", { className: "nv-carousel__slide", role: "group", "aria-roledescription": "slide", "aria-label": `${i + 1} of ${slides.length}`, children: s }, i))) }), _jsx("span", { className: "nv-sr-only", role: "status", children: index > 0 ? `Slide ${index + 1} of ${slides.length}` : "" }), pages > 1 && (_jsx("div", { className: "nv-carousel__dots", children: Array.from({ length: pages }, (_, i) => (_jsx("button", { type: "button", "aria-label": `Go to slide ${i + 1}`, "aria-current": i === index || undefined, onClick: () => go(i) }, i))) }))] }));
 }

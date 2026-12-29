@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Divider, Text } from "neev";
+import { Button, Divider, Text } from "@amanthakur/neev";
 
 export default function DividerDemo() {
   return (

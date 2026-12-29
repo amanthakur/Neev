@@ -1,6 +1,6 @@
 "use client";
 
-import { DateTimePicker, Text } from "neev";
+import { DateTimePicker, Text } from "@amanthakur/neev";
 import { useState } from "react";
 
 export default function DateTimePickerDemo() {

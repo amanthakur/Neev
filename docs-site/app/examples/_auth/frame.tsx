@@ -1,6 +1,6 @@
 // The page every sign-in example shares: the form on one side, a real piece of the product on the other.
 import type { CSSProperties, ReactNode } from "react";
-import { NeevWordmark, ThemeToggle } from "neev";
+import { NeevWordmark, ThemeToggle } from "@amanthakur/neev";
 import "./auth.css";
 
 export function AuthFrame({ product, mark, art, artLabel, side = "start", tint, note = true, children }: {

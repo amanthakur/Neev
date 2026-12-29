@@ -4,11 +4,12 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build"
+    "dev": "pnpm index && next dev",
+    "build": "pnpm index && next build",
+    "index": "node --experimental-strip-types --no-warnings lib/build-search-index.ts"
   },
   "dependencies": {
-    "neev": "workspace:*",
+    "@amanthakur/neev": "workspace:*",
     "next": "16.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

@@ -1,20 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
 import { dark, light, shared } from "../scripts/tokens.mjs";
-
-const lin = (c: number) => {
-  const v = c / 255;
-  return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
-};
-const lum = (hex: string) => {
-  const h = hex.replace("#", "");
-  const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
-  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
-};
-const contrast = (a: string, b: string) => {
-  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
-  return (x + 0.05) / (y + 0.05);
-};
+import { contrast, resolve } from "../scripts/color.mjs";
 
 // [foreground, background, minimum]: 4.5 for text, 3 for control borders, focus rings and chart marks.
 const PAIRS: [string, string, number][] = [
@@ -71,21 +58,21 @@ const PAIRS: [string, string, number][] = [
   ["ink", "overlay-hover", 4.5],
   ["ink", "raised-hover", 4.5],
   ["accent", "surface-overlay", 4.5],
-  ...(["primary", "secondary", "tertiary"] as const).flatMap((r): [string, string, number][] => [
-    [`on-${r}`, r, 4.5],
-    [`on-${r}`, `${r}-hover`, 4.5],
-    [`on-${r}-container`, `${r}-container`, 4.5],
-    [r, "bg", 4.5],
-    [r, "surface", 4.5],
-  ]),
 ];
 
 describe("tokens", () => {
   for (const [mode, vars] of [["light", light], ["dark", dark]] as const) {
     it.each(PAIRS)(`${mode}: %s on %s is at least %d:1`, (fg, bg, min) => {
-      expect(contrast(vars[fg], vars[bg])).toBeGreaterThanOrEqual(min);
+      expect(contrast(resolve(vars[fg], vars), resolve(vars[bg], vars))).toBeGreaterThanOrEqual(min);
     });
   }
+  // Rebranding is one token. These are strong and pale brand colours people might bring.
+  it.each([["#0f766e", "#5eead4"], ["#1d4ed8", "#93b4ff"], ["#c2410c", "#fdba74"], ["#be123c", "#fda4af"], ["#15803d", "#86efac"]])("follows a new accent: %s and %s", (day, night) => {
+    for (const vars of [{ ...light, accent: day }, { ...dark, accent: night }] as Record<string, string>[]) {
+      expect(resolve(vars["chart-1"], vars)).toBe(vars.accent);
+      expect(contrast(vars.accent, resolve(vars["accent-soft"], vars))).toBeGreaterThanOrEqual(4.5);
+    }
+  });
   it("sets every token made of other colours again in the dark", () => {
     const themed = new Set(Object.keys(light));
     const stuck = Object.entries(shared).filter(([, v]) => [...String(v).matchAll(/var\(--nv-([\w-]+)\)/g)].some((m) => themed.has(m[1])));

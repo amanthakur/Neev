@@ -68,7 +68,7 @@ importers:
 
   docs-site:
     dependencies:
-      neev:
+      '@amanthakur/neev':
         specifier: workspace:*
         version: link:..
       next:

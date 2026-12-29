@@ -1,6 +1,6 @@
 "use client";
 
-import { AreaChart } from "neev";
+import { AreaChart } from "@amanthakur/neev";
 
 const data = ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].map((month, i) => ({ month, web: [180, 210, 230, 320, 410, 460][i], wholesale: [90, 110, 100, 150, 190, 230][i], shop: [40, 45, 50, 70, 80, 95][i] }));
 

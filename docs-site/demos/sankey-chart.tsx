@@ -1,6 +1,6 @@
 "use client";
 
-import { SankeyChart } from "neev";
+import { SankeyChart } from "@amanthakur/neev";
 
 export default function SankeyChartDemo() {
   return (

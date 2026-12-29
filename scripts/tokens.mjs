@@ -1,32 +1,6 @@
 // Neev's design tokens. scripts/build.mjs turns this file into dist/tokens.css; the tests check the
 // contrast of every pair that is used for text, controls or charts. Names follow the portfolio's
 // design system (https://www.amanux.online/design-system/), with an --nv- prefix.
-import { palette as p } from "./palette.mjs";
-
-// Brand roles. Primary is Neev's purple, secondary its indigo, tertiary the pink of the block
-// print. Each role has a strong colour, text on it, a soft container, text in the container,
-// and a hover. Light mode uses dark shades; dark mode uses light shades on deep containers.
-const ROLES = { primary: "purple", secondary: "indigo", tertiary: "pink" };
-const roles = (mode) =>
-  Object.fromEntries(
-    Object.entries(ROLES).flatMap(([role, f]) =>
-      mode === "light"
-        ? [
-            [role, p[f][700]],
-            [`on-${role}`, "#ffffff"],
-            [`${role}-hover`, p[f][750]],
-            [`${role}-container`, p[f][100]],
-            [`on-${role}-container`, p[f][900]],
-          ]
-        : [
-            [role, p[f][300]],
-            [`on-${role}`, p[f][975]],
-            [`${role}-hover`, p[f][250]],
-            [`${role}-container`, p[f][850]],
-            [`on-${role}-container`, p[f][100]],
-          ],
-    ),
-  );
 
 // Tokens made of other tokens. They have to be set again wherever the theme changes, or a dark
 // section on a light page would keep the values worked out for light.
@@ -35,11 +9,12 @@ const derived = {
   // Elevation shadows by role. They always pair with the surface of the same name.
   "shadow-raised": "var(--nv-e1)",
   "shadow-overlay": "var(--nv-e3)",
+  // The first chart colour is the accent, so changing the accent changes both.
+  "chart-1": "var(--nv-accent)",
 };
 
 export const light = {
   ...derived,
-  ...roles("light"),
   bg: "#ffffff", // the page
   surface: "#ffffff", // cards, panels, menus
   "surface-2": "#f4f4f6", // tracks, quiet fills
@@ -56,7 +31,7 @@ export const light = {
   "field-line": "#c6c6cd",
   accent: "#7a3fb8", // the one purple: links, checked, selected, focus
   "accent-ink": "#ffffff", // text on accent
-  "accent-soft": "#f3ecfa", // behind accent text
+  "accent-soft": "color-mix(in oklab, var(--nv-accent) 8%, var(--nv-surface))", // behind accent text
   fill: "#121214", // primary buttons, tooltips
   "fill-ink": "#ffffff",
   "fill-hover": "#2c2c31",
@@ -92,7 +67,6 @@ export const light = {
   "seg-on": "#ffffff", // the selected segment of a segmented control
   glass: "rgb(255 255 255 / 0.82)", // the top bar
   scrim: "rgb(18 18 20 / 0.4)", // behind dialogs and drawers
-  "chart-1": "#7a3fb8",
   "chart-2": "#2f8f6f",
   "chart-3": "#b47b00",
   "chart-4": "#2f62a3",
@@ -114,7 +88,6 @@ export const light = {
 
 export const dark = {
   ...derived,
-  ...roles("dark"),
   bg: "#0c0c0e",
   surface: "#151518",
   "surface-2": "#212125",
@@ -128,7 +101,7 @@ export const dark = {
   "field-line": "#45454d",
   accent: "#b6a2fa",
   "accent-ink": "#15101f",
-  "accent-soft": "#292336",
+  "accent-soft": "color-mix(in oklab, var(--nv-accent) 14%, var(--nv-surface))",
   fill: "#f4f4f6",
   "fill-ink": "#121214",
   "fill-hover": "#ffffff",
@@ -161,7 +134,6 @@ export const dark = {
   "seg-on": "#38383f",
   glass: "rgb(12 12 14 / 0.82)",
   scrim: "rgb(0 0 0 / 0.62)",
-  "chart-1": "#b6a2fa",
   "chart-2": "#76c9a7",
   "chart-3": "#f2bd4b",
   "chart-4": "#9fc1f5",

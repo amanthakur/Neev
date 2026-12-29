@@ -200,10 +200,10 @@
   cursor: pointer;
 }
 .nv-nav-list__item[data-depth="1"] {
-  padding-left: calc(var(--nv-space-s) + 1.5rem);
+  padding-inline-start: calc(var(--nv-space-s) + 1.5rem);
 }
 .nv-nav-list__item[data-depth="2"] {
-  padding-left: calc(var(--nv-space-s) + 2.5rem);
+  padding-inline-start: calc(var(--nv-space-s) + 2.5rem);
 }
 .nv-nav-list__item:hover {
   background: var(--nv-hover);
@@ -223,7 +223,7 @@
 .nv-nav-list__item[aria-current="page"]::before {
   position: absolute;
   top: 50%;
-  left: calc(var(--nv-space-xs) * -1);
+  inset-inline-start: calc(var(--nv-space-xs) * -1);
   width: 4px;
   height: 1.5rem;
   border-radius: var(--nv-radius-pill);
@@ -257,7 +257,7 @@
   transition: rotate var(--nv-dur-fast) var(--nv-ease);
 }
 .nv-nav-list__item[aria-expanded="false"] .nv-nav-list__chevron {
-  rotate: -90deg;
+  rotate: calc(-90deg * var(--nv-way));
 }
 @media (prefers-reduced-motion: reduce) {
   .nv-nav-list__chevron {
@@ -356,7 +356,8 @@
   height: calc(var(--nv-c-h) - 0.5rem);
   align-items: center;
   gap: 0.125rem;
-  padding: 0 0.125rem 0 0.5rem;
+  padding-block: 0;
+  padding-inline: 0.5rem 0.125rem;
   border: 1px solid var(--nv-line);
   border-radius: var(--nv-radius-pill);
   background: var(--nv-surface-2);
@@ -547,14 +548,16 @@
   transition: rotate var(--nv-dur-fast) var(--nv-ease);
 }
 .nv-details[open] > .nv-details__summary .nv-details__chevron {
-  rotate: 90deg;
+  rotate: calc(90deg * var(--nv-way));
 }
 .nv-details__body {
-  padding: 0 var(--nv-space-m) var(--nv-space-m) calc(var(--nv-space-m) + 1rem + var(--nv-space-s));
+  padding-block: 0 var(--nv-space-m);
+  padding-inline: calc(var(--nv-space-m) + 1rem + var(--nv-space-s)) var(--nv-space-m);
   color: var(--nv-ink-2);
 }
 .nv-details[data-appearance="plain"] .nv-details__body {
-  padding: var(--nv-space-xs) 0 var(--nv-space-s) calc(1rem + var(--nv-space-s));
+  padding-block: var(--nv-space-xs) var(--nv-space-s);
+  padding-inline: calc(1rem + var(--nv-space-s)) 0;
 }
 @media (prefers-reduced-motion: reduce) {
   .nv-details__chevron {
@@ -627,9 +630,9 @@
 }
 .nv-underline-nav__item[aria-current="page"]::after {
   position: absolute;
-  right: var(--nv-space-s);
+  inset-inline-end: var(--nv-space-s);
   bottom: calc(-0.375rem - 1px);
-  left: var(--nv-space-s);
+  inset-inline-start: var(--nv-space-s);
   height: 1.5px;
   background: var(--nv-ink);
   content: "";

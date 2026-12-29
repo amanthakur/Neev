@@ -1,6 +1,6 @@
 "use client";
 
-import { Lozenge, TableTree } from "neev";
+import { Lozenge, TableTree } from "@amanthakur/neev";
 
 type Row = { id: string; name: string; stock: number; price?: string; children?: Row[] };
 

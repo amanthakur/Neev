@@ -2,7 +2,7 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { createContext, useContext, useId, useRef, useState } from "react";
 import { cx } from "../lib/cx.js";
-import { useControllable, useIsoLayoutEffect } from "../lib/hooks.js";
+import { arrowKey, useControllable, useIsoLayoutEffect } from "../lib/hooks.js";
 import { Icon } from "../lib/icons.js";
 const TabsCtx = createContext(null);
 const useTabs = () => {
@@ -45,7 +45,8 @@ export function TabsList({ className, children, ...props }) {
         const at = tabs.indexOf(document.activeElement);
         if (at < 0)
             return;
-        const next = e.key === "ArrowRight" ? at + 1 : e.key === "ArrowLeft" ? at - 1 : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : null;
+        const key = arrowKey(e);
+        const next = key === "ArrowRight" ? at + 1 : key === "ArrowLeft" ? at - 1 : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : null;
         if (next === null)
             return;
         e.preventDefault();

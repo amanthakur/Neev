@@ -40,7 +40,7 @@ import {
   toast,
   type Column,
   type NotificationItem,
-} from "neev";
+} from "@amanthakur/neev";
 import { AppShell, Section } from "../_shell/app-shell";
 import { Cloth, printFor } from "../_shell/cloth";
 import { byChannel, daily, lakh, monthly, orders, rupees, type Order, type OrderStatus } from "./data";

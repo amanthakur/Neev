@@ -5,6 +5,38 @@ follow [Semantic Versioning](https://semver.org/). Pin a release with `npm insta
 
 ## Unreleased
 
+## 2.0.0, 30 December 2026
+
+### Moving from 1.0.0
+
+1. **The package has a new name.** `neev` on npm is somebody else's project. Install again with
+   `npm install github:amanthakur/Neev`, remove the old `neev` line from your package.json, and change your imports from
+   `"neev"` to `"@amanthakur/neev"` (also `/styles.css`, `/tokens.css`, `/tokens.json` and `/icons`).
+2. **Removed tokens.** `--nv-ai-from`, `--nv-ai-to`, `--nv-ai-gradient`, `--nv-ai-glow` and `--nv-ai-panel-*`: use
+   `--nv-accent` and the surface tokens. The 15 `--nv-primary`, `--nv-secondary` and `--nv-tertiary` tokens with their
+   `on-`, `-hover` and `-container` forms: use `--nv-accent`, or a palette colour like `--nv-indigo-700`.
+3. **Your accent.** `--nv-accent` now also sets `--nv-accent-soft` and `--nv-chart-1`. If you set those two yourself, you
+   can take them out.
+4. **Loading buttons are no longer `disabled`.** They keep the keyboard focus, ignore presses and have
+   `aria-disabled="true"`. Change tests and CSS that look for `:disabled` on a loading button.
+
+### Fixed
+
+- **Dark sections on a light page** get the dark focus ring and the dark raised and overlay shadows.
+- **Text fields have a 3:1 edge** on every surface, and the tests check it. `--nv-control-line` is a little darker in light.
+- **Right to left:** set `dir="rtl"` on the page or a part of it. Layout, Switch, sliding parts, arrows and arrow keys
+  turn around. Charts, recordings and code keep running left to right.
+- **Touch:** small controls answer in an area at least 44px tall on touch screens, without looking larger.
+- **Busy buttons keep the focus:** Button, AiButton, SocialButton, AiSuggestion, InlineEdit and ResendCode.
+- `TagGroup` gives every tag its own list item, also when the tags come from `map`. They stood too close together.
+- `SidebarNav` brings the current page into view in a long list.
+
+### Changed
+
+- `--nv-accent-soft` is mixed from the accent, and `--nv-chart-1` is the accent, so one token changes your brand colour.
+- Docs: search with ⌘K or Ctrl+K, the Tailwind v4 layer order, one set of control sizes, and the files behind every
+  component.
+
 ### Added: Neev Calls
 
 - **Four new templates that belong together:** choosing who to call, a one-to-one call, a group call, and the notes

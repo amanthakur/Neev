@@ -3,7 +3,7 @@
 // Example: sign up only when it's needed. People can look around the app; when they try to send
 // a message, a passwordless sign up appears over it, and the message goes once they're in.
 import { useEffect, useRef, useState } from "react";
-import { NeevCharacter, NeevIcon, Button, ChatComposer, ThemeToggle, type IconName } from "neev";
+import { NeevCharacter, NeevIcon, Button, ChatComposer, ThemeToggle, type IconName } from "@amanthakur/neev";
 import { AuthFlow } from "../_auth/flow";
 import "../_auth/auth.css";
 import "./sign-up-continue.css";

@@ -16,13 +16,13 @@ export type AiButtonProps = ComponentProps<"button"> & {
     /** Subtle sits among other buttons; bold is the one AI entry point on a screen. */
     appearance?: "subtle" | "bold";
     size?: "sm" | "md";
-    /** Shows that the AI is working; the button is disabled meanwhile. */
+    /** Shows that the AI is working; presses do nothing meanwhile. */
     working?: boolean;
     icon?: IconSource;
 };
 /** A button that starts something AI does: “Summarise notes”, “Draft a reply”. It looks like any
  *  other button, because the words say what people get. While it works, the arch moves. */
-export declare function AiButton({ appearance, size, working, icon, className, children, disabled, ...props }: AiButtonProps): import("react").JSX.Element;
+export declare function AiButton({ appearance, size, working, icon, className, children, onClick, ...props }: AiButtonProps): import("react").JSX.Element;
 export type AiSkillTagProps = {
     /** What the AI used or can use, like “Search orders” or “Read invoices”. */
     children: ReactNode;

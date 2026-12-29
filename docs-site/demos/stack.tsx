@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Input, Label, Stack } from "neev";
+import { Button, Input, Label, Stack } from "@amanthakur/neev";
 
 export default function StackDemo() {
   return (

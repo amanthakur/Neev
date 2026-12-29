@@ -38,7 +38,7 @@
 .nv-dialog__title-icon {
   width: 1.15em;
   height: 1.15em;
-  margin-right: var(--nv-space-xs);
+  margin-inline-end: var(--nv-space-xs);
   vertical-align: -0.2em;
 }
 .nv-dialog[data-appearance="warning"] .nv-dialog__title-icon { color: var(--nv-warning); }
@@ -83,7 +83,7 @@
 .nv-dialog__header {
   display: grid;
   gap: 0.375rem;
-  padding-right: 2.5rem;
+  padding-inline-end: 2.5rem;
 }
 .nv-dialog__title {
   margin: 0;
@@ -100,7 +100,7 @@
 .nv-dialog__close {
   position: absolute;
   top: 1rem;
-  right: 1rem;
+  inset-inline-end: 1rem;
   display: grid;
   width: var(--nv-control-h-sm);
   height: var(--nv-control-h-sm);

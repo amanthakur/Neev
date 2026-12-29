@@ -1,6 +1,6 @@
 "use client";
 
-import { Calendar, Text } from "neev";
+import { Calendar, Text } from "@amanthakur/neev";
 import { useState } from "react";
 
 export default function CalendarDemo() {

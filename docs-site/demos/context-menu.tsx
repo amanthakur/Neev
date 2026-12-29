@@ -1,6 +1,6 @@
 "use client";
 
-import { ContextMenu, toast } from "neev";
+import { ContextMenu, toast } from "@amanthakur/neev";
 
 export default function ContextMenuDemo() {
   return (

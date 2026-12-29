@@ -1,6 +1,6 @@
 "use client";
 
-import { AgentTaskList } from "neev";
+import { AgentTaskList } from "@amanthakur/neev";
 
 export default function AgentTaskListDemo() {
   return (

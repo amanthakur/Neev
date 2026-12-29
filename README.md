@@ -26,14 +26,16 @@ black for the main action and one purple for the thing to follow.
 npm install github:amanthakur/Neev
 ```
 
-Other package managers: `pnpm add github:amanthakur/Neev`, `yarn add neev@github:amanthakur/Neev`,
-`bun add github:amanthakur/Neev`. Pin a version with a tag: `github:amanthakur/Neev#v1.0.0`.
+Other package managers: `pnpm add github:amanthakur/Neev`, `yarn add @amanthakur/neev@github:amanthakur/Neev`,
+`bun add github:amanthakur/Neev`. To stay on one version, add a
+[tag](https://github.com/amanthakur/Neev/tags) or a commit after a hash, like `github:amanthakur/Neev#90d79c8`. The package is
+called `@amanthakur/neev`; `neev` on npm is somebody else's project.
 
 Import the styles once, then use any component:
 
 ```tsx
-import "neev/styles.css";
-import { Button, StatCard } from "neev";
+import "@amanthakur/neev/styles.css";
+import { Button, StatCard } from "@amanthakur/neev";
 
 export default function Page() {
   return (
@@ -48,8 +50,8 @@ export default function Page() {
 In Next.js, put the import and the theme in your root layout:
 
 ```tsx
-import { ThemeProvider, ThemeScript } from "neev";
-import "neev/styles.css";
+import { ThemeProvider, ThemeScript } from "@amanthakur/neev";
+import "@amanthakur/neev/styles.css";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -72,7 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 | Foundations | Tokens for colour, type (7 headings, 3 body sizes, metrics, code), spacing (2–80px and negatives), five control sizes (24–52px), radius, borders, elevation surfaces, shadows, layers, motion and breakpoints, with a guideline page for each |
 | Primitives | Box, Stack, Inline, Flex, Grid and GridItem, Bleed, Text, Heading, MetricText, Pressable, Link, FocusRing, VisuallyHidden, Portal, Show and Hide, useBreakpoint, useMediaQuery |
 | Forms and inputs | Button (5 sizes), ButtonGroup, SegmentedControl, CopyButton, Input, Textarea, Select, Combobox (search, groups, multi-select), Checkbox, RadioGroup, Switch, Range, Calendar, DatePicker, TimePicker, DateTimePicker, InlineEdit, CodeInput, Rating, FileUploader, FilterBar, SelectPanel, TokenInput, FormLayout and Field, ThemeToggle, NumberField, SearchField, ColorPicker, ChipGroup, CloseButton, SocialButton, NotificationMatrix, PasswordInput, PasswordStrength, ResendCode |
-| Images and icons | Avatar, AvatarGroup, Image, Tile, ObjectIcon, FeaturedIcon, Icon (505 icons: 105 by name, 400 from `neev/icons`) |
+| Images and icons | Avatar, AvatarGroup, Image, Tile, ObjectIcon, FeaturedIcon, Icon (505 icons: 105 by name, 400 from `@amanthakur/neev/icons`) |
 | Labels | Badge (dot, avatar, removable), BadgeGroup, CounterLabel, KeybindingHint, Lozenge, Tag and TagGroup, DateLabel |
 | Layout | SidebarLayout, TopBar, Page, PageHeader, SectionHeader, Panel, Card, Divider, Details (accordion), ActionBar, Carousel |
 | Loading and status | Spinner, Skeleton, ProgressBar, ProgressCircle, Gauge, ProgressDots, ProgressTracker, Meter |
@@ -82,7 +84,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 | Text and data | DataTable (search, sort, pages, row selection, bulk actions), Table, TableTree, SortableList, StatCard, LineChart, BarChart, DonutChart, ActivityFeed, RelativeTime, Truncate, Code, CodeBlock, Comment, AreaChart, ComboChart, ScatterChart, RadarChart, BarList, FunnelChart, Heatmap, SankeyChart, RadialBarChart, StageBars, EventCalendar, DataGrid (edit in place) |
 | AI | Chatbot, AssistantChat, ChatThread, Message, ChatComposer, useChat, Markdown, SourceList, Citation, ApprovalCard, Confidence, PromptSuggestions, AiMark, AiLabel, AiStatus, Reasoning, AgentSteps, GeneratingBorder, AiButton, AiSkillTag, AiSuggestion, AiRules and AiRulePanel, generative UI in messages (MessagePart), ThinkingTrace, AgentProgress, AgentTaskList, ToolCall, WebSearch, Questionnaire, AttachmentTray, WorkingIndicator, PromptLibrary, slash commands, UsageLimit, AgentBuilder, WeatherCard, StockCard, PlacesCard, ComposerPanel, ComposerTool, ModelPicker, VoiceOrb, Waveform, AudioMessage, VoiceRecorder, PushToTalk, AgentAvatar and AgentAvatarGroup, AgentCreator, AgentLimitsCard, AgentThinking, useStepRunner, StockCompareCard, Watchlist, MarketSummary |
 | Example pages | Dashboard, Finance dashboard, Marketing dashboard, Project board, AI chat, Chat starter, AI profile, Agent house, Agent timeline, Multi-agent chat, AI image generation, Agent builder, AI assistant, Settings, Workspace settings (company, team, notifications), Billing, Team members, Integrations, Help and support, Sign in, Page not found |
-| Also | ThemeProvider, ThemeScript, useTheme, tokens as CSS (`neev/tokens.css`) and JSON (`neev/tokens.json`) |
+| Also | ThemeProvider, ThemeScript, useTheme, tokens as CSS (`@amanthakur/neev/tokens.css`) and JSON (`@amanthakur/neev/tokens.json`) |
 
 The [example dashboard](https://amanthakur.github.io/Neev/examples/dashboard/) uses the basic and dashboard
 components, with a chatbot in the corner. The [example AI assistant](https://amanthakur.github.io/Neev/examples/assistant/)
@@ -108,7 +110,7 @@ Call your model from your own server so the API key never reaches the browser.
 
 ```tsx
 "use client";
-import { AssistantChat, textStreamResponder } from "neev";
+import { AssistantChat, textStreamResponder } from "@amanthakur/neev";
 
 const respond = textStreamResponder({ url: "/api/chat" }); // your route streams plain text
 
@@ -135,7 +137,7 @@ To try it without a model, use `createMockResponder({ text: "Hello" })`. The
 - **Accessible.** Keyboard and screen reader support on every component, following the WAI-ARIA patterns. Text meets
   WCAG AA contrast in both themes; a test checks every token pair. Charts carry a hidden data table and can be read
   point by point with the arrow keys.
-- **Room to read.** 15px body text and 36px controls with a mouse, 44px controls on touch screens. Animation stops
+- **Room to read.** 15px body text and 36px controls with a mouse, controls that answer in at least 44px on touch screens. Animation stops
   for people who ask for reduced motion.
 - **Server components.** Interactive components are marked `"use client"`, so you can import them anywhere in the
   Next.js App Router.
@@ -144,12 +146,11 @@ To try it without a model, use `createMockResponder({ text: "Hello" })`. The
 
 ```css
 /* Anywhere in your own CSS */
-:root {
-  --nv-accent: #0f766e;
-  --nv-radius-lg: 8px;
-}
+:root,
+.light,
 .dark {
-  --nv-accent: #5eead4;
+  --nv-accent: light-dark(#0f766e, #5eead4);
+  --nv-radius-lg: 8px;
 }
 ```
 

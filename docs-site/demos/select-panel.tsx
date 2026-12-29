@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { SelectPanel, Text } from "neev";
+import { SelectPanel, Text } from "@amanthakur/neev";
 
 const PEOPLE = ["Meera Iyer", "Kabir Mehta", "Rohan Das", "Zoya Khan", "Ananya Rao", "Arjun Nair", "Ishita Verma", "Dev Malhotra"];
 

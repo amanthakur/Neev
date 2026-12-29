@@ -1,6 +1,6 @@
 "use client";
 
-import { Box, Button, Portal, Text } from "neev";
+import { Box, Button, Portal, Text } from "@amanthakur/neev";
 import { useState } from "react";
 
 export default function PortalDemo() {

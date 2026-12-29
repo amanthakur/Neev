@@ -1,6 +1,6 @@
 "use client";
 
-import { Grid, StatCard } from "neev";
+import { Grid, StatCard } from "@amanthakur/neev";
 
 export default function GridDemo() {
   return (

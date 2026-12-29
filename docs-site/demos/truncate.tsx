@@ -1,6 +1,6 @@
 "use client";
 
-import { Text, Truncate } from "neev";
+import { Text, Truncate } from "@amanthakur/neev";
 
 const branch = "feature/block-print-catalogue-with-new-indigo-dabu-range";
 

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Button, Input, SegmentedControl, Select } from "neev";
+import { Button, Input, SegmentedControl, Select } from "@amanthakur/neev";
 import { PageHeader, Section } from "@/components/prose";
 import { DoDont, SpecTable } from "@/components/spec";
 

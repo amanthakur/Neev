@@ -1,6 +1,6 @@
 "use client";
 
-import { CardBoard, SuggestedTask, toast } from "neev";
+import { CardBoard, SuggestedTask, toast } from "@amanthakur/neev";
 import { useState } from "react";
 
 const TASKS = [

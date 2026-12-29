@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChipGroup, Text } from "neev";
+import { ChipGroup, Text } from "@amanthakur/neev";
 
 export default function ChipGroupDemo() {
   const [on, setOn] = useState(["paid"]);

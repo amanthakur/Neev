@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, EmptyState, NeevCharacter } from "neev";
+import { Button, EmptyState, NeevCharacter } from "@amanthakur/neev";
 
 export default function EmptyStateDemo() {
   return (

@@ -4,7 +4,7 @@ import { Fragment } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Badge } from "neev";
+import { Badge } from "@amanthakur/neev";
 import { CodeBlock } from "@/components/code-block";
 import { Preview } from "@/components/preview";
 import { PageHeader, PropsTable, Section } from "@/components/prose";
@@ -44,7 +44,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
       </Section>
 
       <Section title="Import" id="import">
-        <CodeBlock code={`import { ${imports} } from "neev";`} />
+        <CodeBlock code={`import { ${imports} } from "@amanthakur/neev";`} />
       </Section>
 
       <Section title="Example" id="example">
@@ -69,7 +69,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
       )}
 
       <Section title="Files" id="files">
-        <p>To make your own version, copy these from GitHub, together with the tokens (<code>neev/tokens.css</code>). When you install the package you don’t need to.</p>
+        <p>To make your own version, copy these from GitHub, together with the tokens (<code>@amanthakur/neev/tokens.css</code>). When you install the package you don’t need to.</p>
         <ul>
           {filesOf(page.imports).map(([label, files]) => (
             <li key={label}>

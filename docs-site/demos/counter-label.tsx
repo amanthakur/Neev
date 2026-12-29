@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, CounterLabel } from "neev";
+import { Button, CounterLabel } from "@amanthakur/neev";
 
 export default function CounterLabelDemo() {
   return (

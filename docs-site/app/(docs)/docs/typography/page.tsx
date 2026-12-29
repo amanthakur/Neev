@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import tokens from "neev/tokens.json";
-import { Heading, MetricText, Text } from "neev";
+import tokens from "@amanthakur/neev/tokens.json";
+import { Heading, MetricText, Text } from "@amanthakur/neev";
 import { CodeBlock } from "@/components/code-block";
 import { PageHeader, Section } from "@/components/prose";
 import { DoDont, SpecTable } from "@/components/spec";

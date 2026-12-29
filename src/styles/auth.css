@@ -1,14 +1,14 @@
 /* Password field: room on the right for the Show button. */
 .nv-password > .nv-field {
-  padding-right: 4.25rem;
+  padding-inline-end: 4.25rem;
 }
 .nv-password:not([data-icon]) > .nv-field {
-  padding-left: var(--nv-c-px);
+  padding-inline-start: var(--nv-c-px);
 }
 .nv-password__toggle {
   position: absolute;
   top: 50%;
-  right: 0.25rem;
+  inset-inline-end: 0.25rem;
   min-width: 3.5rem;
   min-height: 1.5rem;
   padding: 0 var(--nv-space-xs);
@@ -65,7 +65,7 @@
   outline-offset: 2px;
   border-radius: 2px;
 }
-.nv-resend__button:disabled {
+.nv-resend__button[aria-disabled="true"] {
   color: var(--nv-ink-3);
   cursor: default;
 }

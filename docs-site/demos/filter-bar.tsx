@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button, Checkbox, FilterBar, Popup, Stack } from "neev";
+import { Button, Checkbox, FilterBar, Popup, Stack } from "@amanthakur/neev";
 
 const STATUSES = ["Paid", "Pending", "Shipped", "Refunded"];
 

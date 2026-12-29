@@ -1,6 +1,6 @@
 "use client";
 
-import { AvatarGroup, Stack } from "neev";
+import { AvatarGroup, Stack } from "@amanthakur/neev";
 
 const team = ["Meera Joshi", "Kabir Rao", "Ananya Iyer", "Dev Sharma", "Isha Patel", "Rohan Mehta", "Sara Khan", "Tara Nair"].map((name) => ({ name }));
 

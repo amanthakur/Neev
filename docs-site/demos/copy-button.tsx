@@ -1,6 +1,6 @@
 "use client";
 
-import { CopyButton, Code } from "neev";
+import { CopyButton, Code } from "@amanthakur/neev";
 
 export default function CopyButtonDemo() {
   return (

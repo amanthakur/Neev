@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button, Field, FormActions, FormLayout, FormSection, Input, Select, Switch, Textarea, useDone } from "neev";
+import { Button, Field, FormActions, FormLayout, FormSection, Input, Select, Switch, Textarea, useDone } from "@amanthakur/neev";
 
 export default function FormLayoutDemo() {
   const [saved, markSaved] = useDone();

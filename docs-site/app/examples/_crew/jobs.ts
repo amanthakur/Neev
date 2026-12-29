@@ -1,7 +1,7 @@
 // The team, and the two jobs this example knows. A job is a script: who does what, who says what to whom, and when, in
 // seconds. Everything on screen is worked out from it and the clock. To use your own agents, build the same Job from
 // their events as they arrive.
-import type { NeevCharacterKind } from "neev";
+import type { NeevCharacterKind } from "@amanthakur/neev";
 
 export type AgentId = "neev" | "ira" | "mehul" | "kavi" | "tara";
 export type Agent = { id: AgentId; name: string; role: string; kind: NeevCharacterKind; tone: string; color?: string };

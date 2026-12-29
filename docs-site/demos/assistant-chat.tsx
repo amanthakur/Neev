@@ -1,6 +1,6 @@
 "use client";
 
-import { AssistantChat, createMockResponder } from "neev";
+import { AssistantChat, createMockResponder } from "@amanthakur/neev";
 
 const respond = createMockResponder(
   {

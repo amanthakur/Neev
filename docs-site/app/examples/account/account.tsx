@@ -21,7 +21,7 @@ import {
   Switch,
   toast,
   useConfirm,
-} from "neev";
+} from "@amanthakur/neev";
 import { AppShell } from "../_shell/app-shell";
 import { makeCodes, passwordStrength, useAccount } from "./store";
 import { PhotoEditor } from "./photo-editor";

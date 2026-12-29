@@ -1,0 +1,225 @@
+/* ---------- Touch ----------
+   A finger needs 44px. Controls that would look clumsy at that size keep their look and answer in a
+   larger, invisible area around them. Where two of them sit side by side they also move apart, so
+   the areas don't overlap. Links inside a sentence are the exception, as in WCAG 2.5.8. */
+@media (pointer: coarse) {
+  :is(
+    .nv-ai-skill__remove,
+    .nv-tag__remove,
+    .nv-tag__link,
+    .nv-badge__remove,
+    .nv-mention__remove,
+    .nv-combobox__tag button,
+    .nv-token-input__token button,
+    .nv-filter-bar__chip button,
+    .nv-filter-bar__clear,
+    .nv-uploader__btn,
+    .nv-uploader__icon,
+    .nv-uploader__pick,
+    .nv-message-action,
+    .nv-banner__action,
+    .nv-banner__close,
+    .nv-section-message__close,
+    .nv-notifications__all,
+    .nv-audio__play,
+    .nv-audio__speed,
+    .nv-wave--seek,
+    .nv-places__go,
+    .nv-assistant__icon,
+    .nv-picker__button,
+    .nv-picker__clear,
+    .nv-code__copy,
+    .nv-table-tree__toggle,
+    .nv-data-table__sort,
+    .nv-limits__link,
+    .nv-event-cal__day,
+    .nv-tabs__tab,
+    .nv-segmented > button,
+    .nv-button[data-variant="link"],
+    .nv-msg-actions--user button,
+    .nv-ai-label,
+    :is(a, button).nv-badge-group,
+    :is(a, button).nv-tracker__link,
+    :is(a, button).nv-avatar
+  ) {
+    position: relative;
+  }
+  :is(
+    .nv-ai-skill__remove,
+    .nv-tag__remove,
+    .nv-tag__link,
+    .nv-tray__remove,
+    .nv-badge__remove,
+    .nv-mention__remove,
+    .nv-combobox__tag button,
+    .nv-token-input__token button,
+    .nv-filter-bar__chip button,
+    .nv-filter-bar__clear,
+    .nv-uploader__btn,
+    .nv-uploader__icon,
+    .nv-uploader__pick,
+    .nv-message-action,
+    .nv-banner__action,
+    .nv-banner__close,
+    .nv-section-message__close,
+    .nv-notifications__all,
+    .nv-audio__play,
+    .nv-audio__speed,
+    .nv-wave--seek,
+    .nv-places__go,
+    .nv-assistant__icon,
+    .nv-picker__button,
+    .nv-picker__clear,
+    .nv-password__toggle,
+    .nv-board__grip,
+    .nv-code__copy,
+    .nv-table-tree__toggle,
+    .nv-data-table__sort,
+    .nv-limits__link,
+    .nv-event-cal__day,
+    .nv-tabs__tab,
+    .nv-segmented > button,
+    .nv-button[data-variant="link"],
+    .nv-msg-actions--user button,
+    .nv-ai-label,
+    :is(a, button).nv-badge-group,
+    :is(a, button).nv-tracker__link,
+    .nv-switch
+  )::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: auto;
+    bottom: auto;
+    left: 50%;
+    width: max(100%, 2.75rem);
+    height: max(100%, 2.75rem);
+    translate: -50% -50%;
+  }
+  .nv-checkbox > input::before,
+  .nv-radio > input::before {
+    inset: -0.8125rem;
+  }
+  /* Inside the corner, because the file's box cuts off what sticks out. */
+  .nv-tray__remove::before {
+    top: -0.25rem;
+    left: auto;
+    inset-inline-end: -0.25rem;
+    translate: none;
+  }
+  /* Faces in a stack overlap, so they can only grow up and down. */
+  :is(a, button).nv-avatar::before {
+    content: "";
+    position: absolute;
+    inset: -0.5rem 0;
+  }
+
+  /* Room between neighbours. */
+  .nv-choice:not(.nv-data-table__check .nv-choice) {
+    padding-block: 0.6875rem;
+  }
+  .nv-radio-group__options {
+    row-gap: 0;
+  }
+  .nv-tag-group {
+    gap: 0.75rem 0.5rem;
+  }
+  .nv-ai-skill,
+  .nv-combobox__tag,
+  .nv-filter-bar__chip {
+    height: 2.25rem;
+  }
+  .nv-token-input,
+  .nv-combobox .nv-picker__field,
+  .nv-filter-bar__applied,
+  .nv-filter-bar__applied ul {
+    row-gap: 0.5rem;
+  }
+  .nv-filter-bar__applied {
+    row-gap: 0.875rem;
+  }
+  .nv-uploader__actions {
+    gap: 1rem;
+  }
+  .nv-section-message__actions {
+    row-gap: 1.5rem;
+  }
+  .nv-event-cal__agenda li {
+    align-items: center;
+    padding-block: 0;
+  }
+
+  .nv-tag-group > li {
+    display: flex;
+  }
+  .nv-source__title {
+    margin-block: -0.6875rem;
+    padding-block: 0.6875rem;
+  }
+
+  /* These grow for real: they are rows or dots with room to spare. */
+  .nv-command__item,
+  .nv-limits__head,
+  .nv-limits__group button,
+  .nv-event-cal__agenda button,
+  .nv-tasks__head,
+  .nv-audio__more,
+  .nv-table-tree__row {
+    min-height: 2.75rem;
+  }
+  .nv-table-tree__row > td,
+  .nv-data-table :is(th, td) {
+    height: 2.75rem;
+  }
+  .nv-data-table__check {
+    width: 2.75rem;
+  }
+  .nv-toast__close {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .nv-event-cal__day {
+    margin-inline: auto;
+  }
+  .nv-comment__action {
+    min-width: 2.75rem;
+    text-align: start;
+  }
+  .nv-breadcrumbs ol {
+    margin-block: -0.6875rem;
+  }
+  .nv-breadcrumbs__link,
+  .nv-breadcrumbs__fold {
+    min-width: 2.75rem;
+    line-height: 2.75rem;
+    text-align: center;
+  }
+  .nv-segmented > button {
+    min-width: 2.5rem;
+  }
+  .nv-carousel__dots {
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .nv-carousel__dots button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .nv-dots:has(> button.nv-dots__dot) {
+    flex-wrap: wrap;
+  }
+  .nv-dots button.nv-dots__dot,
+  .nv-dots[data-size="sm"] button.nv-dots__dot {
+    padding: 1.125rem;
+  }
+  .nv-dots[data-size="sm"] button.nv-dots__dot {
+    padding: 1.1875rem;
+  }
+  .nv-rating__choice {
+    box-sizing: content-box;
+    padding: calc((2.75rem - var(--size)) / 2);
+  }
+  .nv-panel__resize {
+    width: 1.5rem;
+  }
+}

@@ -1,4 +1,4 @@
-import { GROUPS, pages } from "./content";
+import { GROUPS, pages } from "./content.ts";
 
 export const REPO = "https://github.com/amanthakur/Neev";
 

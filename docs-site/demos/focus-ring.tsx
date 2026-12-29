@@ -1,6 +1,6 @@
 "use client";
 
-import { FocusRing, Text } from "neev";
+import { FocusRing, Text } from "@amanthakur/neev";
 
 export default function FocusRingDemo() {
   return (

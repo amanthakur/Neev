@@ -1,6 +1,6 @@
 "use client";
 
-import { Label, Select } from "neev";
+import { Label, Select } from "@amanthakur/neev";
 
 export default function SelectDemo() {
   return (

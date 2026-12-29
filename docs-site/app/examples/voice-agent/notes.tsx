@@ -2,7 +2,7 @@
 
 // Voice notes: record a message with a live transcript, listen back, then send it to Neev.
 import { useEffect, useRef, useState } from "react";
-import { AudioMessage, Button, Switch, Waveform, formatClock, useRecorder, useSpeechToText, useTextToSpeech, type Recording } from "neev";
+import { AudioMessage, Button, Switch, Waveform, formatClock, useRecorder, useSpeechToText, useTextToSpeech, type Recording } from "@amanthakur/neev";
 import { recordings, replyTo } from "./data";
 import type { VoiceSettings } from "./voice-agent";
 

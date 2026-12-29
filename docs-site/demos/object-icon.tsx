@@ -1,6 +1,6 @@
 "use client";
 
-import { Inline, ObjectIcon, Stack, Text, type ObjectType } from "neev";
+import { Inline, ObjectIcon, Stack, Text, type ObjectType } from "@amanthakur/neev";
 
 const ROWS: [ObjectType, string][] = [
   ["order", "Order #1042, Meera Joshi"],

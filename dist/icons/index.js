@@ -1,4 +1,4 @@
-/* The full icon set: import { rocket } from "neev/icons". Each icon is its own export, so an app ships only the ones it uses. */
+/* The full icon set: import { rocket } from "@amanthakur/neev/icons". Each icon is its own export, so an app ships only the ones it uses. */
 export * from "./arrows.js";
 export * from "./layout.js";
 export * from "./files.js";

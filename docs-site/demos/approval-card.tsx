@@ -1,6 +1,6 @@
 "use client";
 
-import { ApprovalCard, Button, toast } from "neev";
+import { ApprovalCard, Button, toast } from "@amanthakur/neev";
 import { useState } from "react";
 
 type State = "pending" | "approved" | "rejected";

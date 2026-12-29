@@ -1,6 +1,6 @@
 "use client";
 
-import { ThemeToggle, useTheme } from "neev";
+import { ThemeToggle, useTheme } from "@amanthakur/neev";
 
 export default function ThemeDemo() {
   const { resolved } = useTheme();

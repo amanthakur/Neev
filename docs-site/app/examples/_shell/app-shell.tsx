@@ -26,8 +26,8 @@ import {
   TopBarTitle,
   UnderlineNav,
   type IconSource,
-} from "neev";
-import { brain, history, kanban, megaphone } from "neev/icons";
+} from "@amanthakur/neev";
+import { brain, history, kanban, megaphone } from "@amanthakur/neev/icons";
 import "./app-shell.css";
 
 export type Page = "overview" | "billing" | "team" | "integrations" | "support" | "finance" | "marketing" | "projects" | "ai-profile" | "home" | "chats" | "runs" | "workspace" | "notifications" | "account";

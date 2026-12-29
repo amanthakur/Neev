@@ -1,4 +1,4 @@
-// Neev: import components from "neev" and styles once from "neev/styles.css".
+// Neev: import components from "@amanthakur/neev" and styles once from "@amanthakur/neev/styles.css".
 export { cx } from "./lib/cx.ts";
 export { Icon, iconNames, type IconGlyph, type IconName, type IconSource } from "./lib/icons.tsx";
 export { ThemeProvider, ThemeScript, useTheme, type Theme } from "./lib/theme.tsx";

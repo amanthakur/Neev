@@ -1,6 +1,6 @@
 "use client";
 
-import { NeevIcon, NeevMark, NeevWordmark } from "neev";
+import { NeevIcon, NeevMark, NeevWordmark } from "@amanthakur/neev";
 
 export default function NeevLogoDemo() {
   return (

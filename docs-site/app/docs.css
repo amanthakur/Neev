@@ -65,13 +65,21 @@ code {
   backdrop-filter: blur(16px);
 }
 .docs-bar__name {
-  margin-right: auto;
+  margin-inline-end: auto;
   font: 550 0.875rem/1 var(--nv-font-display);
 }
 @media (min-width: 1024px) {
   .docs-bar__name {
     visibility: hidden;
   }
+}
+@media (max-width: 479.98px) {
+  .docs-search__keys {
+    display: none;
+  }
+}
+.docs-search .docs-search__keys {
+  margin-inline-start: 0.25rem;
 }
 .docs-main {
   box-sizing: border-box;
@@ -1287,48 +1295,6 @@ code {
 .pal__legend small {
   color: var(--nv-ink-3);
   font-size: inherit;
-}
-/* Brand role cards: drawn with the role tokens themselves, so they follow the theme. */
-.f-roles {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: var(--nv-space-m);
-}
-.f-role {
-  display: grid;
-  overflow: hidden;
-  border: 1px solid var(--nv-line);
-  border-radius: var(--nv-radius-md);
-  background: var(--nv-surface);
-}
-.f-role__main,
-.f-role__container {
-  display: grid;
-  gap: var(--nv-space-2xs);
-  padding: var(--nv-space-m) var(--nv-space-l);
-}
-.f-role__main strong {
-  font-size: var(--nv-text-md);
-}
-.f-role__main span,
-.f-role__container span {
-  font-size: var(--nv-text-sm);
-}
-.f-role__tokens {
-  display: grid;
-  gap: 2px;
-  padding: var(--nv-space-s) var(--nv-space-l) var(--nv-space-m);
-  color: var(--nv-ink-2);
-  font: var(--nv-font-code);
-  font-size: var(--nv-text-xs);
-}
-.f-role__button {
-  justify-self: start;
-  margin-top: var(--nv-space-xs);
-  padding: 0.25rem 0.75rem;
-  border-radius: var(--nv-radius-sm);
-  font-size: var(--nv-text-sm);
-  font-weight: 500;
 }
 .demo-track {
   position: relative;

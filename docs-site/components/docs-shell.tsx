@@ -19,8 +19,9 @@ import {
   SkipLink,
   ThemeToggle,
   Toaster,
-} from "neev";
+} from "@amanthakur/neev";
 import { REPO, nav } from "@/lib/nav";
+import { DocsSearch } from "./docs-search";
 
 /** The docs site runs on Neev's own sidebar layout. */
 export function DocsShell({ children }: { children: ReactNode }) {
@@ -59,6 +60,7 @@ export function DocsShell({ children }: { children: ReactNode }) {
           <span className="docs-bar__name">
             <NeevWordmark size={14} />
           </span>
+          <DocsSearch />
           <Button href={REPO} variant="ghost" size="sm">
             GitHub
           </Button>

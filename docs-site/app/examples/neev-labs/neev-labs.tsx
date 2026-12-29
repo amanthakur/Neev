@@ -3,7 +3,7 @@
 // Example sign in for an AI tool for developers. Providers come first, because most developers sign
 // in with one. The right side runs a small agent job, and stops where a person has to decide.
 import { useState } from "react";
-import { NeevCharacter, NeevIcon, AgentProgress, ApprovalCard, useStepRunner, type ApprovalState } from "neev";
+import { NeevCharacter, NeevIcon, AgentProgress, ApprovalCard, useStepRunner, type ApprovalState } from "@amanthakur/neev";
 import { AuthFlow } from "../_auth/flow";
 import { AuthFrame } from "../_auth/frame";
 import "./neev-labs.css";

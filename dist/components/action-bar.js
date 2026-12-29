@@ -2,7 +2,7 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { Fragment, useRef, useState } from "react";
 import { cx } from "../lib/cx.js";
-import { useIsoLayoutEffect } from "../lib/hooks.js";
+import { arrowKey, useIsoLayoutEffect } from "../lib/hooks.js";
 import {} from "../lib/icons.js";
 import { Button } from "./button.js";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "./dropdown-menu.js";
@@ -64,9 +64,10 @@ export function ActionBar({ items, label, size, className }) {
         if (at < 0)
             return;
         const go = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: buttons.length - 1 };
-        if (e.key in go) {
+        const key = arrowKey(e);
+        if (key in go) {
             e.preventDefault();
-            const next = (go[e.key] + buttons.length) % buttons.length;
+            const next = (go[key] + buttons.length) % buttons.length;
             setActive(next);
             buttons[next].focus();
         }

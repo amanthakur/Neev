@@ -1,6 +1,6 @@
 "use client";
 
-import { ToolCall } from "neev";
+import { ToolCall } from "@amanthakur/neev";
 
 export default function ToolCallDemo() {
   return (

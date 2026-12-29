@@ -1,6 +1,6 @@
 "use client";
 
-import { AiButton, Inline } from "neev";
+import { AiButton, Inline } from "@amanthakur/neev";
 import { useState } from "react";
 
 export default function AiButtonDemo() {

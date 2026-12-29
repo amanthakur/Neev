@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ActionList, KeybindingHint, Text, toast } from "neev";
+import { ActionList, KeybindingHint, Text, toast } from "@amanthakur/neev";
 
 export default function ActionListDemo() {
   const [labels, setLabels] = useState(["bug"]);

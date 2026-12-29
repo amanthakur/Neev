@@ -1,6 +1,6 @@
 "use client";
 
-import { Skeleton } from "neev";
+import { Skeleton } from "@amanthakur/neev";
 
 export default function SkeletonDemo() {
   return (

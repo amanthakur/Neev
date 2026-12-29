@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { DataGrid, Text } from "neev";
+import { DataGrid, Text } from "@amanthakur/neev";
 
 type Item = { id: string; item: string; colour: string; stock: number; price: number };
 

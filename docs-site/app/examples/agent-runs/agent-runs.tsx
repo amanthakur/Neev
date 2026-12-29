@@ -3,7 +3,7 @@
 // What the agents did, and what they are waiting for. Pick a run to read it from start to finish.
 // All runs are made up.
 import { useState } from "react";
-import { Button, Lozenge, RunHistory, SegmentedControl, toast, type RunEvent } from "neev";
+import { Button, Lozenge, RunHistory, SegmentedControl, toast, type RunEvent } from "@amanthakur/neev";
 import { AppShell } from "../_shell/app-shell";
 import "./agent-runs.css";
 

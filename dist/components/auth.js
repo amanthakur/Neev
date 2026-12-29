@@ -68,5 +68,5 @@ export function ResendCode({ onResend, seconds = 30, destination = "you", classN
         }
     };
     const mm = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
-    return (_jsxs("p", { className: cx("nv-resend", className), children: [_jsx("span", { role: "status", children: sent && left > 0 ? `New code sent to ${destination}. ` : "" }), left > 0 ? (_jsxs("span", { children: ["Send a new code in ", _jsx("time", { children: mm })] })) : (_jsx("button", { type: "button", className: "nv-resend__button", onClick: send, disabled: busy, children: busy ? "Sending…" : "Send a new code" }))] }));
+    return (_jsxs("p", { className: cx("nv-resend", className), children: [_jsx("span", { role: "status", children: sent && left > 0 ? `New code sent to ${destination}. ` : "" }), left > 0 ? (_jsxs("span", { children: ["Send a new code in ", _jsx("time", { children: mm })] })) : (_jsx("button", { type: "button", className: "nv-resend__button", onClick: () => !busy && void send(), "aria-disabled": busy || undefined, children: busy ? "Sending…" : "Send a new code" }))] }));
 }

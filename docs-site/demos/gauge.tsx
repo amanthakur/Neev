@@ -1,6 +1,6 @@
 "use client";
 
-import { Gauge } from "neev";
+import { Gauge } from "@amanthakur/neev";
 
 export default function GaugeDemo() {
   return (

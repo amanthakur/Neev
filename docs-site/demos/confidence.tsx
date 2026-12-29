@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Confidence } from "neev";
+import { Button, Confidence } from "@amanthakur/neev";
 
 export default function ConfidenceDemo() {
   return (

@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore, type ComponentProps, type ReactNode } from "react";
+import { Children, useSyncExternalStore, type ComponentProps, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
 import { formatDate, todayISO, type ISODate } from "../lib/dates.ts";
 import { Icon, type IconSource } from "../lib/icons.tsx";
@@ -72,10 +72,11 @@ export function Tag({ children, tone = "neutral", icon, href, onRemove, removeLa
 
 /** A row of tags that wraps. Each tag becomes a list item, so screen readers say how many. */
 export function TagGroup({ children, label, align = "start", className }: { children: ReactNode; label: string; align?: "start" | "end"; className?: string }) {
-  const items = Array.isArray(children) ? children : [children];
+  // Flattens lists made with map, so every tag gets an item of its own.
+  const items = Children.toArray(children);
   return (
     <ul className={cx("nv-tag-group", className)} aria-label={label} data-align={align}>
-      {items.filter(Boolean).map((c, i) => (
+      {items.map((c, i) => (
         <li key={i}>{c}</li>
       ))}
     </ul>

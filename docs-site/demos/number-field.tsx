@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Label, NumberField, Text } from "neev";
+import { Label, NumberField, Text } from "@amanthakur/neev";
 
 export default function NumberFieldDemo() {
   const [n, setN] = useState<number | null>(12);

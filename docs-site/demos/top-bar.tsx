@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, TopBar, TopBarActions, TopBarTitle } from "neev";
+import { Button, TopBar, TopBarActions, TopBarTitle } from "@amanthakur/neev";
 
 export default function TopBarDemo() {
   return (

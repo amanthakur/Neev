@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, useDone } from "neev";
+import { Button, useDone } from "@amanthakur/neev";
 
 export default function ButtonDemo() {
   const [saved, markSaved] = useDone();

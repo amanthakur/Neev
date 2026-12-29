@@ -1,6 +1,6 @@
 "use client";
 
-import { PlacesCard } from "neev";
+import { PlacesCard } from "@amanthakur/neev";
 
 export default function PlacesCardDemo() {
   return (

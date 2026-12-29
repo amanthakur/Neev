@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge } from "neev";
+import { Badge } from "@amanthakur/neev";
 
 export default function BadgeDemo() {
   return (

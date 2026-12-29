@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button, VoiceOrb, useMicrophone, useSpeechToText, useTextToSpeech } from "neev";
+import { Button, VoiceOrb, useMicrophone, useSpeechToText, useTextToSpeech } from "@amanthakur/neev";
 
 export default function VoiceHooksDemo() {
   const mic = useMicrophone();

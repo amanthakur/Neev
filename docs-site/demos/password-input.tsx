@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CodeInput, Field, PasswordInput, PasswordStrength, ResendCode, toast } from "neev";
+import { CodeInput, Field, PasswordInput, PasswordStrength, ResendCode, toast } from "@amanthakur/neev";
 
 export default function PasswordInputDemo() {
   const [pw, setPw] = useState("");

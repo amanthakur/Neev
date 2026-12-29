@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CodeBlock } from "@/components/code-block";
 import { PageHeader, Section } from "@/components/prose";
 import { DoDont } from "@/components/spec";
 import { PaletteExplorer } from "@/components/palette";
 
-export const metadata: Metadata = { title: "Colour", description: "How Neev uses colour: neutral surfaces, brand roles, status tones, and a palette of 546 colours, A to Z and by the colour wheel." };
+export const metadata: Metadata = { title: "Colour", description: "How Neev uses colour: neutral surfaces, one accent, status tones, and a palette of 546 colours, A to Z and by the colour wheel." };
 
 const TONES: [string, string, string, string][] = [
   ["Accent", "accent", "accent-soft", "What you can act on, and what is selected, focused or new."],
@@ -14,6 +15,12 @@ const TONES: [string, string, string, string][] = [
   ["Danger", "danger", "danger-soft", "Errors, and actions that destroy or can’t be undone."],
   ["Neutral", "ink-2", "surface-2", "Default states and anything without a meaning."],
 ];
+
+const BRAND = `:root,
+.light,
+.dark {
+  --nv-accent: light-dark(#0f766e, #5eead4);
+}`;
 
 export default function Colour() {
   return (
@@ -51,38 +58,15 @@ export default function Colour() {
         </p>
       </Section>
 
-      <Section title="Primary, secondary and tertiary" id="brand">
+      <Section title="Your own brand colour" id="brand">
         <p>
-          Three brand roles carry Neev’s colour into an interface. Primary is the purple, for the main action and what is selected. Secondary is indigo,
-          for things beside it, like a filter that is on. Tertiary is pink, for highlights and contrast, like a badge or a chart callout. Each role
-          changes with the theme and comes with matched text colours, all at 4.5:1 or more.
+          The accent is the one brand colour. Set it once, with a value for light and one for dark, and links, checked boxes, focus rings, selections, the soft
+          fill behind them and the first chart colour all follow. The primary button stays the black fill; set <code>--nv-fill</code> if yours should be coloured.
         </p>
-        <div className="f-roles">
-          {(["primary", "secondary", "tertiary"] as const).map((r) => (
-            <div key={r} className="f-role">
-              <div className="f-role__main" style={{ background: `var(--nv-${r})`, color: `var(--nv-on-${r})` }}>
-                <strong>{r[0].toUpperCase() + r.slice(1)}</strong>
-                <span>Text on {r}</span>
-              </div>
-              <div className="f-role__container" style={{ background: `var(--nv-${r}-container)`, color: `var(--nv-on-${r}-container)` }}>
-                <span>Text in the {r} container</span>
-                <span className="f-role__button" style={{ background: `var(--nv-${r})`, color: `var(--nv-on-${r})` }} aria-hidden="true">
-                  Sample button
-                </span>
-              </div>
-              <div className="f-role__tokens">
-                <code>--nv-{r}</code>
-                <code>--nv-on-{r}</code>
-                <code>--nv-{r}-hover</code>
-                <code>--nv-{r}-container</code>
-                <code>--nv-on-{r}-container</code>
-              </div>
-            </div>
-          ))}
-        </div>
+        <CodeBlock lang="css" code={BRAND} title="globals.css" />
         <p>
-          In light mode the roles use the 700 shade of purple, indigo and pink, with 100 containers. In dark mode they use the 300 shade on 850 containers,
-          so they stay bright without glaring. Switch the theme at the bottom of the sidebar to compare.
+          Check two things: the accent needs 4.5:1 against white and, for its dark value, against <code>#151518</code>. A 700 shade from the palette below
+          passes on white and a 300 shade in the dark.
         </p>
       </Section>
 

@@ -12,7 +12,7 @@ type Common = {
     icon?: IconSource;
     /** An icon after the label. */
     iconEnd?: IconSource;
-    /** Shows a spinner, disables the button and tells screen readers it is busy. */
+    /** Shows a spinner, ignores presses and tells screen readers it is busy. The button keeps the keyboard focus. */
     loading?: boolean;
     /** Says it worked, in place of the label for a second or two, like “Saved”. Keep it as short as the label. See useDone. */
     done?: ReactNode;

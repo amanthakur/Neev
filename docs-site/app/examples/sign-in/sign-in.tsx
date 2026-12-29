@@ -2,7 +2,7 @@
 
 // Example sign in. The form and all its steps live in ../_auth; the right side is a piece of the
 // product. Nothing is sent anywhere.
-import { NeevMark, LineChart, Table } from "neev";
+import { NeevMark, LineChart, Table } from "@amanthakur/neev";
 import { AuthFlow } from "../_auth/flow";
 import { AuthFrame } from "../_auth/frame";
 import { daily, rupees } from "../dashboard/data";

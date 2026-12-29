@@ -1,6 +1,6 @@
 "use client";
 
-import { StageBars } from "neev";
+import { StageBars } from "@amanthakur/neev";
 
 export default function StageBarsDemo() {
   return (

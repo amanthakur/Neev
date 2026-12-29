@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Drawer, Inline, Lozenge, Stack, Text } from "neev";
+import { Button, Drawer, Inline, Lozenge, Stack, Text } from "@amanthakur/neev";
 import { useState } from "react";
 
 export default function DrawerDemo() {

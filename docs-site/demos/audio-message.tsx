@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AudioMessage } from "neev";
+import { AudioMessage } from "@amanthakur/neev";
 import { demoVoiceUrl } from "./_tone";
 
 export default function AudioMessageDemo() {

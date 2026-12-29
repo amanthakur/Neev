@@ -1,6 +1,6 @@
 "use client";
 
-import { StockCompareCard } from "neev";
+import { StockCompareCard } from "@amanthakur/neev";
 
 const walk = (seed: number, drift: number) => Array.from({ length: 30 }, (_, i) => 100 + drift * i + 1.2 * Math.sin(i / 2 + seed) + 0.6 * Math.cos(i * 1.3 + seed));
 

@@ -3,7 +3,7 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { cx } from "../lib/cx.js";
 import { addDays, addMonths, clampDate, formatDate, formatTime, monthGrid, monthOf, parseISO, parseTypedDate, parseTypedTime, timeSlots, todayISO, weekdayNames, } from "../lib/dates.js";
-import { useControllable, useFloating, useIsoLayoutEffect, useOutsidePress } from "../lib/hooks.js";
+import { arrowKey, useControllable, useFloating, useIsoLayoutEffect, useOutsidePress } from "../lib/hooks.js";
 import { Icon } from "../lib/icons.js";
 /* Today is only read in the browser, so a page built on one day and opened on another hydrates
    without a mismatch. */
@@ -46,9 +46,10 @@ export function Calendar({ value, defaultValue = null, onChange, defaultMonth, m
             Home: () => addDays(active, -((parseISO(active).getDay() - weekStartsOn + 7) % 7)),
             End: () => addDays(active, 6 - ((parseISO(active).getDay() - weekStartsOn + 7) % 7)),
         };
-        if (keys[e.key]) {
+        const go = keys[arrowKey(e)];
+        if (go) {
             e.preventDefault();
-            move(keys[e.key]());
+            move(go());
         }
         else if (e.key === "Escape" && onEscape) {
             e.preventDefault();

@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, toast, useConfirm } from "neev";
+import { Button, toast, useConfirm } from "@amanthakur/neev";
 
 export default function ConfirmationDialogDemo() {
   const [confirm, dialog] = useConfirm();

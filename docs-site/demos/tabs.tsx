@@ -1,6 +1,6 @@
 "use client";
 
-import { Tabs, TabsList, TabsPanel, TabsTrigger } from "neev";
+import { Tabs, TabsList, TabsPanel, TabsTrigger } from "@amanthakur/neev";
 
 export default function TabsDemo() {
   return (

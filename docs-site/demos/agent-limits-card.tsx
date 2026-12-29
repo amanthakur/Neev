@@ -1,6 +1,6 @@
 "use client";
 
-import { AgentLimitsCard } from "neev";
+import { AgentLimitsCard } from "@amanthakur/neev";
 
 export default function AgentLimitsCardDemo() {
   return (

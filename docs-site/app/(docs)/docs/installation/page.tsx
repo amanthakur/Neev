@@ -11,14 +11,14 @@ npm install github:amanthakur/Neev
 pnpm add github:amanthakur/Neev
 
 # yarn
-yarn add neev@github:amanthakur/Neev
+yarn add @amanthakur/neev@github:amanthakur/Neev
 
 # bun
 bun add github:amanthakur/Neev`;
 
 const LAYOUT = `import type { ReactNode } from "react";
-import { ThemeProvider, ThemeScript } from "neev";
-import "neev/styles.css";
+import { ThemeProvider, ThemeScript } from "@amanthakur/neev";
+import "@amanthakur/neev/styles.css";
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -35,15 +35,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 
 const TAILWIND = `@layer theme, base, neev, components, utilities;
 @import "tailwindcss";
-@import "neev/styles.css";`;
+@import "@amanthakur/neev/styles.css";`;
 
 const OVERRIDE = `/* Your own CSS, anywhere after Neev. */
-:root {
-  --nv-accent: #0f766e;      /* your brand colour */
-  --nv-radius-lg: 8px;       /* squarer cards */
-}
+:root,
+.light,
 .dark {
-  --nv-accent: #5eead4;
+  --nv-accent: light-dark(#0f766e, #5eead4); /* your colour for light and for dark */
+  --nv-radius-lg: 8px;                       /* squarer cards */
 }`;
 
 export default function Installation() {
@@ -54,13 +53,18 @@ export default function Installation() {
       <Section title="1. Install the package" id="install">
         <CodeBlock lang="bash" code={INSTALL} />
         <p>
-          Pin a version by adding a tag: <code>github:amanthakur/Neev#v1.0.0</code>. Updating is the same command with a newer tag.
+          The package is called <code>@amanthakur/neev</code>. Don’t run <code>npm install neev</code>: that name on npm belongs to another project.
+        </p>
+        <p>
+          To stay on one version, add a tag or a commit after a hash, like <code>github:amanthakur/Neev#90d79c8</code>. GitHub lists the{" "}
+          <a href="https://github.com/amanthakur/Neev/tags">tags</a> and <a href="https://github.com/amanthakur/Neev/commits/main">commits</a>. Coming from
+          1.0.0? Read <a href="https://github.com/amanthakur/Neev/blob/main/CHANGELOG.md">what changed</a> first.
         </p>
       </Section>
 
       <Section title="2. Add the styles and the theme" id="layout">
         <p>
-          Import <code>neev/styles.css</code> once. It brings the fonts, the tokens and every component’s styles. <code>ThemeScript</code> applies a saved theme
+          Import <code>@amanthakur/neev/styles.css</code> once. It brings the fonts, the tokens and every component’s styles. <code>ThemeScript</code> applies a saved theme
           before the first paint, and <code>ThemeProvider</code> lets the theme toggle remember the choice.
         </p>
         <CodeBlock code={LAYOUT} title="app/layout.tsx (Next.js)" />
@@ -77,19 +81,20 @@ export default function Installation() {
         </p>
         <CodeBlock lang="css" code={TAILWIND} title="globals.css" />
         <p>
-          Import <code>neev/styles.css</code> here and not in your layout file as well. Without Tailwind you don’t need this step.
+          Import <code>@amanthakur/neev/styles.css</code> here and not in your layout file as well. Without Tailwind you don’t need this step.
         </p>
       </Section>
 
       <Section title="3. Use components" id="use">
-        <CodeBlock code={`import { Button, DataTable, StatCard } from "neev";`} />
+        <CodeBlock code={`import { Button, DataTable, StatCard } from "@amanthakur/neev";`} />
         <p>Interactive components are marked “use client”, so you can import them from Next.js server components.</p>
       </Section>
 
       <Section title="Make it yours" id="customise">
         <p>
           Every colour, radius, shadow and curve is a CSS variable. Neev’s styles live in the <code>neev</code> cascade layer, so any CSS you write wins
-          without <code>!important</code>. Change a token and every component follows.
+          without <code>!important</code>. Change a token and every component follows: the accent also
+          sets the soft fill behind selected things and the first chart colour. Check that your accent has 4.5:1 contrast against white and against dark.
         </p>
         <CodeBlock lang="css" code={OVERRIDE} title="globals.css" />
         <p>

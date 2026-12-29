@@ -74,7 +74,7 @@
 .nv-field-wrap > .nv-icon {
   position: absolute;
   top: 50%;
-  left: calc(var(--nv-c-px) - 0.25rem);
+  inset-inline-start: calc(var(--nv-c-px) - 0.25rem);
   width: var(--nv-c-icon);
   height: var(--nv-c-icon);
   translate: 0 -50%;
@@ -82,7 +82,7 @@
   pointer-events: none;
 }
 .nv-field-wrap > .nv-field {
-  padding-left: calc(var(--nv-c-px) + var(--nv-c-icon) + 0.125rem);
+  padding-inline-start: calc(var(--nv-c-px) + var(--nv-c-icon) + 0.125rem);
 }
 
 .nv-select {
@@ -92,13 +92,13 @@
 }
 .nv-select > .nv-field {
   appearance: none;
-  padding-right: calc(var(--nv-c-px) + var(--nv-c-icon) + 0.125rem);
+  padding-inline-end: calc(var(--nv-c-px) + var(--nv-c-icon) + 0.125rem);
   cursor: pointer;
 }
 .nv-select > .nv-icon {
   position: absolute;
   top: 50%;
-  right: calc(var(--nv-c-px) - 0.25rem);
+  inset-inline-end: calc(var(--nv-c-px) - 0.25rem);
   width: var(--nv-c-icon);
   height: var(--nv-c-icon);
   translate: 0 -50%;

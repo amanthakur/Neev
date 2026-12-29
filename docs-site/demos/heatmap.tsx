@@ -1,6 +1,6 @@
 "use client";
 
-import { Heatmap } from "neev";
+import { Heatmap } from "@amanthakur/neev";
 
 const days = Array.from({ length: 26 * 7 }, (_, i) => {
   const d = new Date(Date.UTC(2026, 5, 21 + i));

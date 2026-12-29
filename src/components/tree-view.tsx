@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
-import { useControllable, useIsoLayoutEffect } from "../lib/hooks.ts";
+import { arrowKey, useControllable, useIsoLayoutEffect } from "../lib/hooks.ts";
 import { Icon, type IconSource } from "../lib/icons.tsx";
 
 export type TreeNode = {
@@ -89,9 +89,10 @@ export function TreeView({ items, label, selected, defaultSelected = null, onSel
       Enter: () => !r.node.disabled && setSel(r.node.id),
       " ": () => !r.node.disabled && setSel(r.node.id),
     };
-    if (keys[e.key]) {
+    const go = keys[arrowKey(e)];
+    if (go) {
       e.preventDefault();
-      keys[e.key]();
+      go();
     } else if (e.key.length === 1 && /\S/.test(e.key)) {
       // Type-ahead: the next visible item starting with that letter.
       const ch = e.key.toLowerCase();
@@ -132,7 +133,7 @@ export function TreeView({ items, label, selected, defaultSelected = null, onSel
         >
           <div
             className="nv-tree__row"
-            style={{ paddingLeft: `calc(${level - 1} * 1.25rem + var(--nv-space-xs))` }}
+            style={{ paddingInlineStart: `calc(${level - 1} * 1.25rem + var(--nv-space-xs))` }}
             onClick={() => {
               if (kids) toggle(node.id);
               if (!node.disabled) setSel(node.id);

@@ -1,6 +1,6 @@
 "use client";
 
-import { Inline, SortableList, Text } from "neev";
+import { Inline, SortableList, Text } from "@amanthakur/neev";
 import { useState } from "react";
 
 type Stop = { id: string; city: string; orders: number };

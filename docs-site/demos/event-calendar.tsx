@@ -1,6 +1,6 @@
 "use client";
 
-import { EventCalendar, toast } from "neev";
+import { EventCalendar, toast } from "@amanthakur/neev";
 
 export default function EventCalendarDemo() {
   return (

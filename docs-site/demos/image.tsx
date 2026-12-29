@@ -1,6 +1,6 @@
 "use client";
 
-import { Image } from "neev";
+import { Image } from "@amanthakur/neev";
 
 // A drawn placeholder, so the demo needs no photo. Use real photographs in your app.
 const quilt =

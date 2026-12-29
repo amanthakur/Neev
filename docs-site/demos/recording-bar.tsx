@@ -1,6 +1,6 @@
 "use client";
 
-import { AudioMessage, Button, RecordingBar, useRecorder } from "neev";
+import { AudioMessage, Button, RecordingBar, useRecorder } from "@amanthakur/neev";
 
 export default function RecordingBarDemo() {
   const rec = useRecorder({ maxSeconds: 60 });

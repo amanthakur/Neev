@@ -10,7 +10,8 @@
   box-sizing: border-box;
   align-items: center;
   gap: var(--nv-space-2xs);
-  padding: 0 var(--nv-space-2xs) 0 var(--nv-space-s);
+  padding-block: 0;
+  padding-inline: var(--nv-space-s) var(--nv-space-2xs);
   border: var(--nv-border-thin) solid var(--nv-control-line);
   border-radius: var(--nv-radius-md);
   background: var(--nv-surface);
@@ -241,7 +242,8 @@ button.nv-picker__button:hover,
   height: 1.5rem;
   align-items: center;
   gap: 2px;
-  padding: 0 2px 0 var(--nv-space-xs);
+  padding-block: 0;
+  padding-inline: var(--nv-space-xs) 2px;
   border-radius: var(--nv-radius-sm);
   background: var(--nv-surface-2);
   font: var(--nv-font-body-sm);
@@ -433,7 +435,7 @@ button.nv-picker__button:hover,
 .nv-range__input::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: var(--nv-radius-pill);
-  background: linear-gradient(to right, var(--nv-accent) var(--nv-range-fill), var(--nv-surface-2) var(--nv-range-fill));
+  background: linear-gradient(calc(90deg * var(--nv-way)), var(--nv-accent) var(--nv-range-fill), var(--nv-surface-2) var(--nv-range-fill));
 }
 .nv-range__input::-moz-range-track {
   height: 4px;
@@ -485,14 +487,14 @@ button.nv-picker__button:hover,
 }
 .nv-range__marks span {
   position: absolute;
-  translate: -50% 0;
+  translate: calc(-50% * var(--nv-way)) 0;
   white-space: nowrap;
 }
 .nv-range__marks span:first-child {
-  translate: -0.5rem 0;
+  translate: calc(-0.5rem * var(--nv-way)) 0;
 }
 .nv-range__marks span:last-child {
-  translate: calc(-100% + 0.5rem) 0;
+  translate: calc((-100% + 0.5rem) * var(--nv-way)) 0;
 }
 
 /* ---------- Inline edit ---------- */
@@ -514,7 +516,7 @@ button.nv-picker__button:hover,
   background: none;
   color: var(--nv-ink);
   font: var(--nv-font-body);
-  text-align: left;
+  text-align: start;
   cursor: text;
   transition: background-color var(--nv-motion-hover);
 }
@@ -559,7 +561,7 @@ button.nv-picker__button:hover,
 .nv-inline-edit__actions {
   position: absolute;
   top: calc(100% + var(--nv-space-2xs));
-  right: 0;
+  inset-inline-end: 0;
   z-index: 2;
   display: flex;
   gap: var(--nv-space-2xs);
@@ -597,5 +599,5 @@ button.nv-picker__button:hover,
   height: 0.9rem;
 }
 .nv-inline-edit[data-editing] .nv-inline-edit__error {
-  padding-right: calc(var(--nv-control-h) * 2 + var(--nv-space-s));
+  padding-inline-end: calc(var(--nv-control-h) * 2 + var(--nv-space-s));
 }

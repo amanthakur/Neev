@@ -22,7 +22,7 @@ import {
   toast,
   useDone,
   useConfirm,
-} from "neev";
+} from "@amanthakur/neev";
 import { AppShell } from "../_shell/app-shell";
 import "./ai-profile.css";
 

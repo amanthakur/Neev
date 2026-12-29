@@ -30,7 +30,7 @@ export default function Iconography() {
           ]}
         />
         <p>Icons take the colour of the text next to them (<code>currentColor</code>), so they follow every state and theme.</p>
-        <CodeBlock code={`import { Icon } from "neev";
+        <CodeBlock code={`import { Icon } from "@amanthakur/neev";
 
 <Icon name="download" />                     // decorative, next to a word
 <Icon name="search" label="Search orders" /> // stands alone, so it needs a name`} />
@@ -38,13 +38,13 @@ export default function Iconography() {
 
       <Section title="Two ways in" id="use">
         <p>The 105 everyday icons go by name, because Neev’s own components use them. The other 400 are imported one by one, so an app ships only the ones it uses. Every <code>icon</code> prop takes either kind.</p>
-        <CodeBlock code={`import { Button, Icon } from "neev";
-import { rocket, truck } from "neev/icons";
+        <CodeBlock code={`import { Button, Icon } from "@amanthakur/neev";
+import { rocket, truck } from "@amanthakur/neev/icons";
 
 <Icon name="search" />               // everyday: a name
 <Icon name={rocket} />               // the rest: an import
 <Button icon={truck}>Track order</Button>`} />
-        <p>To show the whole set, as in an icon picker, import <code>iconGroups</code> from <code>neev/icons</code>. That one brings in every icon.</p>
+        <p>To show the whole set, as in an icon picker, import <code>iconGroups</code> from <code>@amanthakur/neev/icons</code>. That one brings in every icon.</p>
         <p>
           <a href="/Neev/icons/neev-icons.zip" download>Download all 505 icons as SVG files</a> for Figma or any other tool.
         </p>

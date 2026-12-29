@@ -1,6 +1,6 @@
 {
-  "name": "neev",
-  "version": "1.0.0",
+  "name": "@amanthakur/neev",
+  "version": "2.0.0",
   "description": "Neev: a free, hand-built React design system for dashboards and apps. Plain CSS tokens, light and dark, accessible by default.",
   "license": "MIT",
   "author": "Aman Thakur (https://www.amanux.online)",
@@ -19,6 +19,9 @@
     "css-variables"
   ],
   "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
   "sideEffects": [
     "*.css"
   ],

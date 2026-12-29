@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Inline, Spinner } from "neev";
+import { Button, Inline, Spinner } from "@amanthakur/neev";
 
 export default function SpinnerDemo() {
   return (

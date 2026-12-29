@@ -1,6 +1,6 @@
 "use client";
 
-import { Box, Flex, Text } from "neev";
+import { Box, Flex, Text } from "@amanthakur/neev";
 
 export default function FlexDemo() {
   return (

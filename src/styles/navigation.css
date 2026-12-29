@@ -149,7 +149,7 @@
   background: none;
   color: var(--nv-ink);
   font: inherit;
-  text-align: left;
+  text-align: start;
   text-decoration: none;
   cursor: pointer;
   transition: background-color var(--nv-motion-hover);
@@ -291,14 +291,14 @@
     width: var(--nv-panel-w, 360px);
     height: 100dvh;
     border-top: 0;
-    border-left: var(--nv-border-thin) solid var(--nv-line);
+    border-inline-start: var(--nv-border-thin) solid var(--nv-line);
   }
 }
 .nv-panel__resize {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: -4px;
+  inset-inline-start: -4px;
   z-index: 1;
   display: none;
   width: 8px;
@@ -315,7 +315,7 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 3px;
+  inset-inline-start: 3px;
   width: 2px;
   background: transparent;
   transition: background-color var(--nv-motion-hover);
@@ -444,7 +444,7 @@
   transition: rotate var(--nv-dur-fast) var(--nv-ease);
 }
 [aria-expanded="true"] > .nv-table-tree__cell .nv-table-tree__toggle .nv-icon {
-  rotate: 90deg;
+  rotate: calc(90deg * var(--nv-way));
 }
 
 /* ---------- Sortable list ---------- */
@@ -459,7 +459,8 @@
   display: flex;
   align-items: center;
   gap: var(--nv-space-2xs);
-  padding: var(--nv-space-xs) var(--nv-space-m) var(--nv-space-xs) var(--nv-space-2xs);
+  padding-block: var(--nv-space-xs);
+  padding-inline: var(--nv-space-2xs) var(--nv-space-m);
   border-radius: var(--nv-radius-md);
   background: var(--nv-surface-raised);
   box-shadow: var(--nv-shadow-raised);

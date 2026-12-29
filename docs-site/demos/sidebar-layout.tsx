@@ -11,7 +11,7 @@ import {
   SidebarTrigger,
   TopBar,
   TopBarTitle,
-} from "neev";
+} from "@amanthakur/neev";
 
 export default function SidebarLayoutDemo() {
   return (

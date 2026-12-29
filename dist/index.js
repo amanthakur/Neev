@@ -1,4 +1,4 @@
-// Neev: import components from "neev" and styles once from "neev/styles.css".
+// Neev: import components from "@amanthakur/neev" and styles once from "@amanthakur/neev/styles.css".
 export { cx } from "./lib/cx.js";
 export { Icon, iconNames } from "./lib/icons.js";
 export { ThemeProvider, ThemeScript, useTheme } from "./lib/theme.js";

@@ -1,6 +1,6 @@
 "use client";
 
-import { InlineMessage, Inline } from "neev";
+import { InlineMessage, Inline } from "@amanthakur/neev";
 
 export default function InlineMessageDemo() {
   return (

@@ -280,8 +280,8 @@ export function WeatherCard({ location, updated, unit = "C", now, high, low, det
               <span className="nv-weather__range" aria-hidden="true">
                 <span
                   style={{
-                    left: `${((d.low - span.min) / Math.max(1, span.max - span.min)) * 100}%`,
-                    right: `${100 - ((d.high - span.min) / Math.max(1, span.max - span.min)) * 100}%`,
+                    insetInlineStart: `${((d.low - span.min) / Math.max(1, span.max - span.min)) * 100}%`,
+                    insetInlineEnd: `${100 - ((d.high - span.min) / Math.max(1, span.max - span.min)) * 100}%`,
                   }}
                 />
               </span>

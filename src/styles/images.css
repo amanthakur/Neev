@@ -58,7 +58,7 @@
 .nv-avatar__presence,
 .nv-avatar__status {
   position: absolute;
-  right: calc(var(--size) * 0.02);
+  inset-inline-end: calc(var(--size) * 0.02);
   bottom: calc(var(--size) * 0.02);
   width: clamp(0.5rem, calc(var(--size) * 0.28), 1.125rem);
   height: clamp(0.5rem, calc(var(--size) * 0.28), 1.125rem);
@@ -101,11 +101,11 @@
   flex-wrap: nowrap;
 }
 .nv-avatar-group[data-appearance="stack"] > li + li {
-  margin-left: -0.375rem;
+  margin-inline-start: -0.375rem;
 }
 .nv-avatar-group[data-appearance="stack"][data-size="lg"] > li + li,
 .nv-avatar-group[data-appearance="stack"][data-size="xl"] > li + li {
-  margin-left: -0.625rem;
+  margin-inline-start: -0.625rem;
 }
 .nv-avatar-group[data-appearance="stack"] .nv-avatar {
   box-shadow: 0 0 0 2px var(--nv-bg);

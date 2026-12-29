@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button, NotificationList, Popup, type NotificationItem } from "neev";
+import { Button, NotificationList, Popup, type NotificationItem } from "@amanthakur/neev";
 
 const first: NotificationItem[] = [
   { id: "1", title: "Kabir Mehta asked to change his address", body: "Order NV-4818 hasn’t shipped yet.", time: "8 min ago", unread: true, actor: { name: "Kabir Mehta" } },

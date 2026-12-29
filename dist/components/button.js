@@ -1,6 +1,7 @@
 import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
 import { cx } from "../lib/cx.js";
 import { Icon } from "../lib/icons.js";
+const stop = (e) => e.preventDefault();
 /** A button, or a link styled as one when you pass `href`. Icon-only buttons need an aria-label. */
 export function Button(props) {
     const { variant = "secondary", size, icon, iconEnd, loading = false, done, className, children, ...rest } = props;
@@ -10,8 +11,10 @@ export function Button(props) {
     const classes = cx("nv-button", className);
     if (rest.href !== undefined) {
         const anchor = rest;
-        return (_jsx("a", { ...anchor, className: classes, "data-variant": variant, "data-size": size, children: inner }));
+        return (_jsx("a", { ...anchor, className: classes, "data-variant": variant, "data-size": size, "aria-disabled": loading ? true : anchor["aria-disabled"], "aria-busy": loading ? true : anchor["aria-busy"], onClick: loading ? stop : anchor.onClick, children: inner }));
     }
     const { disabled, type = "button", ...button } = rest;
-    return (_jsx("button", { ...button, type: type, className: classes, "data-variant": variant, "data-size": size, disabled: disabled || loading, "aria-busy": loading || button["aria-busy"] || undefined, children: inner }));
+    return (_jsx("button", { ...button, type: type, className: classes, "data-variant": variant, "data-size": size, disabled: disabled, "aria-disabled": loading ? true : button["aria-disabled"], "aria-busy": loading ? true : button["aria-busy"], 
+        // A plain button without a handler stays without one, so it still works in a server component.
+        onClick: loading && (button.onClick || type !== "button") ? stop : button.onClick, children: inner }));
 }

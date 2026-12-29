@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { SearchField, Text } from "neev";
+import { SearchField, Text } from "@amanthakur/neev";
 
 const ORDERS = ["NV-4818 Kabir Mehta, Pune", "NV-4821 Zoya Khan, Mumbai", "NV-4830 Rohan Das, Jaipur", "NV-4833 Ananya Rao, Pune"];
 

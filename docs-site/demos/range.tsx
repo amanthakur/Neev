@@ -1,6 +1,6 @@
 "use client";
 
-import { Range } from "neev";
+import { Range } from "@amanthakur/neev";
 
 export default function RangeDemo() {
   return (

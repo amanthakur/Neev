@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "neev";
+import { Button } from "@amanthakur/neev";
 import { useState } from "react";
 
 const ROWS: [string, string, string][] = [

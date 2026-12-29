@@ -22,8 +22,9 @@ export default function Accessibility() {
             ["Screen readers", "Roles, names and states are set. Live regions announce toasts, flags and finished AI replies."],
             ["Contrast", "Text 4.5:1, and the edges of fields, checkboxes and switches 3:1, checked by tests in both themes. Secondary buttons and chat boxes have a softer edge, because their text already shows where they are. With increased contrast every edge gets darker."],
             ["High contrast", "With Windows contrast themes, controls keep a border and everything selected uses the person’s own highlight colour."],
-            ["Touch", "Controls grow to 44px on touch screens."],
+            ["Touch", "On touch screens every control answers in an area at least 44px tall, even where it looks smaller. Links inside a sentence, and faces that overlap in a stack, are the exceptions."],
             ["Motion", "Sliding, scaling and looping stop with reduced motion. Motion that starts by itself ends within five seconds, unless it shows that work is going on."],
+            ["Right to left", "Set dir=\"rtl\" on the page or on any part of it. Layouts, sliding parts, arrows and arrow keys turn around. Charts, recordings, code and one-time codes keep running left to right."],
             ["Zoom", "Sizes are in rem and layouts reflow at 320px and 200% zoom."],
           ]}
         />

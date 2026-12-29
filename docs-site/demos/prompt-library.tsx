@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChatComposer, PromptLibrary } from "neev";
+import { ChatComposer, PromptLibrary } from "@amanthakur/neev";
 
 export default function PromptLibraryDemo() {
   const [draft, setDraft] = useState({ text: "", key: 0 });

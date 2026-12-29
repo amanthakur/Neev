@@ -2,7 +2,7 @@
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
 import { useId, useRef, useState } from "react";
 import { cx } from "../lib/cx.js";
-import { useControllable, useIsoLayoutEffect } from "../lib/hooks.js";
+import { arrowKey, useControllable, useIsoLayoutEffect } from "../lib/hooks.js";
 import { Icon } from "../lib/icons.js";
 import { ActionList } from "./action-list.js";
 import { Button } from "./button.js";
@@ -77,11 +77,12 @@ export function EventCalendar({ events, month, defaultMonth, onMonthChange, sele
     }, [day, shown]);
     const onKeyDown = (e) => {
         const steps = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
-        if (!(e.key in steps) || !e.target.dataset.day)
+        const key = arrowKey(e);
+        if (!(key in steps) || !e.target.dataset.day)
             return;
         e.preventDefault();
         const d = new Date(`${day}T00:00:00Z`);
-        d.setUTCDate(d.getUTCDate() + steps[e.key]);
+        d.setUTCDate(d.getUTCDate() + steps[key]);
         moved.current = true;
         pick(isoDay(d));
     };
@@ -137,9 +138,10 @@ export function DataGrid({ columns, rows, onRowsChange, label, className }) {
             return;
         const [r, c] = at;
         const go = { ArrowDown: [r + 1, c], ArrowUp: [r - 1, c], ArrowLeft: [r, c - 1], ArrowRight: [r, c + 1], Home: [r, 0], End: [r, columns.length - 1] };
-        if (e.key in go) {
+        const key = arrowKey(e);
+        if (key in go) {
             e.preventDefault();
-            move(...go[e.key]);
+            move(...go[key]);
         }
         else if (e.key === "Enter" || e.key === "F2") {
             e.preventDefault();
@@ -193,7 +195,8 @@ export function DataGrid({ columns, rows, onRowsChange, label, className }) {
  *  provider's brand rules give you; Neev only draws the button. */
 export function SocialButton({ provider, icon, action = "Continue with", onClick, href, loading, disabled, className }) {
     const inner = (_jsxs(_Fragment, { children: [(icon || loading) && (_jsx("span", { className: "nv-social-button__mark", "aria-hidden": "true", children: loading ? _jsx(Spinner, { size: "sm", label: `Signing in with ${provider}` }) : icon })), _jsx("span", { children: `${action} ${provider}` })] }));
-    return href && !disabled ? (_jsx("a", { className: cx("nv-social-button", className), href: href, onClick: onClick, "aria-busy": loading || undefined, children: inner })) : (_jsx("button", { type: "button", className: cx("nv-social-button", className), onClick: onClick, disabled: disabled || loading, "aria-busy": loading || undefined, children: inner }));
+    const press = (e) => (loading ? e.preventDefault() : onClick?.());
+    return href && !disabled ? (_jsx("a", { className: cx("nv-social-button", className), href: href, onClick: press, "aria-disabled": loading || undefined, "aria-busy": loading || undefined, children: inner })) : (_jsx("button", { type: "button", className: cx("nv-social-button", className), onClick: press, disabled: disabled, "aria-disabled": loading || undefined, "aria-busy": loading || undefined, children: inner }));
 }
 /** A panel that sits on top of a ChatComposer, joined to it: files in context, a plan to approve,
  *  a reply being quoted. Put it right before the composer. */

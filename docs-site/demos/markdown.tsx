@@ -1,6 +1,6 @@
 "use client";
 
-import { Markdown } from "neev";
+import { Markdown } from "@amanthakur/neev";
 
 const answer = `### Restock plan
 

@@ -3,7 +3,7 @@
 // Passkeys with the browser's real prompt (WebAuthn). This example has no server: it keeps only the
 // passkey's name and id in this browser, and nothing checks it at sign-in.
 import { useState } from "react";
-import { Button, Dialog, DialogContent, DialogFooter, Field, Input, RelativeTime, toast } from "neev";
+import { Button, Dialog, DialogContent, DialogFooter, Field, Input, RelativeTime, toast } from "@amanthakur/neev";
 import type { Passkey } from "./store";
 
 const b64url = (buf: ArrayBuffer) =>

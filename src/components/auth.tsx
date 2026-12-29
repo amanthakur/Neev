@@ -140,7 +140,7 @@ export function ResendCode({ onResend, seconds = 30, destination = "you", classN
           Send a new code in <time>{mm}</time>
         </span>
       ) : (
-        <button type="button" className="nv-resend__button" onClick={send} disabled={busy}>
+        <button type="button" className="nv-resend__button" onClick={() => !busy && void send()} aria-disabled={busy || undefined}>
           {busy ? "Sending…" : "Send a new code"}
         </button>
       )}

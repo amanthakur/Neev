@@ -98,6 +98,7 @@ export function InlineEdit({
   };
 
   const confirm = async (focus = true) => {
+    if (saving) return;
     const problem = validate?.(draft);
     if (problem) {
       setError(problem);
@@ -159,7 +160,8 @@ export function InlineEdit({
           aria-labelledby={showLabel ? labelId : undefined}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : undefined}
-          disabled={saving}
+          readOnly={saving}
+          aria-busy={saving || undefined}
           onChange={(e) => {
             setDraft(e.target.value);
             if (error) setError(validate?.(e.target.value));
@@ -167,7 +169,7 @@ export function InlineEdit({
           onKeyDown={(e) => {
             if (e.key === "Escape") {
               e.preventDefault();
-              cancel();
+              if (!saving) cancel();
             } else if (e.key === "Enter" && (!multiline || e.metaKey || e.ctrlKey)) {
               e.preventDefault();
               void confirm();
@@ -176,10 +178,10 @@ export function InlineEdit({
         />
         {!hideActions && (
           <div className="nv-inline-edit__actions">
-            <button type="button" className="nv-inline-edit__action" aria-label="Confirm" disabled={saving} onClick={() => void confirm()}>
+            <button type="button" className="nv-inline-edit__action" aria-label="Confirm" aria-disabled={saving || undefined} onClick={() => void confirm()}>
               <Icon name={saving ? "loader" : "check"} className={saving ? "nv-spin" : undefined} />
             </button>
-            <button type="button" className="nv-inline-edit__action" aria-label="Cancel" disabled={saving} onClick={() => cancel()}>
+            <button type="button" className="nv-inline-edit__action" aria-label="Cancel" aria-disabled={saving || undefined} onClick={() => !saving && cancel()}>
               <Icon name="close" />
             </button>
           </div>

@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import {
   Avatar, AvatarGroup, BarList, Breadcrumbs, Button, DateLabel, Icon, Input, Lozenge, Pagination, ProgressCircle,
   SectionMessage, Skeleton, Spinner, StatCard, Switch, Tag, VoiceOrb, Heading, Text,
-} from "neev";
+} from "@amanthakur/neev";
 import { Still } from "./home";
 import type { Group } from "@/lib/content";
 

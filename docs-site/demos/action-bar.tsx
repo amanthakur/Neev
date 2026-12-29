@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ActionBar, Range, toast } from "neev";
+import { ActionBar, Range, toast } from "@amanthakur/neev";
 
 export default function ActionBarDemo() {
   const [bold, setBold] = useState(false);

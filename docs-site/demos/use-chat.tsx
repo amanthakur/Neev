@@ -1,6 +1,6 @@
 "use client";
 
-import { ChatComposer, ChatThread, createMockResponder, useChat, type Responder } from "neev";
+import { ChatComposer, ChatThread, createMockResponder, useChat, type Responder } from "@amanthakur/neev";
 
 // A responder is one function. Stream strings for the answer, and objects for status, steps and sources.
 const respond: Responder = async function* (messages, { signal }) {

@@ -144,7 +144,7 @@
   background: var(--nv-side-bg);
   color: var(--nv-ink);
   box-shadow: var(--nv-e4);
-  translate: -100% 0;
+  translate: calc(-100% * var(--nv-way)) 0;
   transition:
     translate 300ms var(--nv-ease-arrive),
     overlay 300ms allow-discrete,
@@ -155,7 +155,7 @@
 }
 @starting-style {
   .nv-sidebar-drawer[open] {
-    translate: -100% 0;
+    translate: calc(-100% * var(--nv-way)) 0;
   }
 }
 .nv-sidebar-drawer::backdrop {
@@ -167,7 +167,7 @@
 .nv-sidebar-drawer__close {
   position: absolute;
   top: 1rem;
-  right: 0.75rem;
+  inset-inline-end: 0.75rem;
   display: grid;
   width: 2.75rem;
   height: 2.75rem;
@@ -279,7 +279,7 @@
 .nv-sidebar__header .nv-sidebar-trigger {
   width: 2.25rem;
   height: 2.25rem;
-  margin-left: auto;
+  margin-inline-start: auto;
   border-radius: var(--nv-radius-md);
 }
 .nv-shell[data-collapsed] .nv-sidebar__header .nv-sidebar-trigger {

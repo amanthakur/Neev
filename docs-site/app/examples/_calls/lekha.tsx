@@ -3,8 +3,8 @@
 // Lekha, the agent who takes the notes. She asks before she records, everyone can see that she does,
 // and she answers only from what she heard.
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Button, Icon, Input, NeevCharacter, formatClock, type NeevCharacterProps } from "neev";
-import { bookmark } from "neev/icons";
+import { Button, Icon, Input, NeevCharacter, formatClock, type NeevCharacterProps } from "@amanthakur/neev";
+import { bookmark } from "@amanthakur/neev/icons";
 import { names, who } from "./people";
 import { KIND_NAME, askLekha, dueText, ownerName, type Note } from "./scripts";
 import type { CallRun } from "./use-call";

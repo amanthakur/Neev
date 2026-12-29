@@ -1,13 +1,13 @@
 "use client";
 
 import { useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { Button, CloseButton, CopyButton, EmptyState, Icon, NeevCharacter, SearchField, Select, type IconSource } from "neev";
-import { iconGroups } from "neev/icons";
+import { Button, CloseButton, CopyButton, EmptyState, Icon, NeevCharacter, SearchField, Select, type IconSource } from "@amanthakur/neev";
+import { iconGroups } from "@amanthakur/neev/icons";
 import { KEYWORDS } from "./keywords";
 
 const nameOf = (i: IconSource) => (typeof i === "string" ? i : i.name);
 const camel = (s: string) => s.replace(/-(\w)/g, (_, c: string) => c.toUpperCase());
-const codeFor = (i: IconSource) => (typeof i === "string" ? `<Icon name="${i}" />` : `import { ${camel(i.name)} } from "neev/icons";\n<Icon name={${camel(i.name)}} />`);
+const codeFor = (i: IconSource) => (typeof i === "string" ? `<Icon name="${i}" />` : `import { ${camel(i.name)} } from "@amanthakur/neev/icons";\n<Icon name={${camel(i.name)}} />`);
 const total = iconGroups.reduce((n, g) => n + g.icons.length, 0);
 
 type Picked = { icon: IconSource; svg: string };

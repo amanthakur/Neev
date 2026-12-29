@@ -1,6 +1,6 @@
 "use client";
 
-import { ProgressCircle } from "neev";
+import { ProgressCircle } from "@amanthakur/neev";
 
 export default function ProgressCircleDemo() {
   return (

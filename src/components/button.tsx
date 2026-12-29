@@ -1,4 +1,4 @@
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps, MouseEvent, ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
 import { Icon, type IconSource } from "../lib/icons.tsx";
 
@@ -15,7 +15,7 @@ type Common = {
   icon?: IconSource;
   /** An icon after the label. */
   iconEnd?: IconSource;
-  /** Shows a spinner, disables the button and tells screen readers it is busy. */
+  /** Shows a spinner, ignores presses and tells screen readers it is busy. The button keeps the keyboard focus. */
   loading?: boolean;
   /** Says it worked, in place of the label for a second or two, like “Saved”. Keep it as short as the label. See useDone. */
   done?: ReactNode;
@@ -24,6 +24,8 @@ type Common = {
 
 export type ButtonProps = Common & ComponentProps<"button"> & { href?: undefined };
 export type ButtonLinkProps = Common & ComponentProps<"a"> & { href: string };
+
+const stop = (e: MouseEvent) => e.preventDefault();
 
 /** A button, or a link styled as one when you pass `href`. Icon-only buttons need an aria-label. */
 export function Button(props: ButtonProps | ButtonLinkProps) {
@@ -56,7 +58,15 @@ export function Button(props: ButtonProps | ButtonLinkProps) {
   if (rest.href !== undefined) {
     const anchor = rest as ComponentProps<"a">;
     return (
-      <a {...anchor} className={classes} data-variant={variant} data-size={size}>
+      <a
+        {...anchor}
+        className={classes}
+        data-variant={variant}
+        data-size={size}
+        aria-disabled={loading ? true : anchor["aria-disabled"]}
+        aria-busy={loading ? true : anchor["aria-busy"]}
+        onClick={loading ? stop : anchor.onClick}
+      >
         {inner}
       </a>
     );
@@ -69,8 +79,12 @@ export function Button(props: ButtonProps | ButtonLinkProps) {
       className={classes}
       data-variant={variant}
       data-size={size}
-      disabled={disabled || loading}
-      aria-busy={loading || button["aria-busy"] || undefined}
+      disabled={disabled}
+      // A disabled button would drop the keyboard focus, so it only stops listening.
+      aria-disabled={loading ? true : button["aria-disabled"]}
+      aria-busy={loading ? true : button["aria-busy"]}
+      // A plain button without a handler stays without one, so it still works in a server component.
+      onClick={loading && (button.onClick || type !== "button") ? stop : button.onClick}
     >
       {inner}
     </button>

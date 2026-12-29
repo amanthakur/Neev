@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Input, Label, Text } from "neev";
+import { Button, Input, Label, Text } from "@amanthakur/neev";
 
 export default function InputDemo() {
   return (

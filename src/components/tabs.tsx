@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useId, useRef, useState, type ComponentProps, type KeyboardEvent } from "react";
 import { cx } from "../lib/cx.ts";
-import { useControllable, useIsoLayoutEffect } from "../lib/hooks.ts";
+import { arrowKey, useControllable, useIsoLayoutEffect } from "../lib/hooks.ts";
 import { Icon, type IconSource } from "../lib/icons.tsx";
 
 type TabsState = { value: string; setValue: (v: string) => void; base: string; variant: "pill" | "line"; panels: number; setPanels: (fn: (n: number) => number) => void };
@@ -60,8 +60,9 @@ export function TabsList({ className, children, ...props }: ComponentProps<"div"
     const tabs = Array.from(ref.current?.querySelectorAll<HTMLButtonElement>('[role="tab"]:not(:disabled)') ?? []);
     const at = tabs.indexOf(document.activeElement as HTMLButtonElement);
     if (at < 0) return;
+    const key = arrowKey(e);
     const next =
-      e.key === "ArrowRight" ? at + 1 : e.key === "ArrowLeft" ? at - 1 : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : null;
+      key === "ArrowRight" ? at + 1 : key === "ArrowLeft" ? at - 1 : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : null;
     if (next === null) return;
     e.preventDefault();
     const tab = tabs[(next + tabs.length) % tabs.length];

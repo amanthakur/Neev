@@ -2,7 +2,7 @@
 
 // Example sign in for a plain business app: invoicing, no AI. The same page and steps as the others;
 // the words, the picture and one tint from the teal palette change.
-import { NeevIcon, NeevCharacter, Icon, Lozenge } from "neev";
+import { NeevIcon, NeevCharacter, Icon, Lozenge } from "@amanthakur/neev";
 import { AuthFlow } from "../_auth/flow";
 import { AuthFrame } from "../_auth/frame";
 import "./neev-books.css";

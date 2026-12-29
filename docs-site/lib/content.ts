@@ -23,7 +23,7 @@ export type DocPage = {
   title: string;
   group: Group;
   description: string;
-  /** What to import from "neev". */
+  /** What to import from "@amanthakur/neev". */
   imports: string[];
   props: { component: string; extends?: string; rows: Prop[] }[];
   notes?: string[];

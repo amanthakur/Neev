@@ -1,5 +1,5 @@
 // Made-up companies and prices. Every figure is demo data; none of it describes a real share.
-import type { ChatMessage, MessagePart } from "neev";
+import type { ChatMessage, MessagePart } from "@amanthakur/neev";
 
 function walk(seed: number, start: number, n: number, drift: number, vol = 0.012) {
   let x = seed;

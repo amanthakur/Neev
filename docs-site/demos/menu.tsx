@@ -1,6 +1,6 @@
 "use client";
 
-import { Lozenge, MenuGroup, MenuItem, MenuSection } from "neev";
+import { Lozenge, MenuGroup, MenuItem, MenuSection } from "@amanthakur/neev";
 import { useState } from "react";
 
 export default function MenuDemo() {

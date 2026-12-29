@@ -1,6 +1,6 @@
 "use client";
 
-import { Inline, Pressable, Stack, Text } from "neev";
+import { Inline, Pressable, Stack, Text } from "@amanthakur/neev";
 import { useState } from "react";
 
 const ORDERS = [

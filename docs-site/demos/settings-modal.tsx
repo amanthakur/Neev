@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button, Field, Input, Select, SettingsModal, Switch, toast } from "neev";
+import { Button, Field, Input, Select, SettingsModal, Switch, toast } from "@amanthakur/neev";
 
 export default function SettingsModalDemo() {
   const [open, setOpen] = useState(false);

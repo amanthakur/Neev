@@ -9,8 +9,8 @@
   display: grid;
   align-content: start;
   gap: 2px;
-  padding-right: var(--nv-space-m);
-  border-right: 1px solid var(--nv-line);
+  padding-inline-end: var(--nv-space-m);
+  border-inline-end: 1px solid var(--nv-line);
 }
 .nv-settings-modal__tab {
   display: flex;
@@ -135,14 +135,14 @@
   height: 6rem;
   padding: var(--nv-space-xs);
   border-top: 1px solid var(--nv-line);
-  border-left: 1px solid var(--nv-line);
+  border-inline-start: 1px solid var(--nv-line);
   vertical-align: top;
 }
 .nv-event-cal__grid tr:first-child td {
   border-top: 0;
 }
 .nv-event-cal__grid td:first-child {
-  border-left: 0;
+  border-inline-start: 0;
 }
 .nv-event-cal__grid td[data-out] {
   background: var(--nv-surface-2);
@@ -326,13 +326,13 @@ td[data-today] .nv-event-cal__day {
   height: var(--nv-control-h);
   padding: 0 var(--nv-space-s);
   border-bottom: 1px solid var(--nv-line);
-  border-left: 1px solid var(--nv-line);
+  border-inline-start: 1px solid var(--nv-line);
   color: var(--nv-ink);
   white-space: nowrap;
   cursor: cell;
 }
 .nv-data-grid td:first-child {
-  border-left: 0;
+  border-inline-start: 0;
 }
 .nv-data-grid tr:last-child td {
   border-bottom: 0;
@@ -398,7 +398,7 @@ td[data-today] .nv-event-cal__day {
   text-decoration: none;
   cursor: pointer;
 }
-.nv-social-button:hover:not(:disabled) {
+.nv-social-button:hover:not(:disabled, [aria-disabled="true"]) {
   background: var(--nv-surface-hover);
 }
 .nv-social-button:focus-visible {
@@ -408,6 +408,10 @@ td[data-today] .nv-event-cal__day {
 .nv-social-button:disabled {
   cursor: not-allowed;
   opacity: 0.6;
+}
+.nv-social-button[aria-busy="true"] {
+  cursor: progress;
+  opacity: 0.75;
 }
 .nv-social-button__mark {
   display: inline-grid;
@@ -434,7 +438,8 @@ td[data-today] .nv-event-cal__day {
   display: flex;
   align-items: center;
   gap: var(--nv-space-xs);
-  padding: var(--nv-space-xs) var(--nv-space-xs) 0 var(--nv-space-m);
+  padding-block: var(--nv-space-xs) 0;
+  padding-inline: var(--nv-space-m) var(--nv-space-xs);
   min-height: 2rem;
 }
 .nv-composer-panel__head > .nv-icon {
@@ -479,7 +484,7 @@ td[data-today] .nv-event-cal__day {
   width: 0.875rem;
   height: 0.875rem;
 }
-.nv-composer-tool:hover:not(:disabled) {
+.nv-composer-tool:hover:not(:disabled, [aria-disabled="true"]) {
   background: var(--nv-hover);
   color: var(--nv-ink);
 }

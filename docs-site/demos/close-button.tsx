@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button, CloseButton, SectionMessage } from "neev";
+import { Button, CloseButton, SectionMessage } from "@amanthakur/neev";
 
 export default function CloseButtonDemo() {
   const [open, setOpen] = useState(true);

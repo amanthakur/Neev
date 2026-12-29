@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AgentProgress, Button, toast, type AgentProgressStep } from "neev";
+import { AgentProgress, Button, toast, type AgentProgressStep } from "@amanthakur/neev";
 
 const LABELS = ["Collect December orders", "Work out refunds", "Compare with November", "Write the summary"];
 

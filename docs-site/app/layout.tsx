@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { ThemeProvider, ThemeScript } from "neev";
-import "neev/styles.css";
+import { ThemeProvider, ThemeScript } from "@amanthakur/neev";
+import "@amanthakur/neev/styles.css";
 import "./docs.css";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";

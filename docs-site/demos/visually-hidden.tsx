@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Icon, VisuallyHidden } from "neev";
+import { Button, Icon, VisuallyHidden } from "@amanthakur/neev";
 
 export default function VisuallyHiddenDemo() {
   return (

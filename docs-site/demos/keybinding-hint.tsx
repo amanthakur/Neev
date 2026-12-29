@@ -1,6 +1,6 @@
 "use client";
 
-import { KeybindingHint, Text } from "neev";
+import { KeybindingHint, Text } from "@amanthakur/neev";
 
 export default function KeybindingHintDemo() {
   return (

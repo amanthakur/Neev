@@ -1,6 +1,6 @@
 "use client";
 
-import { IdeaStrip, toast } from "neev";
+import { IdeaStrip, toast } from "@amanthakur/neev";
 
 export default function IdeaStripDemo() {
   return (

@@ -3,8 +3,8 @@
 // The full Neev palette, A to Z. One row per family, one swatch per shade. Click a swatch to copy it
 // and see its details; arrow keys move around the grid. Values come from neev/tokens.json.
 import { useMemo, useRef, useState, type KeyboardEvent } from "react";
-import tokens from "neev/tokens.json";
-import { SearchField, SegmentedControl, toast } from "neev";
+import tokens from "@amanthakur/neev/tokens.json";
+import { SearchField, SegmentedControl, toast } from "@amanthakur/neev";
 
 const palette = tokens.palette as Record<string, Record<string, string>>;
 const wheel = tokens.wheel as Record<"primary" | "secondary" | "tertiary", Record<string, string>>;

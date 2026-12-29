@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, SectionHeader, Tabs, TabsList, TabsTrigger } from "neev";
+import { Button, SectionHeader, Tabs, TabsList, TabsTrigger } from "@amanthakur/neev";
 
 export default function SectionHeaderDemo() {
   return (

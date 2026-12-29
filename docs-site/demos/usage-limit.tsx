@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, UsageLimit } from "neev";
+import { Button, UsageLimit } from "@amanthakur/neev";
 
 export default function UsageLimitDemo() {
   return (

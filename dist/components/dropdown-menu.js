@@ -2,7 +2,7 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, } from "react";
 import { cx } from "../lib/cx.js";
-import { useIsoLayoutEffect, useOutsidePress, usePosition } from "../lib/hooks.js";
+import { arrowKey, useIsoLayoutEffect, useOutsidePress, usePosition } from "../lib/hooks.js";
 import { Icon } from "../lib/icons.js";
 import { Button } from "./button.js";
 const MenuCtx = createContext(null);
@@ -142,7 +142,7 @@ export function DropdownMenuRadioGroup({ label, value, onValueChange, options, l
         const all = items(e.currentTarget);
         const at = all.indexOf(document.activeElement);
         e.preventDefault();
-        all[(at + (e.key === "ArrowRight" ? 1 : -1) + all.length) % all.length]?.focus();
+        all[(at + (arrowKey(e) === "ArrowRight" ? 1 : -1) + all.length) % all.length]?.focus();
     };
     return (_jsx("div", { role: "group", "aria-label": label, "data-layout": layout, className: cx("nv-menu__choice", className), onKeyDown: layout === "row" ? move : undefined, children: options.map((o) => (_jsx(RadioItem, { checked: value === o.value, onSelect: () => onValueChange(o.value), icon: o.icon, row: layout === "row", children: o.label }, o.value))) }));
 }

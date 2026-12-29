@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button, Card, CardHeader, RunHistory, type RunEvent } from "neev";
+import { Button, Card, CardHeader, RunHistory, type RunEvent } from "@amanthakur/neev";
 
 const DONE: RunEvent[] = [
   { id: "1", title: "Counted stock", detail: "3 items will run out within two weeks", time: "02:10", status: "done" },

@@ -13,7 +13,7 @@ import {
   Textarea,
   ThemeToggle,
   UsageLimit,
-} from "neev";
+} from "@amanthakur/neev";
 import { drawArt, toDataUrl } from "./art";
 import "./image-generation.css";
 

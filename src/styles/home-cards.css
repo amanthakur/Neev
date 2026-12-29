@@ -152,7 +152,7 @@
 }
 .nv-recent__when {
   flex: none;
-  margin-left: auto;
+  margin-inline-start: auto;
   color: var(--nv-ink-3);
   font-size: var(--nv-text-sm);
 }
@@ -191,7 +191,7 @@
   display: grid;
   gap: 0.375rem;
   margin: 0 0 0.875rem;
-  padding-left: 1.125rem;
+  padding-inline-start: 1.125rem;
 }
 
 /* ---------- Suggested task ---------- */
@@ -236,7 +236,7 @@
   margin-bottom: 0.625rem;
 }
 .nv-taskpanel__count {
-  margin-left: 0.125rem;
+  margin-inline-start: 0.125rem;
   color: var(--nv-ink-3);
   font-variant-numeric: tabular-nums;
   font-weight: 400;
@@ -256,7 +256,8 @@
   align-items: center;
   gap: 0.75rem;
   margin: 0 0 0.625rem;
-  padding: 0.375rem 0.375rem 0.375rem 0.875rem;
+  padding-block: 0.375rem;
+  padding-inline: 0.875rem 0.375rem;
   border-radius: 0.75rem;
   background: var(--nv-surface-2);
   color: var(--nv-ink-2);
@@ -335,7 +336,7 @@
   }
   .nv-taskpanel__who {
     grid-column: 1;
-    padding-left: 2rem;
+    padding-inline-start: 2rem;
     font-size: var(--nv-text-sm);
   }
   .nv-taskpanel__due {

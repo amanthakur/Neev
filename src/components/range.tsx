@@ -58,7 +58,7 @@ export function Range({ value, defaultValue, onChange, min = 0, max = 100, step 
       {marks && (
         <div className="nv-range__marks" aria-hidden="true">
           {marks.map((m) => (
-            <span key={m.value} style={{ left: `${((m.value - min) / (max - min)) * 100}%` }}>
+            <span key={m.value} style={{ insetInlineStart: `${((m.value - min) / (max - min)) * 100}%` }}>
               {m.label}
             </span>
           ))}

@@ -80,7 +80,23 @@ export function SidebarHeader({ className, ...props }: ComponentProps<"div">) {
 }
 
 export function SidebarNav({ label = "Main", className, ...props }: ComponentProps<"nav"> & { label?: string }) {
-  return <nav aria-label={label} className={cx("nv-sidebar__nav", className)} {...props} />;
+  const ref = useRef<HTMLElement>(null);
+  const last = useRef<Element | null>(null);
+  // A long list can hold the current page far down. Bring it into view when it changes, but never move
+  // the page itself.
+  useEffect(() => {
+    const now = ref.current?.querySelector('[aria-current="page"]') ?? null;
+    if (!now || now === last.current) return;
+    last.current = now;
+    const box = ref.current!.closest(".nv-sidebar__inner");
+    if (!box) return;
+    // The drawer opens just after this, so wait until there is something to measure.
+    requestAnimationFrame(() => {
+      const [a, b] = [now.getBoundingClientRect(), box.getBoundingClientRect()];
+      if (a.height && (a.top < b.top || a.bottom > b.bottom)) box.scrollTop += a.top - b.top - (b.height - a.height) / 2;
+    });
+  });
+  return <nav ref={ref} aria-label={label} className={cx("nv-sidebar__nav", className)} {...props} />;
 }
 
 /** A small heading between groups of links. Hidden while the sidebar is a rail. */

@@ -3,7 +3,7 @@
 // The Motion lab: six live examples, each teaching one rule, and one switch that shows how every
 // example falls back when people ask for reduced motion.
 import { useEffect, useState, type ReactNode } from "react";
-import { Switch, useReducedMotion } from "neev";
+import { Switch, useReducedMotion } from "@amanthakur/neev";
 import { CurvePlayground, OriginDemo, ThrowDemo } from "./lab-basics";
 import { AiChoreography, CardDetail, MotionBudget } from "./lab-advanced";
 import "./lab.css";

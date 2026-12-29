@@ -1,6 +1,6 @@
 "use client";
 
-import { SectionMessage, Stack } from "neev";
+import { SectionMessage, Stack } from "@amanthakur/neev";
 
 export default function SectionMessageDemo() {
   return (

@@ -1,6 +1,6 @@
 "use client";
 
-import { AgentAvatar, AgentAvatarGroup, NEEV_CHARACTERS, AGENT_EXPRESSIONS } from "neev";
+import { AgentAvatar, AgentAvatarGroup, NEEV_CHARACTERS, AGENT_EXPRESSIONS } from "@amanthakur/neev";
 
 export default function AgentAvatarDemo() {
   return (

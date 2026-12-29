@@ -2,8 +2,8 @@
 
 // Example integrations page. The services are generic, made-up ones.
 import { useState } from "react";
-import { NeevCharacter, Button, ChipGroup, EmptyState, Icon, RelativeTime, SearchField, Switch, toast, type IconSource } from "neev";
-import { chats, receipt, store, truck } from "neev/icons";
+import { NeevCharacter, Button, ChipGroup, EmptyState, Icon, RelativeTime, SearchField, Switch, toast, type IconSource } from "@amanthakur/neev";
+import { chats, receipt, store, truck } from "@amanthakur/neev/icons";
 import { AppShell } from "../_shell/app-shell";
 import "./integrations.css";
 

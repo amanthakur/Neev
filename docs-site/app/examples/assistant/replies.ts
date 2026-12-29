@@ -1,4 +1,4 @@
-import type { MockReply } from "neev";
+import type { MockReply } from "@amanthakur/neev";
 
 // Scripted answers, so the example works without a model. A real app passes its own responder.
 export const replies: { match: RegExp; reply: MockReply }[] = [

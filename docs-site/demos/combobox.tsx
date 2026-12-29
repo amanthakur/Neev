@@ -1,6 +1,6 @@
 "use client";
 
-import { Combobox, Field, type ComboboxOption } from "neev";
+import { Combobox, Field, type ComboboxOption } from "@amanthakur/neev";
 
 const CITIES: ComboboxOption[] = [
   { value: "jaipur", label: "Jaipur", group: "Rajasthan", description: "Studio" },

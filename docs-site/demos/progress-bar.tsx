@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, ProgressBar, Stack } from "neev";
+import { Button, ProgressBar, Stack } from "@amanthakur/neev";
 import { useEffect, useState } from "react";
 
 export default function ProgressBarDemo() {

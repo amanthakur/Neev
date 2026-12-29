@@ -1,6 +1,6 @@
 "use client";
 
-import { SkipLink } from "neev";
+import { SkipLink } from "@amanthakur/neev";
 
 export default function SkipLinkDemo() {
   return (

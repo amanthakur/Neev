@@ -1,6 +1,6 @@
 "use client";
 
-import { ChatComposer, Select } from "neev";
+import { ChatComposer, Select } from "@amanthakur/neev";
 import { useState } from "react";
 
 export default function ChatComposerDemo() {

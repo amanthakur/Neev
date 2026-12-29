@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChangeReview, type ChangeState } from "neev";
+import { ChangeReview, type ChangeState } from "@amanthakur/neev";
 
 export default function ChangeReviewDemo() {
   const [state, setState] = useState<ChangeState>("pending");

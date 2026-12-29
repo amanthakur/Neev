@@ -2,7 +2,7 @@
 
 // The house: every person sits in an arched window, and the window of whoever speaks lights up.
 import { useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from "react";
-import { Icon, useReducedMotion } from "neev";
+import { Icon, useReducedMotion } from "@amanthakur/neev";
 import { Portrait, glowOf, isGuest, who, type PersonId } from "./people";
 import type { Share } from "./use-call";
 

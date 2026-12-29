@@ -13,7 +13,7 @@ import {
   useSpeechToText,
   useTextToSpeech,
   type VoiceState,
-} from "neev";
+} from "@amanthakur/neev";
 import { SUGGESTIONS, replyTo, type Turn } from "./data";
 import type { VoiceSettings } from "./voice-agent";
 

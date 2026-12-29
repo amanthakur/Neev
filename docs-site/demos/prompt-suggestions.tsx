@@ -1,6 +1,6 @@
 "use client";
 
-import { PromptSuggestions } from "neev";
+import { PromptSuggestions } from "@amanthakur/neev";
 import { useState } from "react";
 
 export default function PromptSuggestionsDemo() {

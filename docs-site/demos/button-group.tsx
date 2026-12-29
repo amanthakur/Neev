@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button, ButtonGroup } from "neev";
+import { Button, ButtonGroup } from "@amanthakur/neev";
 
 export default function ButtonGroupDemo() {
   const [range, setRange] = useState("week");

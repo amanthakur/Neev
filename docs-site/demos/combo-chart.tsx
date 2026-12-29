@@ -1,6 +1,6 @@
 "use client";
 
-import { ComboChart } from "neev";
+import { ComboChart } from "@amanthakur/neev";
 
 const data = ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].map((month, i) => ({ month, orders: [620, 700, 690, 980, 1080, 1204][i], target: [650, 700, 750, 900, 1000, 1100][i] }));
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, DataTable, Lozenge, type Column } from "neev";
+import { Button, DataTable, Lozenge, type Column } from "@amanthakur/neev";
 
 type Product = { sku: string; name: string; stock: number; price: number; status: "Active" | "Low" | "Sold out" };
 

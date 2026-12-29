@@ -1,8 +1,8 @@
 "use client";
 
-import { Code, CodeBlock, Stack, Text } from "neev";
+import { Code, CodeBlock, Stack, Text } from "@amanthakur/neev";
 
-const SNIPPET = `import { DataTable } from "neev";
+const SNIPPET = `import { DataTable } from "@amanthakur/neev";
 
 export function Orders({ orders }) {
   return (

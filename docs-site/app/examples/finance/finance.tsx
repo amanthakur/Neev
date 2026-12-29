@@ -2,7 +2,7 @@
 
 // Example finance page. Every figure is made up. The period changes the chart and every figure.
 import { useState, type CSSProperties } from "react";
-import { AiSuggestion, LineChart, Lozenge, SankeyChart, SegmentedControl, StageBars, StatCard, StatRow, Table, toast } from "neev";
+import { AiSuggestion, LineChart, Lozenge, SankeyChart, SegmentedControl, StageBars, StatCard, StatRow, Table, toast } from "@amanthakur/neev";
 import { AppShell, Section } from "../_shell/app-shell";
 import "../_shell/insights.css";
 

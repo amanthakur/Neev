@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button, Code, Questionnaire } from "neev";
+import { Button, Code, Questionnaire } from "@amanthakur/neev";
 
 export default function QuestionnaireDemo() {
   const [answers, setAnswers] = useState<string>();

@@ -210,8 +210,8 @@ describe("InlineEdit", () => {
     await userEvent.click(screen.getByRole("button", { name: "Dabu quilt, edit Product name" }));
     const field = screen.getByRole("textbox");
     await userEvent.type(field, " two{Enter}");
-    expect(field).toBeDisabled();
-    field.blur(); // Browsers drop focus from a disabled field.
+    expect(field).toHaveAttribute("readonly");
+    expect(field).toHaveFocus();
     expect(await screen.findByRole("alert")).toHaveTextContent("The shop is offline");
     expect(screen.getByRole("textbox")).toHaveFocus();
     await userEvent.keyboard("{Escape}");

@@ -65,7 +65,7 @@
   vertical-align: middle;
 }
 .nv-tag[data-removable] {
-  padding-right: 2px;
+  padding-inline-end: 2px;
 }
 .nv-tag[data-tone="accent"] { background: var(--nv-accent-soft); color: var(--nv-accent); }
 .nv-tag[data-tone="info"] { background: var(--nv-info-soft); color: var(--nv-info); }

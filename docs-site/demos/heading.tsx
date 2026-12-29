@@ -1,6 +1,6 @@
 "use client";
 
-import { Heading, Stack } from "neev";
+import { Heading, Stack } from "@amanthakur/neev";
 
 export default function HeadingDemo() {
   return (

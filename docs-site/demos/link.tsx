@@ -1,6 +1,6 @@
 "use client";
 
-import { Link, Stack, Text } from "neev";
+import { Link, Stack, Text } from "@amanthakur/neev";
 
 export default function LinkDemo() {
   return (

@@ -2,8 +2,8 @@
 
 // Before a call: see yourself, choose who to talk to, or join what is on today.
 import { useEffect, useRef, useState } from "react";
-import { Avatar, Button, Icon, NeevIcon, SkipLink, ThemeToggle } from "neev";
-import { video, videoOff } from "neev/icons";
+import { Avatar, Button, Icon, NeevIcon, SkipLink, ThemeToggle } from "@amanthakur/neev";
+import { video, videoOff } from "@amanthakur/neev/icons";
 import { InviteForm, SendInvite } from "../_calls/invite";
 import { Face, OTHERS, Portrait, glowOf, isGuest, who, type PersonId } from "../_calls/people";
 import { forget } from "../_calls/scripts";

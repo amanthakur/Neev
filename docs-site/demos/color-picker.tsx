@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ColorPicker } from "neev";
+import { ColorPicker } from "@amanthakur/neev";
 
 export default function ColorPickerDemo() {
   const [c, setC] = useState("#4f46e5");

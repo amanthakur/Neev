@@ -14,7 +14,7 @@ import {
   type RefObject,
 } from "react";
 import { cx } from "../lib/cx.ts";
-import { useIsoLayoutEffect, useOutsidePress, usePosition, type Align } from "../lib/hooks.ts";
+import { arrowKey, useIsoLayoutEffect, useOutsidePress, usePosition, type Align } from "../lib/hooks.ts";
 import { Icon, type IconSource } from "../lib/icons.tsx";
 import { Button, type ButtonProps } from "./button.tsx";
 
@@ -229,7 +229,7 @@ export function DropdownMenuRadioGroup<T extends string>({ label, value, onValue
     const all = items(e.currentTarget);
     const at = all.indexOf(document.activeElement as HTMLElement);
     e.preventDefault();
-    all[(at + (e.key === "ArrowRight" ? 1 : -1) + all.length) % all.length]?.focus();
+    all[(at + (arrowKey(e) === "ArrowRight" ? 1 : -1) + all.length) % all.length]?.focus();
   };
   return (
     <div role="group" aria-label={label} data-layout={layout} className={cx("nv-menu__choice", className)} onKeyDown={layout === "row" ? move : undefined}>

@@ -110,6 +110,4 @@ export type CarouselProps = {
     perView?: number;
     className?: string;
 };
-/** Slides people move through with buttons, dots, swipe or the arrow keys. It never moves by itself,
- *  so nobody loses what they were reading. */
 export declare function Carousel({ children, label, perView, className }: CarouselProps): import("react").JSX.Element;

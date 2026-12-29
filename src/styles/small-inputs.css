@@ -77,9 +77,6 @@
   outline: var(--nv-border-thick) solid var(--nv-accent);
   outline-offset: 2px;
 }
-@media (pointer: coarse) {
-  .nv-rating__choice { padding: 0.25rem; }
-}
 
 /* ---------- Context menu ---------- */
 .nv-context-menu {
@@ -102,7 +99,8 @@
   max-width: 100%;
   align-items: center;
   gap: var(--nv-space-s);
-  padding: 3px var(--nv-space-s) 3px 3px;
+  padding-block: 3px;
+  padding-inline: 3px var(--nv-space-s);
   border: var(--nv-border-thin) solid color-mix(in srgb, var(--tone) 22%, transparent);
   border-radius: var(--nv-radius-pill);
   background: var(--soft);
@@ -111,7 +109,8 @@
   text-decoration: none;
 }
 .nv-badge-group[data-end] {
-  padding: 3px 3px 3px var(--nv-space-m);
+  padding-block: 3px;
+  padding-inline: var(--nv-space-m) 3px;
 }
 .nv-badge-group[data-tone="neutral"] { --tone: var(--nv-ink-2); --soft: var(--nv-surface-2); }
 .nv-badge-group[data-tone="info"] { --tone: var(--nv-info); --soft: var(--nv-info-soft); }
@@ -143,7 +142,7 @@
   cursor: pointer;
 }
 :is(a, button).nv-badge-group:hover .nv-badge-group__arrow {
-  translate: 2px 0;
+  translate: calc(2px * var(--nv-way)) 0;
 }
 :is(a, button).nv-badge-group:focus-visible {
   outline: var(--nv-border-thick) solid var(--nv-accent);

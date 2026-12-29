@@ -1,8 +1,8 @@
 "use client";
 
-import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useId, useRef, useState, type KeyboardEvent, type ReactNode, type MouseEvent } from "react";
 import { cx } from "../lib/cx.ts";
-import { useControllable, useIsoLayoutEffect } from "../lib/hooks.ts";
+import { arrowKey, useControllable, useIsoLayoutEffect } from "../lib/hooks.ts";
 import { Icon, type IconSource } from "../lib/icons.tsx";
 import { ActionList } from "./action-list.tsx";
 import { Button } from "./button.tsx";
@@ -164,10 +164,11 @@ export function EventCalendar({ events, month, defaultMonth, onMonthChange, sele
 
   const onKeyDown = (e: KeyboardEvent<HTMLTableElement>) => {
     const steps: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
-    if (!(e.key in steps) || !(e.target as HTMLElement).dataset.day) return;
+    const key = arrowKey(e);
+    if (!(key in steps) || !(e.target as HTMLElement).dataset.day) return;
     e.preventDefault();
     const d = new Date(`${day}T00:00:00Z`);
-    d.setUTCDate(d.getUTCDate() + steps[e.key]);
+    d.setUTCDate(d.getUTCDate() + steps[key]);
     moved.current = true;
     pick(isoDay(d));
   };
@@ -330,9 +331,10 @@ export function DataGrid<T extends { id: string }>({ columns, rows, onRowsChange
     if (editing !== null) return;
     const [r, c] = at;
     const go: Record<string, [number, number]> = { ArrowDown: [r + 1, c], ArrowUp: [r - 1, c], ArrowLeft: [r, c - 1], ArrowRight: [r, c + 1], Home: [r, 0], End: [r, columns.length - 1] };
-    if (e.key in go) {
+    const key = arrowKey(e);
+    if (key in go) {
       e.preventDefault();
-      move(...go[e.key]);
+      move(...go[key]);
     } else if (e.key === "Enter" || e.key === "F2") {
       e.preventDefault();
       begin();
@@ -470,12 +472,13 @@ export function SocialButton({ provider, icon, action = "Continue with", onClick
       <span>{`${action} ${provider}`}</span>
     </>
   );
+  const press = (e: MouseEvent) => (loading ? e.preventDefault() : onClick?.());
   return href && !disabled ? (
-    <a className={cx("nv-social-button", className)} href={href} onClick={onClick} aria-busy={loading || undefined}>
+    <a className={cx("nv-social-button", className)} href={href} onClick={press} aria-disabled={loading || undefined} aria-busy={loading || undefined}>
       {inner}
     </a>
   ) : (
-    <button type="button" className={cx("nv-social-button", className)} onClick={onClick} disabled={disabled || loading} aria-busy={loading || undefined}>
+    <button type="button" className={cx("nv-social-button", className)} onClick={press} disabled={disabled} aria-disabled={loading || undefined} aria-busy={loading || undefined}>
       {inner}
     </button>
   );

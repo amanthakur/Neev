@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Rating, Text } from "neev";
+import { Rating, Text } from "@amanthakur/neev";
 
 export default function RatingDemo() {
   const [v, setV] = useState(0);

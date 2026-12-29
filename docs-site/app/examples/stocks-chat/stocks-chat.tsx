@@ -3,7 +3,7 @@
 // Example stocks chat. Each chat plays once: the question types itself, Neev thinks, the answer
 // arrives, then the cards draw in and the sources follow. Add #intro=off to open answered.
 import { useEffect, useState } from "react";
-import { AgentThinking, Button, ChatComposer, Message, ModelPicker, NavList, Select, ThemeToggle, type ChatMessage } from "neev";
+import { AgentThinking, Button, ChatComposer, Message, ModelPicker, NavList, Select, ThemeToggle, type ChatMessage } from "@amanthakur/neev";
 import { SCRIPTS, type Script } from "./data";
 import "./stocks-chat.css";
 

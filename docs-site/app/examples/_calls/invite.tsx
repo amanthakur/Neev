@@ -3,7 +3,7 @@
 // Asking people in by email, before a call and during it. This site has no server, so it can't send mail:
 // it writes the invitation, and your own mail app sends it.
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
-import { Button, CopyButton, Dialog, DialogContent, Icon, Input, Label } from "neev";
+import { Button, CopyButton, Dialog, DialogContent, Icon, Input, Label } from "@amanthakur/neev";
 import { Face, MOST, OTHERS, idOf, isGuest, names, who, type PersonId } from "./people";
 import type { CallRun } from "./use-call";
 

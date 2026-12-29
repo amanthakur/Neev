@@ -2,7 +2,7 @@
   position: fixed;
   z-index: 100;
   top: var(--nv-space-s);
-  left: var(--nv-space-s);
+  inset-inline-start: var(--nv-space-s);
   padding: var(--nv-space-s) var(--nv-space-l);
   border-radius: var(--nv-radius-md);
   background: var(--nv-fill);

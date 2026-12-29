@@ -1,6 +1,6 @@
 "use client";
 
-import { AskComposer, toast, type Mention } from "neev";
+import { AskComposer, toast, type Mention } from "@amanthakur/neev";
 
 const MENTIONS: Mention[] = [
   { id: "call", label: "Call with Bagru dye house", meta: "Today", icon: "phone", group: "Calls" },

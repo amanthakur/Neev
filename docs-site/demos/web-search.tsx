@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Button, WebSearch, type WebResult, type WebSearchQuery } from "neev";
+import { Button, WebSearch, type WebResult, type WebSearchQuery } from "@amanthakur/neev";
 
 const RESULTS: WebResult[] = [
   { id: "a", title: "How to wash block printed fabric", url: "https://www.example.org/block-print-care", snippet: "Wash the first time on its own in cold water with a mild soap." },

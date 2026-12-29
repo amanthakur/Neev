@@ -1,6 +1,6 @@
 "use client";
 
-import { AttachmentTray, DropArea, MentionTag, type Mention } from "neev";
+import { AttachmentTray, DropArea, MentionTag, type Mention } from "@amanthakur/neev";
 import { useState } from "react";
 
 export default function DropAreaDemo() {

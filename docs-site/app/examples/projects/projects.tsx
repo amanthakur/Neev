@@ -19,7 +19,7 @@ import {
   SearchField,
   SegmentedControl,
   toast,
-} from "neev";
+} from "@amanthakur/neev";
 import { AppShell } from "../_shell/app-shell";
 import "./projects.css";
 

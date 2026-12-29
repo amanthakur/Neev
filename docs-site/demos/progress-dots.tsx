@@ -1,6 +1,6 @@
 "use client";
 
-import { ProgressDots, Stack, Text } from "neev";
+import { ProgressDots, Stack, Text } from "@amanthakur/neev";
 import { useState } from "react";
 
 const TIPS = ["Add your first product", "Connect a payment method", "Set your shipping zones", "Invite your team"];

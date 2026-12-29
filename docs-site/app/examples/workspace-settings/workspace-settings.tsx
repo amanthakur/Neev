@@ -22,7 +22,7 @@ import {
   toast,
   useDone,
   type UploadItem,
-} from "neev";
+} from "@amanthakur/neev";
 import { AppShell } from "../_shell/app-shell";
 import "./workspace-settings.css";
 

@@ -46,7 +46,7 @@ th.nv-notify-matrix__channel {
 .nv-notify-matrix__channel .nv-icon {
   width: 0.875rem;
   height: 0.875rem;
-  margin-right: 0.25rem;
+  margin-inline-end: 0.25rem;
   vertical-align: -2px;
 }
 .nv-notify-matrix__group {
@@ -79,7 +79,7 @@ th.nv-notify-matrix__channel {
 .nv-notify-matrix__lock {
   width: 0.75rem;
   height: 0.75rem;
-  margin-left: 0.25rem;
+  margin-inline-start: 0.25rem;
   color: var(--nv-ink-3);
   vertical-align: middle;
 }

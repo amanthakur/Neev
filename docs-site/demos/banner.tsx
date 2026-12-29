@@ -1,6 +1,6 @@
 "use client";
 
-import { Banner, Stack } from "neev";
+import { Banner, Stack } from "@amanthakur/neev";
 import { useState } from "react";
 
 export default function BannerDemo() {

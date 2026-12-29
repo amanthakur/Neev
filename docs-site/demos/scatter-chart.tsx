@@ -1,6 +1,6 @@
 "use client";
 
-import { ScatterChart } from "neev";
+import { ScatterChart } from "@amanthakur/neev";
 
 const data = [
   { name: "Stole", price: 1200, units: 410, channel: "Website" },

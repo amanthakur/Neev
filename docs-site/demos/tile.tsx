@@ -1,6 +1,6 @@
 "use client";
 
-import { Icon, Inline, Tile } from "neev";
+import { Icon, Inline, Tile } from "@amanthakur/neev";
 
 export default function TileDemo() {
   return (

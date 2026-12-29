@@ -3,7 +3,7 @@
 // Example agent timeline. One row for each agent, with Neev's decisions on top. Bars fill as the work moves, and a line
 // joins two rows when those agents talk. The team is scripted: connect your own agents in ../_crew/jobs.ts.
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { Button, Icon } from "neev";
+import { Button, Icon } from "@amanthakur/neev";
 import { ChoiceCard, CrewBar, Face, FinalReport, Line } from "../_crew/crew";
 import { LENGTH, TEAM, WORKERS, type AgentId, type Task } from "../_crew/jobs";
 import { useRun, type Run } from "../_crew/use-run";

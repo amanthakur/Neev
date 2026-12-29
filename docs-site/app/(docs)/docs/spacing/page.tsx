@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import tokens from "neev/tokens.json";
+import tokens from "@amanthakur/neev/tokens.json";
 import { CodeBlock } from "@/components/code-block";
 import { PageHeader, Section } from "@/components/prose";
 import { DoDont, SpecTable } from "@/components/spec";

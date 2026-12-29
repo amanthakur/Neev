@@ -2,7 +2,7 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useMemo, useRef, useState } from "react";
 import { cx } from "../lib/cx.js";
-import { useControllable, useIsoLayoutEffect } from "../lib/hooks.js";
+import { arrowKey, useControllable, useIsoLayoutEffect } from "../lib/hooks.js";
 import { Icon } from "../lib/icons.js";
 /** A tree of folders, categories or pages to move around. One tab stop; arrows move, Right opens,
  *  Left closes or goes to the parent, Enter or Space selects, and typing a letter jumps to the next
@@ -65,9 +65,10 @@ export function TreeView({ items, label, selected, defaultSelected = null, onSel
             Enter: () => !r.node.disabled && setSel(r.node.id),
             " ": () => !r.node.disabled && setSel(r.node.id),
         };
-        if (keys[e.key]) {
+        const go = keys[arrowKey(e)];
+        if (go) {
             e.preventDefault();
-            keys[e.key]();
+            go();
         }
         else if (e.key.length === 1 && /\S/.test(e.key)) {
             // Type-ahead: the next visible item starting with that letter.
@@ -91,7 +92,7 @@ export function TreeView({ items, label, selected, defaultSelected = null, onSel
             }, onFocus: (e) => {
                 e.stopPropagation();
                 setFocusId(node.id);
-            }, children: [_jsxs("div", { className: "nv-tree__row", style: { paddingLeft: `calc(${level - 1} * 1.25rem + var(--nv-space-xs))` }, onClick: () => {
+            }, children: [_jsxs("div", { className: "nv-tree__row", style: { paddingInlineStart: `calc(${level - 1} * 1.25rem + var(--nv-space-xs))` }, onClick: () => {
                         if (kids)
                             toggle(node.id);
                         if (!node.disabled)

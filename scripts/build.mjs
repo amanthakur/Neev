@@ -12,6 +12,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { dark, light, shared } from "./tokens.mjs";
 import { palette, WHEEL } from "./palette.mjs";
+import { resolve } from "./color.mjs";
 
 const check = process.argv.includes("--check");
 const out = check ? mkdtempSync(path.join(tmpdir(), "neev-")) : "dist";
@@ -20,6 +21,8 @@ if (!check) rmSync(out, { recursive: true, force: true });
 execFileSync("node", ["node_modules/typescript/bin/tsc", "-p", "tsconfig.build.json", "--outDir", out], { stdio: "inherit" });
 
 const vars = (o, indent = "    ") => Object.entries(o).map(([k, v]) => `${indent}--nv-${k}: ${v};`).join("\n");
+/** For JavaScript: colours made of other colours as plain hex, because nothing there can work them out. */
+const plain = (theme) => Object.fromEntries(Object.entries(theme).map(([k, v]) => [k, /^(var|color-mix)\(/.test(v) ? resolve(v, theme) : v]));
 const paletteVars = Object.entries(palette)
   .map(([name, shades]) => Object.entries(shades).map(([k, v]) => `    --nv-${name}-${k}: ${v};`).join("\n"))
   .join("\n");
@@ -124,7 +127,7 @@ a.nv-sidebar__item {
 `;
 
 writeFileSync(path.join(out, "tokens.css"), tokens);
-writeFileSync(path.join(out, "tokens.json"), JSON.stringify({ light, dark, shared, palette, wheel: WHEEL }, null, 2) + "\n");
+writeFileSync(path.join(out, "tokens.json"), JSON.stringify({ light: plain(light), dark: plain(dark), shared, palette, wheel: WHEEL }, null, 2) + "\n");
 writeFileSync(path.join(out, "styles.css"), styles);
 cpSync("src/fonts", path.join(out, "fonts"), { recursive: true });
 

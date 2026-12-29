@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Button, ThinkingTrace, type ThinkingStep } from "neev";
+import { Button, ThinkingTrace, type ThinkingStep } from "@amanthakur/neev";
 
 const ALL: Omit<ThinkingStep, "status">[] = [
   { id: "1", title: "Working out what the question needs", detail: "December revenue, orders and refunds, compared with November." },

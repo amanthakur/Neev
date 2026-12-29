@@ -1,6 +1,6 @@
 "use client";
 
-import { Radio, RadioGroup } from "neev";
+import { Radio, RadioGroup } from "@amanthakur/neev";
 
 export default function RadioGroupDemo() {
   return (

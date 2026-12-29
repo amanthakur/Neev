@@ -3,7 +3,7 @@
 // Motion lab, part 2: a card that becomes its page, an AI answer's choreography, and the motion budget.
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { AgentThinking, Button, Icon, Lozenge } from "neev";
+import { AgentThinking, Button, Icon, Lozenge } from "@amanthakur/neev";
 
 /* ---------- Card to detail ---------- */
 

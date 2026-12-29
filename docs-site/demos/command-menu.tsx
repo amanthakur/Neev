@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button, CommandMenu, Text, toast } from "neev";
+import { Button, CommandMenu, Text, toast } from "@amanthakur/neev";
 
 export default function CommandMenuDemo() {
   const [open, setOpen] = useState(false);

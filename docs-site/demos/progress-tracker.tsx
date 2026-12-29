@@ -1,6 +1,6 @@
 "use client";
 
-import { ProgressTracker } from "neev";
+import { ProgressTracker } from "@amanthakur/neev";
 
 export default function ProgressTrackerDemo() {
   return (

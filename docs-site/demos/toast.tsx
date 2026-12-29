@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, toast } from "neev";
+import { Button, toast } from "@amanthakur/neev";
 
 // Put <Toaster /> once in your layout. Then call toast() from anywhere.
 export default function ToastDemo() {

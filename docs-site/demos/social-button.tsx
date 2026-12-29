@@ -1,6 +1,6 @@
 "use client";
 
-import { Divider, Field, Input, SocialButton, toast } from "neev";
+import { Divider, Field, Input, SocialButton, toast } from "@amanthakur/neev";
 
 // Neev ships no logos. Pass the provider's own mark from their brand kit as `icon`.
 const mark = <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="currentColor" /></svg>;

@@ -1,6 +1,6 @@
 "use client";
 
-import { AiRules } from "neev";
+import { AiRules } from "@amanthakur/neev";
 
 export default function AiRulesDemo() {
   return <AiRules />;

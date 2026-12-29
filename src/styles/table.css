@@ -31,10 +31,10 @@
   white-space: nowrap;
 }
 .nv-table :is(th, td):first-child {
-  padding-left: 0;
+  padding-inline-start: 0;
 }
 .nv-table :is(th, td):last-child {
-  padding-right: 0;
+  padding-inline-end: 0;
 }
 .nv-table :is(th, td)[data-align="end"] {
   text-align: end;
@@ -71,7 +71,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 .nv-data-table__frame {
   min-width: 0;
@@ -140,7 +140,7 @@
 /* ---------- Row selection ---------- */
 .nv-data-table__check {
   width: 2.5rem;
-  padding-right: 0 !important;
+  padding-inline-end: 0 !important;
 }
 .nv-data-table__check .nv-choice {
   display: flex;
@@ -153,8 +153,9 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--nv-space-s);
-  margin-left: auto;
-  padding: var(--nv-space-2xs) var(--nv-space-2xs) var(--nv-space-2xs) var(--nv-space-m);
+  margin-inline-start: auto;
+  padding-block: var(--nv-space-2xs);
+  padding-inline: var(--nv-space-m) var(--nv-space-2xs);
   border-radius: var(--nv-radius-lg);
   background: var(--nv-accent-soft);
 }

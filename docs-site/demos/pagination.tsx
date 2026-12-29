@@ -1,6 +1,6 @@
 "use client";
 
-import { Pagination, Stack, Text } from "neev";
+import { Pagination, Stack, Text } from "@amanthakur/neev";
 import { useState } from "react";
 
 export default function PaginationDemo() {

@@ -2,7 +2,7 @@
 
 // Recordings kept in this browser: play, rename, download or delete, with undo.
 import { useEffect, useState } from "react";
-import { AudioMessage, Button, InlineEdit, RelativeTime, formatClock, toast } from "neev";
+import { AudioMessage, Button, InlineEdit, RelativeTime, formatClock, toast } from "@amanthakur/neev";
 import { recordings, type StoredRecording } from "./data";
 
 export function Recordings({ version, onRecord }: { version: number; onRecord: () => void }) {

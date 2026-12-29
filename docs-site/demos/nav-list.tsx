@@ -1,6 +1,6 @@
 "use client";
 
-import { CounterLabel, NavList } from "neev";
+import { CounterLabel, NavList } from "@amanthakur/neev";
 
 export default function NavListDemo() {
   return (

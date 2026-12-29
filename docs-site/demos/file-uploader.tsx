@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { FileUploader, type UploadItem } from "neev";
+import { FileUploader, type UploadItem } from "@amanthakur/neev";
 
 export default function FileUploaderDemo() {
   const [files, setFiles] = useState<UploadItem[]>([

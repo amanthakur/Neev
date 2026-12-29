@@ -2,7 +2,7 @@
 
 // Example notification settings. Changes apply as they're made; nothing is saved anywhere.
 import { useState, type ReactNode } from "react";
-import { Button, NotificationMatrix, SectionHeader, SegmentedControl, Select, Switch, toast, type NotificationValue } from "neev";
+import { Button, NotificationMatrix, SectionHeader, SegmentedControl, Select, Switch, toast, type NotificationValue } from "@amanthakur/neev";
 import { AppShell } from "../_shell/app-shell";
 import "./notification-settings.css";
 

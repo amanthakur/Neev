@@ -2,6 +2,7 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useId, useRef, useState } from "react";
 import { cx } from "../lib/cx.js";
+import { arrowKey, isRtl } from "../lib/hooks.js";
 import { Icon } from "../lib/icons.js";
 /** The frame of one page's content: optional banner, the content at a width that suits it, and an
  *  optional side panel. Put it inside SidebarLayout's main area. */
@@ -28,12 +29,13 @@ export function Panel({ title, children, onClose, resizable, defaultWidth = 360,
     return (_jsxs("aside", { className: cx("nv-panel", className), "aria-labelledby": titleId, style: { ["--nv-panel-w"]: `${width}px` }, children: [resizable && (_jsx("div", { className: "nv-panel__resize", role: "separator", "aria-orientation": "vertical", "aria-label": "Resize panel", "aria-valuenow": width, "aria-valuemin": minWidth, "aria-valuemax": maxWidth, tabIndex: 0, onKeyDown: (e) => {
                     const step = e.shiftKey ? 64 : 16;
                     const next = { ArrowLeft: width + step, ArrowRight: width - step, Home: maxWidth, End: minWidth };
-                    if (e.key in next) {
+                    const key = arrowKey(e);
+                    if (key in next) {
                         e.preventDefault();
-                        set(next[e.key]);
+                        set(next[key]);
                     }
                 }, onPointerDown: (e) => {
                     e.currentTarget.setPointerCapture(e.pointerId);
                     drag.current = { x: e.clientX, w: width };
-                }, onPointerMove: (e) => drag.current && set(drag.current.w + (drag.current.x - e.clientX)), onPointerUp: () => (drag.current = null) })), _jsxs("header", { className: "nv-panel__head", children: [_jsx("h2", { id: titleId, className: "nv-panel__title", children: title }), onClose && (_jsx("button", { type: "button", className: "nv-panel__close", "aria-label": "Close panel", onClick: onClose, children: _jsx(Icon, { name: "close" }) }))] }), _jsx("div", { className: "nv-panel__body", children: children }), footer && _jsx("footer", { className: "nv-panel__foot", children: footer })] }));
+                }, onPointerMove: (e) => drag.current && set(drag.current.w + (drag.current.x - e.clientX) * (isRtl(e.currentTarget) ? -1 : 1)), onPointerUp: () => (drag.current = null) })), _jsxs("header", { className: "nv-panel__head", children: [_jsx("h2", { id: titleId, className: "nv-panel__title", children: title }), onClose && (_jsx("button", { type: "button", className: "nv-panel__close", "aria-label": "Close panel", onClick: onClose, children: _jsx(Icon, { name: "close" }) }))] }), _jsx("div", { className: "nv-panel__body", children: children }), footer && _jsx("footer", { className: "nv-panel__foot", children: footer })] }));
 }

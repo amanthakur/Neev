@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Range, UnderlineNav } from "neev";
+import { Range, UnderlineNav } from "@amanthakur/neev";
 
 const TABS = [
   { label: "Overview", icon: "grid" as const },

@@ -2,7 +2,7 @@
 
 // The smallest complete AI chat: one file to copy and point at your own model.
 // Replace `respond` with a call to your API; everything else stays.
-import { NeevWordmark, NeevIcon, NeevCharacter, AskComposer, ChatThread, PromptSuggestions, ThemeToggle, createMockResponder, useChat, type Mention, type Responder } from "neev";
+import { NeevWordmark, NeevIcon, NeevCharacter, AskComposer, ChatThread, PromptSuggestions, ThemeToggle, createMockResponder, useChat, type Mention, type Responder } from "@amanthakur/neev";
 import "./chat-starter.css";
 
 const MODELS = [

@@ -1,6 +1,6 @@
 "use client";
 
-import { SourceList } from "neev";
+import { SourceList } from "@amanthakur/neev";
 
 export default function SourcesDemo() {
   return (

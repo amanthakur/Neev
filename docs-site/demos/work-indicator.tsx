@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Button, WorkIndicator } from "neev";
+import { Button, WorkIndicator } from "@amanthakur/neev";
 
 export default function WorkIndicatorDemo() {
   const [read, setRead] = useState(1);

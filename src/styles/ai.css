@@ -85,7 +85,7 @@
 }
 [aria-expanded="true"] > :is(.nv-reasoning__chev, .nv-thinking__chev, .nv-tool__chev, .nv-websearch__chev),
 .nv-sources__fold[aria-expanded="true"] > .nv-icon {
-  rotate: 90deg;
+  rotate: calc(90deg * var(--nv-way));
 }
 @media (pointer: coarse) {
   :is(.nv-reasoning > button, .nv-thinking__head, .nv-tool__head, .nv-websearch__head, .nv-sources__fold) {
@@ -95,8 +95,8 @@
 .nv-reasoning__body {
   max-width: 42rem;
   margin: 0.375rem 0 0.75rem;
-  padding-left: 1rem;
-  border-left: 1px solid var(--nv-line);
+  padding-inline-start: 1rem;
+  border-inline-start: 1px solid var(--nv-line);
   color: var(--nv-ink-2);
   font: var(--nv-font-body);
   line-height: 1.6;
@@ -276,7 +276,7 @@
   background: none;
   color: var(--nv-ink);
   font: 400 var(--nv-text-md)/1.4 var(--nv-font-sans);
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   transition: background-color var(--nv-dur-fast) var(--nv-ease);
 }
@@ -289,7 +289,7 @@
 }
 .nv-prompts[data-layout="list"] button:hover .nv-prompts__go {
   color: var(--nv-ink);
-  translate: 3px 0;
+  translate: calc(3px * var(--nv-way)) 0;
 }
 /* Two even columns. An odd one out takes the whole row, so nothing is left hanging. */
 .nv-prompts[data-layout="grid"] > ul:first-child {
@@ -361,7 +361,8 @@
 /* ---------- Sources and citations ---------- */
 .nv-cite {
   position: relative;
-  padding: 0.125rem 0 0.125rem 0.125rem;
+  padding-block: 0.125rem;
+  padding-inline: 0.125rem 0;
   border-radius: 5px;
   color: var(--nv-accent);
   font: 500 0.75rem/1 var(--nv-font-sans);
@@ -466,7 +467,7 @@ a.nv-source__title:hover {
 .nv-markdown > :first-child { margin-top: 0; }
 .nv-markdown :is(h5, h6) { font-size: 1em; }
 .nv-markdown :is(ul, ol) {
-  padding-left: 1.4em;
+  padding-inline-start: 1.4em;
 }
 .nv-markdown li + li {
   margin-top: 0.3em;
@@ -475,8 +476,8 @@ a.nv-source__title:hover {
   color: var(--nv-ink-3);
 }
 .nv-markdown blockquote {
-  padding-left: 1em;
-  border-left: 1px solid var(--nv-line-strong);
+  padding-inline-start: 1em;
+  border-inline-start: 1px solid var(--nv-line-strong);
   color: var(--nv-ink-3);
 }
 .nv-markdown :not(pre) > code {
@@ -504,7 +505,8 @@ a.nv-source__title:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.375rem 0.5rem 0 1rem;
+  padding-block: 0.375rem 0;
+  padding-inline: 1rem 0.5rem;
   color: var(--nv-ink-3);
   font: 500 var(--nv-text-sm)/1 var(--nv-font-sans);
 }
@@ -591,7 +593,7 @@ a.nv-source__title:hover {
   gap: 0.6rem;
 }
 .nv-ai-window__meta {
-  margin-left: auto;
+  margin-inline-start: auto;
   color: var(--nv-ink-3);
   font-size: var(--nv-text-sm);
 }
@@ -611,7 +613,7 @@ a.nv-source__title:hover {
   gap: 0.5rem;
 }
 .nv-ai-window__foot .nv-ai-window__meta {
-  margin-left: 0;
+  margin-inline-start: 0;
 }
 .nv-ai-window__buttons {
   display: flex;
@@ -648,14 +650,15 @@ a.nv-source__title:hover {
   font-variant-numeric: tabular-nums;
 }
 .nv-markdown__table :is(th, td) {
-  padding: 0.6875rem 1.25rem 0.6875rem 0;
+  padding-block: 0.6875rem;
+  padding-inline: 0 1.25rem;
   border-bottom: 1px solid var(--nv-line);
   line-height: 1.4;
-  text-align: left;
+  text-align: start;
   white-space: nowrap;
 }
 .nv-markdown__table :is(th, td):last-child {
-  padding-right: 0;
+  padding-inline-end: 0;
 }
 .nv-markdown__table tbody tr:last-child td {
   border-bottom: 0;
@@ -694,9 +697,9 @@ a.nv-source__title:hover {
 .nv-code__num {
   width: 2.5ch;
   flex: none;
-  margin-right: 1.25ch;
+  margin-inline-end: 1.25ch;
   color: var(--nv-ink-3);
-  text-align: right;
+  text-align: end;
   user-select: none;
 }
 .nv-code__text {
@@ -725,7 +728,7 @@ a.nv-source__title:hover {
 /* The tag sits on the edge, so nothing inside moves when work starts or stops. */
 .nv-ai-border__tag {
   position: absolute;
-  right: 0.75rem;
+  inset-inline-end: 0.75rem;
   bottom: 0;
   display: inline-flex;
   align-items: center;
@@ -738,7 +741,7 @@ a.nv-source__title:hover {
   font: 500 var(--nv-text-sm)/1.2 var(--nv-font-sans);
   translate: 0 50%;
 }
-.nv-ai-button[aria-busy="true"]:disabled {
+.nv-ai-button[aria-busy="true"] {
   opacity: 1;
 }
 .nv-ai-button[data-variant="primary"] .nv-work-mark__line {
@@ -773,7 +776,7 @@ a.nv-source__title:hover {
   display: grid;
   width: 1.1rem;
   height: 1.1rem;
-  margin-right: -0.3rem;
+  margin-inline-end: -0.3rem;
   place-items: center;
   padding: 0;
   border: 0;
@@ -813,7 +816,7 @@ a.nv-source__title:hover {
   letter-spacing: -0.022em;
 }
 .nv-ai-suggestion__by {
-  margin-left: auto;
+  margin-inline-start: auto;
   color: var(--nv-ink-3);
   font: var(--nv-font-body-sm);
 }

@@ -1,5 +1,5 @@
 // What the AI examples can point at, and how Neev answers. All of it is made up.
-import { createMockResponder, type AskExtras, type AskTool, type Attachment, type Idea, type Mention, type ModelOption } from "neev";
+import { createMockResponder, type AskExtras, type AskTool, type Attachment, type Idea, type Mention, type ModelOption } from "@amanthakur/neev";
 
 export const MENTIONS: Mention[] = [
   { id: "call-bagru", label: "Call with Bagru dye house", meta: "Today", icon: "phone", group: "Calls" },

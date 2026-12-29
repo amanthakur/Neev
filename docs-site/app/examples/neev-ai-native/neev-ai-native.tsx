@@ -41,8 +41,8 @@ import {
   useTheme,
   type Attachment,
   type ChatMessage,
-} from "neev";
-import { heart, sparkles } from "neev/icons";
+} from "@amanthakur/neev";
+import { heart, sparkles } from "@amanthakur/neev/icons";
 import { GREETING_ID, greeting } from "./greeting";
 import { ALL, MODELS, MORE, PAST, STARTS, nextIdeas, respond, type Chat, type Start } from "./data";
 import { Talk } from "./talk";

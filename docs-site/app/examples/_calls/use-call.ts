@@ -3,7 +3,7 @@
 // The running call: the clock, who is speaking, what Lekha may hear, and your own camera and screen.
 // The camera, microphone and screen are real and stay in this browser. The other people are a script.
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore } from "react";
-import { useMicrophone } from "neev";
+import { useMicrophone } from "@amanthakur/neev";
 import { TOO_LATE, freePart, makeCall, type Call, type CallKind, type Join } from "./scripts";
 import { isGuest, isPerson, type PersonId } from "./people";
 

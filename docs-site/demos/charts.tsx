@@ -1,6 +1,6 @@
 "use client";
 
-import { BarChart, LineChart } from "neev";
+import { BarChart, LineChart } from "@amanthakur/neev";
 
 const months = [
   { month: "Jul", website: 186, wholesale: 80, revenue: 377000, target: 352000 },

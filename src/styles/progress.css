@@ -90,12 +90,12 @@
   animation: nv-progress-slide 1.4s var(--nv-ease-travel) infinite;
 }
 @keyframes nv-progress-slide {
-  from { left: -40%; }
-  to { left: 100%; }
+  from { inset-inline-start: -40%; }
+  to { inset-inline-start: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .nv-progress__track[data-indeterminate] .nv-progress__fill {
-    left: 0;
+    inset-inline-start: 0;
     width: 100%;
     animation: nv-pulse 2s ease-in-out infinite;
   }
@@ -170,8 +170,8 @@ button.nv-dots__dot:focus-visible {
   content: "";
   position: absolute;
   top: 0.75rem;
-  left: calc(50% + 1rem);
-  right: calc(-50% + 1rem);
+  inset-inline-start: calc(50% + 1rem);
+  inset-inline-end: calc(-50% + 1rem);
   height: 2px;
   border-radius: 1px;
   background: var(--nv-line);

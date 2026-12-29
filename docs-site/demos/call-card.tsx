@@ -1,6 +1,6 @@
 "use client";
 
-import { CallCard } from "neev";
+import { CallCard } from "@amanthakur/neev";
 import { useState } from "react";
 
 export default function CallCardDemo() {

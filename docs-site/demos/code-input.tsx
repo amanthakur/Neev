@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CodeInput, Text } from "neev";
+import { CodeInput, Text } from "@amanthakur/neev";
 
 export default function CodeInputDemo() {
   const [state, setState] = useState<"idle" | "ok" | "bad">("idle");

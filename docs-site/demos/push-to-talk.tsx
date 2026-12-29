@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { PushToTalk } from "neev";
+import { PushToTalk } from "@amanthakur/neev";
 
 export default function PushToTalkDemo() {
   const [active, setActive] = useState(false);

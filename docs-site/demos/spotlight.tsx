@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Inline, Spotlight } from "neev";
+import { Button, Inline, Spotlight } from "@amanthakur/neev";
 import { useState } from "react";
 
 export default function SpotlightDemo() {

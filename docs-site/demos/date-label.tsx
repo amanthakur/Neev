@@ -1,6 +1,6 @@
 "use client";
 
-import { DateLabel, Inline, todayISO } from "neev";
+import { DateLabel, Inline, todayISO } from "@amanthakur/neev";
 import { useSyncExternalStore } from "react";
 
 const shift = (iso: string, days: number) => {

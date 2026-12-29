@@ -113,7 +113,7 @@
 @keyframes nv-act-back { from { rotate: 60deg; } }
 @keyframes nv-act-quarter { from { rotate: -90deg; } }
 @keyframes nv-act-drop { from { translate: 0 -5px; } }
-@keyframes nv-act-nudge { from { translate: var(--x) 0; } }
+@keyframes nv-act-nudge { from { translate: calc(var(--x) * var(--nv-way)) 0; } }
 @keyframes nv-act-send {
   0% { translate: 0 0; opacity: 1; }
   45% { translate: 0 -120%; opacity: 0; }
@@ -160,9 +160,9 @@
 }
 /* The thumb stretches toward where it will go. */
 .nv-switch:is(:active, [data-pressed]):not(:disabled) .nv-switch__thumb { width: 1.5rem; }
-.nv-switch[aria-checked="true"]:is(:active, [data-pressed]):not(:disabled) .nv-switch__thumb { translate: 1rem 0; }
+.nv-switch[aria-checked="true"]:is(:active, [data-pressed]):not(:disabled) .nv-switch__thumb { translate: calc(1rem * var(--nv-way)) 0; }
 .nv-switch[data-size="sm"]:is(:active, [data-pressed]):not(:disabled) .nv-switch__thumb { width: 1.25rem; }
-.nv-switch[data-size="sm"][aria-checked="true"]:is(:active, [data-pressed]):not(:disabled) .nv-switch__thumb { translate: 0.75rem 0; }
+.nv-switch[data-size="sm"][aria-checked="true"]:is(:active, [data-pressed]):not(:disabled) .nv-switch__thumb { translate: calc(0.75rem * var(--nv-way)) 0; }
 
 :is(.nv-checkbox, .nv-radio) > input {
   transition:

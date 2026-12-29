@@ -25,7 +25,7 @@ import {
   toast,
   useDone,
   type UploadItem,
-} from "neev";
+} from "@amanthakur/neev";
 import "./settings.css";
 
 function Row({ label, help, htmlFor, children }: { label: string; help?: string; htmlFor?: string; children: ReactNode }) {

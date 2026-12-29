@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChatComposer, ComposerPanel, ComposerTool, toast } from "neev";
+import { ChatComposer, ComposerPanel, ComposerTool, toast } from "@amanthakur/neev";
 
 export default function ComposerPanelDemo() {
   const [files, setFiles] = useState(["lookbook-2026.pdf", "price-list.xlsx"]);

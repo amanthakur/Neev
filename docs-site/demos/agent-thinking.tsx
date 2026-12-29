@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AgentThinking } from "neev";
+import { AgentThinking } from "@amanthakur/neev";
 
 export default function AgentThinkingDemo() {
   const [start] = useState(() => Date.now());

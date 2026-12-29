@@ -2,7 +2,7 @@
 
 import { Fragment, useRef, useState, type KeyboardEvent } from "react";
 import { cx } from "../lib/cx.ts";
-import { useIsoLayoutEffect } from "../lib/hooks.ts";
+import { arrowKey, useIsoLayoutEffect } from "../lib/hooks.ts";
 import { type IconSource } from "../lib/icons.tsx";
 import { Button } from "./button.tsx";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "./dropdown-menu.tsx";
@@ -83,9 +83,10 @@ export function ActionBar({ items, label, size, className }: ActionBarProps) {
     const at = buttons.indexOf(document.activeElement as HTMLButtonElement);
     if (at < 0) return;
     const go: Record<string, number> = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: buttons.length - 1 };
-    if (e.key in go) {
+    const key = arrowKey(e);
+    if (key in go) {
       e.preventDefault();
-      const next = (go[e.key] + buttons.length) % buttons.length;
+      const next = (go[key] + buttons.length) % buttons.length;
       setActive(next);
       buttons[next].focus();
     }

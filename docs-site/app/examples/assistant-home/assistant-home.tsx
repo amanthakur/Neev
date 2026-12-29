@@ -32,7 +32,7 @@ import {
   type IconName,
   type PanelTask,
   type RecentFile,
-} from "neev";
+} from "@amanthakur/neev";
 import { MENTIONS, MODELS, NEXT, TOOLS, pack, respond } from "../_shell/ask-data";
 import "./assistant-home.css";
 

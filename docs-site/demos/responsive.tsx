@@ -1,6 +1,6 @@
 "use client";
 
-import { Hide, Show, Text, useBreakpoint } from "neev";
+import { Hide, Show, Text, useBreakpoint } from "@amanthakur/neev";
 
 export default function ResponsiveDemo() {
   const bp = useBreakpoint();

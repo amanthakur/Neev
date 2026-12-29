@@ -161,7 +161,7 @@ p.nv-text + p.nv-text {
 .nv-link > .nv-icon {
   width: 0.85em;
   height: 0.85em;
-  margin-left: 0.1em;
+  margin-inline-start: 0.1em;
   vertical-align: -0.05em;
 }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { RadialBarChart } from "neev";
+import { RadialBarChart } from "@amanthakur/neev";
 
 export default function RadialBarChartDemo() {
   return (

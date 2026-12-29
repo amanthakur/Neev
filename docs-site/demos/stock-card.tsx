@@ -1,6 +1,6 @@
 "use client";
 
-import { StockCard } from "neev";
+import { StockCard } from "@amanthakur/neev";
 
 const walk = (start: number, step: number, n: number) => Array.from({ length: n }, (_, i) => Math.round((start + step * i + Math.sin(i * 1.3) * start * 0.015) * 100) / 100);
 

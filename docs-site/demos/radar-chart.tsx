@@ -1,6 +1,6 @@
 "use client";
 
-import { RadarChart } from "neev";
+import { RadarChart } from "@amanthakur/neev";
 
 const data = [
   { k: "Price", a: 4, b: 3 },

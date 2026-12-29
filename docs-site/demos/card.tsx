@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Card, CardBody, CardFooter, CardHeader } from "neev";
+import { Button, Card, CardBody, CardFooter, CardHeader } from "@amanthakur/neev";
 
 export default function CardDemo() {
   return (

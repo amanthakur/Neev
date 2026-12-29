@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Icon } from "neev";
+import { Icon } from "@amanthakur/neev";
 
 export function CopyButton({ text }: { text: string }) {
   const [copied, setCopied] = useState(false);

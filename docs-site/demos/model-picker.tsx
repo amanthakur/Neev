@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ModelPicker, Text } from "neev";
+import { ModelPicker, Text } from "@amanthakur/neev";
 
 export default function ModelPickerDemo() {
   const [model, setModel] = useState("fast");

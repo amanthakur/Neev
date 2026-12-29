@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AgentCreator, type AgentProfile } from "neev";
+import { AgentCreator, type AgentProfile } from "@amanthakur/neev";
 
 export default function AgentCreatorDemo() {
   const [agent, setAgent] = useState<AgentProfile>({

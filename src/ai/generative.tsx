@@ -40,14 +40,14 @@ export type AiButtonProps = ComponentProps<"button"> & {
   /** Subtle sits among other buttons; bold is the one AI entry point on a screen. */
   appearance?: "subtle" | "bold";
   size?: "sm" | "md";
-  /** Shows that the AI is working; the button is disabled meanwhile. */
+  /** Shows that the AI is working; presses do nothing meanwhile. */
   working?: boolean;
   icon?: IconSource;
 };
 
 /** A button that starts something AI does: “Summarise notes”, “Draft a reply”. It looks like any
  *  other button, because the words say what people get. While it works, the arch moves. */
-export function AiButton({ appearance = "subtle", size = "md", working, icon, className, children, disabled, ...props }: AiButtonProps) {
+export function AiButton({ appearance = "subtle", size = "md", working, icon, className, children, onClick, ...props }: AiButtonProps) {
   return (
     <Button
       {...props}
@@ -55,8 +55,10 @@ export function AiButton({ appearance = "subtle", size = "md", working, icon, cl
       variant={appearance === "bold" ? "primary" : "secondary"}
       size={size}
       icon={working ? undefined : icon}
-      disabled={disabled || working}
+      // It keeps the keyboard focus while the AI works, and only stops listening.
+      aria-disabled={working || undefined}
       aria-busy={working || undefined}
+      onClick={(e) => (working ? e.preventDefault() : onClick?.(e))}
     >
       {working && <WorkMark />}
       {children}
@@ -116,6 +118,10 @@ export type AiSuggestionProps = {
 /** An AI suggestion people review before it changes anything: accept it, edit it, ask for another,
  *  or discard it. Nothing changes until they choose. */
 export function AiSuggestion({ title, children, original, onAccept, onDiscard, onRetry, onEdit, acceptLabel = "Use this", discardLabel = "Discard", working, className }: AiSuggestionProps) {
+  // While the AI writes, the buttons stay in reach of the keyboard but do nothing.
+  const idle = (act?: () => void) => () => {
+    if (!working) act?.();
+  };
   return (
     <section className={cx("nv-ai-suggestion", className)} aria-label={typeof title === "string" ? title : "AI suggestion"} aria-busy={working || undefined}>
       <GeneratingBorder active={!!working} radius="lg">
@@ -132,16 +138,16 @@ export function AiSuggestion({ title, children, original, onAccept, onDiscard, o
           )}
           <div className="nv-ai-suggestion__body">{children}</div>
           <div className="nv-ai-suggestion__actions">
-            <Button size="sm" variant="primary" onClick={onAccept} disabled={working}>
+            <Button size="sm" variant="primary" onClick={idle(onAccept)} aria-disabled={working || undefined}>
               {acceptLabel}
             </Button>
             {onEdit && (
-              <Button size="sm" onClick={onEdit} disabled={working}>
+              <Button size="sm" onClick={idle(onEdit)} aria-disabled={working || undefined}>
                 Edit
               </Button>
             )}
             {onRetry && (
-              <Button size="sm" variant="ghost" onClick={onRetry} disabled={working}>
+              <Button size="sm" variant="ghost" onClick={idle(onRetry)} aria-disabled={working || undefined}>
                 Try another
               </Button>
             )}

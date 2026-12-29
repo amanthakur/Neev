@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { BlockPrint, Button, SegmentedControl } from "neev";
+import { BlockPrint, Button, SegmentedControl } from "@amanthakur/neev";
 
 export default function BlockPrintDemo() {
   const [tone, setTone] = useState<"print" | "quiet">("print");

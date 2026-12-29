@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Label, TokenInput } from "neev";
+import { Label, TokenInput } from "@amanthakur/neev";
 
 export default function TokenInputDemo() {
   const [people, setPeople] = useState([{ id: "meera@neevstudio.in", label: "meera@neevstudio.in" }]);

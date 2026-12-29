@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AiLabel, AiMark, AiRules, WorkMark } from "neev";
+import { AiLabel, AiMark, AiRules, WorkMark } from "@amanthakur/neev";
 import { CodeBlock } from "@/components/code-block";
 import { PageHeader, Section } from "@/components/prose";
 import { DoDont, SpecTable } from "@/components/spec";
@@ -200,7 +200,7 @@ export default function DesigningForAi() {
         <CodeBlock
           title="app/assistant.tsx"
           code={`"use client";
-import { AssistantChat, textStreamResponder } from "neev";
+import { AssistantChat, textStreamResponder } from "@amanthakur/neev";
 
 // Your route calls the model and streams plain text back.
 const respond = textStreamResponder({ url: "/api/chat" });

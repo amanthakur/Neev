@@ -6,7 +6,7 @@ import { ModelPicker } from "../components/blocks.tsx";
 import { Popup } from "../components/overlays.tsx";
 import { Tooltip } from "../components/tooltip.tsx";
 import { cx } from "../lib/cx.ts";
-import { useIsoLayoutEffect } from "../lib/hooks.ts";
+import { isRtl, useIsoLayoutEffect } from "../lib/hooks.ts";
 import { waveform } from "../icons/media.ts";
 import { Icon, type IconSource } from "../lib/icons.tsx";
 import { reducedMotion, useHeightMotion } from "../lib/motion.ts";
@@ -110,8 +110,8 @@ export function IdeaStrip({ ideas, onPick, label = "Ideas for what to ask next",
   const measure = () => {
     const el = row.current;
     if (!el) return;
-    const start = el.scrollLeft < 4;
-    const end = el.scrollLeft + el.clientWidth > el.scrollWidth - 4;
+    const start = Math.abs(el.scrollLeft) < 4;
+    const end = Math.abs(el.scrollLeft) + el.clientWidth > el.scrollWidth - 4;
     setEdge((e) => (e.start === start && e.end === end ? e : { start, end }));
   };
   useEffect(() => {
@@ -121,7 +121,7 @@ export function IdeaStrip({ ideas, onPick, label = "Ideas for what to ask next",
     ro.observe(el);
     return () => ro.disconnect();
   }, [ideas]);
-  const go = (way: 1 | -1) => row.current?.scrollBy({ left: way * row.current.clientWidth * 0.7, behavior: reducedMotion() ? "auto" : "smooth" });
+  const go = (way: 1 | -1) => row.current?.scrollBy({ left: way * (isRtl(row.current) ? -1 : 1) * row.current.clientWidth * 0.7, behavior: reducedMotion() ? "auto" : "smooth" });
   return (
     <div className={cx("nv-ideas", className)} data-start={edge.start || undefined} data-end={edge.end || undefined} data-enter={entering || undefined}>
       {!edge.start && (

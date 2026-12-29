@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Checkbox, Popup, Stack, Text } from "neev";
+import { Button, Checkbox, Popup, Stack, Text } from "@amanthakur/neev";
 import { useState } from "react";
 
 export default function PopupDemo() {

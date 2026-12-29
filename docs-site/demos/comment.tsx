@@ -1,6 +1,6 @@
 "use client";
 
-import { Comment } from "neev";
+import { Comment } from "@amanthakur/neev";
 import { useState } from "react";
 
 export default function CommentDemo() {

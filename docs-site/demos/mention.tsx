@@ -1,6 +1,6 @@
 "use client";
 
-import { MentionList, MentionTag, type Mention } from "neev";
+import { MentionList, MentionTag, type Mention } from "@amanthakur/neev";
 import { useState } from "react";
 
 const ITEMS: Mention[] = [

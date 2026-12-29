@@ -33,7 +33,7 @@ import {
   type AgentProgressStep,
   type AgentTask,
   type ChatMessage,
-} from "neev";
+} from "@amanthakur/neev";
 import "./multi-agent.css";
 
 const base = { language: "auto", voice: "system", speed: 1, notify: true };

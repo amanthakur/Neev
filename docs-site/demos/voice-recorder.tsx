@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AudioMessage, VoiceRecorder, type Recording } from "neev";
+import { AudioMessage, VoiceRecorder, type Recording } from "@amanthakur/neev";
 
 export default function VoiceRecorderDemo() {
   const [kept, setKept] = useState<Recording[]>([]);

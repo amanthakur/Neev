@@ -1,6 +1,6 @@
 "use client";
 
-import { Table } from "neev";
+import { Table } from "@amanthakur/neev";
 
 const lines = [
   ["Indigo dabu bedsheet", 2, 6400],

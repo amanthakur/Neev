@@ -1,6 +1,6 @@
 "use client";
 
-import { InlineEdit, Stack } from "neev";
+import { InlineEdit, Stack } from "@amanthakur/neev";
 
 export default function InlineEditDemo() {
   return (

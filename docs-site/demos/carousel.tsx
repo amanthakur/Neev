@@ -1,6 +1,6 @@
 "use client";
 
-import { Carousel } from "neev";
+import { Carousel } from "@amanthakur/neev";
 
 const ITEMS = [
   { name: "Indigo dabu bedsheet", price: "₹3,200", hue: "#1f2a5c" },

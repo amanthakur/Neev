@@ -1,6 +1,6 @@
 "use client";
 
-import { AiSkillTag, Inline } from "neev";
+import { AiSkillTag, Inline } from "@amanthakur/neev";
 import { useState } from "react";
 
 export default function AiSkillTagDemo() {

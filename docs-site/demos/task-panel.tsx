@@ -1,6 +1,6 @@
 "use client";
 
-import { TaskPanel, type PanelTask } from "neev";
+import { TaskPanel, type PanelTask } from "@amanthakur/neev";
 import { useState } from "react";
 
 const START: PanelTask[] = [

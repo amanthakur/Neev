@@ -1,6 +1,6 @@
 "use client";
 
-import { Switch } from "neev";
+import { Switch } from "@amanthakur/neev";
 
 export default function SwitchDemo() {
   return (

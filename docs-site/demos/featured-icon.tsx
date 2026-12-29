@@ -1,6 +1,6 @@
 "use client";
 
-import { FeaturedIcon } from "neev";
+import { FeaturedIcon } from "@amanthakur/neev";
 
 export default function FeaturedIconDemo() {
   return (

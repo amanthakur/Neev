@@ -1,6 +1,6 @@
 "use client";
 
-import { Inline, MetricText, Stack, Text } from "neev";
+import { Inline, MetricText, Stack, Text } from "@amanthakur/neev";
 
 export default function MetricTextDemo() {
   return (

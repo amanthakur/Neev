@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Button, Inline, Text } from "neev";
+import { Badge, Button, Inline, Text } from "@amanthakur/neev";
 
 export default function InlineDemo() {
   return (

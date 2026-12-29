@@ -116,7 +116,7 @@
   }
   .nv-range__input::-webkit-slider-runnable-track {
     forced-color-adjust: none;
-    background: linear-gradient(to right, Highlight var(--nv-range-fill), GrayText var(--nv-range-fill));
+    background: linear-gradient(calc(90deg * var(--nv-way)), Highlight var(--nv-range-fill), GrayText var(--nv-range-fill));
   }
   .nv-range__input::-moz-range-track {
     background: GrayText;

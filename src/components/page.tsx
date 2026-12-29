@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
+import { arrowKey, isRtl } from "../lib/hooks.ts";
 import { Icon } from "../lib/icons.tsx";
 
 /* ---------- Page ---------- */
@@ -114,16 +115,17 @@ export function Panel({ title, children, onClose, resizable, defaultWidth = 360,
           onKeyDown={(e) => {
             const step = e.shiftKey ? 64 : 16;
             const next: Record<string, number> = { ArrowLeft: width + step, ArrowRight: width - step, Home: maxWidth, End: minWidth };
-            if (e.key in next) {
+            const key = arrowKey(e);
+            if (key in next) {
               e.preventDefault();
-              set(next[e.key]);
+              set(next[key]);
             }
           }}
           onPointerDown={(e) => {
             e.currentTarget.setPointerCapture(e.pointerId);
             drag.current = { x: e.clientX, w: width };
           }}
-          onPointerMove={(e) => drag.current && set(drag.current.w + (drag.current.x - e.clientX))}
+          onPointerMove={(e) => drag.current && set(drag.current.w + (drag.current.x - e.clientX) * (isRtl(e.currentTarget) ? -1 : 1))}
           onPointerUp={() => (drag.current = null)}
         />
       )}

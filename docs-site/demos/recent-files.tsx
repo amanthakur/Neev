@@ -1,6 +1,6 @@
 "use client";
 
-import { RecentFiles, toast } from "neev";
+import { RecentFiles, toast } from "@amanthakur/neev";
 
 export default function RecentFilesDemo() {
   const open = (name: string) => () => toast(`Opens ${name}`);

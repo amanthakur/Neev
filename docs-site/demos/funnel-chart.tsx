@@ -1,6 +1,6 @@
 "use client";
 
-import { FunnelChart } from "neev";
+import { FunnelChart } from "@amanthakur/neev";
 
 export default function FunnelChartDemo() {
   return (

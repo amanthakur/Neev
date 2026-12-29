@@ -108,7 +108,7 @@
 }
 .nv-agent-avatar-group > .nv-agent-avatar + .nv-agent-avatar,
 .nv-agent-avatar-group__more {
-  margin-left: calc(var(--size, 32px) * -0.2);
+  margin-inline-start: calc(var(--size, 32px) * -0.2);
 }
 .nv-agent-avatar-group > .nv-agent-avatar {
   border-radius: 50%;
@@ -144,7 +144,8 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--nv-space-s);
-  padding: var(--nv-space-s) var(--nv-space-s) var(--nv-space-s) var(--nv-space-m);
+  padding-block: var(--nv-space-s);
+  padding-inline: var(--nv-space-m) var(--nv-space-s);
   border-bottom: 1px solid var(--nv-line);
 }
 .nv-agent-creator__head h2 {
@@ -332,7 +333,7 @@
   rotate: 0deg;
 }
 .nv-limits__group button[aria-expanded="true"] .nv-limits__chev {
-  rotate: 90deg;
+  rotate: calc(90deg * var(--nv-way));
 }
 .nv-limits__bar {
   display: flex;
@@ -411,7 +412,7 @@
   cursor: pointer;
 }
 .nv-limits__group ul li {
-  padding-left: 1.5rem;
+  padding-inline-start: 1.5rem;
 }
 .nv-limits__plan {
   display: grid;

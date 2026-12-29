@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AgentBuilder, toast, type AgentConfig } from "neev";
+import { AgentBuilder, toast, type AgentConfig } from "@amanthakur/neev";
 
 export default function AgentBuilderDemo() {
   const [value, setValue] = useState<AgentConfig>({ name: "Stock helper", description: "Keeps an eye on stock", instructions: "", model: "fast", tools: ["stock"], starters: ["What’s running low?"] });

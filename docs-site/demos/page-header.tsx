@@ -1,6 +1,6 @@
 "use client";
 
-import { Breadcrumbs, Button, Combobox, Input, PageHeader } from "neev";
+import { Breadcrumbs, Button, Combobox, Input, PageHeader } from "@amanthakur/neev";
 
 export default function PageHeaderDemo() {
   return (

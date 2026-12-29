@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Text, TreeView } from "neev";
+import { Text, TreeView } from "@amanthakur/neev";
 
 export default function TreeViewDemo() {
   const [selected, setSelected] = useState("bedsheets");

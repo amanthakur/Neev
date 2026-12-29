@@ -11,7 +11,7 @@ import {
   UsageLimit,
   toast,
   useConfirm,
-} from "neev";
+} from "@amanthakur/neev";
 import { AppShell, Section } from "../_shell/app-shell";
 import "./billing.css";
 

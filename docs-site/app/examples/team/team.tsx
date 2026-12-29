@@ -19,7 +19,7 @@ import {
   TokenInput,
   toast,
   useConfirm,
-} from "neev";
+} from "@amanthakur/neev";
 import { AppShell } from "../_shell/app-shell";
 import "./team.css";
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, InlineDialog, Text } from "neev";
+import { Button, InlineDialog, Text } from "@amanthakur/neev";
 
 export default function InlineDialogDemo() {
   return (

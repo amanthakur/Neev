@@ -1,6 +1,6 @@
 "use client";
 
-import { Tag, TagGroup } from "neev";
+import { Tag, TagGroup } from "@amanthakur/neev";
 import { useState } from "react";
 
 export default function TagDemo() {

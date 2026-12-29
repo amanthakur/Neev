@@ -1,6 +1,6 @@
 "use client";
 
-import { AiButton, AiStatus, GeneratingBorder, Stack, Text } from "neev";
+import { AiButton, AiStatus, GeneratingBorder, Stack, Text } from "@amanthakur/neev";
 import { useEffect, useState } from "react";
 
 const TEXT = "Printed by hand in Bagru with a mud resist called dabu, then dipped in indigo three times. Small breaks in the pattern show where the mud cracked, so no two quilts are the same.";

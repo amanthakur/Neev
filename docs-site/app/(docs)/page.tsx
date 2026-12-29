@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Film } from "@/components/film";
 import { Lineup } from "@/components/lineup";
-import { Button } from "neev";
+import { Button } from "@amanthakur/neev";
 import { CodeBlock } from "@/components/code-block";
 import { GroupStill } from "@/components/group-stills";
 import { AiBoard, Stage } from "@/components/home";
@@ -11,8 +11,8 @@ import { REPO } from "@/lib/nav";
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH;
 const START = `npm install github:amanthakur/Neev`;
 
-const USE = `import "neev/styles.css";
-import { Button, StatCard } from "neev";
+const USE = `import "@amanthakur/neev/styles.css";
+import { Button, StatCard } from "@amanthakur/neev";
 
 export default function Page() {
   return (

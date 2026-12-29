@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type PointerEvent } from "react";
-import { Button, useFlipList, useSpring } from "neev";
+import { Button, useFlipList, useSpring } from "@amanthakur/neev";
 
 const START = ["Asha", "Kabir", "Leela", "Ravi", "Meera", "Noor"];
 

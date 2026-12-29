@@ -1,6 +1,6 @@
 "use client";
 
-import { MarketSummary } from "neev";
+import { MarketSummary } from "@amanthakur/neev";
 
 const spark = (d: number) => Array.from({ length: 20 }, (_, i) => 50 + d * i + 2 * Math.cos(i / 2));
 

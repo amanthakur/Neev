@@ -1,6 +1,6 @@
 "use client";
 
-import { NeedsYou, toast } from "neev";
+import { NeedsYou, toast } from "@amanthakur/neev";
 
 export default function NeedsYouDemo() {
   return (

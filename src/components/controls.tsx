@@ -2,7 +2,7 @@
 
 import { Children, useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { cx } from "../lib/cx.ts";
-import { useControllable } from "../lib/hooks.ts";
+import { arrowKey, isRtl, useControllable } from "../lib/hooks.ts";
 import { Icon, type IconSource } from "../lib/icons.tsx";
 import { KeybindingHint } from "./bits.tsx";
 import { Button, type ButtonSize } from "./button.tsx";
@@ -379,6 +379,12 @@ export type CarouselProps = {
 
 /** Slides people move through with buttons, dots, swipe or the arrow keys. It never moves by itself,
  *  so nobody loses what they were reading. */
+/** How far a slide is from the start edge of its track. */
+function startOffset(slide: Element, track: Element) {
+  const [s, t] = [slide.getBoundingClientRect(), track.getBoundingClientRect()];
+  return isRtl(track) ? s.right - t.right : s.left - t.left;
+}
+
 export function Carousel({ children, label, perView = 1, className }: CarouselProps) {
   const slides = Children.toArray(children);
   const track = useRef<HTMLDivElement>(null);
@@ -390,7 +396,7 @@ export function Carousel({ children, label, perView = 1, className }: CarouselPr
     const target = el?.children[Math.max(0, Math.min(pages - 1, i))] as HTMLElement | undefined;
     if (!el || !target) return;
     const reduce = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollTo?.({ left: target.offsetLeft - el.offsetLeft, behavior: reduce ? "auto" : "smooth" });
+    el.scrollBy?.({ left: startOffset(target, el), behavior: reduce ? "auto" : "smooth" });
     setIndex(Math.max(0, Math.min(pages - 1, i)));
   };
   useEffect(() => {
@@ -398,10 +404,9 @@ export function Carousel({ children, label, perView = 1, className }: CarouselPr
     if (!el) return;
     const onScroll = () => {
       const kids = [...el.children] as HTMLElement[];
-      const left = el.scrollLeft;
       let best = 0;
       kids.forEach((k, i) => {
-        if (Math.abs(k.offsetLeft - el.offsetLeft - left) < Math.abs(kids[best].offsetLeft - el.offsetLeft - left)) best = i;
+        if (Math.abs(startOffset(k, el)) < Math.abs(startOffset(kids[best], el))) best = i;
       });
       setIndex(Math.min(best, pages - 1));
     };
@@ -416,8 +421,9 @@ export function Carousel({ children, label, perView = 1, className }: CarouselPr
       aria-label={label}
       style={{ "--per-view": perView } as CSSProperties}
       onKeyDown={(e) => {
-        if (e.key === "ArrowRight") go(index + 1);
-        if (e.key === "ArrowLeft") go(index - 1);
+        const key = arrowKey(e);
+        if (key === "ArrowRight") go(index + 1);
+        if (key === "ArrowLeft") go(index - 1);
       }}
     >
       <div className="nv-carousel__controls">

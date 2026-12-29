@@ -23,7 +23,7 @@ import {
   useChat,
   type ChangeState,
   type ChatMessage,
-} from "neev";
+} from "@amanthakur/neev";
 import "./ai-workspace.css";
 
 type Row = { id: string; name: string; pieces: number; cost: number };

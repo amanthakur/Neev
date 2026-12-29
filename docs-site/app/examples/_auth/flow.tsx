@@ -19,7 +19,7 @@ import {
   ResendCode,
   SocialButton,
   scorePassword,
-} from "neev";
+} from "@amanthakur/neev";
 
 export type AuthView = "sign-in" | "sign-up" | "code" | "forgot" | "reset" | "done";
 type CodeFor = "sign-in" | "sign-up" | "reset";

@@ -4,6 +4,14 @@ export declare const useIsoLayoutEffect: typeof useEffect;
 export declare function useControllable<T>(value: T | undefined, defaultValue: T, onChange?: (value: T) => void): readonly [T, (next: T) => void];
 /** True when the person asked for less motion. */
 export declare function useReducedMotion(): boolean;
+/** True where the text runs from right to left. */
+export declare const isRtl: (el: Element) => boolean;
+/** The key that was pressed, with left and right swapped where the text runs from right to left. So
+ *  ArrowRight always means forward and ArrowLeft back. */
+export declare const arrowKey: (e: {
+    key: string;
+    currentTarget: Element;
+}) => string;
 export type Side = "top" | "bottom";
 export type Align = "start" | "center" | "end";
 /** Places a floating element (menu, tooltip) next to its anchor with fixed positioning, flipping

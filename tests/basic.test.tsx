@@ -47,9 +47,32 @@ describe("Button", () => {
     expect(onClick).toHaveBeenCalledOnce();
     expect(await axeViolations(container)).toEqual([]);
   });
-  it("is disabled and busy while loading", () => {
-    render(<Button loading>Saving</Button>);
-    expect(screen.getByRole("button", { name: "Saving" })).toBeDisabled();
+  it("keeps the focus but ignores presses while loading", async () => {
+    const onClick = vi.fn();
+    const onSubmit = vi.fn((e: { preventDefault: () => void }) => e.preventDefault());
+    const form = (loading: boolean) => (
+      <form onSubmit={onSubmit}>
+        <input aria-label="Name" />
+        <Button type="submit" loading={loading} onClick={onClick}>
+          Saving
+        </Button>
+        <Button href="#next" loading={loading} onClick={onClick}>
+          Next
+        </Button>
+      </form>
+    );
+    const { rerender } = render(form(false));
+    const button = screen.getByRole("button", { name: "Saving" });
+    button.focus();
+    rerender(form(true));
+    expect(button).toHaveFocus();
+    expect(button).toHaveAttribute("aria-disabled", "true");
+    await userEvent.keyboard("{Enter} ");
+    await userEvent.type(screen.getByRole("textbox"), "x{Enter}");
+    await userEvent.click(screen.getByRole("link", { name: "Next" }));
+    expect(onClick).not.toHaveBeenCalled();
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(location.hash).toBe("");
     expect(screen.getByRole("button", { name: "Saving" })).toHaveAttribute("aria-busy", "true");
   });
   it("renders a link when given href", () => {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { SegmentedControl, Text } from "neev";
+import { SegmentedControl, Text } from "@amanthakur/neev";
 
 export default function SegmentedControlDemo() {
   const [view, setView] = useState("board");

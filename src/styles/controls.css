@@ -1,6 +1,6 @@
 /* ---------- Search field ---------- */
 .nv-search > .nv-field {
-  padding-right: calc(var(--nv-c-px) + 1.5rem);
+  padding-inline-end: calc(var(--nv-c-px) + 1.5rem);
 }
 .nv-search > .nv-field::-webkit-search-cancel-button {
   display: none;
@@ -8,7 +8,7 @@
 .nv-search__clear {
   position: absolute;
   top: 50%;
-  right: calc(var(--nv-c-px) - 0.5rem);
+  inset-inline-end: calc(var(--nv-c-px) - 0.5rem);
   display: grid;
   width: 1.5rem;
   height: 1.5rem;
@@ -36,7 +36,7 @@
 .nv-search__hint {
   position: absolute;
   top: 50%;
-  right: calc(var(--nv-c-px) - 0.25rem);
+  inset-inline-end: calc(var(--nv-c-px) - 0.25rem);
   pointer-events: none;
   translate: 0 -50%;
 }
@@ -76,10 +76,10 @@
   cursor: pointer;
 }
 .nv-number > button:first-child {
-  border-right: 1px solid var(--nv-line);
+  border-inline-end: 1px solid var(--nv-line);
 }
 .nv-number > button:last-child {
-  border-left: 1px solid var(--nv-line);
+  border-inline-start: 1px solid var(--nv-line);
 }
 .nv-number > button:hover:not(:disabled) {
   background: var(--nv-hover);
@@ -109,8 +109,8 @@
 }
 .nv-number__unit {
   align-self: center;
-  margin-left: calc(var(--nv-space-xs) * -1);
-  padding-right: var(--nv-space-s);
+  margin-inline-start: calc(var(--nv-space-xs) * -1);
+  padding-inline-end: var(--nv-space-s);
   color: var(--nv-ink-3);
   font-size: var(--nv-c-text);
 }
@@ -171,7 +171,8 @@
   height: 1.75rem;
   align-items: center;
   gap: 0.25rem;
-  padding: 0 0.625rem 0 0.5rem;
+  padding-block: 0;
+  padding-inline: 0.5rem 0.625rem;
   border: 1px solid var(--nv-line-strong);
   border-radius: var(--nv-radius-pill);
   background: var(--nv-surface);
@@ -197,7 +198,7 @@
   height: 0.875rem;
 }
 .nv-chip__count {
-  margin-left: 0.125rem;
+  margin-inline-start: 0.125rem;
   color: var(--nv-ink-3);
   font-variant-numeric: tabular-nums;
 }
@@ -217,7 +218,8 @@
   height: var(--nv-control-h);
   align-items: center;
   gap: var(--nv-space-s);
-  padding: 0 var(--nv-space-s) 0 0.25rem;
+  padding-block: 0;
+  padding-inline: 0.25rem var(--nv-space-s);
   border: 1px solid var(--nv-control-line);
   border-radius: var(--nv-radius-md);
   background: var(--nv-surface);

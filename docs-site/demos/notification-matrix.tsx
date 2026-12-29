@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { NotificationMatrix, type NotificationValue } from "neev";
+import { NotificationMatrix, type NotificationValue } from "@amanthakur/neev";
 
 const DEFAULTS: NotificationValue = {
   invite: { email: true, push: true },

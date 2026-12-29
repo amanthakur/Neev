@@ -3,7 +3,7 @@
 // Talking to Neev. It listens, answers aloud and shows the words. Without a microphone, or in a
 // browser that can't turn speech into text, people type and Neev still answers.
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Button, Input, VoiceOrb, useMicrophone, useSpeechToText, useTextToSpeech, type ChatMessage, type VoiceState } from "neev";
+import { Button, Input, VoiceOrb, useMicrophone, useSpeechToText, useTextToSpeech, type ChatMessage, type VoiceState } from "@amanthakur/neev";
 import { SAY, spoken } from "./data";
 
 let count = 0;

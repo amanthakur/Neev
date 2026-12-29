@@ -1,6 +1,6 @@
 "use client";
 
-import { Box, Text } from "neev";
+import { Box, Text } from "@amanthakur/neev";
 
 export default function BoxDemo() {
   return (

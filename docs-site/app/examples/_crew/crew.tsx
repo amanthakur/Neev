@@ -2,7 +2,7 @@
 
 // The parts both agent templates share: the bar on top, one message, the choice, the final report and the goal picker.
 import { useState } from "react";
-import { Button, CopyButton, Dialog, DialogClose, DialogContent, DialogFooter, NeevCharacter, NeevIcon, Radio, RadioGroup, ThemeToggle, VisuallyHidden, type NeevCharacterProps } from "neev";
+import { Button, CopyButton, Dialog, DialogClose, DialogContent, DialogFooter, NeevCharacter, NeevIcon, Radio, RadioGroup, ThemeToggle, VisuallyHidden, type NeevCharacterProps } from "@amanthakur/neev";
 import { JOBS, TEAM, read, type AgentId } from "./jobs";
 import type { Entry, Run } from "./use-run";
 import "./crew.css";

@@ -10,7 +10,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
   toast,
-} from "neev";
+} from "@amanthakur/neev";
 
 export default function DropdownMenuDemo() {
   const [pinned, setPinned] = useState(true);

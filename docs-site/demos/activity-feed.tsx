@@ -1,6 +1,6 @@
 "use client";
 
-import { ActivityFeed } from "neev";
+import { ActivityFeed } from "@amanthakur/neev";
 
 export default function ActivityFeedDemo() {
   return (

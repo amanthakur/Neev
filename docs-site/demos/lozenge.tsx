@@ -1,6 +1,6 @@
 "use client";
 
-import { Inline, Lozenge, Stack } from "neev";
+import { Inline, Lozenge, Stack } from "@amanthakur/neev";
 
 export default function LozengeDemo() {
   return (

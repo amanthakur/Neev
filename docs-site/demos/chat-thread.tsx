@@ -1,6 +1,6 @@
 "use client";
 
-import { ChatThread, type ChatMessage } from "neev";
+import { ChatThread, type ChatMessage } from "@amanthakur/neev";
 
 const messages: ChatMessage[] = [
   { id: "1", role: "user", content: "Draft a reply to Meera about her late order." },

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button, Checkbox, Sheet } from "neev";
+import { Button, Checkbox, Sheet } from "@amanthakur/neev";
 
 export default function SheetDemo() {
   const [open, setOpen] = useState(false);

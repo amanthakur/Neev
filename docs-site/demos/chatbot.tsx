@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Chatbot, createMockResponder } from "neev";
+import { Button, Chatbot, createMockResponder } from "@amanthakur/neev";
 import { useState } from "react";
 
 // Swap createMockResponder for your own AI. See Chat engine.

@@ -1,7 +1,7 @@
 "use client";
 
 // Example 404 page: say what happened, then give the likely next steps.
-import { NeevCharacter, Button, Icon, Input, type IconName } from "neev";
+import { NeevCharacter, Button, Icon, Input, type IconName } from "@amanthakur/neev";
 import "./missing.css";
 
 const places: { href: string; icon: IconName; title: string; text: string }[] = [

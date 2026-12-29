@@ -2,8 +2,8 @@
 
 // The call itself. One person or many, the room is the same: windows, one bar, and Lekha beside it.
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
-import { Button, Drawer, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger, Icon, SegmentedControl, SkipLink, Tooltip, formatClock, type IconSource } from "neev";
-import { monitor, phoneOutgoing, pictureInPicture, presentation, subtitles, userPlus, video, videoOff } from "neev/icons";
+import { Button, Drawer, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger, Icon, SegmentedControl, SkipLink, Tooltip, formatClock, type IconSource } from "@amanthakur/neev";
+import { monitor, phoneOutgoing, pictureInPicture, presentation, subtitles, userPlus, video, videoOff } from "@amanthakur/neev/icons";
 import { Lekha, LekhaFace } from "./lekha";
 import { AddPeople } from "./invite";
 import { isGuest, names, who, type PersonId } from "./people";

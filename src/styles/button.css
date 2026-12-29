@@ -36,12 +36,16 @@
   cursor: not-allowed;
   opacity: 0.5;
 }
+.nv-button[aria-disabled="true"]:not([aria-busy="true"]) {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
 .nv-button[aria-busy="true"] {
   cursor: progress;
   opacity: 0.75;
 }
 
-.nv-button[data-variant="secondary"]:hover:not(:disabled) {
+.nv-button[data-variant="secondary"]:hover:not(:disabled, [aria-disabled="true"]) {
   border-color: var(--nv-field-line);
   background: var(--nv-surface-hover);
 }
@@ -52,7 +56,7 @@
   color: var(--nv-fill-ink);
   --nv-link-ink: var(--nv-fill-ink);
 }
-.nv-button[data-variant="primary"]:hover:not(:disabled) {
+.nv-button[data-variant="primary"]:hover:not(:disabled, [aria-disabled="true"]) {
   border-color: var(--nv-fill-hover);
   background: var(--nv-fill-hover);
 }
@@ -61,7 +65,7 @@
   background: transparent;
   box-shadow: none;
 }
-.nv-button[data-variant="ghost"]:hover:not(:disabled) {
+.nv-button[data-variant="ghost"]:hover:not(:disabled, [aria-disabled="true"]) {
   background: var(--nv-hover);
 }
 .nv-button[data-variant="danger"] {
@@ -71,7 +75,7 @@
   color: var(--nv-danger-ink);
   --nv-link-ink: var(--nv-danger-ink);
 }
-.nv-button[data-variant="danger"]:hover:not(:disabled) {
+.nv-button[data-variant="danger"]:hover:not(:disabled, [aria-disabled="true"]) {
   filter: brightness(0.92);
 }
 .nv-button[data-variant="link"] {

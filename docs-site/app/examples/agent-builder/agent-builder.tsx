@@ -17,7 +17,7 @@ import {
   useChat,
   type AgentConfig,
   type UploadItem,
-} from "neev";
+} from "@amanthakur/neev";
 import "./agent-builder.css";
 
 const MODELS = [

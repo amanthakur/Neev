@@ -2,7 +2,7 @@
 
 // Example AI chat. Every answer is scripted in replies.ts; connect your own AI by replacing
 // `respond` with a function that streams the same chunks.
-import { AssistantChat, createMockResponder, type Conversation } from "neev";
+import { AssistantChat, createMockResponder, type Conversation } from "@amanthakur/neev";
 import { pick } from "./replies";
 
 const respond = createMockResponder((messages) => pick(messages[messages.length - 1].content), { speed: 14 });

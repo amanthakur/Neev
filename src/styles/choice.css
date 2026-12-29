@@ -162,7 +162,7 @@
   transition: translate var(--nv-dur) var(--nv-ease-travel);
 }
 .nv-switch[aria-checked="true"] .nv-switch__thumb {
-  translate: 1.25rem 0;
+  translate: calc(1.25rem * var(--nv-way)) 0;
 }
 .nv-switch[data-size="sm"] {
   width: 2.25rem;
@@ -173,5 +173,5 @@
   height: 1rem;
 }
 .nv-switch[data-size="sm"][aria-checked="true"] .nv-switch__thumb {
-  translate: 1rem 0;
+  translate: calc(1rem * var(--nv-way)) 0;
 }

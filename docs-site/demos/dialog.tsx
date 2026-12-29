@@ -1,6 +1,6 @@
 "use client";
 
-import { Dialog, DialogClose, DialogContent, DialogFooter, DialogTrigger, Input, Label } from "neev";
+import { Dialog, DialogClose, DialogContent, DialogFooter, DialogTrigger, Input, Label } from "@amanthakur/neev";
 
 export default function DialogDemo() {
   return (
