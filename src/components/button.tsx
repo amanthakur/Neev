@@ -3,7 +3,7 @@ import { cx } from "../lib/cx.ts";
 import { Icon, type IconSource } from "../lib/icons.tsx";
 
 export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger" | "link";
-/** Heights 24, 28, 32, 40 and 48px. The icon sizes are square, for icon-only buttons. */
+/** Heights 24, 30, 36, 44 and 52px. The icon sizes are square, for icon-only buttons. */
 export type ButtonSize = "xs" | "sm" | "md" | "lg" | "xl" | "icon-xs" | "icon-sm" | "icon" | "icon-lg" | "icon-xl";
 
 type Common = {

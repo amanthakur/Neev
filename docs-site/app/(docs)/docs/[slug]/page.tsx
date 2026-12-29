@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -8,6 +9,8 @@ import { CodeBlock } from "@/components/code-block";
 import { Preview } from "@/components/preview";
 import { PageHeader, PropsTable, Section } from "@/components/prose";
 import { pageBySlug, pages } from "@/lib/content";
+import { filesOf } from "@/lib/files";
+import { REPO } from "@/lib/nav";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -64,6 +67,25 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
           </ul>
         </Section>
       )}
+
+      <Section title="Files" id="files">
+        <p>To make your own version, copy these from GitHub, together with the tokens (<code>neev/tokens.css</code>). When you install the package you don’t need to.</p>
+        <ul>
+          {filesOf(page.imports).map(([label, files]) => (
+            <li key={label}>
+              {label}:{" "}
+              {files.map((f, n) => (
+                <Fragment key={f}>
+                  {n > 0 && ", "}
+                  <a href={`${REPO}/blob/main/${f}`}>
+                    <code>{f.replace(/^src\//, "")}</code>
+                  </a>
+                </Fragment>
+              ))}
+            </li>
+          ))}
+        </ul>
+      </Section>
 
       <nav className="pager" aria-label="Previous and next">
         {prev ? (

@@ -8,7 +8,7 @@
   height: 3.5rem;
   box-sizing: border-box;
   padding: 0;
-  border: var(--nv-border-thin) solid var(--nv-field-line);
+  border: var(--nv-border-thin) solid var(--nv-control-line);
   border-radius: var(--nv-radius-md);
   background: var(--nv-surface);
   color: var(--nv-ink);

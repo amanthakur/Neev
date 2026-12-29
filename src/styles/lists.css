@@ -322,7 +322,7 @@
   align-items: center;
   gap: 0.25rem;
   padding: 0.1875rem calc(var(--nv-c-px) - 0.375rem);
-  border: 1px solid var(--nv-field-line);
+  border: 1px solid var(--nv-control-line);
   border-radius: var(--nv-radius-md);
   background: var(--nv-surface);
   box-shadow: var(--nv-shadow-button);

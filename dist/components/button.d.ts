@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 import { type IconSource } from "../lib/icons.tsx";
 export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger" | "link";
-/** Heights 24, 28, 32, 40 and 48px. The icon sizes are square, for icon-only buttons. */
+/** Heights 24, 30, 36, 44 and 52px. The icon sizes are square, for icon-only buttons. */
 export type ButtonSize = "xs" | "sm" | "md" | "lg" | "xl" | "icon-xs" | "icon-sm" | "icon" | "icon-lg" | "icon-xl";
 type Common = {
     /** primary: the main action, a dark fill. secondary: everything else. ghost: quiet toolbar actions. danger: cannot be undone. */

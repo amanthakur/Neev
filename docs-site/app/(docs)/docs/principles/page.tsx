@@ -8,7 +8,7 @@ const PRINCIPLES: [string, string, string][] = [
   ["One loud thing per screen", "Each screen opens with one number, one question or one answer. Everything around it is smaller and quieter, so people know where to look.", "The overview shows December’s revenue at 58px. The four figures under it are 28px, on the page, without boxes."],
   ["Structure carries meaning", "Space and a thin line keep groups apart. A box means you can pick the thing up, compare it or decide on it.", "Amounts use figures of equal width, so columns line up."],
   ["Motion explains a change", "Things move to show where something came from or went. Frequent motion is short; nothing eases in, so nothing waits to move.", "The tab selection slides to the chosen tab in 300ms. With reduced motion it just moves."],
-  ["Same in both modes, at every size", "Every token has a chosen dark value. Every component is checked at 320px, 390px and wide desktop. Touch targets grow on touch screens.", "Controls are 32px with a mouse and 44px on a phone."],
+  ["Same in both modes, at every size", "Every token has a chosen dark value. Every component is checked at 320px, 390px and wide desktop. Touch targets grow on touch screens.", "Controls are 36px with a mouse and 44px on a phone."],
 ];
 
 const VOICE: [string, string][] = [
@@ -47,7 +47,7 @@ export default function Principles() {
 
       <Section title="Accessibility" id="accessibility">
         <ul>
-          <li>Text has at least 4.5:1 contrast; control borders, focus rings and chart colours at least 3:1. A test checks every pair in both themes.</li>
+          <li>Text has at least 4.5:1 contrast; the borders of fields and checkboxes, focus rings and chart colours at least 3:1. A test checks every pair in both themes.</li>
           <li>Every control works with a keyboard and shows the same purple focus ring.</li>
           <li>Menus, tabs and dialogs follow the WAI-ARIA patterns, and every component is tested with axe.</li>
           <li>Layouts hold from 320px wide. Animation stops with prefers-reduced-motion; the blurred top bar turns solid with prefers-reduced-transparency.</li>

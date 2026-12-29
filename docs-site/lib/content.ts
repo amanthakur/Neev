@@ -286,7 +286,7 @@ export const pages: DocPage[] = [
         extends: "<button>, or <a> when href is set",
         rows: [
           { name: "variant", type: '"primary" | "secondary" | "ghost" | "danger" | "link"', default: '"secondary"', description: "Primary is a black fill for the main action, one per area. Secondary is white with a thin line." },
-          { name: "size", type: '"xs" | "sm" | "md" | "lg" | "xl" | "icon-xs" | "icon-sm" | "icon" | "icon-lg" | "icon-xl"', default: '"md"', description: "24, 28, 32, 40 or 48px tall; the icon sizes are square. Every size is at least 44px on touch screens. Leave it out inside a sized ButtonGroup or ActionBar." },
+          { name: "size", type: '"xs" | "sm" | "md" | "lg" | "xl" | "icon-xs" | "icon-sm" | "icon" | "icon-lg" | "icon-xl"', default: '"md"', description: "24, 30, 36, 44 or 52px tall; the icon sizes are square. Every size is at least 44px on touch screens. Leave it out inside a sized ButtonGroup or ActionBar." },
           { name: "icon / iconEnd", type: "IconSource", description: "An icon before or after the label." },
           { name: "loading", type: "boolean", default: "false", description: "Shows a spinner, disables the button and sets aria-busy." },
           { name: "done", type: "ReactNode", description: "Says it worked, in place of the label: a tick and a word like “Saved”. The button keeps its width. Pass false when it isn’t showing, so screen readers hear the change." },
@@ -1971,7 +1971,7 @@ export const pages: DocPage[] = [
         extends: "<button>",
         rows: [
           { name: "appearance", type: '"subtle" | "bold"', default: '"subtle"', description: "Bold is for the one AI entry point on a screen." },
-          { name: "size", type: '"sm" | "md"', default: '"md"', description: "28 or 32px tall." },
+          { name: "size", type: '"sm" | "md"', default: '"md"', description: "30 or 36px tall." },
           { name: "working", type: "boolean", description: "The arch moves and the button is disabled while the AI works." },
           { name: "icon", type: "IconSource", description: "An icon before the words, if it helps." },
         ],

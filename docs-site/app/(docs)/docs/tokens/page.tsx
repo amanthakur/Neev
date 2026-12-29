@@ -33,8 +33,9 @@ const GROUPS: { title: string; note: string; tokens: [string, string, string?][]
       ["ink-2", "Secondary text: descriptions, help, table headers.", "bg"],
       ["ink-3", "Tertiary text: placeholders, times, captions, meta.", "bg"],
       ["line", "Lines between rows and around flat cards."],
-      ["line-strong", "Edges of secondary buttons and things people press."],
-      ["control-line", "Borders of fields and secondary buttons.", "bg"],
+      ["line-strong", "Edges of secondary buttons."],
+      ["field-line", "The edge of a secondary button under the pointer."],
+      ["control-line", "Edges that need 3:1: text fields, checkboxes, switches.", "bg"],
       ["side-bg", "The sidebar."],
     ],
   },
@@ -125,7 +126,7 @@ export default function Tokens() {
               </tr>
             </thead>
             <tbody>
-              {Object.entries(shared).map(([k, v]) => (
+              {Object.entries({ ...shared, "focus-ring": light["focus-ring"], "shadow-raised": light["shadow-raised"], "shadow-overlay": light["shadow-overlay"] }).map(([k, v]) => (
                 <tr key={k}>
                   <th scope="row"><code>--nv-{k}</code></th>
                   <td><code>{v}</code></td>

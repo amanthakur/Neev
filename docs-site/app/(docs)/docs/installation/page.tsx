@@ -33,6 +33,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   );
 }`;
 
+const TAILWIND = `@layer theme, base, neev, components, utilities;
+@import "tailwindcss";
+@import "neev/styles.css";`;
+
 const OVERRIDE = `/* Your own CSS, anywhere after Neev. */
 :root {
   --nv-accent: #0f766e;      /* your brand colour */
@@ -66,6 +70,17 @@ export default function Installation() {
         </p>
       </Section>
 
+      <Section title="With Tailwind CSS v4" id="tailwind">
+        <p>
+          Tailwind and Neev both use cascade layers, so the order has to be set once, at the top of your CSS file. Then Tailwind’s reset can’t strip Neev’s
+          buttons, and Tailwind classes on a Neev component work.
+        </p>
+        <CodeBlock lang="css" code={TAILWIND} title="globals.css" />
+        <p>
+          Import <code>neev/styles.css</code> here and not in your layout file as well. Without Tailwind you don’t need this step.
+        </p>
+      </Section>
+
       <Section title="3. Use components" id="use">
         <CodeBlock code={`import { Button, DataTable, StatCard } from "neev";`} />
         <p>Interactive components are marked “use client”, so you can import them from Next.js server components.</p>
@@ -78,8 +93,9 @@ export default function Installation() {
         </p>
         <CodeBlock lang="css" code={OVERRIDE} title="globals.css" />
         <p>
-          You can also pass <code>className</code> to any component. Need a different version of a component? Copy its file from{" "}
-          <code>src/components</code> on GitHub into your project: each one is a single file.
+          You can also pass <code>className</code> to any component. Need a different version of a component? Copy it from <code>src/components</code>
+          on GitHub into your project. It may also need its stylesheet, helpers from <code>src/lib</code> and other components. The “Files” section on each
+          component’s page lists them all.
         </p>
       </Section>
     </article>

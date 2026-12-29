@@ -51,7 +51,8 @@ export default function Radius() {
           ]}
         />
         <p>
-          Borders use <code>--nv-line</code> for dividers and <code>--nv-control-line</code> for the edges of controls, which must reach 3:1 against the page.
+          Borders use <code>--nv-line</code> for dividers, <code>--nv-line-strong</code> for the edges of secondary buttons, and <code>--nv-control-line</code> for
+          text fields, checkboxes and switches, which reach 3:1 on every surface.
           The focus ring is <code>--nv-focus-ring</code>: a 2px accent ring with a gap, so it shows on any background.
         </p>
       </Section>

@@ -13,7 +13,7 @@
   height: var(--nv-c-h);
   margin: 0;
   padding: 0 calc(var(--nv-c-px) - 0.125rem);
-  border: 1px solid var(--nv-field-line);
+  border: 1px solid var(--nv-control-line);
   border-radius: var(--nv-radius-md);
   background: var(--nv-surface);
   color: var(--nv-ink);

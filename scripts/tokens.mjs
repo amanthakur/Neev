@@ -28,7 +28,17 @@ const roles = (mode) =>
     ),
   );
 
+// Tokens made of other tokens. They have to be set again wherever the theme changes, or a dark
+// section on a light page would keep the values worked out for light.
+const derived = {
+  "focus-ring": "0 0 0 2px var(--nv-bg), 0 0 0 4px var(--nv-accent)",
+  // Elevation shadows by role. They always pair with the surface of the same name.
+  "shadow-raised": "var(--nv-e1)",
+  "shadow-overlay": "var(--nv-e3)",
+};
+
 export const light = {
+  ...derived,
   ...roles("light"),
   bg: "#ffffff", // the page
   surface: "#ffffff", // cards, panels, menus
@@ -39,11 +49,10 @@ export const light = {
   "ink-2": "#5c5c63",
   "ink-3": "#6a6a72",
   line: "#ececef", // hairlines
-  "line-strong": "#dfdfe3", // edges of cards and secondary buttons
+  "line-strong": "#dfdfe3", // edges of secondary buttons
   rating: "#b47b00", // filled stars, 3:1 on light surfaces
-  "control-line": "#8e8e96", // borders of fields and secondary buttons (3:1)
-  // The edge of a text field. Quieter than control-line, because the label and the shape already say
-  // it is a field. With more contrast asked for, it becomes control-line.
+  "control-line": "#8a8a92", // edges that need 3:1: text fields, checkboxes, switches
+  // The edge of a secondary button under the pointer.
   "field-line": "#c6c6cd",
   accent: "#7a3fb8", // the one purple: links, checked, selected, focus
   "accent-ink": "#ffffff", // text on accent
@@ -104,6 +113,7 @@ export const light = {
 };
 
 export const dark = {
+  ...derived,
   ...roles("dark"),
   bg: "#0c0c0e",
   surface: "#151518",
@@ -298,7 +308,6 @@ export const shared = {
   // Borders.
   "border-thin": "1px",
   "border-thick": "2px", // selected cards, focus rings, the current tab
-  "focus-ring": "0 0 0 2px var(--nv-bg), 0 0 0 4px var(--nv-accent)",
 
   // One height scale for every control: 24, 30, 36, 44 and 52px. Each step has its own padding,
   // gap, icon and text size, so a small button, a small field and a small select line up.
@@ -328,10 +337,6 @@ export const shared = {
   "control-text": "0.90625rem",
   "control-text-lg": "0.9375rem",
   "control-text-xl": "1.0625rem",
-
-  // Elevation shadows by role. They always pair with the surface of the same name.
-  "shadow-raised": "var(--nv-e1)",
-  "shadow-overlay": "var(--nv-e3)",
 
   // Layers, from the page up. Things higher in the list cover things lower down.
   "z-sticky": "100",

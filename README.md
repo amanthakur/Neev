@@ -69,7 +69,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 | Group | Components |
 | --- | --- |
-| Foundations | Tokens for colour, type (7 headings, 3 body sizes, metrics, code), spacing (2–80px and negatives), five control sizes (24–48px), radius, borders, elevation surfaces, shadows, layers, motion and breakpoints, with a guideline page for each |
+| Foundations | Tokens for colour, type (7 headings, 3 body sizes, metrics, code), spacing (2–80px and negatives), five control sizes (24–52px), radius, borders, elevation surfaces, shadows, layers, motion and breakpoints, with a guideline page for each |
 | Primitives | Box, Stack, Inline, Flex, Grid and GridItem, Bleed, Text, Heading, MetricText, Pressable, Link, FocusRing, VisuallyHidden, Portal, Show and Hide, useBreakpoint, useMediaQuery |
 | Forms and inputs | Button (5 sizes), ButtonGroup, SegmentedControl, CopyButton, Input, Textarea, Select, Combobox (search, groups, multi-select), Checkbox, RadioGroup, Switch, Range, Calendar, DatePicker, TimePicker, DateTimePicker, InlineEdit, CodeInput, Rating, FileUploader, FilterBar, SelectPanel, TokenInput, FormLayout and Field, ThemeToggle, NumberField, SearchField, ColorPicker, ChipGroup, CloseButton, SocialButton, NotificationMatrix, PasswordInput, PasswordStrength, ResendCode |
 | Images and icons | Avatar, AvatarGroup, Image, Tile, ObjectIcon, FeaturedIcon, Icon (505 icons: 105 by name, 400 from `neev/icons`) |
@@ -126,11 +126,12 @@ To try it without a model, use `createMockResponder({ text: "Hello" })`. The
   are written by hand. Dialogs and drawers use the browser’s `<dialog>`; selects, checkboxes and radios are native
   controls, styled.
 - **Plain CSS on tokens.** Every colour, radius, shadow and curve is a CSS variable such as `--nv-accent`. It works
-  with Tailwind, CSS modules or no CSS tooling at all.
+  with Tailwind, CSS modules or no CSS tooling at all. Tailwind v4 needs [one line](https://amanthakur.github.io/Neev/docs/installation/#tailwind-h)
+  for the layer order.
 - **Your CSS wins.** Neev’s styles live in the `neev` cascade layer, so your own rules override them without
   `!important`. Change a token and every component follows.
 - **Light and dark.** Dark values are chosen, not inverted. Neev follows the device until someone picks a theme, and
-  `class="dark"` or `class="light"` forces a theme on any element.
+  `class="dark"` or `class="light"` forces a theme on any element, with its focus ring and shadows.
 - **Accessible.** Keyboard and screen reader support on every component, following the WAI-ARIA patterns. Text meets
   WCAG AA contrast in both themes; a test checks every token pair. Charts carry a hidden data table and can be read
   point by point with the arrow keys.
@@ -152,9 +153,9 @@ To try it without a model, use `createMockResponder({ text: "Hello" })`. The
 }
 ```
 
-Every component also takes `className`. To change a component more deeply, copy its file from
-[`src/components`](src/components) into your project: each one is a single file plus one stylesheet in
-[`src/styles`](src/styles).
+Every component also takes `className`. To change a component more deeply, copy it from [`src/components`](src/components) into your project. It may also need
+its stylesheet from [`src/styles`](src/styles), helpers from [`src/lib`](src/lib) and other components. Each component's
+docs page lists every file.
 
 ## Working on Neev
 

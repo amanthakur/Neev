@@ -20,7 +20,7 @@ export default function Accessibility() {
             ["Keyboard", "Every control works with Tab, Enter, Space, the arrow keys and Escape, following the WAI-ARIA patterns."],
             ["Focus", "A 2px ring with a gap shows on any background. Dialogs and drawers keep focus inside and return it when they close."],
             ["Screen readers", "Roles, names and states are set. Live regions announce toasts, flags and finished AI replies."],
-            ["Contrast", "Text 4.5:1 and controls 3:1, checked by tests in both themes. Increased contrast is supported."],
+            ["Contrast", "Text 4.5:1, and the edges of fields, checkboxes and switches 3:1, checked by tests in both themes. Secondary buttons and chat boxes have a softer edge, because their text already shows where they are. With increased contrast every edge gets darker."],
             ["High contrast", "With Windows contrast themes, controls keep a border and everything selected uses the person’s own highlight colour."],
             ["Touch", "Controls grow to 44px on touch screens."],
             ["Motion", "Sliding, scaling and looping stop with reduced motion. Motion that starts by itself ends within five seconds, unless it shows that work is going on."],

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { dark, light } from "../scripts/tokens.mjs";
+import { readFileSync, readdirSync } from "node:fs";
+import { dark, light, shared } from "../scripts/tokens.mjs";
 
 const lin = (c: number) => {
   const v = c / 255;
@@ -38,7 +39,13 @@ const PAIRS: [string, string, number][] = [
   ["warning", "warning-soft", 4.5],
   ["ink", "side-bg", 4.5],
   ["control-line", "bg", 3],
+  // Text fields, checkboxes and switches sit on every one of these.
   ["control-line", "surface", 3],
+  ["control-line", "surface-2", 3],
+  ["control-line", "surface-sunken", 3],
+  ["control-line", "surface-raised", 3],
+  ["control-line", "surface-overlay", 3],
+  ["control-line", "side-bg", 3],
   ["accent", "side-bg", 3],
   ["chart-1", "surface", 3],
   ["chart-2", "surface", 3],
@@ -79,6 +86,18 @@ describe("tokens", () => {
       expect(contrast(vars[fg], vars[bg])).toBeGreaterThanOrEqual(min);
     });
   }
+  it("sets every token made of other colours again in the dark", () => {
+    const themed = new Set(Object.keys(light));
+    const stuck = Object.entries(shared).filter(([, v]) => [...String(v).matchAll(/var\(--nv-([\w-]+)\)/g)].some((m) => themed.has(m[1])));
+    expect(stuck.map(([k]) => k)).toEqual([]);
+  });
+  it("draws every text field with the 3:1 line", () => {
+    const css = readdirSync("src/styles").map((f) => readFileSync(`src/styles/${f}`, "utf8")).join("\n");
+    for (const field of [".nv-field", ".nv-picker__field", ".nv-token-input", ".nv-number", ".nv-code-input__box"]) {
+      const rule = css.match(new RegExp(`(?:^|\\n)\\${field} \\{([^}]*border:[^}]*)\\}`))?.[1];
+      expect(rule, field).toContain("var(--nv-control-line)");
+    }
+  });
   it("gives every light token a dark value", () => {
     expect(Object.keys(light).filter((k) => !(k in dark))).toEqual([]);
   });

@@ -7,7 +7,7 @@ export function Label({ className, ...props }: ComponentProps<"label">) {
   return <label className={cx("nv-label", className)} {...props} />;
 }
 
-/** Heights 24, 28, 32, 40 and 48px, matching Button. */
+/** Heights 24, 30, 36, 44 and 52px, matching Button. */
 export type ControlSize = "xs" | "sm" | "md" | "lg" | "xl";
 
 export type InputProps = Omit<ComponentProps<"input">, "size"> & {
